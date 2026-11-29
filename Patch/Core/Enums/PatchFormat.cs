@@ -16,5 +16,7 @@ public enum PatchFormat
 
     Aps,
 
-    Xdelta
+    Xdelta,
+
+    Sn6Sparse
 }

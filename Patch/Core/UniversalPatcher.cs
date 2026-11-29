@@ -45,6 +45,7 @@ public static class UniversalPatcher
             PatchFormat.Ups => await Ups.ApplyPatchAsync(sourceData, patchData, progress, ct),
             PatchFormat.Ppf => await Ppf.ApplyPatchAsync(sourceData, patchData, progress, ct),
             PatchFormat.Aps => await Aps.ApplyPatchAsync(sourceData, patchData, progress, ct),
+            PatchFormat.Sn6Sparse => await Sn6Sparse.ApplyPatchAsync(sourceData, patchData, progress, ct),
             _ => throw new NotSupportedException(Loc.S.ErrPatchFormatUnsupportedOrInvalid)
         };
     }
@@ -68,6 +69,9 @@ public static class UniversalPatcher
 
         if (data.Length >= 3 && data[0] == 0xD6 && data[1] == 0xC3 && data[2] == 0xC4)
             return PatchFormat.Xdelta;
+        
+        if (Sn6Sparse.HasMagic(data))
+            return PatchFormat.Sn6Sparse;
 
         if (data.Length >= 5 && data[0] == 'I' && data[1] == 'P' && data[2] == 'S' && data[3] == '3' && data[4] == '2')
             return PatchFormat.Ips32;

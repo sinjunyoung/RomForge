@@ -11,6 +11,8 @@ public sealed class PatchPlan
     private readonly Dictionary<string, PatchFileRef> _overwrites;
     private readonly Dictionary<string, PatchFileRef> _unmatchedOverwrites;
     private readonly Dictionary<string, List<PlannedPatch>> _patches;
+    private readonly List<UnmatchedPatch> _unmatchedPatches = [];
+    private readonly List<ExplicitPatchMatch> _explicitMatches = [];
 
     private PatchPlan(StringComparer comparer)
     {
@@ -31,6 +33,10 @@ public sealed class PatchPlan
 
     public IReadOnlyDictionary<string, PatchFileRef> UnmatchedOverwrites => _unmatchedOverwrites;
 
+    public IReadOnlyList<UnmatchedPatch> UnmatchedPatches => _unmatchedPatches;
+
+    public IReadOnlyList<ExplicitPatchMatch> ExplicitMatches => _explicitMatches;
+
     public IEnumerable<string> PatchedPaths => _patches.Keys;
 
     public bool TryGetOverwrite(string path, [NotNullWhen(true)] out PatchFileRef? file) => _overwrites.TryGetValue(path, out file);
@@ -39,14 +45,14 @@ public sealed class PatchPlan
 
     public IReadOnlyList<PlannedPatch> GetPatches(string path) => _patches.TryGetValue(path, out var list) ? list : [];
 
-    public static PatchPlan Build(PatchFileIndex index, IEnumerable<string> targetPaths, StringComparer? comparer = null)
+    public static PatchPlan Build(PatchFileIndex index, IEnumerable<string> targetPaths, StringComparer? comparer = null, IReadOnlyDictionary<string, string>? manualTargets = null, PatchMatchOptions? options = null)
     {
         comparer ??= StringComparer.Ordinal;
 
         var plan = new PatchPlan(comparer);
         var targets = targetPaths.ToList();
         var targetSet = new HashSet<string>(targets, comparer);
-        var binaryEntries = new List<(PatchFileEntry Entry, string Key)>();
+        var binaryEntries = new List<(PatchFileEntry Entry, string Key, string? StrippedName, string? StrippedKey)>();
 
         foreach (var entry in index.Entries)
         {
@@ -63,22 +69,55 @@ public sealed class PatchPlan
                 continue;
             }
 
-            binaryEntries.Add((entry, key));
+            string stripped = options?.StripName(entry.BaseName) ?? entry.BaseName;
+            bool hasStripped = !stripped.Equals(entry.BaseName, StringComparison.Ordinal);
+
+            binaryEntries.Add((entry, key, hasStripped ? stripped : null, hasStripped ? (relDir.Length == 0 ? stripped : $"{relDir}/{stripped}") : null));
         }
 
         var exactKeys = new HashSet<string>(comparer);
+        var handled = new HashSet<PatchFileEntry>();
+        var explicitHandled = new HashSet<PatchFileEntry>();
 
-        foreach (var (entry, key) in binaryEntries)
+        if (options is { TargetRules.Count: > 0 })
         {
-            if (!targetSet.Contains(key) || plan._overwrites.ContainsKey(key) || !exactKeys.Add(key))
+            foreach (var (entry, _, _, _) in binaryEntries)
+            {
+                foreach (var rule in options.TargetRules.Where(r => r.MatchesPatch(entry)))
+                {
+                    var matched = targets.Where(t => !plan._overwrites.ContainsKey(t) && rule.MatchesTarget(t)).ToList();
+
+                    if (matched.Count == 0)
+                        continue;
+
+                    foreach (string target in matched)
+                    {
+                        if (!plan._patches.TryGetValue(target, out var list))
+                            plan._patches[target] = list = [];
+
+                        list.Add(new PlannedPatch(entry.File, true));
+                        exactKeys.Add(target);
+                        plan._explicitMatches.Add(new ExplicitPatchMatch(rule.Patch, target));
+                    }
+
+                    handled.Add(entry);
+                    explicitHandled.Add(entry);
+                }
+            }
+        }
+
+        foreach (var (entry, key, _, _) in binaryEntries)
+        {
+            if (handled.Contains(entry) || !targetSet.Contains(key) || plan._overwrites.ContainsKey(key) || !exactKeys.Add(key))
                 continue;
 
             plan._patches[key] = [new PlannedPatch(entry.File, true)];
+            handled.Add(entry);
         }
 
-        foreach (var (entry, _) in binaryEntries)
+        foreach (var (entry, _, _, _) in binaryEntries)
         {
-            if (entry.BaseName.Length == 0)
+            if (entry.BaseName.Length == 0 || explicitHandled.Contains(entry))
                 continue;
 
             var candidates = targets.Where(t => !plan._overwrites.ContainsKey(t) && !exactKeys.Contains(t) && NameMatches(FileNameOf(t), entry.BaseName)).ToList();
@@ -93,6 +132,55 @@ public sealed class PatchPlan
 
                 list.Add(new PlannedPatch(entry.File, false));
             }
+
+            handled.Add(entry);
+        }
+
+        foreach (var (entry, _, _, strippedKey) in binaryEntries)
+        {
+            if (strippedKey is null || handled.Contains(entry) || !targetSet.Contains(strippedKey) || plan._overwrites.ContainsKey(strippedKey) || !exactKeys.Add(strippedKey))
+                continue;
+
+            plan._patches[strippedKey] = [new PlannedPatch(entry.File, true)];
+            handled.Add(entry);
+        }
+
+        foreach (var (entry, _, strippedName, _) in binaryEntries)
+        {
+            if (strippedName is null || handled.Contains(entry))
+                continue;
+
+            var candidates = targets.Where(t => !plan._overwrites.ContainsKey(t) && !exactKeys.Contains(t) && NameMatches(FileNameOf(t), strippedName)).ToList();
+
+            if (candidates.Count == 0 || !PatchMatchPolicy.AllowsLooseNameMatch(DetectFormat(entry.File)))
+                continue;
+
+            foreach (string candidate in candidates)
+            {
+                if (!plan._patches.TryGetValue(candidate, out var list))
+                    plan._patches[candidate] = list = [];
+
+                list.Add(new PlannedPatch(entry.File, false));
+            }
+
+            handled.Add(entry);
+        }
+
+        foreach (var (entry, key, _, _) in binaryEntries)
+        {
+            if (entry.BaseName.Length == 0 || entry.RelativeDir == PatchFileIndex.LooseOnlyDir || handled.Contains(entry) || targetSet.Contains(key))
+                continue;
+
+            if (manualTargets != null && manualTargets.TryGetValue(key, out string? manualTarget) && targetSet.Contains(manualTarget) && !plan._overwrites.ContainsKey(manualTarget))
+            {
+                if (!plan._patches.TryGetValue(manualTarget, out var manualList))
+                    plan._patches[manualTarget] = manualList = [];
+
+                manualList.Add(new PlannedPatch(entry.File, true));
+                continue;
+            }
+
+            plan._unmatchedPatches.Add(new UnmatchedPatch(entry, key));
         }
 
         return plan;
@@ -119,6 +207,15 @@ public sealed class PatchPlan
 
         if (LooseCandidateCount > 0)
             log(Loc.S.LogPlanLooseCandidates(LooseCandidateCount, suffix), LogLevel.Info);
+    }
+
+    public static bool MatchesLoosely(PatchFileEntry entry, IEnumerable<string> targetPaths, PatchMatchOptions? options = null)
+    {
+        string stripped = options?.StripName(entry.BaseName) ?? entry.BaseName;
+
+        bool nameHit = targetPaths.Any(t => NameMatches(FileNameOf(t), entry.BaseName) || NameMatches(FileNameOf(t), stripped));
+
+        return nameHit && PatchMatchPolicy.AllowsLooseNameMatch(DetectFormat(entry.File));
     }
 
     private static PatchFormat DetectFormat(PatchFileRef file)

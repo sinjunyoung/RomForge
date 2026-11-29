@@ -7,7 +7,7 @@ namespace Patch.Core.Services;
 
 public class PatchFileIndex
 {
-    public static readonly string[] PatchExtensions = [".xdelta", ".xdelta3", ".ips", ".ups", ".bps", ".ppf", ".aps"];
+    public static readonly string[] PatchExtensions = [".xdelta", ".xdelta3", ".ips", ".ups", ".bps", ".ppf", ".aps", ".sn6patch", ".vcdiff"];
 
     public const string LooseOnlyDir = "?loose";
 

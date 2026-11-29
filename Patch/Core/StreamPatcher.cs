@@ -21,6 +21,7 @@ public static class StreamPatcher
         return format switch
         {
             PatchFormat.Xdelta => await PrepareXdeltaAsync(openSource, sourceLength, openPatch, patchLength, progress, inMemoryLimit, ct),
+            PatchFormat.Sn6Sparse => await Sn6Sparse.PrepareAsync(openSource, sourceLength, openPatch, ct),
             PatchFormat.Unknown => throw new NotSupportedException(Loc.S.ErrPatchFormatUnsupportedOrInvalid),
             _ => await PrepareBufferedAsync(openSource, sourceLength, openPatch, patchLength, progress, inMemoryLimit, ct)
         };
