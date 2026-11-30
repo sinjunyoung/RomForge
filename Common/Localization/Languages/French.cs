@@ -28,22 +28,31 @@ public sealed class French : LocalizedStrings
     public override string ButtonGdiBasis => "Base GDI";
     public override string ButtonInstall => "Installer";
     public override string ButtonLater => "Plus tard";
+    public override string ButtonLink => "Lier";
     public override string ButtonLoadGameList => "Charger la liste des jeux";
+    public override string ButtonLoadPatchCsv => "Charger le CSV";
     public override string ButtonOk => "OK";
     public override string ButtonRecoverTitleDb => "Récupérer title.db";
     public override string ButtonRemoveSelected => "Supprimer la sélection";
     public override string ButtonRepackFolderBased => "Repack (basé sur un dossier)";
     public override string ButtonReset => "Réinitialiser";
+    public override string ButtonSaveAll => "Tout enregistrer";
+    public override string ButtonSaveChecked => "Enregistrer la sélection";
+    public override string ButtonSearch => "Rechercher";
     public override string ButtonSelect => "Sélectionner";
     public override string ButtonSelectFile => "Sélectionner un fichier";
     public override string ButtonSettings => "Paramètres";
+    public override string ButtonSkip => "Ignorer";
     public override string ButtonStart => "Démarrer";
+    public override string ButtonUncheckAll => "Tout désélectionner";
+    public override string ButtonUnlink => "Délier";
     public override string ButtonUnpack => "Extraire";
     public override string ButtonUnpackAndRepackFull => "Extraire + Repack (Full)";
     public override string ButtonUnpackAndRepackStreaming => "Extraire + Repack (basé sur le streaming)";
 
     // Check
     public override string CheckExtraOption => "Option supplémentaire (cmd 0x0B)";
+    public override string CheckIncludeDlc => "Inclure les DLC";
     public override string CheckVideoFreezeFix => "Correctif du gel vidéo (cmd 0x00)";
 
     // Description
@@ -71,6 +80,7 @@ public sealed class French : LocalizedStrings
     public override string DescTistoryEnterUrl => "Saisissez une URL Tistory et cliquez sur Analyser";
     public override string DescTistoryFindAttachments => "Recherche les liens des pièces jointes et les ajoute à la liste";
     public override string DescVitaAutoClassify => "App/Patch/AddCont sont classés automatiquement";
+    public override string DescVitaDecryptAll => "Déchiffre tous les fichiers et produit une structure pour émulateur (app/addcont/license), en fusionnant le jeu et la mise à jour";
     public override string DescVitaGroupToNoNpDrm => "Les App/Patch/AddCont ayant le même Title ID sont regroupés et convertis au format NoNpDrm";
     public override string DescVitaKeyRequiredShared => "Une clé (work.bin, *.rif/chaîne zRIF) est requise (Patch peut partager la clé de l’App)";
     public override string DescVitaPatchMerge => "Émulateur : écrase app/addcont après déchiffrement / Console : ajoute rePatch/reAddcont";
@@ -231,6 +241,8 @@ public sealed class French : LocalizedStrings
     public override string ErrDlcNoCciConversion => "Ce fichier est un contenu [DLC]. Les fichiers DLC ne prennent pas en charge la conversion en CCI.";
     public override string ErrDlcNoCiaConversion => "Ce fichier est un contenu [DLC]. Les fichiers DLC ne prennent pas en charge la conversion en CIA.";
     public override string ErrDolSizeInvalid => "Taille du DOL : valeur invalide.";
+    public override string ErrDownloadIncomplete(object? arg0, object? arg1) => $"Le téléchargement s'est arrêté prématurément. ({arg0} / {arg1} octets)";
+    public override string ErrDownloadStalled => "Le serveur n'a pas répondu depuis plus de 60 secondes ; le téléchargement a été interrompu.";
     public override string ErrDuplicatePathCaseSensitive(object? arg0) => $"Le même chemin apparaît deux fois (identique, casse comprise) : {arg0}";
     public override string ErrEnterGameName => "Saisissez le nom du jeu.";
     public override string ErrErrnoEacces => "Vous n’avez pas l’autorisation d’accéder au fichier. (EACCES)";
@@ -246,6 +258,7 @@ public sealed class French : LocalizedStrings
     public override string ErrFileNotFoundInWup(object? arg0) => $"Fichier introuvable dans le WUP : {arg0}";
     public override string ErrFileNotFoundName(object? arg0) => $"Fichier introuvable : {arg0}";
     public override string ErrFileSizeDiffersFromHeader(object? arg0) => $"La taille du fichier {arg0} diffère de l’en-tête. Le fichier est peut-être tronqué.";
+    public override string ErrFileTooLargeForMemory(object? arg0, object? arg1) => $"{arg0} est trop volumineux ({arg1} octets) pour être chargé en mémoire.";
     public override string ErrFileTooLargeUnder4Gb(object? arg0) => $"Le fichier est trop volumineux (il doit faire moins de 4 Go) : {arg0}";
     public override string ErrFilesDbBadFileCount(object? arg0) => $"Le nombre de fichiers du bloc files.db est invalide : {arg0}";
     public override string ErrFilesDbMagicInvalid => "Le magic de files.db est invalide.";
@@ -376,6 +389,9 @@ public sealed class French : LocalizedStrings
     public override string ErrNotGcOrWiiDisc => "Ce n’est pas une image disque GameCube ou Wii.";
     public override string ErrNotRiivolutionXml => "Ce n’est pas un XML Riivolution.";
     public override string ErrNotWiiDisc => "Ce n’est pas un disque Wii.";
+    public override string ErrNpsNoDownloadable => "Aucun des éléments sélectionnés ne peut être téléchargé et converti.";
+    public override string ErrNpsSelectItems => "Cochez les éléments à télécharger.";
+    public override string ErrNpsTsvNotFound(object? arg0) => $"Impossible de trouver {arg0}. Placez les fichiers tsv à côté de l'exécutable.";
     public override string ErrNsoSegmentLz4Failed(object? arg0, object? arg1) => $"Échec de la compression LZ4 du segment {arg0} (encodedLen={arg1})";
     public override string ErrNspHasNoFiles => "Aucun fichier n’a été écrit dans le NSP.";
     public override string ErrOnlyBinaryFileType(object? arg0, object? arg1) => $"Les types FILE autres que BINARY ne sont pas pris en charge ({arg0}) : {arg1}";
@@ -416,10 +432,24 @@ public sealed class French : LocalizedStrings
     public override string ErrPathEmpty => "Le chemin est vide.";
     public override string ErrPathNotAllowed(object? arg0) => $"Chemin non autorisé : {arg0}";
     public override string ErrPipeReaderCompleted => "Le PipeReader est terminé.";
+    public override string ErrPkgBrowserLicenseRequired => "Une clé (zRIF ou work.bin) est nécessaire pour déchiffrer";
+    public override string ErrPkgBrowserSingleFileOnly => "Un seul fichier PKG peut être ouvert à la fois";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Échec du blockcheck (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "Le fichier source est trop court pour effectuer le blockcheck.";
     public override string ErrProgramRomfsNotFound => "Le romfs du programme est introuvable.";
     public override string ErrPs1GamesOnly => "Seuls les jeux PS1 sont pris en charge.";
+    public override string ErrPsvPatchDriveBlocked => "Google Drive a bloqué le téléchargement (quota dépassé ou accès refusé).";
+    public override string ErrPsvPatchDriveEmptyFolder => "Aucun fichier trouvé dans le dossier Google Drive.";
+    public override string ErrPsvPatchEmuPathRequired => "Indiquez la racine de Vita3K ou le dossier ux0";
+    public override string ErrPsvPatchFileNotFound(object? arg0) => $"Le fichier indiqué est introuvable : {arg0}";
+    public override string ErrPsvPatchIndexOutOfRange(object? arg0, object? arg1) => $"L’index indiqué ({arg0}) est hors limites. Nombre total de fichiers : {arg1}";
+    public override string ErrPsvPatchInstallPathNotFound(object? arg0) => $"Chemin d’installation introuvable : {arg0}";
+    public override string ErrPsvPatchLinkFileName(object? arg0) => $"Le fileName du lien est absent, invalide ou en double : {arg0}";
+    public override string ErrPsvPatchMegaFailed(object? arg0) => $"Échec du téléchargement MEGA (code : {arg0}).";
+    public override string ErrPsvPatchNaverBlogNoAttachment(object? arg0) => $"Aucune pièce jointe trouvée sur l'article du blog Naver : {arg0}";
+    public override string ErrPsvPatchSplitVolumeMissing(object? arg0) => $"Volume d'archive fractionnée manquant : {arg0}";
+    public override string ErrPsvPatchTistoryNoAttachment(object? arg0) => $"Aucune pièce jointe trouvée sur la page Tistory : {arg0}";
+    public override string ErrPsvPatchVita3kExeNotFound(object? arg0) => $"Vita3K.exe introuvable : {arg0}";
     public override string ErrRawContentAbnormallyLarge(object? arg0, object? arg1) => $"Le contenu {arg0}.app est de type raw mais anormalement volumineux ({arg1} octets) — le type d’arbre de hash a peut-être été mal détecté.";
     public override string ErrReadFailedDetail(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"Échec de lecture de « {arg0} » (clusterIndex={arg1}, offsetField={arg2}, byteOffset={arg3}, size={arg4}) : {arg5}";
     public override string ErrRecompressedExceedsTitleBlock(object? arg0, object? arg1) => $"Le résultat recompressé dépasse le bloc de titre : {arg0} > {arg1}";
@@ -563,6 +593,7 @@ public sealed class French : LocalizedStrings
     public override string ErrVitaAppKeyNotFound(object? arg0, object? arg1) => $"[{arg0}] Clé de l’App introuvable : {arg1}";
     public override string ErrVitaContainerFoldersNotFound => "Aucun dossier app/patch/addcont n’a été trouvé.";
     public override string ErrVitaDuplicatePkgKind(object? arg0, object? arg1) => $"[{arg0}] PKG en double du même type : {arg1}";
+    public override string ErrVitaFileTooLargeForPatch(object? arg0, object? arg1) => $"{arg0} est trop volumineux ({arg1} octets) pour être patché.";
     public override string ErrVitaItemCategoryMissing(object? arg0) => $"L’élément n’a pas de catégorie : {arg0}";
     public override string ErrVitaItemTitleIdMissing(object? arg0) => $"L’élément n’a pas de TitleId : {arg0}";
     public override string ErrVitaKeyRequired(object? arg0, object? arg1) => $"[{arg0}] Une clé (work.bin, *.rif / zRIF) est requise : {arg1}";
@@ -637,6 +668,7 @@ public sealed class French : LocalizedStrings
     // Header
     public override string HeaderCompressionRatio => "Taux de compression";
     public override string HeaderConvert => "Conversion";
+    public override string HeaderDate => "Date";
     public override string HeaderFileName => "Nom du fichier";
     public override string HeaderFileNameCompare => "Comparaison des noms de fichier (actuel/nouveau)";
     public override string HeaderFilePath => "Chemin";
@@ -648,12 +680,17 @@ public sealed class French : LocalizedStrings
     public override string HeaderOutput => "Sortie";
     public override string HeaderPatch => "Patch";
     public override string HeaderProductCode => "Code produit";
+    public override string HeaderRegion => "Région";
+    public override string HeaderRequiredUpdate => "Version requise";
     public override string HeaderResult => "Résultat";
     public override string HeaderSize => "Taille";
     public override string HeaderTitle => "Titre";
+    public override string HeaderTitleId => "ID du titre";
     public override string HeaderVersion => "Version";
 
     // Hint
+    public override string HintDefaultDownloadFolder(object? arg0) => $"Dossier de téléchargement (par défaut : {arg0})";
+    public override string HintDeviceRoot => "Sélectionnez la racine de la carte SD";
     public override string HintDragOrClickPatch3ds => "Faites glisser ou cliquez pour choisir un dossier de patch ou un fichier zip/7z";
     public override string HintDragOrClickPatchFile => "Faites glisser un fichier de patch ou cliquez";
     public override string HintDragOrClickPatchFolderIpsZip => "Faites glisser un dossier de patch ou un IPS/ZIP, ou cliquez";
@@ -674,18 +711,27 @@ public sealed class French : LocalizedStrings
     public override string HintDropImageFile => "Glissez-déposez un fichier image";
     public override string HintDropOrClickAudio => "Glissez-déposez ou cliquez pour choisir un fichier audio";
     public override string HintDropPatchFile => "Glissez-déposez un fichier de patch";
+    public override string HintDropPkgFile => "Glissez-déposez un fichier PKG ici";
     public override string HintDropSourceNsp => "Glissez-déposez le fichier NSP/NSZ source";
     public override string HintDropVitaFiles => "Glissez-déposez des fichiers (pkg, zip)/dossiers PS Vita ici";
     public override string HintDropVitaPkg => "Glissez-déposez des fichiers/dossiers PKG PS Vita ici";
     public override string HintDropWiiUFiles => "Glissez-déposez des dossiers WUP/Loadiine ou des fichiers wud/wux/wua ici";
+    public override string HintEnterButtonCross => "Sur console, réglez aussi Enter Button sur Cross dans les paramètres de la Vita";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"Laissez vide pour utiliser {arg0} du dossier de l’exe";
+    public override string HintPatchOutputFolder => "Sélectionnez le dossier d’enregistrement des fichiers zip exportés";
+    public override string HintPatchTargetLink => "Sélectionnez un fichier cible dans l’arborescence à gauche, puis double-cliquez sur un élément à droite ou cliquez sur Lier.";
+    public override string HintPkgBrowserSearch => "Rechercher des fichiers et dossiers";
     public override string HintRepackReplaceRule => "Le jeu de base et la mise à jour sont remplacés automatiquement, les DLC sont ajoutés";
     public override string HintSearchGame => "Rechercher des jeux...";
+    public override string HintSearchTitleId => "Rechercher un ID de titre...";
     public override string HintSelectOutput => "Sélectionnez le dossier de sortie";
     public override string HintSoundCancel => "Annulation (glissez-déposez un fichier .mp3 ou .wav)";
     public override string HintSoundComplete => "Terminé (glissez-déposez un fichier .mp3 ou .wav)";
     public override string HintSoundError => "Erreur (glissez-déposez un fichier .mp3 ou .wav)";
     public override string HintSplitExpandRule => "Dépliez une ROM combinée avec le bouton + pour choisir le jeu de base, la mise à jour ou les DLC à diviser";
+    public override string HintVita3kFolder => "Racine de Vita3K (dossier contenant Vita3K.exe)";
+    public override string HintVita3kTexturesFolder => "Dossier textures (laissez vide pour utiliser textures dans la racine de Vita3K)";
+    public override string HintVita3kUx0Folder => "Dossier ux0 (laissez vide pour le lire depuis les paramètres de Vita3K)";
 
     // Label
     public override string LabelActual => "Réel";
@@ -706,6 +752,8 @@ public sealed class French : LocalizedStrings
     public override string LabelDefaultImage => "Image par défaut";
     public override string LabelDlcPatch(object? arg0) => $"Patch DLC ({arg0})";
     public override string LabelDownloadLocation => "Emplacement de téléchargement";
+    public override string LabelEnterButtonCircle => "Valider avec ○ (par défaut)";
+    public override string LabelEnterButtonCross => "Valider avec ✕";
     public override string LabelEstimated => "Estimé";
     public override string LabelExpectedFileName => "Nom de fichier prévu :";
     public override string LabelExperimental => "Expérimental";
@@ -725,6 +773,7 @@ public sealed class French : LocalizedStrings
     public override string LabelGameId => "ID du jeu";
     public override string LabelGameName => "Nom du jeu";
     public override string LabelGeneral => "Général";
+    public override string LabelInstallTarget => "Destination";
     public override string LabelKeyFileFoundInExe => "Trouvé dans le dossier de l’exe";
     public override string LabelKeyFileMissingUsingExe => "Le fichier spécifié n’existe pas ; utilisation du fichier du dossier de l’exe";
     public override string LabelKeyFileNone => "Aucun fichier";
@@ -746,6 +795,7 @@ public sealed class French : LocalizedStrings
     public override string LabelNoteCemuArchive => "(archive Cemu)";
     public override string LabelNoteDiscImage => "(image disque)";
     public override string LabelNoteFolder => "(dossier)";
+    public override string LabelNpsResultSelected(object? arg0, object? arg1) => $"{arg0} résultats · {arg1} sélectionné(s)";
     public override string LabelNspTitleId => "Title ID du NSP";
     public override string LabelOptions => "Options :";
     public override string LabelOther => "Autre";
@@ -756,8 +806,14 @@ public sealed class French : LocalizedStrings
     public override string LabelOutputRetail => "Console";
     public override string LabelPatch => "Patch";
     public override string LabelPatchInfo => "Informations du patch";
+    public override string LabelPatchMode => "Mode";
     public override string LabelPatchNumber(object? arg0) => $"Patch {arg0}";
+    public override string LabelPatchTargetCandidates => "Fichiers cibles possibles";
+    public override string LabelPatchTargetNone => "Non défini";
+    public override string LabelPatchTargetUnmatched => "Fichiers de patch sans cible";
     public override string LabelPbpPacking => "Empaquetage PBP";
+    public override string LabelPkgBrowserChecked(object? arg0) => $"{arg0} sélectionné(s)";
+    public override string LabelPkgBrowserSaveMode => "Mode d’enregistrement";
     public override string LabelPkgCount(object? arg0) => $"{arg0} fichiers PKG";
     public override string LabelPlay => "Lecture";
     public override string LabelPopsEmulatorSettings => "Paramètres de l’émulateur POPS";
@@ -963,6 +1019,10 @@ public sealed class French : LocalizedStrings
     public override string LogNoTitleInfoItems => "Aucun élément ne contient d’informations de titre.";
     public override string LogNotFoundInHdi(object? arg0) => $"Introuvable dans le HDI : {arg0}";
     public override string LogNotInDisc(object? arg0) => $"Absent du disque : {arg0}";
+    public override string LogNpsDownloadingItem(object? arg0, object? arg1, object? arg2) => $"Téléchargement ({arg0}/{arg1}) : {arg2}";
+    public override string LogNpsHashMismatch(object? arg0) => $"SHA256 différent pour {arg0}. Le fichier est peut-être corrompu.";
+    public override string LogNpsKeyMissingSkipped(object? arg0, object? arg1) => $"Ignoré (pas de clé de licence) : {arg0} {arg1}";
+    public override string LogNpsOlderUpdateSkipped(object? arg0, object? arg1) => $"Ignoré (seule la dernière mise à jour par titre est utilisée) : {arg0} {arg1}";
     public override string LogOutputFile(object? arg0) => $"Sortie : {arg0}";
     public override string LogOutputPath(object? arg0) => $"Chemin de sortie : {arg0}";
     public override string LogOutputPathAndFormat(object? arg0, object? arg1) => $"Chemin de sortie : {arg0} (format : {arg1})";
@@ -999,6 +1059,10 @@ public sealed class French : LocalizedStrings
     public override string LogPatchingTmdHash => "Patch des hashes TMD...";
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"{arg0} fichiers introuvables dans le HDI ont été ignorés.";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"Patch terminé : {arg0} fichiers appliqués → {arg1}";
+    public override string LogPkgBrowserLicenseLinked(object? arg0) => $"Clé liée automatiquement depuis le TSV/fichier de clé : {arg0}";    
+    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"PKG ouvert : {arg0} ({arg1} fichiers)";
+    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"{arg0} fichiers enregistrés -> {arg1}";
+    public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"Cible spécifiée utilisée : {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"Candidats de patch à correspondance partielle : {arg0} fichiers, appliqués uniquement aux fichiers dont la source correspond{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"Patch appliqué : {arg0} fichiers{arg1}";
     public override string LogPlanReplaceDone(object? arg0, object? arg1) => $"Remplacement terminé : {arg0} fichiers{arg1}";
@@ -1008,6 +1072,28 @@ public sealed class French : LocalizedStrings
     public override string LogProcessStart => "Démarrage";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"Construction du programme terminée : {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"Début de la construction du programme (IdOffset={arg0})";
+    public override string LogPsvDownloadReused(object? arg0) => $"Réutilisation du fichier déjà téléchargé : {arg0}";
+    public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"L’archive du patch contient {arg0} fichiers : {arg1}";
+    public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"Exporté : {arg0} → {arg1}";
+    public override string LogPsvPatchCatalogLoaded(object? arg0, object? arg1) => $"Liste des patchs chargée : {arg0} entrées ({arg1})";
+    public override string LogPsvPatchCatalogNotFound(object? arg0) => $"PSV_PATCH.json introuvable. Placez-le à côté de l’exécutable : {arg0}";
+    public override string LogPsvPatchConsoleOnly(object? arg0) => $"Console uniquement, ignoré : {arg0}. Utilisez l’option console.";
+    public override string LogPsvPatchDownloadingPart(object? arg0, object? arg1, object? arg2) => $"Téléchargement du fichier de patch ({arg0}/{arg1}) : {arg2}";
+    public override string LogPsvPatchDownloadingPatch(object? arg0) => $"Téléchargement du patch : {arg0}";
+    public override string LogPsvPatchDriveFilePicked(object? arg0, object? arg1) => $"Fichier Google Drive sélectionné : {arg0} (parmi {arg1} candidats)";
+    public override string LogPsvPatchEmuUx0Path(object? arg0) => $"Emplacement d’installation ux0 : {arg0}";
+    public override string LogPsvPatchEmulatorOnly(object? arg0) => $"Émulateur uniquement, ignoré : {arg0}. Utilisez l’option émulateur.";
+    public override string LogPsvPatchExportExtraFilesUnsupported(object? arg0) => $"{arg0} : contient des fichiers hors de ux0 (textures Vita3K) et ne peut pas être exporté. Utilisez le mode installation.";
+    public override string LogPsvPatchExtraFilesInstalled(object? arg0, object? arg1, object? arg2) => $"{arg0} : {arg1} fichiers supplémentaires installés dans {arg2}";
+    public override string LogPsvPatchGameNotFound(object? arg0, object? arg1) => $"Ignoré (jeu introuvable dans le catalogue) : {arg0} {arg1}";
+    public override string LogPsvPatchInstalled(object? arg0, object? arg1) => $"Installé : {arg0} → {arg1}";
+    public override string LogPsvPatchItemFailed(object? arg0, object? arg1) => $"Échec : {arg0} ({arg1})";
+    public override string LogPsvPatchNaverBlogAttachment(object? arg0) => $"Pièce jointe du blog Naver : {arg0}";
+    public override string LogPsvPatchNothingPatched(object? arg0) => $"Aucun fichier patché, installation ignorée : {arg0}";
+    public override string LogPsvPatchTexturesNotSet(object? arg0) => $"{arg0} : le dossier textures n’est pas défini, les fichiers de textures n’ont pas été copiés";
+    public override string LogPsvPatchTistoryAttachment(object? arg0) => $"Pièce jointe Tistory : {arg0}";
+    public override string LogPsvPatchUpdateFallback(object? arg0, object? arg1, object? arg2) => $"Mise à jour {arg1} introuvable pour {arg0}, utilisation de {arg2}";
+    public override string LogPsvPatchVita3kLaunch(object? arg0) => $"Lancement de Vita3K : {arg0}";
     public override string LogRecoveryCancelled => "La récupération a été annulée.";
     public override string LogRecoveryRegistered(object? arg0) => $"Récupération terminée : {arg0} enregistrés";
     public override string LogRecoverySkipped(object? arg0) => $"{arg0} n’ont pas pu être lus et ont été ignorés. Consultez le journal ci-dessus.";
@@ -1098,7 +1184,9 @@ public sealed class French : LocalizedStrings
     public override string LogVitaConvertingNoNpDrm(object? arg0) => $"Conversion au format NoNpDrm ({arg0})...";
     public override string LogVitaCreatingPatch(object? arg0) => $"Création du patch pour {arg0}...";
     public override string LogVitaDecryptFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} : Échec du déchiffrement - {arg2}";
+    public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} fichiers déchiffrés -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1} : Échec de la vérification de la liste des fichiers - {arg2}";
+    public override string LogVitaFilesFailedDiscarded(object? arg0) => $"Échec du traitement de {arg0} fichier(s) ; le résultat a été supprimé.";
     public override string LogVitaFolderRepacking(object? arg0) => $"Repack basé sur dossier pour {arg0}...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} : Échec du traitement - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"Fusion du jeu + patch pour {arg0}...";
@@ -1110,11 +1198,14 @@ public sealed class French : LocalizedStrings
     public override string LogVitaPatchOnlyDuplicateSkipped(object? arg0, object? arg1) => $"[{arg0}] {arg1} : Ignoré car un élément avec le même chemin a déjà été ajouté (doublon)";
     public override string LogVitaPatchPartial(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"[{arg0}] {arg1} : Seulement {arg3} patchés sur {arg2} ({arg4} échecs)";
     public override string LogVitaPatchSharesAppLicense(object? arg0) => $"[patch] {arg0} : Appliqué en partageant la licence de l’app telle quelle";
+    public override string LogVitaPatchTargetSelected(object? arg0, object? arg1) => $"Cible du patch définie manuellement : {arg0} -> {arg1}";
+    public override string LogVitaPatchTargetSkipped(object? arg0) => $"Sélection de la cible du patch ignorée : {arg0}";
     public override string LogVitaPkgGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} fichiers PKG -> {arg2}";
     public override string LogVitaRepackDone(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"{arg0} terminé : {arg1} fichiers au total ({arg2}/{arg3} patchs appliqués) -> {arg4}";
     public override string LogVitaReplacedDuplicate(object? arg0, object? arg1, object? arg2, object? arg3) => $"{arg0} -> remplacé par {arg1} ({arg2} {arg3})";
     public override string LogVitaReplacedExisting(object? arg0, object? arg1, object? arg2) => $"{arg0} -> remplacé par {arg1} (existant : {arg2})";
     public override string LogVitaReplacedSameDlc(object? arg0, object? arg1) => $"{arg0} -> remplacé par {arg1} (même DLC)";
+    public override string LogVitaRollbackDeleted(object? arg0) => $"Échec de l’installation : {arg0} fichier(s) écrit(s) supprimé(s)";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1} : Conversion avec la clé partagée de l’App";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} : Échec de la lecture de la source - {arg2}";
     public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} : {arg2} fichiers extraits";
@@ -1152,6 +1243,7 @@ public sealed class French : LocalizedStrings
     public override string MenuFindInFolder => "Rechercher dans le dossier...";
     public override string MenuOpenFolder => "Ouvrir le dossier";
     public override string MenuRemoveSelected => "Supprimer la sélection";
+    public override string MenuSaveAs => "Enregistrer sous";
     public override string MenuSelectArchive => "Sélectionner une archive (zip/7z)...";
     public override string MenuSelectFileIpsZip => "Sélectionner un fichier (*.ips, *.zip)...";
     public override string MenuSelectFileZip7z => "Sélectionner un fichier (*.zip, *.7z)...";
@@ -1189,6 +1281,8 @@ public sealed class French : LocalizedStrings
     public override string MsgPatchRomMismatch => "La cible du patch ne correspond pas à la ROM source.";
     public override string MsgPatchSpecifyDiscToVerify => "Indiquez le disque source pour vérifier la correspondance.";
     public override string MsgPatchSpecifyRomToVerify => "Indiquez la ROM source pour vérifier la correspondance.";
+    public override string MsgPatchTargetNotFound(object? arg0) => $"Aucun fichier cible trouvé pour le patch '{arg0}'. Sélectionnez le fichier auquel l'appliquer.";
+    public override string MsgPatchTargetsNotFound(object? arg0) => $"Aucun fichier cible trouvé pour {arg0} fichier(s) de patch.";
     public override string MsgTitleBulkAssignResult => "Résultat de l’attribution groupée";
     public override string MsgTitleError => "Erreur";
     public override string MsgTitleInfo => "Information";
@@ -1303,11 +1397,20 @@ public sealed class French : LocalizedStrings
     public override string RadioConsoleRepatch => "Console (rePatch, reAddcont)";
     public override string RadioEmulatorAppAddcont => "Émulateur (app, addcont)";
     public override string RadioFolderPerTitleId => "Dossier (par Title ID)";
+    public override string RadioInstallDevice => "Console (carte SD)";
+    public override string RadioInstallVita3k => "Émulateur (Vita3K)";
     public override string RadioLowercase => "Minuscules";
     public override string RadioMergeAll => "Tout";
     public override string RadioMergeGroupByTitleId => "Regrouper par Title ID (méthode actuelle)";
+    public override string RadioModeArchive => "Exporter";
+    public override string RadioModeInstall => "Installation";
+    public override string RadioNoNpDrmFolderPerTitleId => "NoNpDrm dossier (par Title ID)";
+    public override string RadioNoNpDrmZipPerTitleId => "NoNpDrm ZIP (par Title ID)";
+    public override string RadioOriginalPkg => "PKG d'origine";
     public override string RadioOutputGameId => "Console (Title ID/EBOOT.PBP)";
     public override string RadioOutputNormal(object? arg0) => $"Normal (nom du titre.{arg0})";
+    public override string RadioPkgBrowserSaveDecrypted => "Déchiffré";
+    public override string RadioPkgBrowserSaveRaw => "Original";
     public override string RadioQuality30s => "30 s (132k)";
     public override string RadioQuality60s => "60 s (66k)";
     public override string RadioRvzDolphin => "RVZ (compression exclusive à Dolphin)";
@@ -1387,6 +1490,7 @@ public sealed class French : LocalizedStrings
     public override string StatusTitlesLoaded(object? arg0) => $"{arg0} titres chargés";
     public override string StatusUnmatched => "Non associé";
     public override string StatusUnpacking => "Extraction";
+    public override string StatusUnpackingPatchedArchive => "Décompression de l’archive patchée";
     public override string StatusUnsupported => "Non pris en charge";
     public override string StatusUnzipDone => "Décompressé";
     public override string StatusUnzipFailed => "Échec de la décompression";
@@ -1420,6 +1524,7 @@ public sealed class French : LocalizedStrings
     public override string TabConvert => "Conversion";
     public override string TabCreateCue => "Créer un Cue";
     public override string TabDecrypt => "Déchiffrement";
+    public override string TabDownload => "Téléchargement";
     public override string TabExtractCertsBin => "Extraire certs.bin";
     public override string TabFormatConvert => "Conversion de format";
     public override string TabGeneral => "Général";
@@ -1430,9 +1535,11 @@ public sealed class French : LocalizedStrings
     public override string TabKeyFile => "Fichier de clés";
     public override string TabLz4Compression => "Compression Lz4";
     public override string TabMerge => "Fusion";
+    public override string TabNoNpDrmConvert => "Conversion NoNpDrm";
     public override string TabPatch => "Patch";
     public override string TabPbpPacking => "Empaquetage PBP";
     public override string TabPbpUnpack => "Extraction PBP";
+    public override string TabPkgBrowser => "Navigateur PKG";
     public override string TabRename => "Renommer les fichiers";
     public override string TabRepack => "Repack";
     public override string TabSaturnNspConvert => "Conversion NSP Saturn";
@@ -1444,6 +1551,8 @@ public sealed class French : LocalizedStrings
     // Title
     public override string TitleArchivePassword => "Mot de passe de l’archive";
     public override string TitleCompressSettings => "Paramètres de compression";
+    public override string TitleEnterButton => "Choisir le bouton de validation";
+    public override string TitlePatchTargetPicker => "Sélectionner le fichier cible du patch";
     public override string TitlePspSettings => "Paramètres PSP";
     public override string TitleTypeSystem => "Système";
 
@@ -1454,6 +1563,7 @@ public sealed class French : LocalizedStrings
     public override string ToggleAutoVersionDateInName => "Ajouter automatiquement la version/date au nom du fichier de sortie";
     public override string ToggleChangeOutputFolder => "Modifier le dossier de sortie";
     public override string ToggleCheckUpdateOnStart => "Rechercher les mises à jour au démarrage";
+    public override string ToggleDeleteDownloadsAfterInstall => "Supprimer les fichiers téléchargés après l’installation (patchs, PKG)";
     public override string ToggleMergePatchToGame => "Fusionner le patch dans le jeu";
     public override string ToggleOtherFormats => "Autres";
     public override string ToggleSoundEffects => "Effets sonores";
@@ -1483,6 +1593,7 @@ public sealed class French : LocalizedStrings
     public override string ToolTipMovableSedGuide => "1. Lancez GodMode9 (START + POWER)\n2. Sélectionnez SYSNAND CTRNAND → private → movable.sed\n3. Exécutez Copy to 0:/gm9/out tout en bas";
     public override string ToolTipOpenGithubReleases => "Ouvre la page des versions GitHub";
     public override string ToolTipOpenHelp => "Ouvre la page d’aide";
+    public override string ToolTipOpenReleasePage => "Ouvrir la page de la version";
     public override string ToolTipOpenWorkSpace => "Ouvrir le dossier de sortie";
     public override string ToolTipPlayPause => "Lecture/Pause";
     public override string ToolTipPublisherMax63 => "Éditeur (63 caractères max.)";
@@ -1492,6 +1603,7 @@ public sealed class French : LocalizedStrings
     public override string ToolTipRomFsLz4 => "Compression Lz4 de la RomFS (appliquée lors du repack). Le jeu de base et la mise à jour sont fusionnés ; cocher l’un des deux active la compression.";
     public override string ToolTipSelectAllToggle => "Tout sélectionner/désélectionner";
     public override string ToolTipSelectFile => "Sélectionner un fichier";
+    public override string ToolTipShowCheckedOnly => "Afficher uniquement les éléments cochés";
     public override string ToolTipTistoryUrlInput => "Saisissez une URL d’article Tistory par ligne (plusieurs possibles, Ctrl+Entrée pour analyser)";
     public override string ToolTipTitleIdInput => "Nombre hexadécimal à 16 chiffres (ex. : 0100000000010000). Laissez vide pour conserver le Title ID d’origine.";
     public override string ToolTipValidateCompress => "Exécute une validation supplémentaire après la compression";

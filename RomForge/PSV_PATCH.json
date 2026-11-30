@@ -1,0 +1,1318 @@
+{
+  "patches": [
+{
+      "titleId": "PCSG00347",
+      "region": "JP",
+      "name": "아샤의 아틀리에 Plus",
+      "requiredUpdateVersion": "1.02",
+      "user": "shrimplord89",
+      "releaseLink": "https://cafe.naver.com/hansicgu/24720",
+      "date": "2020-03-08",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/open?id=1_gXek_pEkdIhB4PRwgnQbnbA3_UPRNwS" }
+      ]
+    },
+{
+      "titleId": "PCSG00821",
+      "region": "JP",
+      "name": "샤리의 아틀리에 Plus",
+      "requiredUpdateVersion": "1.03",
+      "user": "shrimplord89",
+      "releaseLink": "https://cafe.naver.com/hansicgu/27361",
+      "date": "2021-08-04",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1v-KwmIjyxVL9qWvrHvh3csV49bfMwjUH/view?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSG00291",
+      "region": "JP",
+      "name": "에비코레+ 아마가미",
+      "version": "240319",
+      "requiredUpdateVersion": "1.01",
+      "user": "amagamie",
+      "releaseLink": "https://sites.google.com/view/amagamiebkoretranslations/%ED%99%88/psv-%EC%97%90%EB%B9%84%EC%BD%94%EB%A0%88-%EC%95%84%EB%A7%88%EA%B0%80%EB%AF%B8",
+      "date": "2024-03-19",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://pixeldrain.com/api/file/WBeo13xT?download" }
+      ]
+    },
+    {
+      "titleId": "PCSG00260",
+      "region": "JP",
+      "name": "슈퍼로봇대전 HD 리메이크",
+      "version": "250110",
+      "user": "부끄지",
+      "releaseLink": "https://arcticmouse.tistory.com/5",
+      "date": "2025-01-10",
+      "patchType": "Patch",
+      "installType": "Emulator",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://arcticmouse.tistory.com/5" }
+      ],
+     "patchTargets": [
+       { "patch": "eboot_bin.xdelta", "target": "eboot.bin" },
+       { "patch": "icon0_png.xdelta", "target": "icon0.png" },
+       { "patch": "icon1_png.xdelta", "target": "icon1.png" },
+       { "patch": "param_sfo.xdelta", "target": "param.sfo" },
+       { "patch": "pic0_png.xdelta", "target": "pic0.png" },
+       { "patch": "pic1_png.xdelta", "target": "pic1.png" }
+     ]
+    },
+    {
+      "titleId": "PCSG00543",
+      "region": "JP",
+      "name": "시원찮은 그녀를 위한 육성방법",
+      "version": "1.01",
+      "requiredUpdateVersion": "",
+      "user": "행복한나라",
+      "releaseLink": "https://sites.google.com/view/amagamiebkoretranslations/%ED%99%88/psv-%EC%8B%9C%EC%9B%90%EC%B0%AE%EC%9D%80-%EA%B7%B8%EB%85%80%EB%A5%BC-%EC%9C%84%ED%95%9C-%EC%9C%A1%EC%84%B1%EB%B0%A9%EB%B2%95",
+      "date": "2026-01-02",
+      "patchType": "Patch",
+      "installType": "Console",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1V4A8MVuUH18aIuA6KB0nNwfRgfIMjoHR?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSE00240",
+      "region": "US",
+      "name": "오보로 무라마사",
+      "version": "1.4.3",
+      "requiredUpdateVersion": "1.06",
+      "user": "hada0127",
+      "releaseLink": "https://github.com/hada0127/muramasa-kor",
+      "date": "2026-07-09",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/hada0127/muramasa-kor/releases/download/v1.4.3/muramasa-kor-v1.4.3-patcher-windows.zip" }
+      ]
+    },
+    {
+      "titleId": "PCSG00786",
+      "region": "JP",
+      "name": "주문은 토끼입니까? Wonderful Party!",
+      "user": "Sansoo",
+      "releaseLink": "https://gall.dcinside.com/psv/5318",
+      "date": "2026-07-28",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/11YHFqJ1UQhx99F04MbsbvMuT0VK8i8LR/view?usp=drive_link" }
+      ]
+    },
+    {
+      "titleId": "PCSG01100",
+      "region": "JP",
+      "name": "통곡 그리고…",
+      "version": "0.8.5 beta",
+      "requiredUpdateVersion": "",
+      "user": "lf-idonotknow",
+      "releaseLink": "https://github.com/lf-idonotknow/Doukoku-Soshite-PS-Vita-Korean-Patch",
+      "date": "2026-08-01",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/lf-idonotknow/Doukoku-Soshite-PS-Vita-Korean-Patch/releases/download/r33/Doukoku_Soshite_Korean_Patch_r33_win-x64.exe" }
+      ]
+    },
+    {
+      "titleId": "PCSG00684",
+      "region": "JP",
+      "name": "칸코레 개",
+      "version": "",
+      "requiredUpdateVersion": "1.02",
+      "user": "Flistz",
+      "releaseLink": "https://gall.dcinside.com/retrogame/207074",
+      "date": "2026-08-23",
+      "patchType": "Patch",
+      "installType": "Emulator",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://mega.nz/file/gQ9UyITQ#xwPpD7tFvIiQVEJikYfbj5Qx0SHZx5BIFO4gTohDD3A" }
+      ]
+    },
+    {
+      "titleId": "PCSG01216",
+      "region": "JP",
+      "name": "블러드스테인드 커스 오브 더 문",
+      "version": "1.0",
+      "requiredUpdateVersion": "",
+      "user": "늠이당",
+      "releaseLink": "https://view5199.tistory.com/14",
+      "date": "2026-08-24",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1bvwgMIRnNP1PE9CFAUwZwVeq0kS8Qeq3/view?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSG00135",
+      "region": "JP",
+      "name": "콜 오브 듀티 블랙 옵스 디클래시파이드",
+      "version": "0.9",
+      "requiredUpdateVersion": "1.02",
+      "user": "편향된 게이머",
+      "releaseLink": "https://blog.naver.com/mun317/224393555828",
+      "date": "2026-08-28",
+      "patchType": "Patch",
+      "installType": "Console",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://naver.me/GsBMGq3V" }
+      ]
+    },
+    {
+      "titleId": "PCSG00729",
+      "region": "JP",
+      "name": "클래식 던전 전국",
+      "version": "20260831",
+      "requiredUpdateVersion": "1.01",
+      "user": "ep7oy",
+      "releaseLink": "https://ep7oy.tistory.com/42",
+      "date": "2026-08-31",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://ep7oy.tistory.com/42" }
+      ]
+    },
+    {
+      "titleId": "PCSG00009",
+      "region": "JP",
+      "name": "테일즈 오브 이노센스 R",
+      "version": "1.0",
+      "requiredUpdateVersion": "",
+      "user": "럼미웜미",
+      "releaseLink": "https://cafe.naver.com/hansicgu/35854",
+      "date": "2026-09-25",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/16Ggn6l7VeMnb6fVXKtRzMq99xz90W9qR/view" }
+      ]
+    },
+    {
+      "titleId": "PCSB01375",
+      "region": "EU",
+      "name": "셰이크다운 하와이",
+      "version": "0.1",
+      "requiredUpdateVersion": "1.04",
+      "user": "7Coud",
+      "releaseLink": "https://7cloud.tistory.com/23",
+      "date": "2026-09-26",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1jzlBMhf3FaAiDlB9NLNEuz57dkMxseGg/view?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSG00827",
+      "region": "JP",
+      "name": "서몬나이트 6",
+      "version": "0.9",
+      "requiredUpdateVersion": "",
+      "user": "크로노폴라",
+      "releaseLink": "https://blog.naver.com/one252210qaz/224427386488",
+      "date": "2026-09-30",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://blog.naver.com/one252210qaz/224427386488" }
+      ]
+    },
+    {
+      "titleId": "PCSG00397",
+      "region": "JP",
+      "name": "니세코이 요메이리",
+      "version": "1.0",
+      "requiredUpdateVersion": "",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1028/",
+      "date": "2026-10-06",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1xHwUKg61kSsdd_bFbEaB5gaATRbawD0N?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSG00249",
+      "region": "JP",
+      "name": "화이트 앨범 2 행복의 저편",
+      "version": "0.94.3",
+      "requiredUpdateVersion": "1.02",
+      "user": "yoolose",
+      "releaseLink": "https://blog.naver.com/yoolose/224435396209",
+      "date": "2026-10-08",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://naver.me/xRgBupk2" }
+      ]
+    },
+    {
+      "titleId": "PCSE00651",
+      "region": "US",
+      "name": "액시옴 버지",
+      "user": "YourFaceMonster",
+      "releaseLink": "https://github.com/YourFaceMonster/axiom-verge-psv-korean-patch/releases",
+      "date": "2026-10-09",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/YourFaceMonster/axiom-verge-psv-korean-patch/releases/download/korean-repatch/AxiomVerge_PSV_Korean_rePatch.zip" }
+      ]
+    },
+    {
+      "titleId": "PCSE00374",
+      "region": "US",
+      "name": "벨로시티 2X",
+      "version": "0.9.0",
+      "requiredUpdateVersion": "",
+      "user": "YourFaceMonster",
+      "releaseLink": "https://github.com/YourFaceMonster/velocity-2x-psv-korean-patch",
+      "date": "2026-10-10",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://raw.githubusercontent.com/YourFaceMonster/velocity-2x-psv-korean-patch/main/Velocity2X_PCSE00374_Korean_v0.9.0_rePatch.zip" }
+      ]
+    },
+    {
+      "titleId": "PCSG00719",
+      "region": "JP",
+      "name": "갓 이터 레저렉션",
+      "version": "261011",
+      "requiredUpdateVersion": "",
+      "user": "쿠왁쿠왁왕자",
+      "releaseLink": "https://gall.dcinside.com/godeater/8528",
+      "date": "2026-10-11",
+      "patchType": "Patch",
+      "installType": "Console",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1Gh1NwFa8cv2xorkeDG19eWkG5PFD20C3" }
+      ]
+    },
+    {
+      "titleId": "PCSG00214",
+      "region": "JP",
+      "name": "마법소녀 마도카 마기카: 더 배틀 펜타그램",
+      "version": "",
+      "requiredUpdateVersion": "",
+      "user": "쥐포",
+      "releaseLink": "https://gall.dcinside.com/retrogame/235520",
+      "date": "2026-10-12",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1IyOb_I0Km01SHJhkIYsBh6sl1SX0gFRt/view?usp=drivesdk" }
+      ]
+    },
+    {
+      "titleId": "PCSG00190",
+      "region": "JP",
+      "name": "마장기신 3",
+      "version": "1.6",
+      "requiredUpdateVersion": "",
+      "user": "방랑자",
+      "releaseLink": "https://wandererb.github.io/wanderer-arbor/",
+      "date": "2026-10-13",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/wandererB/wanderer-arbor/releases/download/mk3v-v1.3/MasouKishin3_KR_Vita_v1.6.zip" }
+      ]
+    },
+    {
+      "titleId": "PCSG00908",
+      "region": "JP",
+      "name": "사키 전국편 플러스",
+      "version": "1.0",
+      "requiredUpdateVersion": "2.01",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1030/",
+      "date": "2026-10-14",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1lwscYDRWqCisTHH_bepSutjazNP9LHGH?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSG00841",
+      "region": "JP",
+      "name": "던전 트래블러즈 2-2 타락한 소녀와 시작의 서",
+      "version": "0.9.2",
+      "requiredUpdateVersion": "1.05",
+      "user": "고양이추장",
+      "releaseLink": "https://healed.tistory.com/entry/%EB%8D%98%EC%A0%84-%ED%8A%B8%EB%9E%98%EB%B8%94%EB%9F%AC%EC%A6%882-2-PS-Vita-%ED%95%9C%EA%B8%80%ED%8C%A8%EC%B9%98%EF%BD%9C%EC%8B%A4%EA%B8%B0%C2%B7Vita3K-%EC%84%A4%EC%B9%98-%EB%B0%A9%EB%B2%95-100%C2%B7105",
+      "date": "2026-10-14",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/17OYa0xC6xJthS9kLmQCqV_wcCGObKjq5?usp=sharing", "fileName": "02_비타실기_게임1.05_통합한글패치_20261025.zip" }
+      ]
+    },
+    {
+      "titleId": "PCSG00358",
+      "region": "JP",
+      "name": "원피스 언리미티드 월드 레드",
+      "version": "1.0",
+      "user": "쿠도신이치",
+      "releaseLink": "https://kudosin1992.com/patches/patch-fb06bb14",
+      "date": "2026-10-15",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://kudosin1992.com/patches/patch-fb06bb14" }
+      ]
+    },
+    {
+      "titleId": "PCSG00505",
+      "region": "JP",
+      "name": "대도서관의 양치기 라이브러리 파티",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.0",
+      "user": "TuNE",
+      "releaseLink": "https://kudosin1992.com/patches/patch-fb06bb14",
+      "date": "2026-10-15",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1x9kGdyKMCY2PtoyiqbSYna2P_roNacii?usp=sharing" }
+      ]
+    },
+{
+  "titleId": "PCSG00125",
+  "region": "JP",
+  "name": "테일즈 오브 하츠 R",
+  "version": "1.1",
+  "requiredUpdateVersion": "1.01",
+  "user": "산트하임",
+  "releaseLink": "https://blog.naver.com/santhaim/224444048035",
+  "date": "2026-10-17",
+  "patchType": "Patch",
+  "installType": "All",
+  "enabled": true,
+  "linkMode": "Split",
+  "links": [
+    { "url": "https://blog.naver.com/santhaim/224444048035", "fileName": "테일즈 오브 하츠 R 한글패치 v1.1.zip.001" },
+    { "url": "https://blog.naver.com/santhaim/224444048035", "fileName": "테일즈 오브 하츠 R 한글패치 v1.1.zip.002" },
+    { "url": "https://blog.naver.com/santhaim/224444048035", "fileName": "테일즈 오브 하츠 R 한글패치 v1.1.zip.003" },
+    { "url": "https://blog.naver.com/santhaim/224444048035", "fileName": "테일즈 오브 하츠 R 한글패치 v1.1.zip.004" },
+    { "url": "https://blog.naver.com/santhaim/224444048035", "fileName": "테일즈 오브 하츠 R 한글패치 v1.1.zip.005" }
+  ]
+},
+    {
+      "titleId": "PCSG01179",
+      "region": "JP",
+      "name": "캐서린 풀바디",
+      "version": "0.2-preview",
+      "requiredUpdateVersion": "1.03",
+      "user": "7Cloud",
+      "releaseLink": "https://7cloud.tistory.com/16",
+      "date": "2026-10-18",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1RqNKBKPPZHz3X6aSR0fVT-NhgQsl-mjh/view?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSA00068",
+      "region": "US",
+      "name": "슬라이 쿠퍼 시브즈 인 타임",
+      "version": "T8",
+      "requiredUpdateVersion": "1.01",
+      "user": "7Cloud",
+      "releaseLink": "https://7cloud.tistory.com/38",
+      "date": "2026-10-19",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1OcDA3AZYXdVgutcSPdz3RPA-wq8fIRwT/view?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG00776",
+      "region": "JP",
+      "name": "마브러브",
+      "version": "0.8",
+      "requiredUpdateVersion": "1.01",
+      "user": "yoolose",
+      "releaseLink": "https://blog.naver.com/yoolose/224447436522",
+      "date": "2026-10-20",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://naver.me/GkIX0PPB" }
+      ]
+    },
+ {
+      "titleId": "PCSG00421",
+      "region": "JP",
+      "name": "그리자이아의 미궁",
+      "version": "1.01",
+      "requiredUpdateVersion": "1.01",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00421",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00421/PCSG00421.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG00508",
+      "region": "JP",
+      "name": "그리자이아의 낙원",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00508",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00508/PCSG00508.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG01095",
+      "region": "JP",
+      "name": "그리자이아의 과실 사이드 에피소드",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG01095",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG01095/PCSG01095.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG01149",
+      "region": "JP",
+      "name": "그리자이아 팬텀트리거 01&02",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG01149",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG01149/PCSG01149.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG01218",
+      "region": "JP",
+      "name": "그리자이아 팬텀트리거 03&04",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG01218",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG01218/PCSG01218.zip" }
+      ]
+    },
+{
+      "titleId": "PCSG00434",
+      "region": "JP",
+      "name": "카오스 헤드 노아",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00434",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00434/PCSG00434.zip" }
+      ]
+    },
+{
+      "titleId": "PCSG00435",
+      "region": "JP",
+      "name": "카오스 헤드 러브 츄 츄",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00435",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00435/PCSG00435.zip" }
+      ]
+    },
+{
+      "titleId": "PCSG00995",
+      "region": "JP",
+      "name": "카오스 차일드 러브 츄 츄",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00995",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00995/PCSG00995.zip" }
+      ]
+    },
+{
+      "titleId": "PCSG01021",
+      "region": "JP",
+      "name": "오컬틱 나인",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG01021",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG01021/PCSG01021.zip" }
+      ]
+    },
+{
+      "titleId": "PCSG00759",
+      "region": "JP",
+      "name": "성검전설 어드벤쳐 오브 마나",
+      "version": "1.0",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00759",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00759/PCSG00759.zip" }
+      ]
+    },
+{
+      "titleId": "PCSG00933",
+      "region": "JP",
+      "name": "Re:제로부터 시작하는 이세계 생활 - DEATH OR KISS",
+      "version": "1.0",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1032",
+      "date": "2026-10-20",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1JIzOKqW58Qs_30fUOgquHBEdzjUrYt9f?usp=sharing" }
+      ]
+    },
+{
+      "titleId": "PCSG00777",
+      "region": "JP",
+      "name": "마브러브 얼터너티브",
+      "version": "0.8",
+      "user": "yoolose",
+      "releaseLink": "https://blog.naver.com/yoolose/224450708101",
+      "date": "2026-10-23",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://naver.me/GGGbbT9Q" }
+      ]
+    },
+    {
+  "titleId": "PCSG01113",
+  "region": "JP",
+  "name": "잔키제로",
+  "version": "1.0",
+  "requiredUpdateVersion": "1.04",
+  "user": "sizz1214-lang",
+  "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG01113",
+  "date": "2026-10-24",
+  "patchType": "Patch",
+  "installType": "All",
+  "enabled": true,
+  "linkMode": "Split",
+  "links": [
+    { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG01113/PCSG01113.7z.001" },
+    { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG01113/PCSG01113.7z.002" }
+  ]
+},
+ {
+      "titleId": "PCSG00206",
+      "region": "JP",
+      "name": "그리자이아의 과실",
+      "version": "1.01",
+      "requiredUpdateVersion": "1.01",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00206",
+      "date": "2026-10-24",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00206/PCSG00206.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG00620",
+      "region": "JP",
+      "name": "아이돌 마법소녀 치루치루 미치루",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00620",
+      "date": "2026-10-24",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00620/PCSG00620.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG00689",
+      "region": "JP",
+      "name": "투 러브 트러블 다크니스 트루 프린세스",
+      "version": "0.9",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1033",
+      "date": "2026-10-25",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/15mY7zAXcLue8fzA-gINH6ZRmq0QIOsgs?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00035",
+      "region": "JP",
+      "name": "메탈 기어 솔리드 HD 컬렉션",
+      "user": "아재의꿈",
+      "releaseLink": "https://gall.dcinside.com/retrogame/245477",
+      "date": "2026-10-31",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1GTcect8kVvKxdEgDf6WWJMg7a90ToItS/view?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG00229",
+      "region": "JP",
+      "name": "로젠 메이든: 벡셀른 지 벨트 압",
+      "version": "1.0",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1035",
+      "date": "2026-11-01",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1oEJzQsU6IlEzf8NEVu691tE_7pR-dJPB?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00903",
+      "region": "JP",
+      "name": "뉴 게임! 더 챌린지 스테이지!",
+      "version": "1.0",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1036",
+      "date": "2026-11-01",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1zBwJ8YY0Z47Zo2OtKm6AekCuN0NdfZ-2?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00213",
+      "region": "JP",
+      "name": "드래곤볼 Z 배틀 오브 Z",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.01",
+      "user": "7Cloud",
+      "releaseLink": "https://7cloud.tistory.com/42",
+      "date": "2026-11-03",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1NkiheRnDQoKy4VaOs8syK9moVWhD8Vy8/view?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00034",
+      "region": "JP",
+      "name": "왕과 마왕과 7인의 공주들 신 왕이야기",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.02",
+      "user": "7Cloud",
+      "releaseLink": "https://7cloud.tistory.com/43",
+      "date": "2026-11-03",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1Q3rx9-uCCIBCby3cyumNACATEGqCW2uO/view?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00474",
+      "region": "JP",
+      "name": "그랜드 킹덤",
+      "version": "0.9",
+      "requiredUpdateVersion": "1.06",
+      "user": "7Cloud",
+      "releaseLink": "https://7cloud.tistory.com/15",
+      "date": "2026-11-04",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/14-__ggo-QlzOaeVn12jPraRHGF9FcEgh/view?usp=sharing" }
+      ],
+     "patchTargets": [
+       { "patch": "grand-kingdom-pcsg00474-ko-v0.9-data00.xdelta", "target": "DATA00.PAC" },
+       { "patch": "grand-kingdom-pcsg00474-ko-v0.9-data02.xdelta", "target": "DATA02.PAC" }
+     ]
+    },
+ {
+      "titleId": "PCSG00597",
+      "region": "JP",
+      "name": "크로스 앙쥬 천사와 용의 윤무 tr.",
+      "version": "0.9",
+      "requiredUpdateVersion": "1.01",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1037",
+      "date": "2026-11-05",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/19K0-NRbPNoIKIHiBIvFKOaluD_KWR9t_?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00202",
+      "region": "JP",
+      "name": "단간론파 1·2 리로드",
+      "version": "0.9.0",
+      "requiredUpdateVersion": "1.01",
+      "user": "lf-idonotknow",
+      "releaseLink": "https://github.com/lf-idonotknow/Danganronpa-12-Reload-PS-Vita-Korean-Patch",
+      "date": "2026-11-06",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/lf-idonotknow/Danganronpa-12-Reload-PS-Vita-Korean-Patch/releases/download/v0.9.0/Danganronpa-12-Reload-PS-Vita-Korean-Patch-0.9.0-r1-win-x64.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG00494",
+      "region": "JP",
+      "name": "제3차 슈퍼로봇대전 Z 천옥편",
+      "version": "2.0.2",
+      "requiredUpdateVersion": "1.02",
+      "user": "시놀부",
+      "releaseLink": "https://cafe.naver.com/hansicgu/32088",
+      "date": "2026-11-08",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1f9Pt8cY2YP0LNc9aQcEqEqqqc8FgdMIz/view?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00264",
+      "region": "JP",
+      "name": "제3차 슈퍼로봇대전 Z 시옥편",
+      "version": "1.4.0",
+      "requiredUpdateVersion": "1.02",
+      "user": "시놀부",
+      "releaseLink": "https://cafe.naver.com/beeshass/44911",
+      "date": "2026-11-08",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1aMsmt90jgAUXHPmdmdkNbBEXyeYk_Gsv/view?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG01159",
+      "region": "JP",
+      "name": "배리어블 바리케이드",
+      "user": "레트로할미",
+      "releaseLink": "https://hallmy2607.tistory.com/26",
+      "date": "2026-11-08",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1W5Edi-e8vUiTPTXKQEs4FRG8UjKobx1a/view?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG00389",
+      "region": "JP",
+      "name": "바이너리스타",
+      "requiredUpdateVersion": "1.01",
+      "user": "레트로할미",
+      "releaseLink": "https://hallmy2607.tistory.com/27",
+      "date": "2026-11-08",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1xme0LRQGd03Ca-K_Qkwc2pceFNvxw6PE/view?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG00931",
+      "region": "JP",
+      "name": "플라스틱 메모리즈",
+      "version": "1.2",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1022",
+      "date": "2026-11-09",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1Y0pa7k6quyrJ4ki06Yk0n3VxpogQL_Cr?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG01132",
+      "region": "JP",
+      "name": "살인 청부업자와 스트로베리",
+      "user": "레트로할미",
+      "releaseLink": "https://hallmy2607.tistory.com/28",
+      "date": "2026-11-10",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/11mMQO565O6bhXf8z2b-2YKL63HwIynUz/view?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG00215",
+      "region": "JP",
+      "name": "역시 게임이라도 내 청춘 러브코메디는 잘못됐다.",
+      "version": "1.2",
+      "requiredUpdateVersion": "1.01",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1023",
+      "date": "2026-11-10",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/15QY0wzv0ULoIAg9c4MT1EUPn_vVuIQ5E?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00677",
+      "region": "JP",
+      "name": "아이돌마스터: 머스트 송즈 - 적반",
+      "version": "20261111",
+      "user": "아마미하루카사랑해",
+      "releaseLink": "https://gall.dcinside.com/765pro/1053620",
+      "date": "2026-11-11",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1ZQRoU7_oKLcVA1R6F1aY26tWPo3IAKhS/view?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00678",
+      "region": "JP",
+      "name": "아이돌마스터: 머스트 송즈 - 청반",
+      "version": "20261111",
+      "user": "아마미하루카사랑해",
+      "releaseLink": "https://gall.dcinside.com/765pro/1053620",
+      "date": "2026-11-11",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1RMF8y5JLtazU0ty8qd5toD2f1CyEAVxU/view?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00162",
+      "region": "JP",
+      "name": "기어와라! 냐루코 양 형언하기 어려운 게임 같은 것",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.10",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1038",
+      "date": "2026-11-12",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/15QY0wzv0ULoIAg9c4MT1EUPn_vVuIQ5E?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00895",
+      "region": "JP",
+      "name": "역시 게임에서도 내 청춘 러브코메디는 잘못됐다. -속-",
+      "version": "1.1",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1027",
+      "date": "2026-11-13",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1RgCbR7wcefebZCfPat2JxK4JCUNE2DKn?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG00261",
+      "region": "JP",
+      "name": "배트맨 아캄 오리진 블랙게이트",
+      "version": "1.0",
+      "user": "부끄지",
+      "releaseLink": "https://github.com/snake759494/batman-arkham-origins-blackgate-vita-korean-patch",
+      "date": "2026-11-14",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/snake759494/batman-arkham-origins-blackgate-vita-korean-patch/releases/download/v1.0/Batman_Arkham_Origins_Blackgate_Vita_KO_v1.0.xdelta" }
+      ],
+     "patchTargets": [
+       { "patch": "Batman_Arkham_Origins_Blackgate_Vita_KO_v1.0.xdelta", "target": "ozzy.psp2arc" }
+     ]
+    },
+ {
+      "titleId": "PCSG00339",
+      "region": "JP",
+      "name": "걸즈 앤 판처 전차도, 연마합니다!",
+      "version": "1.0",
+      "user": "아마미하루카사랑해",
+      "releaseLink": "https://gall.dcinside.com/retrogame/255089",
+      "date": "2026-11-14",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/file/d/1-h64dvBx-nZouBFDcfrFS6JShf0HBDQA/view?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00495",
+      "region": "JP",
+      "name": "제3차 슈퍼로봇대전 Z 연옥편",
+      "version": "1.2.1",
+      "user": "시놀부",
+      "releaseLink": "https://cafe.naver.com/beeshass/44544",
+      "date": "2026-11-15",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://naver.me/xG0EYhru" }
+      ]
+    },
+ {
+      "titleId": "PCSE00595",
+      "region": "US",
+      "name": "J스타즈 빅토리 VS+",
+      "version": "1.0.2",
+      "user": "부끄지",
+      "releaseLink": "https://github.com/snake759494/j-stars-victory-vs-plus-vita-korean-patch",
+      "date": "2026-11-16",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/snake759494/j-stars-victory-vs-plus-vita-korean-patch/releases/download/v1.0.2/J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_battle.xdelta" },
+        { "url": "https://github.com/snake759494/j-stars-victory-vs-plus-vita-korean-patch/releases/download/v1.0.2/J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_character.xdelta" },
+        { "url": "https://github.com/snake759494/j-stars-victory-vs-plus-vita-korean-patch/releases/download/v1.0.2/J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_game.xdelta" },
+        { "url": "https://github.com/snake759494/j-stars-victory-vs-plus-vita-korean-patch/releases/download/v1.0.2/J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_progress.xdelta" }
+      ],
+     "patchTargets": [
+       { "patch": "J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_battle.xdelta", "target": "partition_op_battle_vita.cpk" },
+       { "patch": "J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_character.xdelta", "target": "partition_op_character_vita.cpk" },
+       { "patch": "J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_game.xdelta", "target": "partition_op_game_vita.cpk" },
+       { "patch": "J-Stars_Victory_VS_Plus_Vita_KO_v1.0.2_progress.xdelta", "target": "partition_op_progress_vita.cpk" }
+     ]
+    },
+ {
+      "titleId": "PCSG00688",
+      "region": "JP",
+      "name": "건어물 여동생! 우마루짱: 건어물 여동생! 육성 계획",
+      "version": "1.01",
+      "requiredUpdateVersion": "1.01",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1039",
+      "date": "2026-11-17",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1brJJdmaAaEEar2ZMTz_KVXP25XU-GqId?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG01028",
+      "region": "JP",
+      "name": "이 멋진 세계에 축복을! 이 욕심 많은 게임에 심판을!",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.01",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1040",
+      "date": "2026-11-17",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1YlVkpsE6XNxmDF0F3f7EXqjmVlXWsl5O?usp=sharing" }
+      ]
+    },
+ {
+      "titleId": "PCSG00351",
+      "region": "JP",
+      "name": "판타시 스타 노바",
+      "version": "1.0.1",
+      "user": "부끄지",
+      "releaseLink": "https://github.com/snake759494/phantasy-star-nova-vita-korean-patch",
+      "date": "2026-11-18",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/snake759494/phantasy-star-nova-vita-korean-patch/releases/download/v1.0.1/Phantasy_Star_Nova_Vita_KO_v1.0.1_main.xdelta" },
+        { "url": "https://github.com/snake759494/phantasy-star-nova-vita-korean-patch/releases/download/v1.0.1/Phantasy_Star_Nova_Vita_KO_v1.0.1_movie.xdelta" }
+      ],
+     "patchTargets": [
+       { "patch": "Phantasy_Star_Nova_Vita_KO_v1.0.1_main.xdelta", "target": "NOVA_FileList_Vita.cpk" },
+       { "patch": "Phantasy_Star_Nova_Vita_KO_v1.0.1_movie.xdelta", "target": "NOVA_FileList_Vita_movie.cpk" }
+     ]
+    },
+ {
+      "titleId": "PCSG00341",
+      "region": "JP",
+      "name": "전격문고 파이팅 클라이맥스",
+      "version": "1.0.3",
+      "user": "부끄지",
+      "releaseLink": "https://github.com/snake759494/dengeki-bunko-fighting-climax-vita-korean-patch",
+      "date": "2026-11-18",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/snake759494/dengeki-bunko-fighting-climax-vita-korean-patch/releases/download/v1.0.3/Dengeki_Bunko_Fighting_Climax_Vita_KO_v1.0.3_xdelta.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG00500",
+      "region": "JP",
+      "name": "카오스 링 3",
+      "version": "1.0.1",
+      "user": "부끄지",
+      "releaseLink": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch",
+      "date": "2026-11-18",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch/releases/download/v1.0.1/Chaos_Rings_III_Vita_KO_v1.0.1_adv.xdelta" },
+        { "url": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch/releases/download/v1.0.1/Chaos_Rings_III_Vita_KO_v1.0.1_boot.xdelta" },
+        { "url": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch/releases/download/v1.0.1/Chaos_Rings_III_Vita_KO_v1.0.1_bundle.xdelta" },
+        { "url": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch/releases/download/v1.0.1/Chaos_Rings_III_Vita_KO_v1.0.1_cardhd.xdelta" },
+        { "url": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch/releases/download/v1.0.1/Chaos_Rings_III_Vita_KO_v1.0.1_font.xdelta" },
+        { "url": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch/releases/download/v1.0.1/Chaos_Rings_III_Vita_KO_v1.0.1_text.xdelta" },
+        { "url": "https://github.com/snake759494/chaos-rings-3-vita-korean-patch/releases/download/v1.0.1/Chaos_Rings_III_Vita_KO_v1.0.1_ui.xdelta" }
+      ],
+     "patchTargets": [
+       { "patch": "Chaos_Rings_III_Vita_KO_v1.0.1_adv.xdelta", "target": "CRDBadv01.psp2.mvgl" },
+       { "patch": "Chaos_Rings_III_Vita_KO_v1.0.1_boot.xdelta", "target": "CRDBboot.psp2.mvgl" },
+       { "patch": "Chaos_Rings_III_Vita_KO_v1.0.1_bundle.xdelta", "target": "CRDBbundle.psp2.mvgl" },
+       { "patch": "Chaos_Rings_III_Vita_KO_v1.0.1_cardhd.xdelta", "target": "CRDBcardhd.psp2.mvgl" },
+       { "patch": "Chaos_Rings_III_Vita_KO_v1.0.1_font.xdelta", "target": "TBGB_0KP.TTC" },
+       { "patch": "Chaos_Rings_III_Vita_KO_v1.0.1_text.xdelta", "target": "CRDB.psp2.mvgl" },
+       { "patch": "Chaos_Rings_III_Vita_KO_v1.0.1_ui.xdelta", "target": "CRDBui01.psp2.mvgl" }
+     ]
+    },
+ {
+      "titleId": "PCSG00936",
+      "region": "JP",
+      "name": "뉴 단간론파 V3",
+      "version": "0.8.0",
+      "requiredUpdateVersion": "1.03",
+      "user": "lf-idonotknow",
+      "releaseLink": "https://github.com/lf-idonotknow/New-Danganronpa-V3-PS-Vita-Korean-Patch/releases/",
+      "date": "2026-11-20",
+      "patchType": "EXE",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/lf-idonotknow/New-Danganronpa-V3-PS-Vita-Korean-Patch/releases/download/v0.8.0/New-Danganronpa-V3-PS-Vita-Korean-Patch-0.8.0-win-x64.zip" }
+      ]
+    },
+ {
+      "titleId": "PCSG00451",
+      "region": "JP",
+      "name": "하나야마타 요사코이 LIVE!",
+      "version": "0.9.1",
+      "requiredUpdateVersion": "1.01",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1046",
+      "date": "2026-11-22",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1Gks-xFA7yBchUMO-XTAzrpG3zf3k1BKl?usp=drive_link" }
+      ]
+    },
+ {
+      "titleId": "PCSG00649",
+      "region": "JP",
+      "name": "릴 피싱 잊고 있던 약속",
+      "user": "돼둥이",
+      "releaseLink": "https://blog.naver.com/ccs2121/224493318012",
+      "date": "2026-11-26",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/ccs21/OGU_Miscellaneous-things/releases/download/rf_vita_korupdate/ReelFishing-PCSG00649-KO-01.03.zip" }
+      ]
+    }
+  ]
+}

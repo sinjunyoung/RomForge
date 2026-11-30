@@ -126,6 +126,20 @@ public class OutputFoldersConfig : ViewModelBase
 
     public string? VitaConvertOutputPath { get; set { SetProperty(ref field, value); } }
 
+    public string? VitaDecryptOutputPath { get; set { SetProperty(ref field, value); } }
+
+    public string? VitaDownloadOutputPath { get; set { SetProperty(ref field, value); } }
+
+    public string? VitaPatchEmuRootPath { get; set { SetProperty(ref field, value); } }
+
+    public string? VitaPatchEmuUx0Path { get; set { SetProperty(ref field, value); } }
+
+    public string? VitaPatchEmuTexturesPath { get; set { SetProperty(ref field, value); } }
+
+    public string? VitaPatchDeviceRootPath { get; set { SetProperty(ref field, value); } }
+
+    public string? VitaPatchOutputPath { get; set { SetProperty(ref field, value); } }
+
     public bool UseCompressCustomOutputPath { get; set { SetProperty(ref field, value); } }
 
     public string? CompressOutputPath { get; set { SetProperty(ref field, value); } }
@@ -137,6 +151,18 @@ public class OutputFoldersConfig : ViewModelBase
     public string? WiiOutputPath { get; set { SetProperty(ref field, value); } }
 
     public string? SwitchLz4MergeOutputPath { get; set { SetProperty(ref field, value); } }
+}
+
+public class VitaPatchConfig : ViewModelBase
+{
+    public string EnterButton { get; set { SetProperty(ref field, value); } } = "Circle";
+}
+
+public class VitaDownloadConfig : ViewModelBase
+{
+    public string? DownloadPath { get; set { SetProperty(ref field, value); } }
+
+    public bool DeleteAfterInstall { get; set { SetProperty(ref field, value); } } = true;
 }
 
 public class KeyFilesConfig : ViewModelBase
@@ -180,6 +206,10 @@ public class AppConfig : ViewModelBase
 
     public OutputFoldersConfig OutputFolders { get; set { SetProperty(ref field, value); } } = new();
 
+    public VitaPatchConfig VitaPatch { get; set { SetProperty(ref field, value); } } = new();
+
+    public VitaDownloadConfig VitaDownload { get; set { SetProperty(ref field, value); } } = new();
+
     public KeyFilesConfig KeyFiles { get; set { SetProperty(ref field, value); } } = new();
 
     [JsonConstructor]
@@ -211,6 +241,8 @@ public class AppConfig : ViewModelBase
                 PS1 = loaded.PS1 ?? new();
                 Tistory = loaded.Tistory ?? new();
                 OutputFolders = loaded.OutputFolders ?? new();
+                VitaPatch = loaded.VitaPatch ?? new();
+                VitaDownload = loaded.VitaDownload ?? new();
                 KeyFiles = loaded.KeyFiles ?? new();
             }
         }
@@ -237,6 +269,8 @@ public class AppConfig : ViewModelBase
         PS1.PropertyChanged += AutoSave;
         Tistory.PropertyChanged += AutoSave;
         OutputFolders.PropertyChanged += AutoSave;
+        VitaPatch.PropertyChanged += AutoSave;
+        VitaDownload.PropertyChanged += AutoSave;
         KeyFiles.PropertyChanged += AutoSave;
         KeyFiles.PropertyChanged += (_, _) => KeyFileService.Apply(KeyFiles);
 

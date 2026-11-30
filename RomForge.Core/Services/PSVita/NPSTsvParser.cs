@@ -1,5 +1,4 @@
-﻿using Common.Localization;
-using RomForge.Core.Models.PSVita;
+﻿using RomForge.Core.Models.PSVita;
 using System.IO;
 
 namespace RomForge.Core.Services.PSVita
@@ -27,41 +26,24 @@ namespace RomForge.Core.Services.PSVita
 
         public bool TryGetGroup(string titleId, out NPSGroup group) => _cachedData.TryGetValue(titleId, out group!);
 
+        private static string NormalizeZRif(string zRif)
+        {
+            if (zRif.Equals("MISSING", StringComparison.OrdinalIgnoreCase) || zRif.Equals("NOT REQUIRED", StringComparison.OrdinalIgnoreCase))
+                return string.Empty;
+
+            return zRif;
+        }
+
         private static void ParseTsvFile(string filePath, bool isDlc, Dictionary<string, NPSGroup> dictionary)
         {
-            using var reader = new StreamReader(filePath);
-            string? headerLine = reader.ReadLine();
-
-            if (string.IsNullOrWhiteSpace(headerLine))
-                return;
-
-            string[] headers = headerLine.Split('\t');
-            int titleIdIdx = Array.IndexOf(headers, "Title ID");
-            int zRifIdx = Array.IndexOf(headers, "zRIF");
-            int contentIdIdx = Array.IndexOf(headers, "Content ID");
-
-            if (titleIdIdx == -1 || zRifIdx == -1 || contentIdIdx == -1)
-                throw new Exception(Loc.S.ErrRequiredHeaderNotFound(filePath));
-
-            string? line;
-
-            while ((line = reader.ReadLine()) != null)
+            foreach (var row in NpsTsvReader.Read(filePath, "Title ID", "zRIF", "Content ID"))
             {
-                if (string.IsNullOrWhiteSpace(line))
-                    continue;
-
-                string[] parts = line.Split('\t');
-
-                if (parts.Length <= Math.Max(titleIdIdx, Math.Max(zRifIdx, contentIdIdx)))
-                    continue;
-
-                string titleId = parts[titleIdIdx].Trim();
-                string zRif = parts[zRifIdx].Trim();
-                string rawContentId = parts[contentIdIdx].Trim();
+                string titleId = row["Title ID"];
 
                 if (string.IsNullOrEmpty(titleId))
                     continue;
 
+                string rawContentId = row["Content ID"];
                 string contentId = rawContentId;
                 int lastHyphenIdx = rawContentId.LastIndexOf('-');
 
@@ -71,7 +53,7 @@ namespace RomForge.Core.Services.PSVita
                 var item = new NPSItem
                 {
                     TitleId = titleId,
-                    ZRif = zRif,
+                    ZRif = NormalizeZRif(row["zRIF"]),
                     ContentId = contentId,
                     IsDlc = isDlc
                 };
@@ -83,9 +65,19 @@ namespace RomForge.Core.Services.PSVita
                 }
 
                 if (!isDlc)
-                    group.App = item;
+                {
+                    if (group.App == null || (string.IsNullOrEmpty(group.App.ZRif) && !string.IsNullOrEmpty(item.ZRif)))
+                        group.App = item;
+                }
                 else
-                    group.Dlcs.Add(item);
+                {
+                    int existing = group.Dlcs.FindIndex(d => string.Equals(d.ContentId, item.ContentId, StringComparison.OrdinalIgnoreCase));
+
+                    if (existing < 0)
+                        group.Dlcs.Add(item);
+                    else if (string.IsNullOrEmpty(group.Dlcs[existing].ZRif) && !string.IsNullOrEmpty(item.ZRif))
+                        group.Dlcs[existing] = item;
+                }
             }
         }
     }

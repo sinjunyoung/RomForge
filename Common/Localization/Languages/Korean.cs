@@ -28,22 +28,31 @@ public sealed class Korean : LocalizedStrings
     public override string ButtonGdiBasis => "GDI 기준";
     public override string ButtonInstall => "설치";
     public override string ButtonLater => "나중에";
+    public override string ButtonLink => "연결";
     public override string ButtonLoadGameList => "게임목록 불러오기";
+    public override string ButtonLoadPatchCsv => "CSV 불러오기";
     public override string ButtonOk => "확인";
     public override string ButtonRecoverTitleDb => "title.db 복구";
     public override string ButtonRemoveSelected => "선택 삭제";
     public override string ButtonRepackFolderBased => "리팩 (폴더 기반)";
     public override string ButtonReset => "초기화";
+    public override string ButtonSaveAll => "전체 저장";
+    public override string ButtonSaveChecked => "선택 파일 저장";
+    public override string ButtonSearch => "검색";
     public override string ButtonSelect => "선택";
     public override string ButtonSelectFile => "파일 선택";
     public override string ButtonSettings => "설정";
+    public override string ButtonSkip => "건너뛰기";
     public override string ButtonStart => "시작";
+    public override string ButtonUncheckAll => "선택 해제";
+    public override string ButtonUnlink => "연결 해제";
     public override string ButtonUnpack => "언팩";
     public override string ButtonUnpackAndRepackFull => "언팩 + 리팩 (Full)";
     public override string ButtonUnpackAndRepackStreaming => "언팩 + 리팩 (스트리밍 기반)";
 
     // Check
     public override string CheckExtraOption => "추가 옵션 (cmd 0x0B)";
+    public override string CheckIncludeDlc => "DLC 포함";
     public override string CheckVideoFreezeFix => "동영상 프리징 픽스 (cmd 0x00)";
 
     // Description
@@ -71,6 +80,7 @@ public sealed class Korean : LocalizedStrings
     public override string DescTistoryEnterUrl => "티스토리 URL을 입력하고 분석 버튼을 누르세요";
     public override string DescTistoryFindAttachments => "첨부파일 링크를 찾아 목록에 추가합니다";
     public override string DescVitaAutoClassify => "App/Patch/AddCont는 자동으로 분류됩니다";
+    public override string DescVitaDecryptAll => "모든 파일을 복호화해 에뮬레이터용 구조(app/addcont/license)로 출력합니다 (본편+업데이트 병합)";
     public override string DescVitaGroupToNoNpDrm => "같은 타이틀 ID의 App/Patch/AddCont는 하나로 묶여 NoNpDrm 포맷으로 변환됩니다";
     public override string DescVitaKeyRequiredShared => "키 (work.bin, *.rif/zRIF 문자열)가 필요합니다 (Patch는 App의 키를 공유할 수 있습니다)";
     public override string DescVitaPatchMerge => "에뮬레이터: 복호화 후 app/addcont 덮어씌우기 / 실기: rePatch/reAddcont 추가";
@@ -231,6 +241,8 @@ public sealed class Korean : LocalizedStrings
     public override string ErrDlcNoCciConversion => "이 파일은 [DLC] 콘텐츠입니다. DLC 파일은 CCI 변환을 지원하지 않습니다.";
     public override string ErrDlcNoCiaConversion => "이 파일은 [DLC] 콘텐츠입니다. DLC 파일은 CIA 변환을 지원하지 않습니다.";
     public override string ErrDolSizeInvalid => "DOL 크기가 올바르지 않습니다.";
+    public override string ErrDownloadIncomplete(object? arg0, object? arg1) => $"다운로드가 중간에 끊겼습니다. ({arg0} / {arg1} 바이트)";
+    public override string ErrDownloadStalled => "서버 응답이 60초 넘게 없어 다운로드를 중단했습니다.";
     public override string ErrDuplicatePathCaseSensitive(object? arg0) => $"같은 경로가 두 번 등장했습니다 (대소문자까지 포함해서 동일함): {arg0}";
     public override string ErrEnterGameName => "게임명을 입력하세요.";
     public override string ErrErrnoEacces => "파일 접근 권한이 없습니다. (EACCES)";
@@ -246,6 +258,7 @@ public sealed class Korean : LocalizedStrings
     public override string ErrFileNotFoundInWup(object? arg0) => $"WUP 안에서 파일을 찾을 수 없습니다: {arg0}";
     public override string ErrFileNotFoundName(object? arg0) => $"파일을 찾을 수 없습니다: {arg0}";
     public override string ErrFileSizeDiffersFromHeader(object? arg0) => $"{arg0} 파일 크기가 헤더와 다릅니다. 파일이 잘렸을 수 있습니다.";
+    public override string ErrFileTooLargeForMemory(object? arg0, object? arg1) => $"{arg0} 파일이 너무 커서({arg1} 바이트) 메모리에 읽어 올 수 없습니다.";
     public override string ErrFileTooLargeUnder4Gb(object? arg0) => $"파일이 너무 큽니다 (4GB 미만이어야 합니다): {arg0}";
     public override string ErrFilesDbBadFileCount(object? arg0) => $"files.db 블록의 파일 수가 올바르지 않습니다: {arg0}";
     public override string ErrFilesDbMagicInvalid => "files.db magic가 올바르지 않습니다.";
@@ -376,6 +389,9 @@ public sealed class Korean : LocalizedStrings
     public override string ErrNotGcOrWiiDisc => "GameCube 또는 Wii 디스크 이미지가 아닙니다.";
     public override string ErrNotRiivolutionXml => "Riivolution XML이 아닙니다.";
     public override string ErrNotWiiDisc => "Wii 디스크가 아닙니다.";
+    public override string ErrNpsNoDownloadable => "선택한 항목 중 다운로드 후 변환할 수 있는 항목이 없습니다.";
+    public override string ErrNpsSelectItems => "다운로드할 항목을 체크하세요.";
+    public override string ErrNpsTsvNotFound(object? arg0) => $"{arg0} 파일을 찾을 수 없습니다. tsv 파일을 실행 파일과 같은 폴더에 두세요.";
     public override string ErrNsoSegmentLz4Failed(object? arg0, object? arg1) => $"세그먼트 {arg0} LZ4 압축 실패 (encodedLen={arg1})";
     public override string ErrNspHasNoFiles => "NSP에 기록된 파일이 없습니다.";
     public override string ErrOnlyBinaryFileType(object? arg0, object? arg1) => $"BINARY 이외의 FILE 형식은 지원하지 않습니다 ({arg0}): {arg1}";
@@ -416,10 +432,24 @@ public sealed class Korean : LocalizedStrings
     public override string ErrPathEmpty => "경로가 비어있습니다.";
     public override string ErrPathNotAllowed(object? arg0) => $"허용되지 않는 경로입니다: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReader가 완료되었습니다.";
+    public override string ErrPkgBrowserLicenseRequired => "복호화하려면 키(zRIF 또는 work.bin)가 필요합니다";
+    public override string ErrPkgBrowserSingleFileOnly => "PKG 파일은 한 번에 하나만 열 수 있습니다";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck 실패 (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "소스 파일이 너무 짧아 blockcheck를 수행할 수 없습니다.";
     public override string ErrProgramRomfsNotFound => "프로그램 romfs를 찾을 수 없습니다.";
     public override string ErrPs1GamesOnly => "PS1 게임만 지원합니다.";
+    public override string ErrPsvPatchDriveBlocked => "구글 드라이브가 다운로드를 막았습니다 (쿼터 초과 또는 접근 불가).";
+    public override string ErrPsvPatchDriveEmptyFolder => "구글 드라이브 폴더에서 파일을 찾지 못했습니다.";
+    public override string ErrPsvPatchEmuPathRequired => "Vita3K 루트 또는 ux0 폴더를 지정하세요";
+    public override string ErrPsvPatchFileNotFound(object? arg0) => $"지정한 파일을 찾지 못했습니다: {arg0}";
+    public override string ErrPsvPatchIndexOutOfRange(object? arg0, object? arg1) => $"지정한 순번({arg0})이 범위를 벗어났습니다. 전체 {arg1}개";
+    public override string ErrPsvPatchInstallPathNotFound(object? arg0) => $"설치 경로를 찾을 수 없습니다: {arg0}";
+    public override string ErrPsvPatchLinkFileName(object? arg0) => $"링크의 fileName이 없거나 올바르지 않거나 중복됩니다: {arg0}";
+    public override string ErrPsvPatchMegaFailed(object? arg0) => $"MEGA 다운로드에 실패했습니다 (코드: {arg0}).";
+    public override string ErrPsvPatchNaverBlogNoAttachment(object? arg0) => $"네이버 블로그 글에서 첨부파일을 찾지 못했습니다: {arg0}";
+    public override string ErrPsvPatchSplitVolumeMissing(object? arg0) => $"분할 압축 파일의 일부가 없습니다: {arg0}";
+    public override string ErrPsvPatchTistoryNoAttachment(object? arg0) => $"티스토리 글에서 첨부파일을 찾지 못했습니다: {arg0}";
+    public override string ErrPsvPatchVita3kExeNotFound(object? arg0) => $"Vita3K.exe를 찾을 수 없습니다: {arg0}";
     public override string ErrRawContentAbnormallyLarge(object? arg0, object? arg1) => $"콘텐츠 {arg0}.app가 raw 타입인데 비정상적으로 큽니다 ({arg1} bytes) — 해시트리 타입 판별이 잘못됐을 수 있습니다.";
     public override string ErrReadFailedDetail(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"'{arg0}' 읽기 실패 (clusterIndex={arg1}, offsetField={arg2}, byteOffset={arg3}, size={arg4}): {arg5}";
     public override string ErrRecompressedExceedsTitleBlock(object? arg0, object? arg1) => $"재압축 결과가 타이틀 블록을 초과합니다: {arg0} > {arg1}";
@@ -563,6 +593,7 @@ public sealed class Korean : LocalizedStrings
     public override string ErrVitaAppKeyNotFound(object? arg0, object? arg1) => $"[{arg0}] App의 키를 찾을 수 없습니다: {arg1}";
     public override string ErrVitaContainerFoldersNotFound => "app/patch/addcont 폴더를 찾을 수 없습니다.";
     public override string ErrVitaDuplicatePkgKind(object? arg0, object? arg1) => $"[{arg0}] 같은 종류의 PKG가 중복되었습니다: {arg1}";
+    public override string ErrVitaFileTooLargeForPatch(object? arg0, object? arg1) => $"{arg0} 파일이 너무 커서({arg1} 바이트) 패치를 적용할 수 없습니다.";
     public override string ErrVitaItemCategoryMissing(object? arg0) => $"항목 카테고리가 없습니다: {arg0}";
     public override string ErrVitaItemTitleIdMissing(object? arg0) => $"항목 TitleId가 없습니다: {arg0}";
     public override string ErrVitaKeyRequired(object? arg0, object? arg1) => $"[{arg0}] 키(work.bin, *.rif / zRIF)가 필요합니다: {arg1}";
@@ -637,6 +668,7 @@ public sealed class Korean : LocalizedStrings
     // Header
     public override string HeaderCompressionRatio => "압축률";
     public override string HeaderConvert => "변환";
+    public override string HeaderDate => "날짜";
     public override string HeaderFileName => "파일명";
     public override string HeaderFileNameCompare => "파일명 비교 (현재/변경)";
     public override string HeaderFilePath => "경로";
@@ -648,12 +680,17 @@ public sealed class Korean : LocalizedStrings
     public override string HeaderOutput => "출력";
     public override string HeaderPatch => "패치";
     public override string HeaderProductCode => "제품 코드";
+    public override string HeaderRegion => "지역";
+    public override string HeaderRequiredUpdate => "필요 버전";
     public override string HeaderResult => "결과";
     public override string HeaderSize => "용량";
     public override string HeaderTitle => "타이틀";
+    public override string HeaderTitleId => "타이틀 ID";
     public override string HeaderVersion => "버전";
 
     // Hint
+    public override string HintDefaultDownloadFolder(object? arg0) => $"다운로드 폴더 (기본값: {arg0})";
+    public override string HintDeviceRoot => "SD 카드 루트를 선택하세요";
     public override string HintDragOrClickPatch3ds => "패치 폴더 또는 zip/7z 파일을 드래그하거나 클릭하세요";
     public override string HintDragOrClickPatchFile => "패치 파일을 드래그하거나 클릭하세요";
     public override string HintDragOrClickPatchFolderIpsZip => "패치 폴더 또는 IPS/ZIP를 드래그하거나 클릭하세요";
@@ -674,18 +711,27 @@ public sealed class Korean : LocalizedStrings
     public override string HintDropImageFile => "이미지 파일을 드래그&드롭하세요";
     public override string HintDropOrClickAudio => "오디오 파일을 드래그&드롭하거나 클릭하세요";
     public override string HintDropPatchFile => "패치 파일을 드래그&드롭하세요";
+    public override string HintDropPkgFile => "PKG 파일을 여기에 드래그&드롭하세요";
     public override string HintDropSourceNsp => "원본 NSP/NSZ 파일을 드래그&드롭하세요";
     public override string HintDropVitaFiles => "PS Vita 파일 (pkg, zip)/폴더를 여기에 드래그&드롭하세요";
     public override string HintDropVitaPkg => "PS Vita PKG 파일/폴더를 여기에 드래그&드롭하세요";
     public override string HintDropWiiUFiles => "WUP/Loadiine 폴더, wud/wux/wua 파일을 여기에 드래그&드롭하세요";
+    public override string HintEnterButtonCross => "실기에서는 Vita 설정의 Enter Button도 Cross로 맞춰야 합니다";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"비워두면 exe 폴더의 {arg0}을(를) 사용합니다";
+    public override string HintPatchOutputFolder => "내보낼 zip 파일을 저장할 폴더를 선택하세요";
+    public override string HintPatchTargetLink => "왼쪽 트리에서 대상 파일을 선택한 뒤 오른쪽 항목을 더블클릭하거나 [연결]을 누르세요.";
+    public override string HintPkgBrowserSearch => "파일, 폴더 검색";
     public override string HintRepackReplaceRule => "본편/업데이트는 자동 교체, DLC는 계속 추가됩니다";
     public override string HintSearchGame => "게임 검색...";
+    public override string HintSearchTitleId => "타이틀 ID 검색...";
     public override string HintSelectOutput => "출력 폴더를 선택하세요";
     public override string HintSoundCancel => "취소 (.mp3, .wav 파일을 드래그&드롭하세요)";
     public override string HintSoundComplete => "완료 (.mp3, .wav 파일을 드래그&드롭하세요)";
     public override string HintSoundError => "에러 (.mp3, .wav 파일을 드래그&드롭하세요)";
     public override string HintSplitExpandRule => "통합롬은 + 버튼으로 펼쳐서 본편/업데이트/DLC를 골라 분리할 수 있습니다";
+    public override string HintVita3kFolder => "Vita3K 루트 (Vita3K.exe가 있는 폴더)";
+    public override string HintVita3kTexturesFolder => "textures 폴더 (비우면 Vita3K 루트의 textures 폴더)";
+    public override string HintVita3kUx0Folder => "ux0 폴더 (비우면 Vita3K 설정에서 자동으로 읽음)";
 
     // Label
     public override string LabelActual => "실제";
@@ -706,6 +752,8 @@ public sealed class Korean : LocalizedStrings
     public override string LabelDefaultImage => "기본 이미지";
     public override string LabelDlcPatch(object? arg0) => $"DLC 패치 ({arg0})";
     public override string LabelDownloadLocation => "다운로드 위치";
+    public override string LabelEnterButtonCircle => "○ 버튼으로 확정 (기본)";
+    public override string LabelEnterButtonCross => "✕ 버튼으로 확정";
     public override string LabelEstimated => "예상";
     public override string LabelExpectedFileName => "예상 파일명:";
     public override string LabelExperimental => "실험적";
@@ -725,6 +773,7 @@ public sealed class Korean : LocalizedStrings
     public override string LabelGameId => "게임 ID";
     public override string LabelGameName => "게임명";
     public override string LabelGeneral => "일반";
+    public override string LabelInstallTarget => "대상";
     public override string LabelKeyFileFoundInExe => "exe 폴더에서 찾음";
     public override string LabelKeyFileMissingUsingExe => "지정한 파일이 없어 exe 폴더의 파일 사용 중";
     public override string LabelKeyFileNone => "파일 없음";
@@ -746,6 +795,7 @@ public sealed class Korean : LocalizedStrings
     public override string LabelNoteCemuArchive => "(Cemu 아카이브)";
     public override string LabelNoteDiscImage => "(디스크 이미지)";
     public override string LabelNoteFolder => "(폴더)";
+    public override string LabelNpsResultSelected(object? arg0, object? arg1) => $"검색 결과 {arg0}건 · 선택 {arg1}건";
     public override string LabelNspTitleId => "NSP 타이틀 ID";
     public override string LabelOptions => "옵션:";
     public override string LabelOther => "기타";
@@ -756,8 +806,14 @@ public sealed class Korean : LocalizedStrings
     public override string LabelOutputRetail => "실기";
     public override string LabelPatch => "패치";
     public override string LabelPatchInfo => "패치 정보";
+    public override string LabelPatchMode => "방식";
     public override string LabelPatchNumber(object? arg0) => $"패치 {arg0}";
+    public override string LabelPatchTargetCandidates => "대상 파일 후보";
+    public override string LabelPatchTargetNone => "미지정";
+    public override string LabelPatchTargetUnmatched => "대상 없는 패치 파일";
     public override string LabelPbpPacking => "PBP 패킹";
+    public override string LabelPkgBrowserChecked(object? arg0) => $"선택됨 {arg0}개";
+    public override string LabelPkgBrowserSaveMode => "저장 방식";
     public override string LabelPkgCount(object? arg0) => $"PKG {arg0}개";
     public override string LabelPlay => "재생";
     public override string LabelPopsEmulatorSettings => "POPS 에뮬레이터 설정";
@@ -963,6 +1019,10 @@ public sealed class Korean : LocalizedStrings
     public override string LogNoTitleInfoItems => "타이틀 정보가 있는 항목이 없습니다.";
     public override string LogNotFoundInHdi(object? arg0) => $"HDI 안에서 찾을 수 없음: {arg0}";
     public override string LogNotInDisc(object? arg0) => $"디스크에 없음: {arg0}";
+    public override string LogNpsDownloadingItem(object? arg0, object? arg1, object? arg2) => $"다운로드 중 ({arg0}/{arg1}): {arg2}";
+    public override string LogNpsHashMismatch(object? arg0) => $"{arg0}의 SHA256이 tsv 값과 다릅니다. 파일이 손상되었을 수 있습니다.";
+    public override string LogNpsKeyMissingSkipped(object? arg0, object? arg1) => $"건너뜀 (라이선스 키 없음): {arg0} {arg1}";
+    public override string LogNpsOlderUpdateSkipped(object? arg0, object? arg1) => $"건너뜀 (타이틀당 최신 업데이트 하나만 사용): {arg0} {arg1}";
     public override string LogOutputFile(object? arg0) => $"출력: {arg0}";
     public override string LogOutputPath(object? arg0) => $"출력 경로: {arg0}";
     public override string LogOutputPathAndFormat(object? arg0, object? arg1) => $"출력 경로: {arg0} (형식: {arg1})";
@@ -999,6 +1059,10 @@ public sealed class Korean : LocalizedStrings
     public override string LogPatchingTmdHash => "TMD 해시 패치 중...";
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"HDI에서 찾지 못한 파일 {arg0}개는 건너뛰었습니다.";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"패치 완료: {arg0}개 파일 적용 → {arg1}";
+    public override string LogPkgBrowserLicenseLinked(object? arg0) => $"TSV/키 파일에서 키를 자동 연결했습니다: {arg0}";
+    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"PKG 열기: {arg0} ({arg1}개 파일)";
+    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"{arg0}개 파일 저장 완료 -> {arg1}";
+    public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"지정 대상 적용: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"포함 매칭 패치 후보: {arg0}개 파일, 원본이 맞는 파일에만 적용{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"패치 적용 완료: {arg0}개 파일{arg1}";
     public override string LogPlanReplaceDone(object? arg0, object? arg1) => $"교체 완료: {arg0}개 파일{arg1}";
@@ -1008,6 +1072,28 @@ public sealed class Korean : LocalizedStrings
     public override string LogProcessStart => "시작";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"프로그램 빌드 완료: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"프로그램 빌드 시작 (IdOffset={arg0})";
+    public override string LogPsvDownloadReused(object? arg0) => $"이미 받은 파일을 재사용합니다: {arg0}";
+    public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"패치 파일 내용: {arg0}개 파일 (앞부분: {arg1})";
+    public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"내보내기 완료: {arg0} → {arg1}";
+    public override string LogPsvPatchCatalogLoaded(object? arg0, object? arg1) => $"패치 목록 로드: {arg0}건 ({arg1})";
+    public override string LogPsvPatchCatalogNotFound(object? arg0) => $"PSV_PATCH.json을 찾을 수 없습니다. 실행 파일 옆에 두세요: {arg0}";
+    public override string LogPsvPatchConsoleOnly(object? arg0) => $"실기전용입니다, 실기용으로 진행하세요: {arg0}";
+    public override string LogPsvPatchDownloadingPart(object? arg0, object? arg1, object? arg2) => $"패치 파일 다운로드 ({arg0}/{arg1}): {arg2}";
+    public override string LogPsvPatchDownloadingPatch(object? arg0) => $"패치 다운로드 중: {arg0}";
+    public override string LogPsvPatchDriveFilePicked(object? arg0, object? arg1) => $"구글 드라이브 파일 선택: {arg0} (후보 {arg1}개 중)";
+    public override string LogPsvPatchEmuUx0Path(object? arg0) => $"ux0 설치 위치: {arg0}";
+    public override string LogPsvPatchEmulatorOnly(object? arg0) => $"에뮬전용입니다, 에뮬용으로 진행하세요: {arg0}";
+    public override string LogPsvPatchExportExtraFilesUnsupported(object? arg0) => $"{arg0}: ux0 밖에 설치되는 파일(Vita3K 텍스처)이 있어 내보낼 수 없습니다. 설치 모드를 사용하세요.";
+    public override string LogPsvPatchExtraFilesInstalled(object? arg0, object? arg1, object? arg2) => $"{arg0}: 추가 파일 {arg1}개를 {arg2}에 설치했습니다";
+    public override string LogPsvPatchGameNotFound(object? arg0, object? arg1) => $"건너뜀 (카탈로그에 본편 없음): {arg0} {arg1}";
+    public override string LogPsvPatchInstalled(object? arg0, object? arg1) => $"설치 완료: {arg0} → {arg1}";
+    public override string LogPsvPatchItemFailed(object? arg0, object? arg1) => $"실패: {arg0} ({arg1})";
+    public override string LogPsvPatchNaverBlogAttachment(object? arg0) => $"네이버 블로그 첨부파일: {arg0}";
+    public override string LogPsvPatchNothingPatched(object? arg0) => $"패치된 파일이 없어 설치를 건너뜁니다: {arg0}";
+    public override string LogPsvPatchTexturesNotSet(object? arg0) => $"{arg0}: textures 폴더가 지정되지 않아 텍스처 파일을 복사하지 않았습니다";
+    public override string LogPsvPatchTistoryAttachment(object? arg0) => $"티스토리 첨부파일: {arg0}";
+    public override string LogPsvPatchUpdateFallback(object? arg0, object? arg1, object? arg2) => $"{arg0}의 업데이트 {arg1}을(를) 찾지 못해 {arg2}을(를) 사용합니다";
+    public override string LogPsvPatchVita3kLaunch(object? arg0) => $"Vita3K 실행: {arg0}";
     public override string LogRecoveryCancelled => "복구가 취소되었습니다.";
     public override string LogRecoveryRegistered(object? arg0) => $"복구 완료: {arg0}개 등록";
     public override string LogRecoverySkipped(object? arg0) => $"{arg0}개는 읽을 수 없어 제외되었습니다. 위 로그를 확인하세요.";
@@ -1098,7 +1184,9 @@ public sealed class Korean : LocalizedStrings
     public override string LogVitaConvertingNoNpDrm(object? arg0) => $"NoNpDrm 포맷({arg0})으로 변환 중...";
     public override string LogVitaCreatingPatch(object? arg0) => $"{arg0}용 패치 생성 중...";
     public override string LogVitaDecryptFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 복호화 실패 - {arg2}";
+    public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 복호화 {arg1}개 파일 -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: 파일 목록 확인 실패 - {arg2}";
+    public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0}개 파일 처리에 실패하여 결과를 폐기했습니다.";
     public override string LogVitaFolderRepacking(object? arg0) => $"{arg0}용 폴더 기반 리팩 중...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 처리 실패 - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"{arg0}용 게임+패치 병합 중...";
@@ -1110,11 +1198,14 @@ public sealed class Korean : LocalizedStrings
     public override string LogVitaPatchOnlyDuplicateSkipped(object? arg0, object? arg1) => $"[{arg0}] {arg1}: 이미 같은 경로로 추가된 항목이라 건너뜀 (중복)";
     public override string LogVitaPatchPartial(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"[{arg0}] {arg1}: {arg2}개 중 {arg3}개만 패치 성공 ({arg4}개 실패)";
     public override string LogVitaPatchSharesAppLicense(object? arg0) => $"[patch] {arg0}: app의 라이선스를 그대로 공유해서 적용함";
+    public override string LogVitaPatchTargetSelected(object? arg0, object? arg1) => $"패치 대상 수동 지정: {arg0} -> {arg1}";
+    public override string LogVitaPatchTargetSkipped(object? arg0) => $"패치 대상 선택 건너뜀: {arg0}";
     public override string LogVitaPkgGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] PKG {arg1}개 -> {arg2}";
     public override string LogVitaRepackDone(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"{arg0}용 완료: 총 {arg1}개 파일 (패치 {arg2}/{arg3}개 적용) -> {arg4}";
     public override string LogVitaReplacedDuplicate(object? arg0, object? arg1, object? arg2, object? arg3) => $"{arg0} -> {arg1}(으)로 대체됨 ({arg2} {arg3})";
     public override string LogVitaReplacedExisting(object? arg0, object? arg1, object? arg2) => $"{arg0} -> {arg1}(으)로 대체됨 (기존 {arg2})";
     public override string LogVitaReplacedSameDlc(object? arg0, object? arg1) => $"{arg0} -> {arg1}(으)로 대체됨 (같은 DLC)";
+    public override string LogVitaRollbackDeleted(object? arg0) => $"설치 실패: 쓰던 파일 {arg0}개를 삭제했습니다";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: App의 키를 공유해서 변환합니다";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 원본 읽기 실패 - {arg2}";
     public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: {arg2}개 파일 언팩 완료";
@@ -1152,6 +1243,7 @@ public sealed class Korean : LocalizedStrings
     public override string MenuFindInFolder => "폴더에서 찾기...";
     public override string MenuOpenFolder => "폴더 열기";
     public override string MenuRemoveSelected => "선택 삭제";
+    public override string MenuSaveAs => "다른 이름으로 저장";
     public override string MenuSelectArchive => "압축파일 선택 (zip/7z)...";
     public override string MenuSelectFileIpsZip => "파일 선택 (*.ips, *.zip)...";
     public override string MenuSelectFileZip7z => "파일 선택 (*.zip, *.7z)...";
@@ -1189,6 +1281,8 @@ public sealed class Korean : LocalizedStrings
     public override string MsgPatchRomMismatch => "원본 롬과 패치 대상 정보가 맞지 않습니다.";
     public override string MsgPatchSpecifyDiscToVerify => "원본 디스크를 지정하면 일치 여부를 확인합니다.";
     public override string MsgPatchSpecifyRomToVerify => "원본 롬을 지정하면 일치 여부를 확인합니다.";
+    public override string MsgPatchTargetNotFound(object? arg0) => $"패치 파일 '{arg0}'에 해당하는 대상 파일을 찾을 수 없습니다. 적용할 파일을 직접 선택하세요.";
+    public override string MsgPatchTargetsNotFound(object? arg0) => $"패치 파일 {arg0}개에 해당하는 대상 파일을 찾을 수 없습니다.";
     public override string MsgTitleBulkAssignResult => "일괄 지정 결과";
     public override string MsgTitleError => "오류";
     public override string MsgTitleInfo => "알림";
@@ -1303,11 +1397,20 @@ public sealed class Korean : LocalizedStrings
     public override string RadioConsoleRepatch => "실기 (rePatch, reAddcont)";
     public override string RadioEmulatorAppAddcont => "에뮬레이터 (app, addcont)";
     public override string RadioFolderPerTitleId => "폴더 (타이틀 ID별)";
+    public override string RadioInstallDevice => "실기 (SD 카드)";
+    public override string RadioInstallVita3k => "에뮬레이터 (Vita3K)";
     public override string RadioLowercase => "소문자";
     public override string RadioMergeAll => "전체";
     public override string RadioMergeGroupByTitleId => "타이틀 ID별 그룹핑 (기존 방식)";
+    public override string RadioModeArchive => "내보내기";
+    public override string RadioModeInstall => "설치";
+    public override string RadioNoNpDrmFolderPerTitleId => "NoNpDrm 폴더 (타이틀 ID별)";
+    public override string RadioNoNpDrmZipPerTitleId => "NoNpDrm ZIP (타이틀 ID별)";
+    public override string RadioOriginalPkg => "원본 PKG";
     public override string RadioOutputGameId => "실기 (타이틀 ID/EBOOT.PBP)";
     public override string RadioOutputNormal(object? arg0) => $"일반 (타이틀명.{arg0})";
+    public override string RadioPkgBrowserSaveDecrypted => "복호화";
+    public override string RadioPkgBrowserSaveRaw => "원본";
     public override string RadioQuality30s => "30초 (132k)";
     public override string RadioQuality60s => "60초 (66k)";
     public override string RadioRvzDolphin => "RVZ (Dolphin 전용 압축)";
@@ -1387,6 +1490,7 @@ public sealed class Korean : LocalizedStrings
     public override string StatusTitlesLoaded(object? arg0) => $"{arg0}개 타이틀 로드 완료";
     public override string StatusUnmatched => "미매칭";
     public override string StatusUnpacking => "언팩 중";
+    public override string StatusUnpackingPatchedArchive => "패치된 아카이브 해제 중";
     public override string StatusUnsupported => "미지원";
     public override string StatusUnzipDone => "압축 해제 완료";
     public override string StatusUnzipFailed => "압축 해제 실패";
@@ -1420,6 +1524,7 @@ public sealed class Korean : LocalizedStrings
     public override string TabConvert => "변환";
     public override string TabCreateCue => "Cue 생성";
     public override string TabDecrypt => "복호화";
+    public override string TabDownload => "다운로드";
     public override string TabExtractCertsBin => "certs.bin 추출";
     public override string TabFormatConvert => "포맷 변환";
     public override string TabGeneral => "일반";
@@ -1430,9 +1535,11 @@ public sealed class Korean : LocalizedStrings
     public override string TabKeyFile => "키 파일";
     public override string TabLz4Compression => "Lz4 압축";
     public override string TabMerge => "병합";
+    public override string TabNoNpDrmConvert => "NoNpDrm 변환";
     public override string TabPatch => "패치";
     public override string TabPbpPacking => "PBP 패킹";
     public override string TabPbpUnpack => "PBP 언팩";
+    public override string TabPkgBrowser => "PKG 브라우저";
     public override string TabRename => "파일명 변경";
     public override string TabRepack => "리팩";
     public override string TabSaturnNspConvert => "새턴 NSP 변환";
@@ -1444,6 +1551,8 @@ public sealed class Korean : LocalizedStrings
     // Title
     public override string TitleArchivePassword => "압축파일 비밀번호";
     public override string TitleCompressSettings => "압축 설정";
+    public override string TitleEnterButton => "확정 버튼 선택";
+    public override string TitlePatchTargetPicker => "패치 대상 파일 선택";
     public override string TitlePspSettings => "PSP 설정";
     public override string TitleTypeSystem => "시스템";
 
@@ -1454,6 +1563,7 @@ public sealed class Korean : LocalizedStrings
     public override string ToggleAutoVersionDateInName => "결과 파일명에 버전/날짜 자동 표기";
     public override string ToggleChangeOutputFolder => "출력 폴더 변경";
     public override string ToggleCheckUpdateOnStart => "앱 구동 시 업데이트 확인";
+    public override string ToggleDeleteDownloadsAfterInstall => "설치 후 다운로드 파일 삭제 (패치, PKG)";
     public override string ToggleMergePatchToGame => "게임에 패치 병합";
     public override string ToggleOtherFormats => "이외 기타";
     public override string ToggleSoundEffects => "효과음";
@@ -1483,6 +1593,7 @@ public sealed class Korean : LocalizedStrings
     public override string ToolTipMovableSedGuide => "1. GodMode9 실행 (START + POWER)\n2. SYSNAND CTRNAND → private → movable.sed 선택\n3. 가장 하단 Copy to 0:/gm9/out 실행";
     public override string ToolTipOpenGithubReleases => "깃허브 릴리즈 페이지를 엽니다";
     public override string ToolTipOpenHelp => "도움말 페이지를 엽니다";
+    public override string ToolTipOpenReleasePage => "배포 페이지 열기";
     public override string ToolTipOpenWorkSpace => "출력 폴더 열기";
     public override string ToolTipPlayPause => "재생/일시정지";
     public override string ToolTipPublisherMax63 => "배급사 (최대 63자)";
@@ -1492,6 +1603,7 @@ public sealed class Korean : LocalizedStrings
     public override string ToolTipRomFsLz4 => "RomFS Lz4 압축 (리팩 시 적용). 본편과 업데이트는 하나로 합쳐지므로 둘 중 하나라도 체크하면 압축됩니다.";
     public override string ToolTipSelectAllToggle => "전체 선택/해제";
     public override string ToolTipSelectFile => "파일 선택";
+    public override string ToolTipShowCheckedOnly => "선택한 항목만 보기";
     public override string ToolTipTistoryUrlInput => "티스토리 게시글 URL을 한 줄에 하나씩 입력하세요 (여러 개 입력 가능, Ctrl+Enter로 분석 실행)";
     public override string ToolTipTitleIdInput => "16자리 16진수 (예: 0100000000010000). 비워두면 원본 타이틀 ID 유지.";
     public override string ToolTipValidateCompress => "압축 후 추가 유효성 검사를 실행합니다";

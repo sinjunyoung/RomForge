@@ -14,6 +14,8 @@ public class SettingsMainViewModel : MultiToolTabViewModel
 
     public KeyFileSettingsMainViewModel KeyFiles { get; } = new();
 
+    public VitaSettingsMainViewModel Vita { get; } = new();
+
     public SettingsMainViewModel()
     {
         Tools.Add(General);
@@ -21,6 +23,7 @@ public class SettingsMainViewModel : MultiToolTabViewModel
         Tools.Add(Compress);
         Tools.Add(PS1);
         Tools.Add(KeyFiles);
+        Tools.Add(Vita);
 
         InitializeMultiTools();
     }

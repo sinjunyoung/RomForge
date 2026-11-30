@@ -28,22 +28,31 @@ public sealed class Japanese : LocalizedStrings
     public override string ButtonGdiBasis => "GDI基準";
     public override string ButtonInstall => "インストール";
     public override string ButtonLater => "後で";
+    public override string ButtonLink => "関連付け";
     public override string ButtonLoadGameList => "ゲーム一覧を読み込む";
+    public override string ButtonLoadPatchCsv => "CSVを読み込む";
     public override string ButtonOk => "OK";
     public override string ButtonRecoverTitleDb => "title.dbを復旧";
     public override string ButtonRemoveSelected => "選択削除";
     public override string ButtonRepackFolderBased => "リパック (フォルダー基準)";
     public override string ButtonReset => "リセット";
+    public override string ButtonSaveAll => "すべて保存";
+    public override string ButtonSaveChecked => "選択したファイルを保存";
+    public override string ButtonSearch => "検索";
     public override string ButtonSelect => "選択";
     public override string ButtonSelectFile => "ファイルを選択";
     public override string ButtonSettings => "設定";
+    public override string ButtonSkip => "スキップ";
     public override string ButtonStart => "開始";
+    public override string ButtonUncheckAll => "選択解除";
+    public override string ButtonUnlink => "関連付け解除";
     public override string ButtonUnpack => "アンパック";
     public override string ButtonUnpackAndRepackFull => "アンパック + リパック (Full)";
     public override string ButtonUnpackAndRepackStreaming => "アンパック + リパック (ストリーミング基準)";
 
     // Check
     public override string CheckExtraOption => "追加オプション (cmd 0x0B)";
+    public override string CheckIncludeDlc => "DLCを含める";
     public override string CheckVideoFreezeFix => "動画フリーズ修正 (cmd 0x00)";
 
     // Description
@@ -71,6 +80,7 @@ public sealed class Japanese : LocalizedStrings
     public override string DescTistoryEnterUrl => "Tistory URLを入力して解析ボタンを押してください";
     public override string DescTistoryFindAttachments => "添付ファイルのリンクを探して一覧に追加します";
     public override string DescVitaAutoClassify => "App/Patch/AddContは自動的に分類されます";
+    public override string DescVitaDecryptAll => "すべてのファイルを復号化し、エミュレータ向け構造(app/addcont/license)で出力します (本編+アップデート統合)";
     public override string DescVitaGroupToNoNpDrm => "同じタイトルIDのApp/Patch/AddContは1つにまとめられ、NoNpDrmフォーマットに変換されます";
     public override string DescVitaKeyRequiredShared => "キー (work.bin, *.rif/zRIF文字列) が必要です (PatchはAppのキーを共有できます)";
     public override string DescVitaPatchMerge => "エミュレーター: 復号後にapp/addcontを上書き / 実機: rePatch/reAddcontを追加";
@@ -231,6 +241,8 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrDlcNoCciConversion => "このファイルは[DLC]コンテンツです。DLCファイルはCCI変換に対応していません。";
     public override string ErrDlcNoCiaConversion => "このファイルは[DLC]コンテンツです。DLCファイルはCIA変換に対応していません。";
     public override string ErrDolSizeInvalid => "DOLのサイズが正しくありません。";
+    public override string ErrDownloadIncomplete(object? arg0, object? arg1) => $"ダウンロードが途中で終了しました。({arg0} / {arg1} バイト)";
+    public override string ErrDownloadStalled => "サーバーから60秒以上応答がないため、ダウンロードを中断しました。";
     public override string ErrDuplicatePathCaseSensitive(object? arg0) => $"同じパスが2回出現しました (大文字・小文字まで含めて同一): {arg0}";
     public override string ErrEnterGameName => "ゲーム名を入力してください。";
     public override string ErrErrnoEacces => "ファイルへのアクセス権限がありません。(EACCES)";
@@ -246,6 +258,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrFileNotFoundInWup(object? arg0) => $"WUP内にファイルが見つかりません: {arg0}";
     public override string ErrFileNotFoundName(object? arg0) => $"ファイルが見つかりません: {arg0}";
     public override string ErrFileSizeDiffersFromHeader(object? arg0) => $"{arg0}ファイルのサイズがヘッダーと異なります。ファイルが途切れている可能性があります。";
+    public override string ErrFileTooLargeForMemory(object? arg0, object? arg1) => $"{arg0} はサイズが大きすぎる({arg1} バイト)ため、メモリに読み込めません。";
     public override string ErrFileTooLargeUnder4Gb(object? arg0) => $"ファイルが大きすぎます (4GB未満である必要があります): {arg0}";
     public override string ErrFilesDbBadFileCount(object? arg0) => $"files.dbブロックのファイル数が正しくありません: {arg0}";
     public override string ErrFilesDbMagicInvalid => "files.dbのmagicが正しくありません。";
@@ -376,6 +389,9 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrNotGcOrWiiDisc => "GameCubeまたはWiiのディスクイメージではありません。";
     public override string ErrNotRiivolutionXml => "Riivolution XMLではありません。";
     public override string ErrNotWiiDisc => "Wiiディスクではありません。";
+    public override string ErrNpsNoDownloadable => "選択した項目の中にダウンロードして変換できるものがありません。";
+    public override string ErrNpsSelectItems => "ダウンロードする項目にチェックを入れてください。";
+    public override string ErrNpsTsvNotFound(object? arg0) => $"{arg0} が見つかりません。tsvファイルを実行ファイルと同じフォルダーに置いてください。";
     public override string ErrNsoSegmentLz4Failed(object? arg0, object? arg1) => $"セグメント {arg0} のLZ4圧縮に失敗 (encodedLen={arg1})";
     public override string ErrNspHasNoFiles => "NSPに書き込まれたファイルがありません。";
     public override string ErrOnlyBinaryFileType(object? arg0, object? arg1) => $"BINARY以外のFILE形式は対応していません ({arg0}): {arg1}";
@@ -416,10 +432,24 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrPathEmpty => "パスが空です。";
     public override string ErrPathNotAllowed(object? arg0) => $"許可されていないパスです: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReaderは完了しました。";
+    public override string ErrPkgBrowserLicenseRequired => "復号にはキー(zRIFまたはwork.bin)が必要です";
+    public override string ErrPkgBrowserSingleFileOnly => "PKGファイルは一度に1つしか開けません";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck失敗 (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "ソースファイルが短すぎるため、blockcheckを実行できません。";
     public override string ErrProgramRomfsNotFound => "プログラムのromfsが見つかりません。";
     public override string ErrPs1GamesOnly => "PS1ゲームのみ対応しています。";
+    public override string ErrPsvPatchDriveBlocked => "Google ドライブがダウンロードをブロックしました (クォータ超過またはアクセス不可)。";
+    public override string ErrPsvPatchDriveEmptyFolder => "Google ドライブのフォルダーにファイルが見つかりません。";
+    public override string ErrPsvPatchEmuPathRequired => "Vita3K ルートまたは ux0 フォルダーを指定してください";
+    public override string ErrPsvPatchFileNotFound(object? arg0) => $"指定したファイルが見つかりません: {arg0}";
+    public override string ErrPsvPatchIndexOutOfRange(object? arg0, object? arg1) => $"指定した番号 ({arg0}) が範囲外です。全 {arg1} 件";
+    public override string ErrPsvPatchInstallPathNotFound(object? arg0) => $"インストール先が見つかりません: {arg0}";
+    public override string ErrPsvPatchLinkFileName(object? arg0) => $"リンクの fileName が未指定、不正、または重複しています: {arg0}";
+    public override string ErrPsvPatchMegaFailed(object? arg0) => $"MEGA のダウンロードに失敗しました (コード: {arg0})。";
+    public override string ErrPsvPatchNaverBlogNoAttachment(object? arg0) => $"Naver ブログの記事に添付ファイルが見つかりません: {arg0}";
+    public override string ErrPsvPatchSplitVolumeMissing(object? arg0) => $"分割圧縮ファイルのパートが見つかりません: {arg0}";
+    public override string ErrPsvPatchTistoryNoAttachment(object? arg0) => $"Tistory のページに添付ファイルが見つかりません: {arg0}";
+    public override string ErrPsvPatchVita3kExeNotFound(object? arg0) => $"Vita3K.exe が見つかりません: {arg0}";
     public override string ErrRawContentAbnormallyLarge(object? arg0, object? arg1) => $"コンテンツ {arg0}.app はrawタイプなのに異常に大きいです ({arg1} bytes) — ハッシュツリータイプの判定が誤っている可能性があります。";
     public override string ErrReadFailedDetail(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"'{arg0}'の読み込みに失敗 (clusterIndex={arg1}, offsetField={arg2}, byteOffset={arg3}, size={arg4}): {arg5}";
     public override string ErrRecompressedExceedsTitleBlock(object? arg0, object? arg1) => $"再圧縮結果がタイトルブロックを超えています: {arg0} > {arg1}";
@@ -563,6 +593,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrVitaAppKeyNotFound(object? arg0, object? arg1) => $"[{arg0}] Appのキーが見つかりません: {arg1}";
     public override string ErrVitaContainerFoldersNotFound => "app/patch/addcontフォルダーが見つかりません。";
     public override string ErrVitaDuplicatePkgKind(object? arg0, object? arg1) => $"[{arg0}] 同じ種類のPKGが重複しています: {arg1}";
+    public override string ErrVitaFileTooLargeForPatch(object? arg0, object? arg1) => $"{arg0} はサイズが大きすぎる({arg1} バイト)ため、パッチを適用できません。";
     public override string ErrVitaItemCategoryMissing(object? arg0) => $"項目のカテゴリがありません: {arg0}";
     public override string ErrVitaItemTitleIdMissing(object? arg0) => $"項目のTitleIdがありません: {arg0}";
     public override string ErrVitaKeyRequired(object? arg0, object? arg1) => $"[{arg0}] キー (work.bin, *.rif / zRIF) が必要です: {arg1}";
@@ -637,6 +668,7 @@ public sealed class Japanese : LocalizedStrings
     // Header
     public override string HeaderCompressionRatio => "圧縮率";
     public override string HeaderConvert => "変換";
+    public override string HeaderDate => "日付";
     public override string HeaderFileName => "ファイル名";
     public override string HeaderFileNameCompare => "ファイル名の比較 (現在/変更後)";
     public override string HeaderFilePath => "パス";
@@ -648,12 +680,17 @@ public sealed class Japanese : LocalizedStrings
     public override string HeaderOutput => "出力";
     public override string HeaderPatch => "パッチ";
     public override string HeaderProductCode => "製品コード";
+    public override string HeaderRegion => "地域";
+    public override string HeaderRequiredUpdate => "必要バージョン";
     public override string HeaderResult => "結果";
     public override string HeaderSize => "サイズ";
     public override string HeaderTitle => "タイトル";
+    public override string HeaderTitleId => "タイトルID";
     public override string HeaderVersion => "バージョン";
 
     // Hint
+    public override string HintDefaultDownloadFolder(object? arg0) => $"ダウンロードフォルダ (既定: {arg0})";
+    public override string HintDeviceRoot => "SDカードのルートを選択してください";
     public override string HintDragOrClickPatch3ds => "パッチフォルダーまたはzip/7zファイルをドラッグするかクリックしてください";
     public override string HintDragOrClickPatchFile => "パッチファイルをドラッグするかクリックしてください";
     public override string HintDragOrClickPatchFolderIpsZip => "パッチフォルダーまたはIPS/ZIPをドラッグするかクリックしてください";
@@ -674,18 +711,27 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropImageFile => "画像ファイルをドラッグ&ドロップしてください";
     public override string HintDropOrClickAudio => "音声ファイルをドラッグ&ドロップするかクリックしてください";
     public override string HintDropPatchFile => "パッチファイルをドラッグ&ドロップしてください";
+    public override string HintDropPkgFile => "PKGファイルをここにドラッグ&ドロップしてください";
     public override string HintDropSourceNsp => "元のNSP/NSZファイルをドラッグ&ドロップしてください";
     public override string HintDropVitaFiles => "PS Vitaファイル (pkg, zip)/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropVitaPkg => "PS Vita PKGファイル/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropWiiUFiles => "WUP/Loadiineフォルダー、wud/wux/wuaファイルをここにドラッグ&ドロップしてください";
+    public override string HintEnterButtonCross => "実機ではVitaの設定でEnter ButtonもCrossに合わせてください";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"空の場合はexeフォルダーの{arg0}を使用します";
+    public override string HintPatchOutputFolder => "エクスポートするZIPファイルの保存先フォルダーを選択してください";
+    public override string HintPatchTargetLink => "左のツリーで対象ファイルを選択し、右の項目をダブルクリックするか［関連付け］を押してください。";
+    public override string HintPkgBrowserSearch => "ファイル、フォルダーを検索";
     public override string HintRepackReplaceRule => "本編/アップデートは自動的に置き換えられ、DLCは追加されます";
     public override string HintSearchGame => "ゲームを検索...";
+    public override string HintSearchTitleId => "タイトルIDを検索...";
     public override string HintSelectOutput => "出力フォルダーを選択してください";
     public override string HintSoundCancel => "キャンセル (.mp3, .wav ファイルをドラッグ&ドロップしてください)";
     public override string HintSoundComplete => "完了 (.mp3, .wav ファイルをドラッグ&ドロップしてください)";
     public override string HintSoundError => "エラー (.mp3, .wav ファイルをドラッグ&ドロップしてください)";
     public override string HintSplitExpandRule => "統合ROMは+ボタンで展開して、本編/アップデート/DLCを選んで分割できます";
+    public override string HintVita3kFolder => "Vita3K ルート (Vita3K.exe があるフォルダー)";
+    public override string HintVita3kTexturesFolder => "textures フォルダー (空欄なら Vita3K ルートの textures)";
+    public override string HintVita3kUx0Folder => "ux0 フォルダー (空欄なら Vita3K の設定から自動取得)";
 
     // Label
     public override string LabelActual => "実際";
@@ -706,6 +752,8 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelDefaultImage => "既定の画像";
     public override string LabelDlcPatch(object? arg0) => $"DLCパッチ ({arg0})";
     public override string LabelDownloadLocation => "ダウンロード先";
+    public override string LabelEnterButtonCircle => "○ボタンで決定（標準）";
+    public override string LabelEnterButtonCross => "✕ボタンで決定";
     public override string LabelEstimated => "予想";
     public override string LabelExpectedFileName => "予想ファイル名:";
     public override string LabelExperimental => "実験的";
@@ -725,6 +773,7 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelGameId => "ゲームID";
     public override string LabelGameName => "ゲーム名";
     public override string LabelGeneral => "一般";
+    public override string LabelInstallTarget => "インストール先";
     public override string LabelKeyFileFoundInExe => "exeフォルダーで見つかりました";
     public override string LabelKeyFileMissingUsingExe => "指定したファイルがないため、exeフォルダーのファイルを使用中";
     public override string LabelKeyFileNone => "ファイルなし";
@@ -746,6 +795,7 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelNoteCemuArchive => "(Cemuアーカイブ)";
     public override string LabelNoteDiscImage => "(ディスクイメージ)";
     public override string LabelNoteFolder => "(フォルダー)";
+    public override string LabelNpsResultSelected(object? arg0, object? arg1) => $"検索結果 {arg0}件 · 選択 {arg1}件";
     public override string LabelNspTitleId => "NSPタイトルID";
     public override string LabelOptions => "オプション:";
     public override string LabelOther => "その他";
@@ -756,8 +806,14 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelOutputRetail => "実機";
     public override string LabelPatch => "パッチ";
     public override string LabelPatchInfo => "パッチ情報";
+    public override string LabelPatchMode => "方式";
     public override string LabelPatchNumber(object? arg0) => $"パッチ {arg0}";
+    public override string LabelPatchTargetCandidates => "対象ファイル候補";
+    public override string LabelPatchTargetNone => "未指定";
+    public override string LabelPatchTargetUnmatched => "対象のないパッチファイル";
     public override string LabelPbpPacking => "PBPパッキング";
+    public override string LabelPkgBrowserChecked(object? arg0) => $"{arg0}個選択中";
+    public override string LabelPkgBrowserSaveMode => "保存方式";
     public override string LabelPkgCount(object? arg0) => $"PKG {arg0}個";
     public override string LabelPlay => "再生";
     public override string LabelPopsEmulatorSettings => "POPSエミュレーターの設定";
@@ -963,6 +1019,10 @@ public sealed class Japanese : LocalizedStrings
     public override string LogNoTitleInfoItems => "タイトル情報のある項目がありません。";
     public override string LogNotFoundInHdi(object? arg0) => $"HDI内に見つかりません: {arg0}";
     public override string LogNotInDisc(object? arg0) => $"ディスクにありません: {arg0}";
+    public override string LogNpsDownloadingItem(object? arg0, object? arg1, object? arg2) => $"ダウンロード中 ({arg0}/{arg1}): {arg2}";
+    public override string LogNpsHashMismatch(object? arg0) => $"{arg0} のSHA256が一致しません。ファイルが破損している可能性があります。";
+    public override string LogNpsKeyMissingSkipped(object? arg0, object? arg1) => $"スキップ (ライセンスキーなし): {arg0} {arg1}";
+    public override string LogNpsOlderUpdateSkipped(object? arg0, object? arg1) => $"スキップ (タイトルごとに最新のアップデートのみ使用): {arg0} {arg1}";
     public override string LogOutputFile(object? arg0) => $"出力: {arg0}";
     public override string LogOutputPath(object? arg0) => $"出力パス: {arg0}";
     public override string LogOutputPathAndFormat(object? arg0, object? arg1) => $"出力パス: {arg0} (形式: {arg1})";
@@ -999,6 +1059,10 @@ public sealed class Japanese : LocalizedStrings
     public override string LogPatchingTmdHash => "TMDハッシュをパッチ中...";
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"HDI内で見つからなかった{arg0}個のファイルはスキップしました。";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"パッチ完了: {arg0}個のファイルを適用 → {arg1}";
+    public override string LogPkgBrowserLicenseLinked(object? arg0) => $"TSV/キーファイルからキーを自動連携しました: {arg0}";
+    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"PKGを開きました: {arg0} ({arg1}個のファイル)";
+    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"{arg0}個のファイルを保存しました -> {arg1}";
+    public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"指定された対象を適用: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"包含マッチのパッチ候補: {arg0}個のファイル、元ファイルが一致するファイルにのみ適用{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"パッチ適用完了: {arg0}個のファイル{arg1}";
     public override string LogPlanReplaceDone(object? arg0, object? arg1) => $"置換完了: {arg0}個のファイル{arg1}";
@@ -1008,6 +1072,28 @@ public sealed class Japanese : LocalizedStrings
     public override string LogProcessStart => "開始";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"プログラムのビルド完了: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"プログラムのビルドを開始 (IdOffset={arg0})";
+    public override string LogPsvDownloadReused(object? arg0) => $"ダウンロード済みのファイルを再利用します: {arg0}";
+    public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"パッチアーカイブの内容: {arg0} 個のファイル ({arg1})";
+    public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"エクスポート完了: {arg0} → {arg1}";
+    public override string LogPsvPatchCatalogLoaded(object? arg0, object? arg1) => $"パッチ一覧を読み込みました: {arg0} 件 ({arg1})";
+    public override string LogPsvPatchCatalogNotFound(object? arg0) => $"PSV_PATCH.json が見つかりません。実行ファイルの隣に置いてください: {arg0}";
+    public override string LogPsvPatchConsoleOnly(object? arg0) => $"実機専用のためスキップしました: {arg0}。実機用で進めてください。";
+    public override string LogPsvPatchDownloadingPart(object? arg0, object? arg1, object? arg2) => $"パッチファイルをダウンロード中 ({arg0}/{arg1}): {arg2}";
+    public override string LogPsvPatchDownloadingPatch(object? arg0) => $"パッチをダウンロード中: {arg0}";
+    public override string LogPsvPatchDriveFilePicked(object? arg0, object? arg1) => $"Google ドライブのファイルを選択: {arg0} (候補 {arg1} 件中)";
+    public override string LogPsvPatchEmuUx0Path(object? arg0) => $"ux0 インストール先: {arg0}";
+    public override string LogPsvPatchEmulatorOnly(object? arg0) => $"エミュレーター専用のためスキップしました: {arg0}。エミュレーター用で進めてください。";
+    public override string LogPsvPatchExportExtraFilesUnsupported(object? arg0) => $"{arg0}: ux0 の外に置くファイル(Vita3K のテクスチャ)が含まれるためエクスポートできません。インストールモードを使用してください。";
+    public override string LogPsvPatchExtraFilesInstalled(object? arg0, object? arg1, object? arg2) => $"{arg0}: 追加ファイル {arg1} 個を {arg2} にインストールしました";
+    public override string LogPsvPatchGameNotFound(object? arg0, object? arg1) => $"スキップ (カタログにゲームが見つかりません): {arg0} {arg1}";
+    public override string LogPsvPatchInstalled(object? arg0, object? arg1) => $"インストール完了: {arg0} → {arg1}";
+    public override string LogPsvPatchItemFailed(object? arg0, object? arg1) => $"失敗: {arg0} ({arg1})";
+    public override string LogPsvPatchNaverBlogAttachment(object? arg0) => $"Naver ブログの添付ファイル: {arg0}";
+    public override string LogPsvPatchNothingPatched(object? arg0) => $"パッチされたファイルがないため、インストールをスキップします: {arg0}";
+    public override string LogPsvPatchTexturesNotSet(object? arg0) => $"{arg0}: textures フォルダーが未指定のため、テクスチャファイルはコピーしませんでした";
+    public override string LogPsvPatchTistoryAttachment(object? arg0) => $"Tistory の添付ファイル: {arg0}";
+    public override string LogPsvPatchUpdateFallback(object? arg0, object? arg1, object? arg2) => $"{arg0} のアップデート {arg1} が見つからないため {arg2} を使用します";
+    public override string LogPsvPatchVita3kLaunch(object? arg0) => $"Vita3K を起動: {arg0}";
     public override string LogRecoveryCancelled => "復旧がキャンセルされました。";
     public override string LogRecoveryRegistered(object? arg0) => $"復旧完了: {arg0}件を登録";
     public override string LogRecoverySkipped(object? arg0) => $"{arg0}件は読み取れず除外されました。上のログを確認してください。";
@@ -1098,7 +1184,9 @@ public sealed class Japanese : LocalizedStrings
     public override string LogVitaConvertingNoNpDrm(object? arg0) => $"NoNpDrm形式 ({arg0}) に変換中...";
     public override string LogVitaCreatingPatch(object? arg0) => $"{arg0}用のパッチを作成中...";
     public override string LogVitaDecryptFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 復号失敗 - {arg2}";
+    public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}個のファイルを復号化 -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: ファイル一覧の確認に失敗 - {arg2}";
+    public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0}個のファイルの処理に失敗したため、結果を破棄しました。";
     public override string LogVitaFolderRepacking(object? arg0) => $"{arg0}用のフォルダーベースリパック中...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 処理失敗 - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"{arg0}用のゲーム+パッチをマージ中...";
@@ -1110,11 +1198,14 @@ public sealed class Japanese : LocalizedStrings
     public override string LogVitaPatchOnlyDuplicateSkipped(object? arg0, object? arg1) => $"[{arg0}] {arg1}: 同じパスで追加済みの項目のためスキップ (重複)";
     public override string LogVitaPatchPartial(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"[{arg0}] {arg1}: {arg2}件中{arg3}件のみパッチ成功 ({arg4}件失敗)";
     public override string LogVitaPatchSharesAppLicense(object? arg0) => $"[patch] {arg0}: appのライセンスをそのまま共有して適用しました";
+    public override string LogVitaPatchTargetSelected(object? arg0, object? arg1) => $"パッチ対象を手動指定: {arg0} -> {arg1}";
+    public override string LogVitaPatchTargetSkipped(object? arg0) => $"パッチ対象の選択をスキップ: {arg0}";
     public override string LogVitaPkgGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] PKG {arg1}個 -> {arg2}";
     public override string LogVitaRepackDone(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"{arg0}用完了: 合計{arg1}ファイル (パッチ{arg2}/{arg3}件適用) -> {arg4}";
     public override string LogVitaReplacedDuplicate(object? arg0, object? arg1, object? arg2, object? arg3) => $"{arg0} -> {arg1}に置き換えられました ({arg2} {arg3})";
     public override string LogVitaReplacedExisting(object? arg0, object? arg1, object? arg2) => $"{arg0} -> {arg1}に置き換えられました (既存の{arg2})";
     public override string LogVitaReplacedSameDlc(object? arg0, object? arg1) => $"{arg0} -> {arg1}に置き換えられました (同じDLC)";
+    public override string LogVitaRollbackDeleted(object? arg0) => $"インストール失敗: 書き込み済みのファイル {arg0} 個を削除しました";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: Appのキーを共有して変換します";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 元ファイルの読み込み失敗 - {arg2}";
     public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: {arg2}個のファイルをアンパック完了";
@@ -1152,6 +1243,7 @@ public sealed class Japanese : LocalizedStrings
     public override string MenuFindInFolder => "フォルダーから検索...";
     public override string MenuOpenFolder => "フォルダーを開く";
     public override string MenuRemoveSelected => "選択削除";
+    public override string MenuSaveAs => "名前を付けて保存";
     public override string MenuSelectArchive => "圧縮ファイルを選択 (zip/7z)...";
     public override string MenuSelectFileIpsZip => "ファイルを選択 (*.ips, *.zip)...";
     public override string MenuSelectFileZip7z => "ファイルを選択 (*.zip, *.7z)...";
@@ -1189,6 +1281,8 @@ public sealed class Japanese : LocalizedStrings
     public override string MsgPatchRomMismatch => "元のROMとパッチの対象情報が一致しません。";
     public override string MsgPatchSpecifyDiscToVerify => "元のディスクを指定すると一致するか確認します。";
     public override string MsgPatchSpecifyRomToVerify => "元のROMを指定すると一致するか確認します。";
+    public override string MsgPatchTargetNotFound(object? arg0) => $"パッチ '{arg0}' の対象ファイルが見つかりません。適用するファイルを選択してください。";
+    public override string MsgPatchTargetsNotFound(object? arg0) => $"{arg0} 個のパッチファイルに対応する対象ファイルが見つかりません。";
     public override string MsgTitleBulkAssignResult => "一括指定の結果";
     public override string MsgTitleError => "エラー";
     public override string MsgTitleInfo => "情報";
@@ -1303,11 +1397,20 @@ public sealed class Japanese : LocalizedStrings
     public override string RadioConsoleRepatch => "実機 (rePatch, reAddcont)";
     public override string RadioEmulatorAppAddcont => "エミュレーター (app, addcont)";
     public override string RadioFolderPerTitleId => "フォルダー (タイトルID別)";
+    public override string RadioInstallDevice => "実機 (SDカード)";
+    public override string RadioInstallVita3k => "エミュレーター (Vita3K)";
     public override string RadioLowercase => "小文字";
     public override string RadioMergeAll => "すべて";
     public override string RadioMergeGroupByTitleId => "タイトルID別にグループ化 (従来方式)";
+    public override string RadioModeArchive => "エクスポート";
+    public override string RadioModeInstall => "インストール";
+    public override string RadioNoNpDrmFolderPerTitleId => "NoNpDrm フォルダー (タイトルID別)";
+    public override string RadioNoNpDrmZipPerTitleId => "NoNpDrm ZIP (タイトルID別)";
+    public override string RadioOriginalPkg => "元のPKG";
     public override string RadioOutputGameId => "実機 (タイトルID/EBOOT.PBP)";
     public override string RadioOutputNormal(object? arg0) => $"通常 (タイトル名.{arg0})";
+    public override string RadioPkgBrowserSaveDecrypted => "復号";
+    public override string RadioPkgBrowserSaveRaw => "オリジナル";
     public override string RadioQuality30s => "30秒 (132k)";
     public override string RadioQuality60s => "60秒 (66k)";
     public override string RadioRvzDolphin => "RVZ (Dolphin専用圧縮)";
@@ -1387,6 +1490,7 @@ public sealed class Japanese : LocalizedStrings
     public override string StatusTitlesLoaded(object? arg0) => $"{arg0}タイトルの読み込み完了";
     public override string StatusUnmatched => "未マッチ";
     public override string StatusUnpacking => "アンパック中";
+    public override string StatusUnpackingPatchedArchive => "パッチ適用済みアーカイブを展開中";
     public override string StatusUnsupported => "非対応";
     public override string StatusUnzipDone => "解凍完了";
     public override string StatusUnzipFailed => "解凍失敗";
@@ -1420,6 +1524,7 @@ public sealed class Japanese : LocalizedStrings
     public override string TabConvert => "変換";
     public override string TabCreateCue => "Cue作成";
     public override string TabDecrypt => "復号";
+    public override string TabDownload => "ダウンロード";
     public override string TabExtractCertsBin => "certs.bin抽出";
     public override string TabFormatConvert => "フォーマット変換";
     public override string TabGeneral => "一般";
@@ -1430,9 +1535,11 @@ public sealed class Japanese : LocalizedStrings
     public override string TabKeyFile => "キーファイル";
     public override string TabLz4Compression => "Lz4圧縮";
     public override string TabMerge => "マージ";
+    public override string TabNoNpDrmConvert => "NoNpDrm変換";
     public override string TabPatch => "パッチ";
     public override string TabPbpPacking => "PBPパッキング";
     public override string TabPbpUnpack => "PBPアンパック";
+    public override string TabPkgBrowser => "PKGブラウザ";
     public override string TabRename => "ファイル名変更";
     public override string TabRepack => "リパック";
     public override string TabSaturnNspConvert => "Saturn NSP変換";
@@ -1444,6 +1551,8 @@ public sealed class Japanese : LocalizedStrings
     // Title
     public override string TitleArchivePassword => "圧縮ファイルのパスワード";
     public override string TitleCompressSettings => "圧縮設定";
+    public override string TitleEnterButton => "決定ボタンの選択";
+    public override string TitlePatchTargetPicker => "パッチ対象ファイルの選択";
     public override string TitlePspSettings => "PSP設定";
     public override string TitleTypeSystem => "システム";
 
@@ -1454,6 +1563,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ToggleAutoVersionDateInName => "結果ファイル名にバージョン/日付を自動表記";
     public override string ToggleChangeOutputFolder => "出力フォルダーを変更";
     public override string ToggleCheckUpdateOnStart => "起動時にアップデートを確認";
+    public override string ToggleDeleteDownloadsAfterInstall => "インストール後にダウンロードしたファイルを削除 (パッチ、PKG)";
     public override string ToggleMergePatchToGame => "ゲームにパッチをマージ";
     public override string ToggleOtherFormats => "その他";
     public override string ToggleSoundEffects => "効果音";
@@ -1483,6 +1593,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ToolTipMovableSedGuide => "1. GodMode9を実行 (START + POWER)\n2. SYSNAND CTRNAND → private → movable.sed を選択\n3. 一番下の Copy to 0:/gm9/out を実行";
     public override string ToolTipOpenGithubReleases => "GitHubのリリースページを開きます";
     public override string ToolTipOpenHelp => "ヘルプページを開きます";
+    public override string ToolTipOpenReleasePage => "リリースページを開く";
     public override string ToolTipOpenWorkSpace => "出力フォルダーを開く";
     public override string ToolTipPlayPause => "再生/一時停止";
     public override string ToolTipPublisherMax63 => "パブリッシャー (最大63文字)";
@@ -1492,6 +1603,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ToolTipRomFsLz4 => "RomFS Lz4圧縮 (リパック時に適用)。本編とアップデートは1つに統合されるため、どちらか一方にチェックを入れると圧縮されます。";
     public override string ToolTipSelectAllToggle => "すべて選択/解除";
     public override string ToolTipSelectFile => "ファイルを選択";
+    public override string ToolTipShowCheckedOnly => "選択した項目のみ表示";
     public override string ToolTipTistoryUrlInput => "Tistoryの投稿URLを1行に1つずつ入力してください (複数入力可、Ctrl+Enterで解析を実行)";
     public override string ToolTipTitleIdInput => "16桁の16進数 (例: 0100000000010000)。空欄の場合は元のタイトルIDを維持します。";
     public override string ToolTipValidateCompress => "圧縮後に追加の検証を実行します";

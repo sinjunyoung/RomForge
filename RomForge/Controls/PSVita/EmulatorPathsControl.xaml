@@ -1,0 +1,63 @@
+﻿<UserControl x:Class="RomForge.Controls.PSVita.EmulatorPathsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Common.Localization;assembly=Common">
+    <StackPanel>
+        <Grid Margin="0,0,0,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Column="0" Height="36" ToolTip="{Binding Path=Current.HintVita3kFolder, Source={x:Static l:Loc.Instance}}">
+                <Grid Margin="5,0,0,0">
+                    <TextBox AllowDrop="True" Background="Transparent" BorderThickness="0" FontSize="11" Foreground="#DCDCDC" Padding="4,0,10,0" Tag="Root" Text="{Binding RootPath, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"
+                                Drop="TxtPath_Drop" PreviewDragOver="TxtPath_PreviewDragOver"/>
+                    <TextBlock FontSize="11" Foreground="#50FFFFFF" IsHitTestVisible="False" Margin="4,0,10,0" Text="{Binding Path=Current.HintVita3kFolder, Source={x:Static l:Loc.Instance}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Visibility="{Binding RootHintVisibility}"/>
+                </Grid>
+            </Border>
+            <Button BorderThickness="1" Command="{Binding BrowseRootCommand}" Grid.Column="1" Height="30" Margin="5,0,0,0" Padding="0" Style="{StaticResource GrayButton}" Width="30">
+                <Image Height="30" RenderOptions.BitmapScalingMode="HighQuality" Source="/RomForge.Core;component/Assets/Images/AddFolder.png" Width="30"/>
+            </Button>
+        </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" Margin="0,0,3,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Column="0" Height="36" ToolTip="{Binding Path=Current.HintVita3kUx0Folder, Source={x:Static l:Loc.Instance}}">
+                    <Grid Margin="5,0,0,0">
+                        <TextBox AllowDrop="True" Background="Transparent" BorderThickness="0" FontSize="11" Foreground="#DCDCDC" Padding="4,0,10,0" Tag="Ux0" Text="{Binding Ux0Path, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"
+                                    Drop="TxtPath_Drop" PreviewDragOver="TxtPath_PreviewDragOver"/>
+                        <TextBlock FontSize="11" Foreground="#50FFFFFF" IsHitTestVisible="False" Margin="4,0,10,0" Text="{Binding Path=Current.HintVita3kUx0Folder, Source={x:Static l:Loc.Instance}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Visibility="{Binding Ux0HintVisibility}"/>
+                    </Grid>
+                </Border>
+                <Button BorderThickness="1" Command="{Binding BrowseUx0Command}" Grid.Column="1" Height="30" Margin="5,0,0,0" Padding="0" Style="{StaticResource GrayButton}" Width="30">
+                    <Image Height="30" RenderOptions.BitmapScalingMode="HighQuality" Source="/RomForge.Core;component/Assets/Images/AddFolder.png" Width="30"/>
+                </Button>
+            </Grid>
+
+            <Grid Grid.Column="1" Margin="3,0,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Column="0" Height="36" ToolTip="{Binding Path=Current.HintVita3kTexturesFolder, Source={x:Static l:Loc.Instance}}">
+                    <Grid Margin="5,0,0,0">
+                        <TextBox AllowDrop="True" Background="Transparent" BorderThickness="0" FontSize="11" Foreground="#DCDCDC" Padding="4,0,10,0" Tag="Textures" Text="{Binding TexturesPath, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"
+                                    Drop="TxtPath_Drop" PreviewDragOver="TxtPath_PreviewDragOver"/>
+                        <TextBlock FontSize="11" Foreground="#50FFFFFF" IsHitTestVisible="False" Margin="4,0,10,0" Text="{Binding Path=Current.HintVita3kTexturesFolder, Source={x:Static l:Loc.Instance}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Visibility="{Binding TexturesHintVisibility}"/>
+                    </Grid>
+                </Border>
+                <Button BorderThickness="1" Command="{Binding BrowseTexturesCommand}" Grid.Column="1" Height="30" Margin="5,0,0,0" Padding="0" Style="{StaticResource GrayButton}" Width="30">
+                    <Image Height="30" RenderOptions.BitmapScalingMode="HighQuality" Source="/RomForge.Core;component/Assets/Images/AddFolder.png" Width="30"/>
+                </Button>
+            </Grid>
+        </Grid>
+    </StackPanel>
+</UserControl>

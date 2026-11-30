@@ -9,6 +9,24 @@
              d:DesignHeight="600" d:DesignWidth="1000">
     <Grid>
         <TabControl x:Name="MasterTabControl" SelectedIndex="{Binding SubTabIndex, Mode=TwoWay}" Background="Transparent" BorderThickness="0">
+            <TabItem IsEnabled="{Binding IsIdle}" Visibility="{Binding HasCatalog, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/Assets/Images/Patch.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.HeaderPatch, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <local:PatchTab DataContext="{Binding PatchVM}"/>
+            </TabItem>
+            <TabItem IsEnabled="{Binding IsIdle}" Visibility="{Binding HasCatalog, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/Assets/Images/DownLoad.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.TabDownload, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <local:DownloadTab DataContext="{Binding DownloadVM}"/>
+            </TabItem>
             <TabItem IsEnabled="{Binding IsIdle}">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -21,11 +39,29 @@
             <TabItem IsEnabled="{Binding IsIdle}">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/RomForge.Core;component/Assets/Images/Unlock.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.TabDecrypt, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <local:DecryptTab DataContext="{Binding DecryptVM}"/>
+            </TabItem>
+            <TabItem IsEnabled="{Binding IsIdle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Image Source="/Assets/Images/Convert.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="{Binding Path=Current.TabFormatConvert, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.TabNoNpDrmConvert, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </TabItem.Header>
                 <local:ConverterTab DataContext="{Binding ConverterVM}"/>
+            </TabItem>
+            <TabItem IsEnabled="{Binding IsIdle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/Assets/Images/Browser.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.TabPkgBrowser, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <local:PkgBrowserTab DataContext="{Binding PkgBrowserVM}"/>
             </TabItem>
         </TabControl>
     </Grid>

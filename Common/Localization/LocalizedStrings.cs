@@ -28,22 +28,31 @@ public abstract class LocalizedStrings
     public abstract string ButtonGdiBasis { get; }
     public abstract string ButtonInstall { get; }
     public abstract string ButtonLater { get; }
+    public abstract string ButtonLink { get; }
     public abstract string ButtonLoadGameList { get; }
+    public abstract string ButtonLoadPatchCsv { get; }
     public abstract string ButtonOk { get; }
     public abstract string ButtonRecoverTitleDb { get; }
     public abstract string ButtonRemoveSelected { get; }
     public abstract string ButtonRepackFolderBased { get; }
     public abstract string ButtonReset { get; }
+    public abstract string ButtonSaveAll { get; }
+    public abstract string ButtonSaveChecked { get; }
+    public abstract string ButtonSearch { get; }
     public abstract string ButtonSelect { get; }
     public abstract string ButtonSelectFile { get; }
     public abstract string ButtonSettings { get; }
+    public abstract string ButtonSkip { get; }
     public abstract string ButtonStart { get; }
+    public abstract string ButtonUncheckAll { get; }
+    public abstract string ButtonUnlink { get; }
     public abstract string ButtonUnpack { get; }
     public abstract string ButtonUnpackAndRepackFull { get; }
     public abstract string ButtonUnpackAndRepackStreaming { get; }
 
     // Check
     public abstract string CheckExtraOption { get; }
+    public abstract string CheckIncludeDlc { get; }
     public abstract string CheckVideoFreezeFix { get; }
 
     // Description
@@ -71,6 +80,7 @@ public abstract class LocalizedStrings
     public abstract string DescTistoryEnterUrl { get; }
     public abstract string DescTistoryFindAttachments { get; }
     public abstract string DescVitaAutoClassify { get; }
+    public abstract string DescVitaDecryptAll { get; }
     public abstract string DescVitaGroupToNoNpDrm { get; }
     public abstract string DescVitaKeyRequiredShared { get; }
     public abstract string DescVitaPatchMerge { get; }
@@ -231,6 +241,8 @@ public abstract class LocalizedStrings
     public abstract string ErrDlcNoCciConversion { get; }
     public abstract string ErrDlcNoCiaConversion { get; }
     public abstract string ErrDolSizeInvalid { get; }
+    public abstract string ErrDownloadIncomplete(object? arg0, object? arg1);
+    public abstract string ErrDownloadStalled { get; }
     public abstract string ErrDuplicatePathCaseSensitive(object? arg0);
     public abstract string ErrEnterGameName { get; }
     public abstract string ErrErrnoEacces { get; }
@@ -246,6 +258,7 @@ public abstract class LocalizedStrings
     public abstract string ErrFileNotFoundInWup(object? arg0);
     public abstract string ErrFileNotFoundName(object? arg0);
     public abstract string ErrFileSizeDiffersFromHeader(object? arg0);
+    public abstract string ErrFileTooLargeForMemory(object? arg0, object? arg1);
     public abstract string ErrFileTooLargeUnder4Gb(object? arg0);
     public abstract string ErrFilesDbBadFileCount(object? arg0);
     public abstract string ErrFilesDbMagicInvalid { get; }
@@ -376,6 +389,9 @@ public abstract class LocalizedStrings
     public abstract string ErrNotGcOrWiiDisc { get; }
     public abstract string ErrNotRiivolutionXml { get; }
     public abstract string ErrNotWiiDisc { get; }
+    public abstract string ErrNpsNoDownloadable { get; }
+    public abstract string ErrNpsSelectItems { get; }
+    public abstract string ErrNpsTsvNotFound(object? arg0);
     public abstract string ErrNsoSegmentLz4Failed(object? arg0, object? arg1);
     public abstract string ErrNspHasNoFiles { get; }
     public abstract string ErrOnlyBinaryFileType(object? arg0, object? arg1);
@@ -416,10 +432,24 @@ public abstract class LocalizedStrings
     public abstract string ErrPathEmpty { get; }
     public abstract string ErrPathNotAllowed(object? arg0);
     public abstract string ErrPipeReaderCompleted { get; }
+    public abstract string ErrPkgBrowserLicenseRequired { get; }
+    public abstract string ErrPkgBrowserSingleFileOnly { get; }
     public abstract string ErrPpfBlockcheckFailed(object? arg0);
     public abstract string ErrPpfSourceTooShortBlockcheck { get; }
     public abstract string ErrProgramRomfsNotFound { get; }
     public abstract string ErrPs1GamesOnly { get; }
+    public abstract string ErrPsvPatchDriveBlocked { get; }
+    public abstract string ErrPsvPatchDriveEmptyFolder { get; }
+    public abstract string ErrPsvPatchEmuPathRequired { get; }
+    public abstract string ErrPsvPatchFileNotFound(object? arg0);
+    public abstract string ErrPsvPatchIndexOutOfRange(object? arg0, object? arg1);
+    public abstract string ErrPsvPatchInstallPathNotFound(object? arg0);
+    public abstract string ErrPsvPatchLinkFileName(object? arg0);
+    public abstract string ErrPsvPatchMegaFailed(object? arg0);
+    public abstract string ErrPsvPatchNaverBlogNoAttachment(object? arg0);
+    public abstract string ErrPsvPatchSplitVolumeMissing(object? arg0);
+    public abstract string ErrPsvPatchTistoryNoAttachment(object? arg0);
+    public abstract string ErrPsvPatchVita3kExeNotFound(object? arg0);
     public abstract string ErrRawContentAbnormallyLarge(object? arg0, object? arg1);
     public abstract string ErrReadFailedDetail(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5);
     public abstract string ErrRecompressedExceedsTitleBlock(object? arg0, object? arg1);
@@ -563,6 +593,7 @@ public abstract class LocalizedStrings
     public abstract string ErrVitaAppKeyNotFound(object? arg0, object? arg1);
     public abstract string ErrVitaContainerFoldersNotFound { get; }
     public abstract string ErrVitaDuplicatePkgKind(object? arg0, object? arg1);
+    public abstract string ErrVitaFileTooLargeForPatch(object? arg0, object? arg1);
     public abstract string ErrVitaItemCategoryMissing(object? arg0);
     public abstract string ErrVitaItemTitleIdMissing(object? arg0);
     public abstract string ErrVitaKeyRequired(object? arg0, object? arg1);
@@ -637,6 +668,7 @@ public abstract class LocalizedStrings
     // Header
     public abstract string HeaderCompressionRatio { get; }
     public abstract string HeaderConvert { get; }
+    public abstract string HeaderDate { get; }
     public abstract string HeaderFileName { get; }
     public abstract string HeaderFileNameCompare { get; }
     public abstract string HeaderFilePath { get; }
@@ -648,12 +680,17 @@ public abstract class LocalizedStrings
     public abstract string HeaderOutput { get; }
     public abstract string HeaderPatch { get; }
     public abstract string HeaderProductCode { get; }
+    public abstract string HeaderRegion { get; }
+    public abstract string HeaderRequiredUpdate { get; }
     public abstract string HeaderResult { get; }
     public abstract string HeaderSize { get; }
     public abstract string HeaderTitle { get; }
+    public abstract string HeaderTitleId { get; }
     public abstract string HeaderVersion { get; }
 
     // Hint
+    public abstract string HintDefaultDownloadFolder(object? arg0);
+    public abstract string HintDeviceRoot { get; }
     public abstract string HintDragOrClickPatch3ds { get; }
     public abstract string HintDragOrClickPatchFile { get; }
     public abstract string HintDragOrClickPatchFolderIpsZip { get; }
@@ -674,18 +711,27 @@ public abstract class LocalizedStrings
     public abstract string HintDropImageFile { get; }
     public abstract string HintDropOrClickAudio { get; }
     public abstract string HintDropPatchFile { get; }
+    public abstract string HintDropPkgFile { get; }
     public abstract string HintDropSourceNsp { get; }
     public abstract string HintDropVitaFiles { get; }
     public abstract string HintDropVitaPkg { get; }
     public abstract string HintDropWiiUFiles { get; }
+    public abstract string HintEnterButtonCross { get; }
     public abstract string HintKeyFileEmptyUsesExeFolder(object? arg0);
+    public abstract string HintPatchOutputFolder { get; }
+    public abstract string HintPatchTargetLink { get; }
+    public abstract string HintPkgBrowserSearch { get; }
     public abstract string HintRepackReplaceRule { get; }
     public abstract string HintSearchGame { get; }
+    public abstract string HintSearchTitleId { get; }
     public abstract string HintSelectOutput { get; }
     public abstract string HintSoundCancel { get; }
     public abstract string HintSoundComplete { get; }
     public abstract string HintSoundError { get; }
     public abstract string HintSplitExpandRule { get; }
+    public abstract string HintVita3kFolder { get; }
+    public abstract string HintVita3kTexturesFolder { get; }
+    public abstract string HintVita3kUx0Folder { get; }
 
     // Label
     public abstract string LabelActual { get; }
@@ -706,6 +752,8 @@ public abstract class LocalizedStrings
     public abstract string LabelDefaultImage { get; }
     public abstract string LabelDlcPatch(object? arg0);
     public abstract string LabelDownloadLocation { get; }
+    public abstract string LabelEnterButtonCircle { get; }
+    public abstract string LabelEnterButtonCross { get; }
     public abstract string LabelEstimated { get; }
     public abstract string LabelExpectedFileName { get; }
     public abstract string LabelExperimental { get; }
@@ -725,6 +773,7 @@ public abstract class LocalizedStrings
     public abstract string LabelGameId { get; }
     public abstract string LabelGameName { get; }
     public abstract string LabelGeneral { get; }
+    public abstract string LabelInstallTarget { get; }
     public abstract string LabelKeyFileFoundInExe { get; }
     public abstract string LabelKeyFileMissingUsingExe { get; }
     public abstract string LabelKeyFileNone { get; }
@@ -746,6 +795,7 @@ public abstract class LocalizedStrings
     public abstract string LabelNoteCemuArchive { get; }
     public abstract string LabelNoteDiscImage { get; }
     public abstract string LabelNoteFolder { get; }
+    public abstract string LabelNpsResultSelected(object? arg0, object? arg1);
     public abstract string LabelNspTitleId { get; }
     public abstract string LabelOptions { get; }
     public abstract string LabelOther { get; }
@@ -756,8 +806,14 @@ public abstract class LocalizedStrings
     public abstract string LabelOutputRetail { get; }
     public abstract string LabelPatch { get; }
     public abstract string LabelPatchInfo { get; }
+    public abstract string LabelPatchMode { get; }
     public abstract string LabelPatchNumber(object? arg0);
+    public abstract string LabelPatchTargetCandidates { get; }
+    public abstract string LabelPatchTargetNone { get; }
+    public abstract string LabelPatchTargetUnmatched { get; }
     public abstract string LabelPbpPacking { get; }
+    public abstract string LabelPkgBrowserChecked(object? arg0);
+    public abstract string LabelPkgBrowserSaveMode { get; }
     public abstract string LabelPkgCount(object? arg0);
     public abstract string LabelPlay { get; }
     public abstract string LabelPopsEmulatorSettings { get; }
@@ -963,6 +1019,10 @@ public abstract class LocalizedStrings
     public abstract string LogNoTitleInfoItems { get; }
     public abstract string LogNotFoundInHdi(object? arg0);
     public abstract string LogNotInDisc(object? arg0);
+    public abstract string LogNpsDownloadingItem(object? arg0, object? arg1, object? arg2);
+    public abstract string LogNpsHashMismatch(object? arg0);
+    public abstract string LogNpsKeyMissingSkipped(object? arg0, object? arg1);
+    public abstract string LogNpsOlderUpdateSkipped(object? arg0, object? arg1);
     public abstract string LogOutputFile(object? arg0);
     public abstract string LogOutputPath(object? arg0);
     public abstract string LogOutputPathAndFormat(object? arg0, object? arg1);
@@ -999,6 +1059,10 @@ public abstract class LocalizedStrings
     public abstract string LogPatchingTmdHash { get; }
     public abstract string LogPc98MissingFilesSkipped(object? arg0);
     public abstract string LogPc98PatchDone(object? arg0, object? arg1);
+    public abstract string LogPkgBrowserLicenseLinked(object? arg0);
+    public abstract string LogPkgBrowserOpened(object? arg0, object? arg1);
+    public abstract string LogPkgBrowserSaved(object? arg0, object? arg1);
+    public abstract string LogPlanExplicitTarget(object? arg0, object? arg1);
     public abstract string LogPlanLooseCandidates(object? arg0, object? arg1);
     public abstract string LogPlanPatchDone(object? arg0, object? arg1);
     public abstract string LogPlanReplaceDone(object? arg0, object? arg1);
@@ -1008,6 +1072,28 @@ public abstract class LocalizedStrings
     public abstract string LogProcessStart { get; }
     public abstract string LogProgramBuildDone(object? arg0, object? arg1);
     public abstract string LogProgramBuildStart(object? arg0);
+    public abstract string LogPsvDownloadReused(object? arg0);
+    public abstract string LogPsvPatchArchiveContents(object? arg0, object? arg1);
+    public abstract string LogPsvPatchArchived(object? arg0, object? arg1);
+    public abstract string LogPsvPatchCatalogLoaded(object? arg0, object? arg1);
+    public abstract string LogPsvPatchCatalogNotFound(object? arg0);
+    public abstract string LogPsvPatchConsoleOnly(object? arg0);
+    public abstract string LogPsvPatchDownloadingPart(object? arg0, object? arg1, object? arg2);
+    public abstract string LogPsvPatchDownloadingPatch(object? arg0);
+    public abstract string LogPsvPatchDriveFilePicked(object? arg0, object? arg1);
+    public abstract string LogPsvPatchEmuUx0Path(object? arg0);
+    public abstract string LogPsvPatchEmulatorOnly(object? arg0);
+    public abstract string LogPsvPatchExportExtraFilesUnsupported(object? arg0);
+    public abstract string LogPsvPatchExtraFilesInstalled(object? arg0, object? arg1, object? arg2);
+    public abstract string LogPsvPatchGameNotFound(object? arg0, object? arg1);
+    public abstract string LogPsvPatchInstalled(object? arg0, object? arg1);
+    public abstract string LogPsvPatchItemFailed(object? arg0, object? arg1);
+    public abstract string LogPsvPatchNaverBlogAttachment(object? arg0);
+    public abstract string LogPsvPatchNothingPatched(object? arg0);
+    public abstract string LogPsvPatchTexturesNotSet(object? arg0);
+    public abstract string LogPsvPatchTistoryAttachment(object? arg0);
+    public abstract string LogPsvPatchUpdateFallback(object? arg0, object? arg1, object? arg2);
+    public abstract string LogPsvPatchVita3kLaunch(object? arg0);
     public abstract string LogRecoveryCancelled { get; }
     public abstract string LogRecoveryRegistered(object? arg0);
     public abstract string LogRecoverySkipped(object? arg0);
@@ -1098,7 +1184,9 @@ public abstract class LocalizedStrings
     public abstract string LogVitaConvertingNoNpDrm(object? arg0);
     public abstract string LogVitaCreatingPatch(object? arg0);
     public abstract string LogVitaDecryptFailed(object? arg0, object? arg1, object? arg2);
+    public abstract string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2);
+    public abstract string LogVitaFilesFailedDiscarded(object? arg0);
     public abstract string LogVitaFolderRepacking(object? arg0);
     public abstract string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaMergingGamePatch(object? arg0);
@@ -1110,11 +1198,14 @@ public abstract class LocalizedStrings
     public abstract string LogVitaPatchOnlyDuplicateSkipped(object? arg0, object? arg1);
     public abstract string LogVitaPatchPartial(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4);
     public abstract string LogVitaPatchSharesAppLicense(object? arg0);
+    public abstract string LogVitaPatchTargetSelected(object? arg0, object? arg1);
+    public abstract string LogVitaPatchTargetSkipped(object? arg0);
     public abstract string LogVitaPkgGroupOutput(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaRepackDone(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4);
     public abstract string LogVitaReplacedDuplicate(object? arg0, object? arg1, object? arg2, object? arg3);
     public abstract string LogVitaReplacedExisting(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaReplacedSameDlc(object? arg0, object? arg1);
+    public abstract string LogVitaRollbackDeleted(object? arg0);
     public abstract string LogVitaSharingAppKey(object? arg0, object? arg1);
     public abstract string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2);
@@ -1152,6 +1243,7 @@ public abstract class LocalizedStrings
     public abstract string MenuFindInFolder { get; }
     public abstract string MenuOpenFolder { get; }
     public abstract string MenuRemoveSelected { get; }
+    public abstract string MenuSaveAs { get; }
     public abstract string MenuSelectArchive { get; }
     public abstract string MenuSelectFileIpsZip { get; }
     public abstract string MenuSelectFileZip7z { get; }
@@ -1189,6 +1281,8 @@ public abstract class LocalizedStrings
     public abstract string MsgPatchRomMismatch { get; }
     public abstract string MsgPatchSpecifyDiscToVerify { get; }
     public abstract string MsgPatchSpecifyRomToVerify { get; }
+    public abstract string MsgPatchTargetNotFound(object? arg0);
+    public abstract string MsgPatchTargetsNotFound(object? arg0);
     public abstract string MsgTitleBulkAssignResult { get; }
     public abstract string MsgTitleError { get; }
     public abstract string MsgTitleInfo { get; }
@@ -1303,11 +1397,20 @@ public abstract class LocalizedStrings
     public abstract string RadioConsoleRepatch { get; }
     public abstract string RadioEmulatorAppAddcont { get; }
     public abstract string RadioFolderPerTitleId { get; }
+    public abstract string RadioInstallDevice { get; }
+    public abstract string RadioInstallVita3k { get; }
     public abstract string RadioLowercase { get; }
     public abstract string RadioMergeAll { get; }
     public abstract string RadioMergeGroupByTitleId { get; }
+    public abstract string RadioModeArchive { get; }
+    public abstract string RadioModeInstall { get; }
+    public abstract string RadioNoNpDrmFolderPerTitleId { get; }
+    public abstract string RadioNoNpDrmZipPerTitleId { get; }
+    public abstract string RadioOriginalPkg { get; }
     public abstract string RadioOutputGameId { get; }
     public abstract string RadioOutputNormal(object? arg0);
+    public abstract string RadioPkgBrowserSaveDecrypted { get; }
+    public abstract string RadioPkgBrowserSaveRaw { get; }
     public abstract string RadioQuality30s { get; }
     public abstract string RadioQuality60s { get; }
     public abstract string RadioRvzDolphin { get; }
@@ -1387,6 +1490,7 @@ public abstract class LocalizedStrings
     public abstract string StatusTitlesLoaded(object? arg0);
     public abstract string StatusUnmatched { get; }
     public abstract string StatusUnpacking { get; }
+    public abstract string StatusUnpackingPatchedArchive { get; }
     public abstract string StatusUnsupported { get; }
     public abstract string StatusUnzipDone { get; }
     public abstract string StatusUnzipFailed { get; }
@@ -1420,6 +1524,7 @@ public abstract class LocalizedStrings
     public abstract string TabConvert { get; }
     public abstract string TabCreateCue { get; }
     public abstract string TabDecrypt { get; }
+    public abstract string TabDownload { get; }
     public abstract string TabExtractCertsBin { get; }
     public abstract string TabFormatConvert { get; }
     public abstract string TabGeneral { get; }
@@ -1430,9 +1535,11 @@ public abstract class LocalizedStrings
     public abstract string TabKeyFile { get; }
     public abstract string TabLz4Compression { get; }
     public abstract string TabMerge { get; }
+    public abstract string TabNoNpDrmConvert { get; }
     public abstract string TabPatch { get; }
     public abstract string TabPbpPacking { get; }
     public abstract string TabPbpUnpack { get; }
+    public abstract string TabPkgBrowser { get; }
     public abstract string TabRename { get; }
     public abstract string TabRepack { get; }
     public abstract string TabSaturnNspConvert { get; }
@@ -1444,6 +1551,8 @@ public abstract class LocalizedStrings
     // Title
     public abstract string TitleArchivePassword { get; }
     public abstract string TitleCompressSettings { get; }
+    public abstract string TitleEnterButton { get; }
+    public abstract string TitlePatchTargetPicker { get; }
     public abstract string TitlePspSettings { get; }
     public abstract string TitleTypeSystem { get; }
 
@@ -1454,6 +1563,7 @@ public abstract class LocalizedStrings
     public abstract string ToggleAutoVersionDateInName { get; }
     public abstract string ToggleChangeOutputFolder { get; }
     public abstract string ToggleCheckUpdateOnStart { get; }
+    public abstract string ToggleDeleteDownloadsAfterInstall { get; }
     public abstract string ToggleMergePatchToGame { get; }
     public abstract string ToggleOtherFormats { get; }
     public abstract string ToggleSoundEffects { get; }
@@ -1483,6 +1593,7 @@ public abstract class LocalizedStrings
     public abstract string ToolTipMovableSedGuide { get; }
     public abstract string ToolTipOpenGithubReleases { get; }
     public abstract string ToolTipOpenHelp { get; }
+    public abstract string ToolTipOpenReleasePage { get; }
     public abstract string ToolTipOpenWorkSpace { get; }
     public abstract string ToolTipPlayPause { get; }
     public abstract string ToolTipPublisherMax63 { get; }
@@ -1492,6 +1603,7 @@ public abstract class LocalizedStrings
     public abstract string ToolTipRomFsLz4 { get; }
     public abstract string ToolTipSelectAllToggle { get; }
     public abstract string ToolTipSelectFile { get; }
+    public abstract string ToolTipShowCheckedOnly { get; }
     public abstract string ToolTipTistoryUrlInput { get; }
     public abstract string ToolTipTitleIdInput { get; }
     public abstract string ToolTipValidateCompress { get; }

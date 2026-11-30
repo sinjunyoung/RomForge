@@ -1,24 +1,30 @@
 using Common.Localization;
 using Common.Models;
 using Common.Services;
-using System.IO.Compression;
 using Vita.Core.Models;
+using Vita.Core.TitleRules;
+using Patch.Core.Models;
 
 namespace Vita.Core.Services;
 
 public static class PatchOutputBuilder
 {
-    public static Task<MergeResult> BuildMergedFromEntriesAsync(List<BatchSourceEntry> entries, string defaultPatchPath, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress = null, CancellationToken ct = default)
-        => PatchShared.RunWithItemsAsync(entries, log, items => BuildCoreAsync(items, defaultPatchPath, outputZipPath, target, log, progress, ct));
+    private static readonly string DefaultTempDirectory = Path.Combine(Path.GetTempPath(), "RomForge");
 
-    private static async Task<MergeResult> BuildCoreAsync(List<SourceItem> items, string defaultPatchPath, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, CancellationToken ct)
+    public static Task<MergeResult> BuildMergedFromEntriesAsync(List<BatchSourceEntry> entries, string defaultPatchPath, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress = null, PatchTargetResolver? targetResolver = null, PatchMatchOptions? matchOptions = null, string? tempDirectory = null, CancellationToken ct = default)
+        => PatchShared.RunWithItemsAsync(entries, log, items => BuildCoreAsync(items, defaultPatchPath, () => new ZipDecryptSink(outputZipPath), target, log, progress, targetResolver, matchOptions, tempDirectory, ct));
+
+    public static Task<MergeResult> BuildMergedToFolderAsync(List<BatchSourceEntry> entries, string defaultPatchPath, string outputFolderPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress = null, PatchTargetResolver? targetResolver = null, PatchMatchOptions? matchOptions = null, WrittenFileTracker? tracker = null, string? tempDirectory = null, CancellationToken ct = default)
+        => PatchShared.RunWithItemsAsync(entries, log, items => BuildCoreAsync(items, defaultPatchPath, () => new FolderDecryptSink(outputFolderPath, tracker), target, log, progress, targetResolver, matchOptions, tempDirectory, ct));
+
+    private static async Task<MergeResult> BuildCoreAsync(List<SourceItem> items, string defaultPatchPath, Func<IDecryptSink> createSink, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, PatchTargetResolver? targetResolver, PatchMatchOptions? matchOptions, string? tempDirectory, CancellationToken ct)
     {
         var patchContexts = new Dictionary<string, PatchContext>(StringComparer.OrdinalIgnoreCase);
 
         try
         {
-            var groups = PatchShared.BuildGroups(items, defaultPatchPath, patchContexts, target, log, ct);
-            return await WriteAsync(groups, outputZipPath, target, log, progress, ct);
+            var groups = PatchShared.BuildGroups(items, defaultPatchPath, patchContexts, target, log, targetResolver, matchOptions, ct);
+            return await WriteAsync(groups, createSink, target, log, progress, tempDirectory, ct);
         }
         finally
         {
@@ -27,31 +33,47 @@ public static class PatchOutputBuilder
         }
     }
 
-    internal static async Task<MergeResult> WriteAsync(List<MergeGroup> groups, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, CancellationToken ct)
+    internal static async Task<MergeResult> WriteAsync(List<MergeGroup> groups, Func<IDecryptSink> createSink, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, string? tempDirectory, CancellationToken ct)
     {
         long totalBytes = 0;
 
         foreach (var g in groups)
-            totalBytes += g.Targets.Sum(t => t.EstimatedSize) + GetWriteTotal(g, target);
+            totalBytes += g.Targets.Sum(t => t.EstimatedSize) + GetWriteTotal(g, target) + TitleRuleRegistry.EstimateGeneratedSize(g.TitleId, g, target);
 
-        var reporter = new ProgressReporter(Loc.S.StatusApplyingPatchAndCompressing, string.Empty, totalBytes, progress);
+        var reporter = new ProgressReporter(Loc.S.StatusApplyingPatch, string.Empty, totalBytes, progress);
         var writtenEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int patchCandidates = 0;
         int patchedSuccess = 0;
+        int failedFiles = 0;
 
-        async Task<byte[]?> PatchAsync(MergeGroup group, PatchTarget patchTarget)
+        async Task<PatchedPayload?> PatchAsync(MergeGroup group, PatchTarget patchTarget)
         {
+            bool streamed = PatchShared.RequiresStreaming(patchTarget);
+
             try
             {
-                byte[]? bytes = await PatchShared.ResolveTargetBytesAsync(patchTarget, log, ct);
+                PatchedPayload? payload;
 
-                if (bytes is not null)
+                if (streamed)
+                {
+                    var result = await PatchShared.ResolveTargetStreamAsync(patchTarget, tempDirectory ?? DefaultTempDirectory, reporter.AddProgress, log, ct);
+
+                    payload = result is null ? null : new PatchedPayload(null, result);
+                }
+                else
+                {
+                    byte[]? bytes = await PatchShared.ResolveTargetBytesAsync(patchTarget, log, ct);
+
+                    payload = bytes is null ? null : new PatchedPayload(bytes, null);
+                }
+
+                if (payload is not null)
                 {
                     patchCandidates++;
                     patchedSuccess++;
                 }
 
-                return bytes;
+                return payload;
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -63,18 +85,21 @@ public static class PatchOutputBuilder
             }
             finally
             {
-                reporter.AddProgress(patchTarget.EstimatedSize);
+                if (!streamed)
+                    reporter.AddProgress(patchTarget.EstimatedSize);
             }
         }
 
-        Directory.CreateDirectory(Path.GetDirectoryName(outputZipPath)!);
-
-        using (var zipStream = new FileStream(outputZipPath, FileMode.Create, FileAccess.Write))
-        using (var zip = new ZipArchive(zipStream, ZipArchiveMode.Create))
+        using (var sink = createSink())
         {
             foreach (var group in groups)
             {
                 ct.ThrowIfCancellationRequested();
+
+                var generated = await WriteGeneratedAsync(sink, writtenEntries, group, target, tempDirectory ?? DefaultTempDirectory, reporter, log, ct);
+
+                patchCandidates += generated.Candidates;
+                patchedSuccess += generated.Succeeded;
 
                 var targetByPath = group.Targets.ToDictionary(t => t.RelativePath, StringComparer.OrdinalIgnoreCase);
                 var handledTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -85,24 +110,26 @@ public static class PatchOutputBuilder
                     {
                         ct.ThrowIfCancellationRequested();
 
-                        byte[]? outputBytes = targetByPath.TryGetValue(relativePath, out var patchTarget) ? await PatchAsync(group, patchTarget) : null;
-
-                        if (outputBytes is null)
-                        {
-                            try
-                            {
-                                outputBytes = NoNpDrmDecryptor.DecryptEntry(appEntry.Owner.Item.Accessor!, appEntry.Owner.Item.SourcePath, appEntry.Owner.License.Klicensee, appEntry.FileEntry, appEntry.Owner.Table.UnicvEntries[appEntry.EntryIndex], appEntry.Owner.Table.FilesSalt);
-                            }
-                            catch (Exception ex)
-                            {
-                                log(Loc.S.LogVitaDecryptFailed(group.Category, relativePath, ex.Message), LogLevel.Error);
-                                continue;
-                            }
-                        }
-
                         string entryPath = PatchShared.BuildEntryPath(PatchShared.GetBasePrefix(group.Category), group, relativePath);
 
-                        await WriteZipEntryAsync(zip, writtenEntries, entryPath, outputBytes, appEntry.FileEntry.Size, reporter, ct);
+                        if (writtenEntries.Contains(entryPath))
+                        {
+                            reporter.AddProgress(appEntry.FileEntry.Size);
+
+                            continue;
+                        }
+
+                        using var payload = targetByPath.TryGetValue(relativePath, out var patchTarget) ? await PatchAsync(group, patchTarget) : null;
+
+                        if (payload is not null)
+                        {
+                            await WritePayloadAsync(sink, writtenEntries, entryPath, payload, appEntry.FileEntry.Size, reporter, ct);
+                            await WritePayloadExpandedAsync(sink, writtenEntries, PatchShared.GetBasePrefix(group.Category), group, relativePath, payload, reporter, log, ct);
+                            continue;
+                        }
+
+                        if (!WriteDecryptedEntry(sink, writtenEntries, entryPath, group, relativePath, appEntry, reporter, log, ct))
+                            failedFiles++;
                     }
                 }
                 else
@@ -113,8 +140,12 @@ public static class PatchOutputBuilder
                         {
                             ct.ThrowIfCancellationRequested();
 
-                            if (!await WriteOwnedFileAsync(zip, writtenEntries, owner, group, relativePath, size, reporter, log, ct))
+                            if (!WriteOwnedFile(sink, writtenEntries, owner, group, relativePath, size, reporter, log, ct))
+                            {
+                                failedFiles++;
+
                                 continue;
+                            }
 
                             if (!targetByPath.TryGetValue(relativePath, out var patchTarget))
                                 continue;
@@ -122,13 +153,14 @@ public static class PatchOutputBuilder
                             if (!handledTargets.Add(relativePath))
                                 continue;
 
-                            byte[]? patchedBytes = await PatchAsync(group, patchTarget);
+                            using var payload = await PatchAsync(group, patchTarget);
 
-                            if (patchedBytes != null)
+                            if (payload != null)
                             {
                                 string patchedEntryPath = PatchShared.BuildEntryPath(PatchShared.GetPatchedPrefix(group.Category, target), group, relativePath);
 
-                                await WriteZipEntryAsync(zip, writtenEntries, patchedEntryPath, patchedBytes, patchTarget.EstimatedSize, reporter, ct);
+                                await WritePayloadAsync(sink, writtenEntries, patchedEntryPath, payload, patchTarget.EstimatedSize, reporter, ct);
+                                await WritePayloadExpandedAsync(sink, writtenEntries, PatchShared.GetPatchedPrefix(group.Category, target), group, relativePath, payload, reporter, log, ct);
                             }
                         }
                     }
@@ -137,14 +169,69 @@ public static class PatchOutputBuilder
                 if (target == OutputTarget.Emu)
                 {
                     foreach (var owner in group.Owners)
-                        PatchShared.WriteLicenseEntry(zip, writtenEntries, owner);
+                        PatchShared.WriteLicenseEntry(sink, writtenEntries, owner);
                 }
             }
 
             reporter.ForceReport();
         }
 
-        return new MergeResult { TotalFiles = writtenEntries.Count, PatchCandidates = patchCandidates, PatchedSuccessfully = patchedSuccess };
+        return new MergeResult { TotalFiles = writtenEntries.Count, PatchCandidates = patchCandidates, PatchedSuccessfully = patchedSuccess, FailedFiles = failedFiles };
+    }
+
+    private static Task<GenerationResult> WriteGeneratedAsync(IDecryptSink sink, HashSet<string> writtenEntries, MergeGroup group, OutputTarget target, string tempDirectory, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
+    {
+        string prefix = PatchShared.GetPatchedPrefix(group.Category, target);
+
+        return TitleRuleRegistry.GenerateFilesAsync(group.TitleId, group, target, tempDirectory, file => WriteEntryAsync(sink, writtenEntries, PatchShared.BuildEntryPath(prefix, group, file.RelativePath), file.Data, file.Data.Length, reporter, ct), reporter.AddProgress, log, ct);
+    }
+
+    private sealed class PatchedPayload(byte[]? bytes, StreamedPatchResult? streamed) : IDisposable
+    {
+        public byte[]? Bytes { get; } = bytes;
+
+        public StreamedPatchResult? Streamed { get; } = streamed;
+
+        public void Dispose() => Streamed?.Dispose();
+    }
+
+    private static async Task WritePayloadAsync(IDecryptSink sink, HashSet<string> writtenEntries, string entryPath, PatchedPayload payload, long estimatedSize, ProgressReporter reporter, CancellationToken ct)
+    {
+        if (payload.Bytes is { } bytes)
+        {
+            await WriteEntryAsync(sink, writtenEntries, entryPath, bytes, estimatedSize, reporter, ct);
+
+            return;
+        }
+
+        var content = payload.Streamed!.Content;
+
+        if (!writtenEntries.Add(entryPath))
+            return;
+
+        using var entryStream = sink.Open(entryPath);
+        await using var source = content.Open();
+
+        await PatchShared.CopyStreamWithProgressAsync(source, entryStream, content.Length, estimatedSize, reporter, ct);
+    }
+
+    private static Task WritePayloadExpandedAsync(IDecryptSink sink, HashSet<string> writtenEntries, string prefix, MergeGroup group, string relativePath, PatchedPayload payload, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
+        => payload.Bytes is { } bytes ? WriteExpandedAsync(sink, writtenEntries, prefix, group, relativePath, bytes, reporter, log, ct) : Task.CompletedTask;
+
+    private static async Task WriteExpandedAsync(IDecryptSink sink, HashSet<string> writtenEntries, string prefix, MergeGroup group, string relativePath, byte[] patchedBytes, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
+    {
+        var expansion = new ExpansionProgress(reporter, group.TitleId, relativePath, patchedBytes);
+
+        foreach (var extra in TitleRuleRegistry.ExpandOutput(group.TitleId, relativePath, patchedBytes, log))
+        {
+            ct.ThrowIfCancellationRequested();
+
+            string entryPath = PatchShared.BuildEntryPath(prefix, group, extra.RelativePath);
+
+            await WriteEntryAsync(sink, writtenEntries, entryPath, extra.Data, expansion.SizeOf(extra), expansion.Reporter, ct);
+        }
+
+        expansion.Complete();
     }
 
     private static long GetWriteTotal(MergeGroup group, OutputTarget target)
@@ -160,35 +247,83 @@ public static class PatchOutputBuilder
         return ownedTotal + group.Targets.Sum(t => t.EstimatedSize);
     }
 
-    private static async Task<bool> WriteOwnedFileAsync(ZipArchive zip, HashSet<string> writtenEntries, OwnerContext owner, MergeGroup group, string relativePath, long size, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
+    private static bool WriteDecryptedEntry(IDecryptSink sink, HashSet<string> writtenEntries, string entryPath, MergeGroup group, string relativePath, PatchAppEntry appEntry, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
     {
-        string srcRel = $"{owner.Item.SourcePath}/{relativePath}";
-        byte[] rawBytes;
+        if (!writtenEntries.Add(entryPath))
+            return true;
+
+        var owner = appEntry.Owner;
+        long reported = 0;
 
         try
         {
-            rawBytes = owner.Item.Accessor!.ReadAllBytes(srcRel);
+            using var entryStream = sink.Open(entryPath);
+
+            NoNpDrmDecryptor.DecryptEntryTo(owner.Item.Accessor!, owner.Item.SourcePath, owner.License.Klicensee, appEntry.FileEntry, owner.Table.UnicvEntries[appEntry.EntryIndex], owner.Table.FilesSalt, entryStream, delta =>
+            {
+                ct.ThrowIfCancellationRequested();
+
+                reported += delta;
+
+                reporter.AddProgress(delta);
+            });
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            log(Loc.S.LogVitaSourceReadFailed(owner.Item.Category, relativePath, ex.Message), LogLevel.Error);
+            writtenEntries.Remove(entryPath);
+
+            log(Loc.S.LogVitaDecryptFailed(group.Category, relativePath, ex.Message), LogLevel.Error);
+            reporter.AddProgress(appEntry.FileEntry.Size - reported);
+
             return false;
         }
-
-        string baseEntryPath = PatchShared.BuildEntryPath(PatchShared.GetRetailBaseFolder(owner.Item.Category), group, relativePath);
-
-        await WriteZipEntryAsync(zip, writtenEntries, baseEntryPath, rawBytes, size, reporter, ct);
 
         return true;
     }
 
-    private static async Task WriteZipEntryAsync(ZipArchive zip, HashSet<string> writtenEntries, string entryPath, byte[] data, long estimatedSize, ProgressReporter reporter, CancellationToken ct)
+    private static bool WriteOwnedFile(IDecryptSink sink, HashSet<string> writtenEntries, OwnerContext owner, MergeGroup group, string relativePath, long size, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
+    {
+        string baseEntryPath = PatchShared.BuildEntryPath(PatchShared.GetRetailBaseFolder(owner.Item.Category), group, relativePath);
+
+        if (!writtenEntries.Add(baseEntryPath))
+            return true;
+
+        string srcRel = $"{owner.Item.SourcePath}/{relativePath}";
+        long reported = 0;
+
+        try
+        {
+            using var entryStream = sink.Open(baseEntryPath);
+
+            SourceStreamCopier.CopyScaled(owner.Item.Accessor!, srcRel, entryStream, size, delta =>
+            {
+                ct.ThrowIfCancellationRequested();
+
+                reported += delta;
+
+                reporter.AddProgress(delta);
+            });
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            writtenEntries.Remove(baseEntryPath);
+
+            log(Loc.S.LogVitaSourceReadFailed(owner.Item.Category, relativePath, ex.Message), LogLevel.Error);
+            reporter.AddProgress(size - reported);
+
+            return false;
+        }
+
+        return true;
+    }
+
+    private static async Task WriteEntryAsync(IDecryptSink sink, HashSet<string> writtenEntries, string entryPath, byte[] data, long estimatedSize, ProgressReporter reporter, CancellationToken ct)
     {
         if (!writtenEntries.Add(entryPath))
             return;
 
-        var zipEntry = zip.CreateEntry(entryPath, CompressionLevel.NoCompression);
+        using var entryStream = sink.Open(entryPath);
 
-        await PatchShared.WriteEntryWithProgressAsync(zipEntry, data, estimatedSize, reporter, ct);
+        await PatchShared.WriteStreamWithProgressAsync(entryStream, data, estimatedSize, reporter, ct);
     }
 }

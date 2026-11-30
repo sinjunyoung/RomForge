@@ -100,16 +100,21 @@
     <Resource Include="Assets\Images\Arcade.png" />
     <Resource Include="Assets\Images\ArcadeCartridge.png" />
     <Resource Include="Assets\Images\Blu-ray.png" />
+    <Resource Include="Assets\Images\Browser.png" />
+    <Resource Include="Assets\Images\Calendar.png" />
     <Resource Include="Assets\Images\Cartridge.png" />
     <Resource Include="Assets\Images\CD.png" />
     <Resource Include="Assets\Images\Certs.png" />
     <Resource Include="Assets\Images\Check.png" />
+    <Resource Include="Assets\Images\CheckedSaveFile.png" />
     <Resource Include="Assets\Images\Comment.png" />
     <Resource Include="Assets\Images\Convert.png" />
     <Resource Include="Assets\Images\Copy.png" />
     <Resource Include="Assets\Images\CUE.png" />
     <Resource Include="Assets\Images\Diskette.png" />
+    <Resource Include="Assets\Images\Download.png" />
     <Resource Include="Assets\Images\DVD.png" />
+    <Resource Include="Assets\Images\Folder.png" />
     <Resource Include="Assets\Images\FontSize.png" />
     <Resource Include="Assets\Images\Hash.png" />
     <Resource Include="Assets\Images\HDD.png" />
@@ -117,6 +122,7 @@
     <Resource Include="Assets\Images\Image.png" />
     <Resource Include="Assets\Images\Insert.png" />
     <Resource Include="Assets\Images\Keygen.png" />
+    <Resource Include="Assets\Images\Link.png" />
     <Resource Include="Assets\Images\LowerA.png" />
     <Resource Include="Assets\Images\Neural.png" />
     <Resource Include="Assets\Images\NoPatch.png" />
@@ -128,6 +134,8 @@
     <Resource Include="Assets\Images\Repack.png" />
     <Resource Include="Assets\Images\Resource.png" />
     <Resource Include="Assets\Images\Saturn.png" />
+    <Resource Include="Assets\Images\Save.png" />
+    <Resource Include="Assets\Images\SaveAll.png" />
     <Resource Include="Assets\Images\SD.png" />
     <Resource Include="Assets\Images\Search.png" />
     <Resource Include="Assets\Images\Shield.png" />
@@ -201,5 +209,13 @@
     <Resource Include="Assets\Sounds\cancel.mp3" />
     <Resource Include="Assets\Sounds\complete.mp3" />
     <Resource Include="Assets\Sounds\error.mp3" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="PSV_NAMES_KO.tsv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="PSV_PATCH.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 </Project>

@@ -28,22 +28,31 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ButtonGdiBasis => "GDI 基準";
     public override string ButtonInstall => "安裝";
     public override string ButtonLater => "稍後";
+    public override string ButtonLink => "關聯";
     public override string ButtonLoadGameList => "載入遊戲清單";
+    public override string ButtonLoadPatchCsv => "載入 CSV";
     public override string ButtonOk => "確定";
     public override string ButtonRecoverTitleDb => "還原 title.db";
     public override string ButtonRemoveSelected => "刪除選取";
     public override string ButtonRepackFolderBased => "重新打包 (以資料夾為基礎)";
     public override string ButtonReset => "重設";
+    public override string ButtonSaveAll => "全部儲存";
+    public override string ButtonSaveChecked => "儲存所選檔案";
+    public override string ButtonSearch => "搜尋";
     public override string ButtonSelect => "選擇";
     public override string ButtonSelectFile => "選擇檔案";
     public override string ButtonSettings => "設定";
+    public override string ButtonSkip => "略過";
     public override string ButtonStart => "開始";
+    public override string ButtonUncheckAll => "取消選擇";
+    public override string ButtonUnlink => "取消關聯";
     public override string ButtonUnpack => "解包";
     public override string ButtonUnpackAndRepackFull => "解包 + 重新打包 (Full)";
     public override string ButtonUnpackAndRepackStreaming => "解包 + 重新打包 (以串流為基礎)";
 
     // Check
     public override string CheckExtraOption => "額外選項 (cmd 0x0B)";
+    public override string CheckIncludeDlc => "包含 DLC";
     public override string CheckVideoFreezeFix => "影片當機修正 (cmd 0x00)";
 
     // Description
@@ -71,6 +80,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string DescTistoryEnterUrl => "請輸入 Tistory 網址並按下分析按鈕";
     public override string DescTistoryFindAttachments => "尋找附件連結並加入清單";
     public override string DescVitaAutoClassify => "App/Patch/AddCont 會自動分類";
+    public override string DescVitaDecryptAll => "解密所有檔案並以模擬器結構(app/addcont/license)輸出 (合併本體與更新)";
     public override string DescVitaGroupToNoNpDrm => "相同標題 ID 的 App/Patch/AddCont 會合併並轉換為 NoNpDrm 格式";
     public override string DescVitaKeyRequiredShared => "需要金鑰 (work.bin, *.rif/zRIF 字串) (Patch 可共用 App 的金鑰)";
     public override string DescVitaPatchMerge => "模擬器: 解密後覆寫 app/addcont / 實機: 新增 rePatch/reAddcont";
@@ -231,6 +241,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrDlcNoCciConversion => "此檔案為 [DLC] 內容。DLC 檔案不支援 CCI 轉換。";
     public override string ErrDlcNoCiaConversion => "此檔案為 [DLC] 內容。DLC 檔案不支援 CIA 轉換。";
     public override string ErrDolSizeInvalid => "DOL 大小無效。";
+    public override string ErrDownloadIncomplete(object? arg0, object? arg1) => $"下載提前結束。({arg0} / {arg1} 位元組)";
+    public override string ErrDownloadStalled => "伺服器超過 60 秒無回應，已中止下載。";
     public override string ErrDuplicatePathCaseSensitive(object? arg0) => $"相同路徑出現了兩次 (包括大小寫完全相同): {arg0}";
     public override string ErrEnterGameName => "請輸入遊戲名稱。";
     public override string ErrErrnoEacces => "沒有存取該檔案的權限。(EACCES)";
@@ -246,6 +258,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrFileNotFoundInWup(object? arg0) => $"在 WUP 中找不到檔案: {arg0}";
     public override string ErrFileNotFoundName(object? arg0) => $"找不到檔案: {arg0}";
     public override string ErrFileSizeDiffersFromHeader(object? arg0) => $"{arg0} 檔案大小與標頭不符。檔案可能被截斷。";
+    public override string ErrFileTooLargeForMemory(object? arg0, object? arg1) => $"{arg0} 檔案過大（{arg1} 位元組），無法讀入記憶體。";
     public override string ErrFileTooLargeUnder4Gb(object? arg0) => $"檔案過大 (必須小於 4GB): {arg0}";
     public override string ErrFilesDbBadFileCount(object? arg0) => $"files.db 區塊中的檔案數無效: {arg0}";
     public override string ErrFilesDbMagicInvalid => "files.db 的 magic 無效。";
@@ -376,6 +389,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrNotGcOrWiiDisc => "不是 GameCube 或 Wii 光碟映像檔。";
     public override string ErrNotRiivolutionXml => "不是 Riivolution XML。";
     public override string ErrNotWiiDisc => "不是 Wii 光碟。";
+    public override string ErrNpsNoDownloadable => "所選項目中沒有可下載並轉換的項目。";
+    public override string ErrNpsSelectItems => "請勾選要下載的項目。";
+    public override string ErrNpsTsvNotFound(object? arg0) => $"找不到 {arg0}。請將 tsv 檔案放在執行檔所在的資料夾中。";
     public override string ErrNsoSegmentLz4Failed(object? arg0, object? arg1) => $"區段 {arg0} LZ4 壓縮失敗 (encodedLen={arg1})";
     public override string ErrNspHasNoFiles => "NSP 中沒有寫入任何檔案。";
     public override string ErrOnlyBinaryFileType(object? arg0, object? arg1) => $"不支援 BINARY 以外的 FILE 類型 ({arg0}): {arg1}";
@@ -416,10 +432,24 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrPathEmpty => "路徑為空。";
     public override string ErrPathNotAllowed(object? arg0) => $"不允許的路徑: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReader 已完成。";
+    public override string ErrPkgBrowserLicenseRequired => "解密需要金鑰(zRIF 或 work.bin)";
+    public override string ErrPkgBrowserSingleFileOnly => "一次只能開啟一個 PKG 檔案";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck 失敗 (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "來源檔案太短，無法執行 blockcheck。";
     public override string ErrProgramRomfsNotFound => "找不到程式 romfs。";
     public override string ErrPs1GamesOnly => "僅支援 PS1 遊戲。";
+    public override string ErrPsvPatchDriveBlocked => "Google 雲端硬碟封鎖了下載（超出配額或無法存取）。";
+    public override string ErrPsvPatchDriveEmptyFolder => "在 Google 雲端硬碟資料夾中找不到檔案。";
+    public override string ErrPsvPatchEmuPathRequired => "請指定 Vita3K 根目錄或 ux0 資料夾";
+    public override string ErrPsvPatchFileNotFound(object? arg0) => $"找不到指定的檔案: {arg0}";
+    public override string ErrPsvPatchIndexOutOfRange(object? arg0, object? arg1) => $"指定的序號 ({arg0}) 超出範圍。共 {arg1} 個檔案";
+    public override string ErrPsvPatchInstallPathNotFound(object? arg0) => $"找不到安裝路徑: {arg0}";
+    public override string ErrPsvPatchLinkFileName(object? arg0) => $"連結的 fileName 缺少、無效或重複: {arg0}";
+    public override string ErrPsvPatchMegaFailed(object? arg0) => $"MEGA 下載失敗（代碼: {arg0}）。";
+    public override string ErrPsvPatchNaverBlogNoAttachment(object? arg0) => $"在 Naver 部落格文章中找不到附件: {arg0}";
+    public override string ErrPsvPatchSplitVolumeMissing(object? arg0) => $"缺少分割壓縮檔: {arg0}";
+    public override string ErrPsvPatchTistoryNoAttachment(object? arg0) => $"在 Tistory 頁面中找不到附件: {arg0}";
+    public override string ErrPsvPatchVita3kExeNotFound(object? arg0) => $"找不到 Vita3K.exe: {arg0}";
     public override string ErrRawContentAbnormallyLarge(object? arg0, object? arg1) => $"內容 {arg0}.app 為 raw 類型但異常龐大 ({arg1} 位元組) — 雜湊樹類型可能判斷有誤。";
     public override string ErrReadFailedDetail(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"讀取 '{arg0}' 失敗 (clusterIndex={arg1}, offsetField={arg2}, byteOffset={arg3}, size={arg4}): {arg5}";
     public override string ErrRecompressedExceedsTitleBlock(object? arg0, object? arg1) => $"重新壓縮結果超出標題區塊: {arg0} > {arg1}";
@@ -563,6 +593,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrVitaAppKeyNotFound(object? arg0, object? arg1) => $"[{arg0}] 找不到 App 的金鑰: {arg1}";
     public override string ErrVitaContainerFoldersNotFound => "找不到 app/patch/addcont 資料夾。";
     public override string ErrVitaDuplicatePkgKind(object? arg0, object? arg1) => $"[{arg0}] 存在重複的同類 PKG: {arg1}";
+    public override string ErrVitaFileTooLargeForPatch(object? arg0, object? arg1) => $"{arg0} 檔案過大（{arg1} 位元組），無法套用修補。";
     public override string ErrVitaItemCategoryMissing(object? arg0) => $"項目沒有類別: {arg0}";
     public override string ErrVitaItemTitleIdMissing(object? arg0) => $"項目沒有 TitleId: {arg0}";
     public override string ErrVitaKeyRequired(object? arg0, object? arg1) => $"[{arg0}] 需要金鑰 (work.bin, *.rif / zRIF): {arg1}";
@@ -637,6 +668,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     // Header
     public override string HeaderCompressionRatio => "壓縮率";
     public override string HeaderConvert => "轉換";
+    public override string HeaderDate => "日期";
     public override string HeaderFileName => "檔案名稱";
     public override string HeaderFileNameCompare => "檔名比較 (目前/變更後)";
     public override string HeaderFilePath => "路徑";
@@ -648,12 +680,17 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HeaderOutput => "輸出";
     public override string HeaderPatch => "修補檔";
     public override string HeaderProductCode => "產品代碼";
+    public override string HeaderRegion => "地區";
+    public override string HeaderRequiredUpdate => "所需版本";
     public override string HeaderResult => "結果";
     public override string HeaderSize => "大小";
     public override string HeaderTitle => "標題";
+    public override string HeaderTitleId => "標題 ID";
     public override string HeaderVersion => "版本";
 
     // Hint
+    public override string HintDefaultDownloadFolder(object? arg0) => $"下載資料夾 (預設: {arg0})";
+    public override string HintDeviceRoot => "請選擇 SD 卡根目錄";
     public override string HintDragOrClickPatch3ds => "請拖入或點擊選擇修補檔資料夾或 zip/7z 檔案";
     public override string HintDragOrClickPatchFile => "請拖入或點擊選擇修補檔案";
     public override string HintDragOrClickPatchFolderIpsZip => "請拖入或點擊選擇修補檔資料夾或 IPS/ZIP";
@@ -674,18 +711,27 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HintDropImageFile => "請拖放圖片檔案";
     public override string HintDropOrClickAudio => "請拖放或點擊選擇音訊檔案";
     public override string HintDropPatchFile => "請拖放修補檔";
+    public override string HintDropPkgFile => "請將 PKG 檔案拖放到此處";
     public override string HintDropSourceNsp => "請拖放原始 NSP/NSZ 檔案";
     public override string HintDropVitaFiles => "請將 PS Vita 檔案 (pkg, zip)/資料夾拖放到此處";
     public override string HintDropVitaPkg => "請將 PS Vita PKG 檔案/資料夾拖放到此處";
     public override string HintDropWiiUFiles => "請將 WUP/Loadiine 資料夾、wud/wux/wua 檔案拖放到此處";
+    public override string HintEnterButtonCross => "在實機上還需要在 Vita 設定中將 Enter Button 設為 Cross";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"留空則使用 exe 資料夾中的 {arg0}";
+    public override string HintPatchOutputFolder => "請選擇儲存匯出 zip 檔案的資料夾";
+    public override string HintPatchTargetLink => "在左側樹狀圖選取目標檔案，然後按兩下右側項目或按「關聯」。";
+    public override string HintPkgBrowserSearch => "搜尋檔案、資料夾";
     public override string HintRepackReplaceRule => "本體/更新會自動取代，DLC 會持續新增";
     public override string HintSearchGame => "搜尋遊戲...";
+    public override string HintSearchTitleId => "搜尋標題 ID...";
     public override string HintSelectOutput => "請選擇輸出資料夾";
     public override string HintSoundCancel => "取消 (請拖放 .mp3, .wav 檔案)";
     public override string HintSoundComplete => "完成 (請拖放 .mp3, .wav 檔案)";
     public override string HintSoundError => "錯誤 (請拖放 .mp3, .wav 檔案)";
     public override string HintSplitExpandRule => "整合 ROM 可透過 + 按鈕展開，選擇本體/更新/DLC 進行拆分";
+    public override string HintVita3kFolder => "Vita3K 根目錄（包含 Vita3K.exe 的資料夾）";
+    public override string HintVita3kTexturesFolder => "textures 資料夾（留空則使用 Vita3K 根目錄下的 textures）";
+    public override string HintVita3kUx0Folder => "ux0 資料夾（留空則從 Vita3K 設定中自動讀取）";
 
     // Label
     public override string LabelActual => "實際";
@@ -706,6 +752,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelDefaultImage => "預設影像";
     public override string LabelDlcPatch(object? arg0) => $"DLC 修補檔 ({arg0})";
     public override string LabelDownloadLocation => "下載位置";
+    public override string LabelEnterButtonCircle => "使用 ○ 鍵確認（預設）";
+    public override string LabelEnterButtonCross => "使用 ✕ 鍵確認";
     public override string LabelEstimated => "預估";
     public override string LabelExpectedFileName => "預估檔名:";
     public override string LabelExperimental => "實驗性";
@@ -725,6 +773,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelGameId => "遊戲 ID";
     public override string LabelGameName => "遊戲名稱";
     public override string LabelGeneral => "一般";
+    public override string LabelInstallTarget => "安裝位置";
     public override string LabelKeyFileFoundInExe => "在 exe 資料夾中找到";
     public override string LabelKeyFileMissingUsingExe => "指定的檔案不存在，正在使用 exe 資料夾中的檔案";
     public override string LabelKeyFileNone => "沒有檔案";
@@ -746,6 +795,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelNoteCemuArchive => "(Cemu 封存檔)";
     public override string LabelNoteDiscImage => "(光碟映像檔)";
     public override string LabelNoteFolder => "(資料夾)";
+    public override string LabelNpsResultSelected(object? arg0, object? arg1) => $"搜尋結果 {arg0} 項 · 已選 {arg1} 項";
     public override string LabelNspTitleId => "NSP 標題 ID";
     public override string LabelOptions => "選項:";
     public override string LabelOther => "其他";
@@ -756,8 +806,14 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelOutputRetail => "實機";
     public override string LabelPatch => "修補檔";
     public override string LabelPatchInfo => "修補檔資訊";
+    public override string LabelPatchMode => "方式";
     public override string LabelPatchNumber(object? arg0) => $"修補檔 {arg0}";
+    public override string LabelPatchTargetCandidates => "候選目標檔案";
+    public override string LabelPatchTargetNone => "未指定";
+    public override string LabelPatchTargetUnmatched => "無目標的修補檔";
     public override string LabelPbpPacking => "PBP 打包";
+    public override string LabelPkgBrowserChecked(object? arg0) => $"已選取 {arg0} 個";
+    public override string LabelPkgBrowserSaveMode => "儲存方式";
     public override string LabelPkgCount(object? arg0) => $"{arg0} 個 PKG";
     public override string LabelPlay => "播放";
     public override string LabelPopsEmulatorSettings => "POPS 模擬器設定";
@@ -963,6 +1019,10 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogNoTitleInfoItems => "沒有包含標題資訊的項目。";
     public override string LogNotFoundInHdi(object? arg0) => $"在 HDI 中找不到: {arg0}";
     public override string LogNotInDisc(object? arg0) => $"光碟中不存在: {arg0}";
+    public override string LogNpsDownloadingItem(object? arg0, object? arg1, object? arg2) => $"正在下載 ({arg0}/{arg1}): {arg2}";
+    public override string LogNpsHashMismatch(object? arg0) => $"{arg0} 的 SHA256 不符，檔案可能已損毀。";
+    public override string LogNpsKeyMissingSkipped(object? arg0, object? arg1) => $"已略過 (無授權金鑰): {arg0} {arg1}";
+    public override string LogNpsOlderUpdateSkipped(object? arg0, object? arg1) => $"已略過 (每個標題僅使用最新更新): {arg0} {arg1}";
     public override string LogOutputFile(object? arg0) => $"輸出: {arg0}";
     public override string LogOutputPath(object? arg0) => $"輸出路徑: {arg0}";
     public override string LogOutputPathAndFormat(object? arg0, object? arg1) => $"輸出路徑: {arg0} (格式: {arg1})";
@@ -999,6 +1059,10 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogPatchingTmdHash => "正在修補 TMD 雜湊...";
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"已略過在 HDI 中找不到的 {arg0} 個檔案。";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"修補完成: 已套用 {arg0} 個檔案 → {arg1}";
+    public override string LogPkgBrowserLicenseLinked(object? arg0) => $"已從 TSV/金鑰檔案自動關聯金鑰: {arg0}";
+    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"已開啟 PKG: {arg0} ({arg1} 個檔案)";
+    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"已儲存 {arg0} 個檔案 -> {arg1}";
+    public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"套用指定目標: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"包含比對的修補候選: {arg0} 個檔案，僅套用於原始檔案相符的檔案{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"修補套用完成: {arg0} 個檔案{arg1}";
     public override string LogPlanReplaceDone(object? arg0, object? arg1) => $"取代完成: {arg0} 個檔案{arg1}";
@@ -1008,6 +1072,28 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogProcessStart => "開始";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"程式建置完成: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"開始建置程式 (IdOffset={arg0})";
+    public override string LogPsvDownloadReused(object? arg0) => $"重複使用已下載的檔案: {arg0}";
+    public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"修補壓縮檔包含 {arg0} 個檔案: {arg1}";
+    public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"已匯出: {arg0} → {arg1}";
+    public override string LogPsvPatchCatalogLoaded(object? arg0, object? arg1) => $"已載入修補檔清單: {arg0} 項 ({arg1})";
+    public override string LogPsvPatchCatalogNotFound(object? arg0) => $"找不到 PSV_PATCH.json。請將其放在執行檔旁邊: {arg0}";
+    public override string LogPsvPatchConsoleOnly(object? arg0) => $"僅限實機，已略過: {arg0}。請使用實機選項。";
+    public override string LogPsvPatchDownloadingPart(object? arg0, object? arg1, object? arg2) => $"正在下載修補檔 ({arg0}/{arg1}): {arg2}";
+    public override string LogPsvPatchDownloadingPatch(object? arg0) => $"正在下載修補檔: {arg0}";
+    public override string LogPsvPatchDriveFilePicked(object? arg0, object? arg1) => $"已選擇 Google 雲端硬碟檔案: {arg0}（共 {arg1} 個候選）";
+    public override string LogPsvPatchEmuUx0Path(object? arg0) => $"ux0 安裝位置: {arg0}";
+    public override string LogPsvPatchEmulatorOnly(object? arg0) => $"僅限模擬器，已略過: {arg0}。請使用模擬器選項。";
+    public override string LogPsvPatchExportExtraFilesUnsupported(object? arg0) => $"{arg0}: 包含位於 ux0 之外的檔案(Vita3K 紋理),無法匯出。請使用安裝模式。";
+    public override string LogPsvPatchExtraFilesInstalled(object? arg0, object? arg1, object? arg2) => $"{arg0}: 已將 {arg1} 個額外檔案安裝到 {arg2}";
+    public override string LogPsvPatchGameNotFound(object? arg0, object? arg1) => $"已略過（目錄中找不到遊戲）: {arg0} {arg1}";
+    public override string LogPsvPatchInstalled(object? arg0, object? arg1) => $"安裝完成: {arg0} → {arg1}";
+    public override string LogPsvPatchItemFailed(object? arg0, object? arg1) => $"失敗: {arg0} ({arg1})";
+    public override string LogPsvPatchNaverBlogAttachment(object? arg0) => $"Naver 部落格附件: {arg0}";
+    public override string LogPsvPatchNothingPatched(object? arg0) => $"沒有檔案被修補，已略過安裝: {arg0}";
+    public override string LogPsvPatchTexturesNotSet(object? arg0) => $"{arg0}: 未指定 textures 資料夾，未複製紋理檔案";
+    public override string LogPsvPatchTistoryAttachment(object? arg0) => $"Tistory 附件: {arg0}";
+    public override string LogPsvPatchUpdateFallback(object? arg0, object? arg1, object? arg2) => $"找不到 {arg0} 的更新 {arg1}，改用 {arg2}";
+    public override string LogPsvPatchVita3kLaunch(object? arg0) => $"啟動 Vita3K: {arg0}";
     public override string LogRecoveryCancelled => "還原已取消。";
     public override string LogRecoveryRegistered(object? arg0) => $"還原完成: 已登錄 {arg0} 個";
     public override string LogRecoverySkipped(object? arg0) => $"有 {arg0} 個無法讀取，已被排除。請查看上方記錄。";
@@ -1098,7 +1184,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogVitaConvertingNoNpDrm(object? arg0) => $"正在轉換為 NoNpDrm 格式 ({arg0})...";
     public override string LogVitaCreatingPatch(object? arg0) => $"正在為{arg0}產生修補檔...";
     public override string LogVitaDecryptFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 解密失敗 - {arg2}";
+    public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 已解密 {arg1} 個檔案 -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: 檢查檔案清單失敗 - {arg2}";
+    public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0} 個檔案處理失敗，已捨棄結果。";
     public override string LogVitaFolderRepacking(object? arg0) => $"正在為{arg0}進行以資料夾為基礎的重新打包...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 處理失敗 - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"正在為{arg0}合併遊戲+修補檔...";
@@ -1110,11 +1198,14 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogVitaPatchOnlyDuplicateSkipped(object? arg0, object? arg1) => $"[{arg0}] {arg1}: 已新增相同路徑的項目，已略過 (重複)";
     public override string LogVitaPatchPartial(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"[{arg0}] {arg1}: {arg2} 個中僅 {arg3} 個修補成功 ({arg4} 個失敗)";
     public override string LogVitaPatchSharesAppLicense(object? arg0) => $"[patch] {arg0}: 直接共用 app 的授權進行套用";
+    public override string LogVitaPatchTargetSelected(object? arg0, object? arg1) => $"手動指定修補目標: {arg0} -> {arg1}";
+    public override string LogVitaPatchTargetSkipped(object? arg0) => $"已略過修補目標選擇: {arg0}";
     public override string LogVitaPkgGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} 個 PKG -> {arg2}";
     public override string LogVitaRepackDone(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"{arg0}已完成: 共 {arg1} 個檔案 (已套用修補 {arg2}/{arg3} 個) -> {arg4}";
     public override string LogVitaReplacedDuplicate(object? arg0, object? arg1, object? arg2, object? arg3) => $"{arg0} -> 已取代為 {arg1} ({arg2} {arg3})";
     public override string LogVitaReplacedExisting(object? arg0, object? arg1, object? arg2) => $"{arg0} -> 已取代為 {arg1} (現有 {arg2})";
     public override string LogVitaReplacedSameDlc(object? arg0, object? arg1) => $"{arg0} -> 已取代為 {arg1} (相同 DLC)";
+    public override string LogVitaRollbackDeleted(object? arg0) => $"安裝失敗: 已刪除 {arg0} 個已寫入的檔案";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: 共用 App 的金鑰進行轉換";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 讀取原檔案失敗 - {arg2}";
     public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 已解包 {arg2} 個檔案";
@@ -1152,6 +1243,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string MenuFindInFolder => "在資料夾中尋找...";
     public override string MenuOpenFolder => "開啟資料夾";
     public override string MenuRemoveSelected => "刪除選取";
+    public override string MenuSaveAs => "另存新檔";
     public override string MenuSelectArchive => "選擇壓縮檔 (zip/7z)...";
     public override string MenuSelectFileIpsZip => "選擇檔案 (*.ips, *.zip)...";
     public override string MenuSelectFileZip7z => "選擇檔案 (*.zip, *.7z)...";
@@ -1189,6 +1281,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string MsgPatchRomMismatch => "修補檔目標資訊與原始 ROM 不相符。";
     public override string MsgPatchSpecifyDiscToVerify => "指定原始光碟後將檢查是否相符。";
     public override string MsgPatchSpecifyRomToVerify => "指定原始 ROM 後將檢查是否相符。";
+    public override string MsgPatchTargetNotFound(object? arg0) => $"找不到修補 '{arg0}' 對應的目標檔案。請手動選擇要套用的檔案。";
+    public override string MsgPatchTargetsNotFound(object? arg0) => $"找不到 {arg0} 個修補檔對應的目標檔案。";
     public override string MsgTitleBulkAssignResult => "批次指定結果";
     public override string MsgTitleError => "錯誤";
     public override string MsgTitleInfo => "資訊";
@@ -1303,11 +1397,20 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string RadioConsoleRepatch => "實機 (rePatch, reAddcont)";
     public override string RadioEmulatorAppAddcont => "模擬器 (app, addcont)";
     public override string RadioFolderPerTitleId => "資料夾 (依標題 ID)";
+    public override string RadioInstallDevice => "實機 (SD 卡)";
+    public override string RadioInstallVita3k => "模擬器 (Vita3K)";
     public override string RadioLowercase => "小寫";
     public override string RadioMergeAll => "全部";
     public override string RadioMergeGroupByTitleId => "依標題 ID 分組 (原有方式)";
+    public override string RadioModeArchive => "匯出";
+    public override string RadioModeInstall => "安裝";
+    public override string RadioNoNpDrmFolderPerTitleId => "NoNpDrm 資料夾 (依標題 ID)";
+    public override string RadioNoNpDrmZipPerTitleId => "NoNpDrm ZIP (依標題 ID)";
+    public override string RadioOriginalPkg => "原始 PKG";
     public override string RadioOutputGameId => "實機 (標題 ID/EBOOT.PBP)";
     public override string RadioOutputNormal(object? arg0) => $"一般 (標題名稱.{arg0})";
+    public override string RadioPkgBrowserSaveDecrypted => "解密";
+    public override string RadioPkgBrowserSaveRaw => "原始";
     public override string RadioQuality30s => "30 秒 (132k)";
     public override string RadioQuality60s => "60 秒 (66k)";
     public override string RadioRvzDolphin => "RVZ (Dolphin 專用壓縮)";
@@ -1387,6 +1490,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string StatusTitlesLoaded(object? arg0) => $"已載入 {arg0} 個標題";
     public override string StatusUnmatched => "未配對";
     public override string StatusUnpacking => "正在解包";
+    public override string StatusUnpackingPatchedArchive => "正在解壓縮已套用修補的封存檔";
     public override string StatusUnsupported => "不支援";
     public override string StatusUnzipDone => "解壓縮完成";
     public override string StatusUnzipFailed => "解壓縮失敗";
@@ -1420,6 +1524,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string TabConvert => "轉換";
     public override string TabCreateCue => "產生 Cue";
     public override string TabDecrypt => "解密";
+    public override string TabDownload => "下載";
     public override string TabExtractCertsBin => "提取 certs.bin";
     public override string TabFormatConvert => "格式轉換";
     public override string TabGeneral => "一般";
@@ -1430,9 +1535,11 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string TabKeyFile => "金鑰檔案";
     public override string TabLz4Compression => "Lz4 壓縮";
     public override string TabMerge => "合併";
+    public override string TabNoNpDrmConvert => "NoNpDrm 轉換";
     public override string TabPatch => "修補檔";
     public override string TabPbpPacking => "PBP 打包";
     public override string TabPbpUnpack => "PBP 解包";
+    public override string TabPkgBrowser => "PKG 瀏覽器";
     public override string TabRename => "變更檔名";
     public override string TabRepack => "重新打包";
     public override string TabSaturnNspConvert => "Saturn NSP 轉換";
@@ -1444,6 +1551,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     // Title
     public override string TitleArchivePassword => "壓縮檔密碼";
     public override string TitleCompressSettings => "壓縮設定";
+    public override string TitleEnterButton => "選擇確認按鈕";
+    public override string TitlePatchTargetPicker => "選擇修補目標檔案";
     public override string TitlePspSettings => "PSP 設定";
     public override string TitleTypeSystem => "系統";
 
@@ -1454,6 +1563,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ToggleAutoVersionDateInName => "在結果檔名中自動標示版本/日期";
     public override string ToggleChangeOutputFolder => "變更輸出資料夾";
     public override string ToggleCheckUpdateOnStart => "啟動時檢查更新";
+    public override string ToggleDeleteDownloadsAfterInstall => "安裝後刪除下載的檔案 (修補檔、PKG)";
     public override string ToggleMergePatchToGame => "將修補檔合併到遊戲";
     public override string ToggleOtherFormats => "其他";
     public override string ToggleSoundEffects => "音效";
@@ -1483,6 +1593,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ToolTipMovableSedGuide => "1. 執行 GodMode9 (START + POWER)\n2. 選擇 SYSNAND CTRNAND → private → movable.sed\n3. 執行最下方的 Copy to 0:/gm9/out";
     public override string ToolTipOpenGithubReleases => "開啟 GitHub 發行頁面";
     public override string ToolTipOpenHelp => "開啟說明頁面";
+    public override string ToolTipOpenReleasePage => "開啟發佈頁面";
     public override string ToolTipOpenWorkSpace => "開啟輸出資料夾";
     public override string ToolTipPlayPause => "播放/暫停";
     public override string ToolTipPublisherMax63 => "發行商 (最多 63 個字元)";
@@ -1492,6 +1603,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ToolTipRomFsLz4 => "RomFS Lz4 壓縮 (重新打包時套用)。本體與更新會合併為一個，因此勾選其中任一個即會壓縮。";
     public override string ToolTipSelectAllToggle => "全選/取消全選";
     public override string ToolTipSelectFile => "選擇檔案";
+    public override string ToolTipShowCheckedOnly => "僅顯示已選項目";
     public override string ToolTipTistoryUrlInput => "每行輸入一個 Tistory 文章網址 (可輸入多個，按 Ctrl+Enter 開始分析)";
     public override string ToolTipTitleIdInput => "16 位十六進位數字 (例如: 0100000000010000)。留空則保留原始標題 ID。";
     public override string ToolTipValidateCompress => "壓縮後執行額外驗證";

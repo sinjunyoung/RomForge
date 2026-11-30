@@ -5,12 +5,16 @@ using Patch.Core.Enums;
 using Patch.Core.Services;
 using System.IO.Compression;
 using Vita.Core.Models;
+using Vita.Core.TitleRules;
+using Patch.Core.Models;
 
 namespace Vita.Core.Services;
 
 internal static class PatchShared
 {
     private const int ProgressChunkSize = 4 * 1024 * 1024;
+
+    private const long MaxPatchSourceSize = 0x7FFFFFC7;
 
     private static readonly string[] AppLayoutDirs = ["app", "rePatch"];
 
@@ -40,7 +44,7 @@ internal static class PatchShared
         var appSourceByTitle = new Dictionary<string, (ISourceAccessor Accessor, string SourcePath)>(StringComparer.OrdinalIgnoreCase);
         var orderedEntries = entries.OrderBy(GetEntrySortRank).ToList();
 
-        void AddItem(ContentCategory? category, string titleId, string? contentIdSuffix, string sourcePath, ISourceAccessor accessor, string? patchPath)
+        void AddItem(ContentCategory category, string titleId, string? contentIdSuffix, string sourcePath, ISourceAccessor accessor, string? patchPath)
         {
             items.Add(new SourceItem
             {
@@ -60,9 +64,6 @@ internal static class PatchShared
         {
             foreach (var entry in orderedEntries)
             {
-                if (entry.Kind == SourceKind.Unpacked)
-                    throw new NotSupportedException(Loc.S.ErrVitaUnpackedFolderRepackOnly(entry.Path));
-
                 if (entry.Kind == SourceKind.Pkg)
                 {
                     if (entry.Probe is null)
@@ -116,13 +117,18 @@ internal static class PatchShared
         return (items, ownedAccessors);
     }
 
-    public static List<MergeGroup> BuildGroups(List<SourceItem> items, string defaultPatchPath, Dictionary<string, PatchContext> patchContexts, OutputTarget target, Action<string, LogLevel> log, CancellationToken ct)
-        => [.. BuildBaseGroups(items, log, ct).Select(g => CreateGroup(g.Category, g.TitleId, g.ContentIdSuffix, g.PatchPathOverride ?? defaultPatchPath, g.Index, g.Owners, patchContexts, target))];
+    public static List<MergeGroup> BuildGroups(List<SourceItem> items, string defaultPatchPath, Dictionary<string, PatchContext> patchContexts, OutputTarget target, Action<string, LogLevel> log, PatchTargetResolver? targetResolver, PatchMatchOptions? matchOptions, CancellationToken ct)
+    {
+        var baseGroups = BuildBaseGroups(items, log, ct);
+        var addcontPathsByTitle = baseGroups.Where(g => g.Category == ContentCategory.Addcont).ToLookup(g => g.TitleId, g => g.Index.Keys, StringComparer.OrdinalIgnoreCase);
+
+        return [.. baseGroups.Select(g => CreateGroup(g.Category, g.TitleId, g.ContentIdSuffix, g.PatchPathOverride ?? defaultPatchPath, g.Index, g.Owners, patchContexts, target, targetResolver, matchOptions, g.Category == ContentCategory.App ? [.. addcontPathsByTitle[g.TitleId].SelectMany(keys => keys)] : null, log))];
+    }
 
     internal static List<BaseGroup> BuildBaseGroups(List<SourceItem> items, Action<string, LogLevel> log, CancellationToken ct)
     {
-        var appByTitle = items.Where(i => i.Category == ContentCategory.App).ToDictionary(i => i.TitleId, StringComparer.OrdinalIgnoreCase);
-        var patchByTitle = items.Where(i => i.Category == ContentCategory.Patch).ToDictionary(i => i.TitleId, StringComparer.OrdinalIgnoreCase);
+        var appByTitle = IndexByTitle(items, ContentCategory.App);
+        var patchByTitle = IndexByTitle(items, ContentCategory.Patch);
         var addcontItems = items.Where(i => i.Category == ContentCategory.Addcont).ToList();
         var titleIds = appByTitle.Keys.Union(patchByTitle.Keys, StringComparer.OrdinalIgnoreCase).ToList();
         var groups = new List<BaseGroup>();
@@ -180,10 +186,23 @@ internal static class PatchShared
         return groups;
     }
 
-    private static MergeGroup CreateGroup(ContentCategory category, string titleId, string? contentIdSuffix, string patchPackagePath, Dictionary<string, PatchAppEntry> index, List<OwnerContext> owners, Dictionary<string, PatchContext> patchContexts, OutputTarget target)
+    private static Dictionary<string, SourceItem> IndexByTitle(List<SourceItem> items, ContentCategory category)
+    {
+        var map = new Dictionary<string, SourceItem>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var item in items)
+        {
+            if (item.Category == category)
+                map[item.TitleId] = item;
+        }
+
+        return map;
+    }
+
+    private static MergeGroup CreateGroup(ContentCategory category, string titleId, string? contentIdSuffix, string patchPackagePath, Dictionary<string, PatchAppEntry> index, List<OwnerContext> owners, Dictionary<string, PatchContext> patchContexts, OutputTarget target, PatchTargetResolver? targetResolver, PatchMatchOptions? matchOptions, IReadOnlyCollection<string>? siblingPaths, Action<string, LogLevel> log)
     {
         var patchCtx = GetPatchContext(patchContexts, patchPackagePath);
-        var targets = BuildTargets(index, patchCtx, category, titleId, contentIdSuffix, target);
+        var targets = BuildTargets(index, patchCtx, category, titleId, contentIdSuffix, target, targetResolver, matchOptions, siblingPaths, log);
         return new MergeGroup { Category = category, TitleId = titleId, ContentIdSuffix = contentIdSuffix, PatchCtx = patchCtx, Index = index, Targets = targets, Owners = owners };
     }
 
@@ -228,24 +247,40 @@ internal static class PatchShared
         return ctx;
     }
 
-    private static PatchFileIndex BuildPatchIndex(PatchContext ctx, ContentCategory category, string titleId, string? contentIdSuffix, OutputTarget target)
+    private static PatchFileIndex BuildPatchIndex(PatchContext ctx, ContentCategory category, string titleId, string? contentIdSuffix, OutputTarget target, IReadOnlyCollection<string> targetPaths)
     {
         bool isAddcont = category == ContentCategory.Addcont;
-        string? layoutRoot = FindLayoutRoot(ctx.Files, GetLayoutDirs(isAddcont, target), titleId, isAddcont ? contentIdSuffix : null);
+        var files = TitleRuleRegistry.RewritePatchFiles(titleId, category, ctx.Files, ctx.Accessor, targetPaths);
+        var layoutRoots = FindLayoutRoots(files, GetLayoutDirs(isAddcont, target), titleId, isAddcont ? contentIdSuffix : null);
         var rawByRelative = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        if (layoutRoot != null)
+        var claimedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (string layoutRoot in layoutRoots)
         {
-            foreach (var file in ctx.Files)
+            var rootKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var file in files)
             {
-                if (file.Path.StartsWith(layoutRoot, StringComparison.OrdinalIgnoreCase))
-                    rawByRelative.TryAdd(file.Path[layoutRoot.Length..], file.Raw);
+                if (!file.Path.StartsWith(layoutRoot, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                string relative = file.Path[layoutRoot.Length..];
+                string logicalKey = ToLogicalKey(relative);
+
+                if (claimedKeys.Contains(logicalKey))
+                    continue;
+
+                if (rawByRelative.TryAdd(relative, file.Raw))
+                    rootKeys.Add(logicalKey);
             }
+
+            claimedKeys.UnionWith(rootKeys);
         }
 
         if (!isAddcont)
         {
-            foreach (var file in ctx.Files)
+            foreach (var file in files)
             {
                 if (!IsLayoutPath(file.Path))
                     rawByRelative.TryAdd(file.Path, file.Raw);
@@ -256,7 +291,7 @@ internal static class PatchShared
 
         if (isAddcont)
         {
-            var flatFiles = ctx.Files.Where(f => !IsLayoutPath(f.Path)).ToList();
+            var flatFiles = files.Where(f => !IsLayoutPath(f.Path, AddcontLayoutDirs) && !layoutRoots.Any(root => f.Path.StartsWith(root, StringComparison.OrdinalIgnoreCase))).ToList();
             var rawByPath = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
             foreach (var file in flatFiles)
@@ -275,9 +310,14 @@ internal static class PatchShared
         return target == OutputTarget.Retail ? [dirs[1], dirs[0]] : dirs;
     }
 
-    private static string? FindLayoutRoot(IReadOnlyList<PatchContainerFile> files, string[] layoutDirs, string titleId, string? contentIdSuffix)
+    private static bool IsPatchFileName(string relativePath) => PatchFileIndex.PatchExtensions.Contains(Path.GetExtension(relativePath), StringComparer.OrdinalIgnoreCase);
+
+    private static string ToLogicalKey(string relativePath) => IsPatchFileName(relativePath) ? relativePath[..^Path.GetExtension(relativePath).Length] : relativePath;
+
+    private static List<string> FindLayoutRoots(IReadOnlyList<PatchContainerFile> files, string[] layoutDirs, string titleId, string? contentIdSuffix)
     {
         string tail = string.IsNullOrEmpty(contentIdSuffix) ? titleId : $"{titleId}/{contentIdSuffix}";
+        var roots = new List<string>();
 
         foreach (string layoutDir in layoutDirs)
         {
@@ -313,26 +353,28 @@ internal static class PatchShared
             }
 
             if (best != null)
-                return best;
+                roots.Add(best);
         }
 
-        return null;
+        return roots;
     }
 
-    private static bool IsLayoutPath(string path)
+    private static bool IsLayoutPath(string path) => IsLayoutPath(path, [.. AppLayoutDirs, .. AddcontLayoutDirs]);
+
+    private static bool IsLayoutPath(string path, string[] layoutDirs)
     {
         string[] segments = path.Split('/');
 
         for (int i = 0; i <= MaxLayoutWrapperDepth && i + 2 < segments.Length; i++)
         {
-            if (AppLayoutDirs.Concat(AddcontLayoutDirs).Contains(segments[i], StringComparer.OrdinalIgnoreCase))
+            if (layoutDirs.Contains(segments[i], StringComparer.OrdinalIgnoreCase))
                 return true;
         }
 
         return false;
     }
 
-    private static PatchFileRef CreatePatchFileRef(ISourceAccessor accessor, string rawPath) => PatchFileRef.FromStream(() => new MemoryStream(accessor.ReadAllBytes(rawPath), writable: false), accessor.GetFileSize(rawPath), Path.GetFileName(NormalizePath(rawPath)));
+    private static PatchFileRef CreatePatchFileRef(ISourceAccessor accessor, string rawPath) => PatchFileRef.FromStream(() => accessor.OpenRead(rawPath), accessor.GetFileSize(rawPath), Path.GetFileName(NormalizePath(rawPath)));
 
     public static (ISourceAccessor Accessor, string Rel)? ResolveWorkBin(ISourceAccessor source, SourceItem item, (ISourceAccessor Accessor, string Rel)? fallback)
     {
@@ -446,12 +488,41 @@ internal static class PatchShared
         }
     }
 
-    internal static PatchPlan BuildPlan(PatchContext patchCtx, ContentCategory category, string titleId, string? contentIdSuffix, OutputTarget target, IEnumerable<string> relativePaths)
-        => PatchPlan.Build(BuildPatchIndex(patchCtx, category, titleId, contentIdSuffix, target), relativePaths, StringComparer.OrdinalIgnoreCase);
-
-    public static List<PatchTarget> BuildTargets(Dictionary<string, PatchAppEntry> patchAppIndex, PatchContext patchCtx, ContentCategory category, string titleId, string? contentIdSuffix, OutputTarget target)
+    internal static PatchPlan BuildPlan(PatchContext patchCtx, ContentCategory category, string titleId, string? contentIdSuffix, OutputTarget target, IReadOnlyCollection<string> relativePaths, PatchTargetResolver? targetResolver = null, PatchMatchOptions? matchOptions = null, IReadOnlyCollection<string>? siblingPaths = null, Action<string, LogLevel>? log = null)
     {
-        var plan = BuildPlan(patchCtx, category, titleId, contentIdSuffix, target, patchAppIndex.Keys);
+        var patchIndex = PatchWrapperStripper.Strip(BuildPatchIndex(patchCtx, category, titleId, contentIdSuffix, target, relativePaths), relativePaths);
+        var options = (matchOptions ?? PatchMatchOptions.Empty).WithNameStrips(PatchNameStrips.Patterns);
+        var plan = PatchPlan.Build(patchIndex, relativePaths, StringComparer.OrdinalIgnoreCase, null, options);
+
+        foreach (var match in plan.ExplicitMatches)
+            log?.Invoke(Loc.S.LogPlanExplicitTarget(match.Patch, match.Target), LogLevel.Info);
+
+        if (targetResolver == null || plan.UnmatchedPatches.Count == 0)
+            return plan;
+
+        var manualTargets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var candidatePaths = relativePaths.Order(StringComparer.OrdinalIgnoreCase).ToList();
+        var unmatchedPatches = siblingPaths is { Count: > 0 } ? [.. plan.UnmatchedPatches.Where(u => !PatchPlan.MatchesLoosely(u.Entry, siblingPaths, options))] : plan.UnmatchedPatches;
+
+        if (unmatchedPatches.Count == 0)
+            return plan;
+
+        var selections = targetResolver(new PatchTargetRequest(titleId, category, contentIdSuffix, [.. unmatchedPatches.Select(u => u.Entry.File.DisplayName)], candidatePaths));
+
+        for (int i = 0; i < unmatchedPatches.Count && i < selections.Count; i++)
+        {
+            string? selected = selections[i];
+
+            if (!string.IsNullOrEmpty(selected))
+                manualTargets[unmatchedPatches[i].Key] = selected;
+        }
+
+        return manualTargets.Count == 0 ? plan : PatchPlan.Build(patchIndex, relativePaths, StringComparer.OrdinalIgnoreCase, manualTargets, options);
+    }
+
+    public static List<PatchTarget> BuildTargets(Dictionary<string, PatchAppEntry> patchAppIndex, PatchContext patchCtx, ContentCategory category, string titleId, string? contentIdSuffix, OutputTarget target, PatchTargetResolver? targetResolver = null, PatchMatchOptions? matchOptions = null, IReadOnlyCollection<string>? siblingPaths = null, Action<string, LogLevel>? log = null)
+    {
+        var plan = BuildPlan(patchCtx, category, titleId, contentIdSuffix, target, patchAppIndex.Keys, targetResolver, matchOptions, siblingPaths, log);
         var targets = new List<PatchTarget>();
 
         foreach (var (relativePath, appEntry) in patchAppIndex)
@@ -483,6 +554,111 @@ internal static class PatchShared
         return targets;
     }
 
+    public static bool RequiresStreaming(PatchTarget target)
+    {
+        if (target.Kind == PatchTargetKind.Overwrite)
+            return target.OverwriteFile is { Length: > MaxPatchSourceSize };
+
+        return target.Source is { } source && source.FileEntry.Size > MaxPatchSourceSize;
+    }
+
+    internal static async Task<StreamedPatchResult?> ResolveTargetStreamAsync(PatchTarget target, string tempDirectory, Action<long> onBytes, Action<string, LogLevel> log, CancellationToken ct)
+    {
+        if (target.Kind == PatchTargetKind.Overwrite)
+        {
+            var overwrite = target.OverwriteFile ?? throw new InvalidOperationException(Loc.S.ErrVitaOverwriteFileInfoMissing);
+
+            onBytes(overwrite.Length);
+
+            return new StreamedPatchResult(new Patch.Core.Models.PatchedContent(overwrite.Length, overwrite.OpenRead), null);
+        }
+
+        var appEntry = target.Source ?? throw new InvalidOperationException(Loc.S.ErrVitaPatchSourceInfoMissing);
+        var owner = appEntry.Owner;
+        var entry = appEntry.FileEntry;
+
+        Directory.CreateDirectory(tempDirectory);
+
+        string tempPath = Path.Combine(tempDirectory, $"vf_{Guid.NewGuid():N}.src");
+
+        try
+        {
+            await Task.Run(() =>
+            {
+                using var temp = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None, 81920);
+
+                NoNpDrmDecryptor.DecryptEntryTo(owner.Item.Accessor!, owner.Item.SourcePath, owner.License.Klicensee, entry, owner.Table.UnicvEntries[appEntry.EntryIndex], owner.Table.FilesSalt, temp, delta =>
+                {
+                    ct.ThrowIfCancellationRequested();
+
+                    onBytes(delta);
+                });
+            }, ct);
+
+            long length = new FileInfo(tempPath).Length;
+
+            foreach (var patch in target.Patches)
+            {
+                ct.ThrowIfCancellationRequested();
+
+                var content = await PatchStreamApplier.ApplyAsync(() => new FileStream(tempPath, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.SequentialScan), length, patch, target.RelativePath, null, log, ct);
+
+                if (content is not null)
+                    return new StreamedPatchResult(content, tempPath);
+
+                if (patch.Strict)
+                    throw new InvalidOperationException(patch.File.DisplayName);
+            }
+        }
+        catch
+        {
+            DeleteTempQuietly(tempPath);
+
+            throw;
+        }
+
+        DeleteTempQuietly(tempPath);
+
+        return null;
+    }
+
+    private static void DeleteTempQuietly(string path)
+    {
+        try
+        {
+            if (File.Exists(path))
+                File.Delete(path);
+        }
+        catch { }
+    }
+
+    public static async Task CopyStreamWithProgressAsync(Stream source, Stream destination, long length, long estimatedSize, ProgressReporter reporter, CancellationToken ct)
+    {
+        var buffer = new byte[ProgressChunkSize];
+        long copied = 0;
+        long reported = 0;
+        int read;
+
+        while ((read = await source.ReadAsync(buffer, ct)) > 0)
+        {
+            await destination.WriteAsync(buffer.AsMemory(0, read), ct);
+
+            copied += read;
+
+            long target = length > 0 ? (long)((double)copied / length * estimatedSize) : estimatedSize;
+
+            if (target > reported)
+            {
+                reporter.AddProgress(target - reported);
+
+                reported = target;
+            }
+        }
+
+        if (reported < estimatedSize)
+            reporter.AddProgress(estimatedSize - reported);
+    }
+
     public static async Task<byte[]?> ResolveTargetBytesAsync(PatchTarget target, Action<string, LogLevel> log, CancellationToken ct)
     {
         if (target.Kind == PatchTargetKind.Overwrite)
@@ -491,7 +667,12 @@ internal static class PatchShared
         var appEntry = target.Source ?? throw new InvalidOperationException(Loc.S.ErrVitaPatchSourceInfoMissing);
         var owner = appEntry.Owner;
         var entry = appEntry.FileEntry;
+
+        if (entry.Size > MaxPatchSourceSize)
+            throw new NotSupportedException(Loc.S.ErrVitaFileTooLargeForPatch(target.RelativePath, entry.Size));
+
         byte[] sourceBytes = NoNpDrmDecryptor.DecryptEntry(owner.Item.Accessor!, owner.Item.SourcePath, owner.License.Klicensee, entry, owner.Table.UnicvEntries[appEntry.EntryIndex], owner.Table.FilesSalt);
+        sourceBytes = TitleRuleRegistry.RewriteSource(owner.Item.TitleId, target.RelativePath, sourceBytes, owner);
 
         return await ApplyTargetAsync(target, sourceBytes, log, ct);
     }
@@ -557,6 +738,19 @@ internal static class PatchShared
         using var es = licenseEntry.Open();
 
         es.Write(license.Data);
+    }
+
+    public static void WriteLicenseEntry(IDecryptSink sink, HashSet<string> writtenEntries, OwnerContext owner)
+    {
+        if (BuildLicenseEntry(owner) is not { } license)
+            return;
+
+        if (!writtenEntries.Add(license.EntryPath))
+            return;
+
+        using var stream = sink.Open(license.EntryPath);
+
+        stream.Write(license.Data);
     }
 
     public static string GetPatchedPrefix(ContentCategory? category, OutputTarget target) => (category, target) switch

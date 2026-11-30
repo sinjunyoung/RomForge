@@ -1,5 +1,4 @@
 ﻿using Common.Localization;
-using Common.Models;
 using Common.Services;
 using Ookii.Dialogs.Wpf;
 using RomForge.Core.ViewModels.PSVita;
@@ -150,8 +149,7 @@ public partial class RepackTab : UserControl
     {
         var selected = ViewModel?.SelectedRow;
 
-        if (selected != null)
-            selected.PatchPath = string.Empty;
+        selected?.PatchPath = string.Empty;
     }
 
     private void TxtOutputPath_PreviewDragOver(object sender, DragEventArgs e)
@@ -179,28 +177,18 @@ public partial class RepackTab : UserControl
                 string? folderPath = Directory.Exists(droppedPath) ? droppedPath : Path.GetDirectoryName(droppedPath);
 
                 if (!string.IsNullOrEmpty(folderPath) && Directory.Exists(folderPath))
-                    if (ViewModel != null)
-                        ViewModel.OutputPath = folderPath;
+                    ViewModel?.OutputPath = folderPath;
             }
         }
 
         e.Handled = true;
     }
 
-    private async void BtnStart_Click(object sender, RoutedEventArgs e) => await RunAsync(BuildMode.FullProcess);
-
-    private async void BtnUnpack_Click(object sender, RoutedEventArgs e) => await RunAsync(BuildMode.UnpackOnly);
-
-    private async void BtnRebuild_Click(object sender, RoutedEventArgs e) => await RunAsync(BuildMode.RebuildOnly);
-
-    private async Task RunAsync(BuildMode mode)
+    private async void BtnStart_Click(object sender, RoutedEventArgs e)
     {
         if (ViewModel.IsLocked)
-        {
             ViewModel.Cancel();
-            return;
-        }
-
-        await ViewModel.StartAsync(mode);
+        else
+            await ViewModel.StartAsync();
     }
 }

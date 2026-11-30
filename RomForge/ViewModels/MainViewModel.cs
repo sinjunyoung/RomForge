@@ -56,7 +56,7 @@ public class MainViewModel : ToolTabViewModel
 
     public static double LogBoxHeight { get => AppConfig.Instance.Common.LogBoxHeight; set { AppConfig.Instance.Common.LogBoxHeight = value; } }
 
-    public PatchMainViewModel PatchVM { get; }
+    public Patch.PatchMainViewModel PatchVM { get; }
 
     public CompressMainViewModel CompressVM { get; } = new();
 
@@ -141,7 +141,7 @@ public class MainViewModel : ToolTabViewModel
     {
         Current = this;
 
-        PatchVM = new PatchMainViewModel(async (file) => await MapsToHashAndProcess(file));
+        PatchVM = new Patch.PatchMainViewModel(async (file) => await MapsToHashAndProcess(file));
         CompressVM.RunNavigatePackingSettings += CompressVM_RunNavigatePackingSettings;
         Main3DsVM.RunNavigateCerts += MainVM_RunNavigateCerts;
         UnifiedConvertVM.RunNavigateCerts += MainVM_RunNavigateCerts;

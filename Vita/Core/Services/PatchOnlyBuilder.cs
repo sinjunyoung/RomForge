@@ -1,25 +1,29 @@
-using Common.Localization;
 using Common;
+using Common.Localization;
 using Common.Models;
 using Common.Services;
 using System.IO.Compression;
 using Vita.Core.Models;
+using Vita.Core.TitleRules;
+using Patch.Core.Models;
 
 namespace Vita.Core.Services;
 
 public static class PatchOnlyBuilder
 {
-    public static Task<PatchOnlyResult> BuildFromEntriesAsync(List<BatchSourceEntry> entries, string defaultPatchPath, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress = null, CancellationToken ct = default)
-        => PatchShared.RunWithItemsAsync(entries, log, items => BuildCoreAsync(items, defaultPatchPath, outputZipPath, target, log, progress, ct));
+    private static readonly string DefaultTempDirectory = Path.Combine(Path.GetTempPath(), "RomForge");
 
-    private static async Task<PatchOnlyResult> BuildCoreAsync(List<SourceItem> items, string defaultPatchPath, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, CancellationToken ct)
+    public static Task<PatchOnlyResult> BuildFromEntriesAsync(List<BatchSourceEntry> entries, string defaultPatchPath, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress = null, PatchTargetResolver? targetResolver = null, PatchMatchOptions? matchOptions = null, string? tempDirectory = null, CancellationToken ct = default)
+        => PatchShared.RunWithItemsAsync(entries, log, items => BuildCoreAsync(items, defaultPatchPath, outputZipPath, target, log, progress, targetResolver, matchOptions, tempDirectory, ct));
+
+    private static async Task<PatchOnlyResult> BuildCoreAsync(List<SourceItem> items, string defaultPatchPath, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, PatchTargetResolver? targetResolver, PatchMatchOptions? matchOptions, string? tempDirectory, CancellationToken ct)
     {
         var patchContexts = new Dictionary<string, PatchContext>(StringComparer.OrdinalIgnoreCase);
 
         try
         {
-            var groups = PatchShared.BuildGroups(items, defaultPatchPath, patchContexts, target, log, ct);
-            return await WriteAsync(groups, outputZipPath, target, log, progress, ct);
+            var groups = PatchShared.BuildGroups(items, defaultPatchPath, patchContexts, target, log, targetResolver, matchOptions, ct);
+            return await WriteAsync(groups, outputZipPath, target, log, progress, tempDirectory, ct);
         }
         finally
         {
@@ -28,12 +32,12 @@ public static class PatchOnlyBuilder
         }
     }
 
-    internal static async Task<PatchOnlyResult> WriteAsync(List<MergeGroup> groups, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, CancellationToken ct)
+    internal static async Task<PatchOnlyResult> WriteAsync(List<MergeGroup> groups, string outputZipPath, OutputTarget target, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, string? tempDirectory, CancellationToken ct)
     {
         long totalBytes = 0;
 
         foreach (var g in groups)
-            totalBytes += g.Targets.Sum(t => t.EstimatedSize);
+            totalBytes += g.Targets.Sum(t => t.EstimatedSize) + TitleRuleRegistry.EstimateGeneratedSize(g.TitleId, g, target);
 
         var reporter = new ProgressReporter(Loc.S.StatusApplyingPatch, string.Empty, totalBytes, progress);
         var writtenEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -51,6 +55,11 @@ public static class PatchOnlyBuilder
 
             int groupMatched = 0;
             int groupSuccess = 0;
+
+            var generated = await WriteGeneratedAsync(zip, writtenEntries, group, target, tempDirectory ?? DefaultTempDirectory, reporter, log, ct);
+
+            groupMatched += generated.Candidates;
+            groupSuccess += generated.Succeeded;
 
             foreach (var t in group.Targets)
             {
@@ -70,14 +79,20 @@ public static class PatchOnlyBuilder
                     continue;
                 }
 
+                bool streamed = PatchShared.RequiresStreaming(t);
+
                 try
                 {
-                    byte[]? outputBytes = await PatchShared.ResolveTargetBytesAsync(t, log, ct);
+                    using var streamedResult = streamed ? await PatchShared.ResolveTargetStreamAsync(t, tempDirectory ?? DefaultTempDirectory, reporter.AddProgress, log, ct) : null;
+                    byte[]? outputBytes = streamed ? null : await PatchShared.ResolveTargetBytesAsync(t, log, ct);
 
-                    if (outputBytes is null)
+                    if (outputBytes is null && streamedResult is null)
                     {
                         writtenEntries.Remove(entryPath);
-                        reporter.AddProgress(t.EstimatedSize);
+
+                        if (!streamed)
+                            reporter.AddProgress(t.EstimatedSize);
+
                         continue;
                     }
 
@@ -86,17 +101,47 @@ public static class PatchOnlyBuilder
 
                     var zipEntry = zip.CreateEntry(entryPath, CompressionLevel.NoCompression);
 
-                    await PatchShared.WriteEntryWithProgressAsync(zipEntry, outputBytes, t.EstimatedSize, reporter, ct);
+                    if (outputBytes is not null)
+                    {
+                        await PatchShared.WriteEntryWithProgressAsync(zipEntry, outputBytes, t.EstimatedSize, reporter, ct);
+
+                        var expansion = new ExpansionProgress(reporter, group.TitleId, t.RelativePath, outputBytes);
+
+                        foreach (var extra in TitleRuleRegistry.ExpandOutput(group.TitleId, t.RelativePath, outputBytes, log))
+                        {
+                            string extraPath = PatchShared.BuildEntryPath(prefix, group, extra.RelativePath);
+
+                            if (!writtenEntries.Add(extraPath))
+                                continue;
+
+                            var extraEntry = zip.CreateEntry(extraPath, CompressionLevel.NoCompression);
+
+                            await PatchShared.WriteEntryWithProgressAsync(extraEntry, extra.Data, expansion.SizeOf(extra), expansion.Reporter, ct);
+                        }
+
+                        expansion.Complete();
+                    }
+                    else
+                    {
+                        var content = streamedResult!.Content;
+
+                        using var entryStream = zipEntry.Open();
+                        await using var source = content.Open();
+
+                        await PatchShared.CopyStreamWithProgressAsync(source, entryStream, content.Length, 0, reporter, ct);
+                    }
 
                     groupSuccess++;
                 }
-                catch (Exception ex)
+                catch (Exception ex) when (ex is not OperationCanceledException)
                 {
                     if (!strict)
                         groupMatched++;
 
                     log(Loc.S.LogVitaItemProcessFailed(group.Category, t.RelativePath, ex.Message), LogLevel.Error);
-                    reporter.AddProgress(t.EstimatedSize);
+
+                    if (!streamed)
+                        reporter.AddProgress(t.EstimatedSize);
                 }
             }
 
@@ -115,6 +160,23 @@ public static class PatchOnlyBuilder
         reporter.ForceReport();
 
         return new PatchOnlyResult { MatchedCandidates = matched, PatchedSuccessfully = success };
+    }
+
+    private static Task<GenerationResult> WriteGeneratedAsync(ZipArchive zip, HashSet<string> writtenEntries, MergeGroup group, OutputTarget target, string tempDirectory, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
+    {
+        string prefix = PatchShared.GetPatchedPrefix(group.Category, target);
+
+        return TitleRuleRegistry.GenerateFilesAsync(group.TitleId, group, target, tempDirectory, async file =>
+        {
+            string entryPath = PatchShared.BuildEntryPath(prefix, group, file.RelativePath);
+
+            if (!writtenEntries.Add(entryPath))
+                return;
+
+            var zipEntry = zip.CreateEntry(entryPath, CompressionLevel.NoCompression);
+
+            await PatchShared.WriteEntryWithProgressAsync(zipEntry, file.Data, file.Data.Length, reporter, ct);
+        }, reporter.AddProgress, log, ct);
     }
 
     private static void LogGroupResult(Action<string, LogLevel> log, MergeGroup group, int matched, int success)
