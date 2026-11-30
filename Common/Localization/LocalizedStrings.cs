@@ -252,6 +252,7 @@ public abstract class LocalizedStrings
     public abstract string ErrExeFsNoFiles { get; }
     public abstract string ErrExeFsTooManyEntries(object? arg0);
     public abstract string ErrFat16VolumeNotFound { get; }
+    public abstract string ErrFileBrowserSingleFileOnly { get; }
     public abstract string ErrFileDataNotRegistered(object? arg0);
     public abstract string ErrFileNameTableExceeded { get; }
     public abstract string ErrFileNameTooLong(object? arg0);
@@ -433,7 +434,6 @@ public abstract class LocalizedStrings
     public abstract string ErrPathNotAllowed(object? arg0);
     public abstract string ErrPipeReaderCompleted { get; }
     public abstract string ErrPkgBrowserLicenseRequired { get; }
-    public abstract string ErrPkgBrowserSingleFileOnly { get; }
     public abstract string ErrPpfBlockcheckFailed(object? arg0);
     public abstract string ErrPpfSourceTooShortBlockcheck { get; }
     public abstract string ErrProgramRomfsNotFound { get; }
@@ -709,6 +709,7 @@ public abstract class LocalizedStrings
     public abstract string HintDropFileOrFolder { get; }
     public abstract string HintDropGameFileOrFolder { get; }
     public abstract string HintDropImageFile { get; }
+    public abstract string HintDropN3dsBrowserFile { get; }
     public abstract string HintDropOrClickAudio { get; }
     public abstract string HintDropPatchFile { get; }
     public abstract string HintDropPkgFile { get; }
@@ -717,10 +718,10 @@ public abstract class LocalizedStrings
     public abstract string HintDropVitaPkg { get; }
     public abstract string HintDropWiiUFiles { get; }
     public abstract string HintEnterButtonCross { get; }
+    public abstract string HintFileBrowserSearch { get; }
     public abstract string HintKeyFileEmptyUsesExeFolder(object? arg0);
     public abstract string HintPatchOutputFolder { get; }
     public abstract string HintPatchTargetLink { get; }
-    public abstract string HintPkgBrowserSearch { get; }
     public abstract string HintRepackReplaceRule { get; }
     public abstract string HintSearchGame { get; }
     public abstract string HintSearchTitleId { get; }
@@ -758,6 +759,7 @@ public abstract class LocalizedStrings
     public abstract string LabelExpectedFileName { get; }
     public abstract string LabelExperimental { get; }
     public abstract string LabelFile { get; }
+    public abstract string LabelFileBrowserChecked(object? arg0);
     public abstract string LabelFileCount(object? arg0);
     public abstract string LabelFileCountN(object? arg0);
     public abstract string LabelFolder { get; }
@@ -812,7 +814,6 @@ public abstract class LocalizedStrings
     public abstract string LabelPatchTargetNone { get; }
     public abstract string LabelPatchTargetUnmatched { get; }
     public abstract string LabelPbpPacking { get; }
-    public abstract string LabelPkgBrowserChecked(object? arg0);
     public abstract string LabelPkgBrowserSaveMode { get; }
     public abstract string LabelPkgCount(object? arg0);
     public abstract string LabelPlay { get; }
@@ -953,6 +954,8 @@ public abstract class LocalizedStrings
     public abstract string LogFailedCount(object? arg0);
     public abstract string LogFailedWithMessage(object? arg0);
     public abstract string LogFileAnalyzeFailed(object? arg0, object? arg1);
+    public abstract string LogFileBrowserOpened(object? arg0, object? arg1);
+    public abstract string LogFileBrowserSaved(object? arg0, object? arg1);
     public abstract string LogFileDeleteFailed(object? arg0, object? arg1);
     public abstract string LogFileLoaded(object? arg0);
     public abstract string LogFileReplacedDetail(object? arg0, object? arg1, object? arg2);
@@ -1060,8 +1063,6 @@ public abstract class LocalizedStrings
     public abstract string LogPc98MissingFilesSkipped(object? arg0);
     public abstract string LogPc98PatchDone(object? arg0, object? arg1);
     public abstract string LogPkgBrowserLicenseLinked(object? arg0);
-    public abstract string LogPkgBrowserOpened(object? arg0, object? arg1);
-    public abstract string LogPkgBrowserSaved(object? arg0, object? arg1);
     public abstract string LogPlanExplicitTarget(object? arg0, object? arg1);
     public abstract string LogPlanLooseCandidates(object? arg0, object? arg1);
     public abstract string LogPlanPatchDone(object? arg0, object? arg1);
@@ -1526,6 +1527,7 @@ public abstract class LocalizedStrings
     public abstract string TabDecrypt { get; }
     public abstract string TabDownload { get; }
     public abstract string TabExtractCertsBin { get; }
+    public abstract string TabFileBrowser { get; }
     public abstract string TabFormatConvert { get; }
     public abstract string TabGeneral { get; }
     public abstract string TabIgnoreVersion { get; }

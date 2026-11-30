@@ -252,6 +252,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrExeFsNoFiles => "ExeFS 中沒有檔案。";
     public override string ErrExeFsTooManyEntries(object? arg0) => $"超出 ExeFS 最大檔案數 ({arg0})";
     public override string ErrFat16VolumeNotFound => "找不到 FAT16 磁碟區。";
+    public override string ErrFileBrowserSingleFileOnly => "一次只能開啟一個檔案";
     public override string ErrFileDataNotRegistered(object? arg0) => $"檔案資料未登錄: {arg0}";
     public override string ErrFileNameTableExceeded => "檔案名稱表超出了預留的標頭空間。";
     public override string ErrFileNameTooLong(object? arg0) => $"檔案名稱過長: {arg0}";
@@ -433,7 +434,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrPathNotAllowed(object? arg0) => $"不允許的路徑: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReader 已完成。";
     public override string ErrPkgBrowserLicenseRequired => "解密需要金鑰(zRIF 或 work.bin)";
-    public override string ErrPkgBrowserSingleFileOnly => "一次只能開啟一個 PKG 檔案";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck 失敗 (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "來源檔案太短，無法執行 blockcheck。";
     public override string ErrProgramRomfsNotFound => "找不到程式 romfs。";
@@ -709,6 +709,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HintDropFileOrFolder => "請將檔案或資料夾拖放到此處";
     public override string HintDropGameFileOrFolder => "請將遊戲檔案/資料夾拖放到此處";
     public override string HintDropImageFile => "請拖放圖片檔案";
+    public override string HintDropN3dsBrowserFile => "請將 3DS、CCI、ZCCI 或 CIA 檔案拖放到此處";
     public override string HintDropOrClickAudio => "請拖放或點擊選擇音訊檔案";
     public override string HintDropPatchFile => "請拖放修補檔";
     public override string HintDropPkgFile => "請將 PKG 檔案拖放到此處";
@@ -717,10 +718,10 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HintDropVitaPkg => "請將 PS Vita PKG 檔案/資料夾拖放到此處";
     public override string HintDropWiiUFiles => "請將 WUP/Loadiine 資料夾、wud/wux/wua 檔案拖放到此處";
     public override string HintEnterButtonCross => "在實機上還需要在 Vita 設定中將 Enter Button 設為 Cross";
+    public override string HintFileBrowserSearch => "搜尋檔案、資料夾";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"留空則使用 exe 資料夾中的 {arg0}";
     public override string HintPatchOutputFolder => "請選擇儲存匯出 zip 檔案的資料夾";
     public override string HintPatchTargetLink => "在左側樹狀圖選取目標檔案，然後按兩下右側項目或按「關聯」。";
-    public override string HintPkgBrowserSearch => "搜尋檔案、資料夾";
     public override string HintRepackReplaceRule => "本體/更新會自動取代，DLC 會持續新增";
     public override string HintSearchGame => "搜尋遊戲...";
     public override string HintSearchTitleId => "搜尋標題 ID...";
@@ -758,6 +759,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelExpectedFileName => "預估檔名:";
     public override string LabelExperimental => "實驗性";
     public override string LabelFile => "檔案";
+    public override string LabelFileBrowserChecked(object? arg0) => $"已選取 {arg0} 個";
     public override string LabelFileCount(object? arg0) => $"{arg0} 個檔案";
     public override string LabelFileCountN(object? arg0) => $"檔案: {arg0} 個";
     public override string LabelFolder => "資料夾";
@@ -812,7 +814,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelPatchTargetNone => "未指定";
     public override string LabelPatchTargetUnmatched => "無目標的修補檔";
     public override string LabelPbpPacking => "PBP 打包";
-    public override string LabelPkgBrowserChecked(object? arg0) => $"已選取 {arg0} 個";
     public override string LabelPkgBrowserSaveMode => "儲存方式";
     public override string LabelPkgCount(object? arg0) => $"{arg0} 個 PKG";
     public override string LabelPlay => "播放";
@@ -953,6 +954,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogFailedCount(object? arg0) => $"失敗 {arg0} 個";
     public override string LogFailedWithMessage(object? arg0) => $"失敗: {arg0}";
     public override string LogFileAnalyzeFailed(object? arg0, object? arg1) => $"{arg0}: 解析失敗 - {arg1}";
+    public override string LogFileBrowserOpened(object? arg0, object? arg1) => $"已開啟: {arg0} ({arg1} 個檔案)";
+    public override string LogFileBrowserSaved(object? arg0, object? arg1) => $"已儲存 {arg0} 個檔案 -> {arg1}";
     public override string LogFileDeleteFailed(object? arg0, object? arg1) => $"刪除檔案失敗: {arg0} - {arg1}";
     public override string LogFileLoaded(object? arg0) => $"已載入檔案: {arg0}";
     public override string LogFileReplacedDetail(object? arg0, object? arg1, object? arg2) => $"取代檔案: {arg0} (原始 {arg1} → 取代後 {arg2} bytes)";
@@ -1060,8 +1063,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"已略過在 HDI 中找不到的 {arg0} 個檔案。";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"修補完成: 已套用 {arg0} 個檔案 → {arg1}";
     public override string LogPkgBrowserLicenseLinked(object? arg0) => $"已從 TSV/金鑰檔案自動關聯金鑰: {arg0}";
-    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"已開啟 PKG: {arg0} ({arg1} 個檔案)";
-    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"已儲存 {arg0} 個檔案 -> {arg1}";
     public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"套用指定目標: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"包含比對的修補候選: {arg0} 個檔案，僅套用於原始檔案相符的檔案{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"修補套用完成: {arg0} 個檔案{arg1}";
@@ -1526,6 +1527,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string TabDecrypt => "解密";
     public override string TabDownload => "下載";
     public override string TabExtractCertsBin => "提取 certs.bin";
+    public override string TabFileBrowser => "檔案瀏覽器";
     public override string TabFormatConvert => "格式轉換";
     public override string TabGeneral => "一般";
     public override string TabIgnoreVersion => "忽略版本";

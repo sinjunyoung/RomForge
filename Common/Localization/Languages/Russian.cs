@@ -252,6 +252,7 @@ public sealed class Russian : LocalizedStrings
     public override string ErrExeFsNoFiles => "В ExeFS нет файлов.";
     public override string ErrExeFsTooManyEntries(object? arg0) => $"Превышено максимальное число файлов ExeFS ({arg0})";
     public override string ErrFat16VolumeNotFound => "Том FAT16 не найден.";
+    public override string ErrFileBrowserSingleFileOnly => "Можно открыть только один файл за раз";
     public override string ErrFileDataNotRegistered(object? arg0) => $"Данные файла не зарегистрированы: {arg0}";
     public override string ErrFileNameTableExceeded => "Таблица имён файлов превышает зарезервированное место в заголовке.";
     public override string ErrFileNameTooLong(object? arg0) => $"Слишком длинное имя файла: {arg0}";
@@ -433,7 +434,6 @@ public sealed class Russian : LocalizedStrings
     public override string ErrPathNotAllowed(object? arg0) => $"Недопустимый путь: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReader завершён.";
     public override string ErrPkgBrowserLicenseRequired => "Для расшифровки нужен ключ (zRIF или work.bin)";
-    public override string ErrPkgBrowserSingleFileOnly => "Можно открыть только один PKG-файл за раз";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Ошибка blockcheck (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "Исходный файл слишком короткий для выполнения blockcheck.";
     public override string ErrProgramRomfsNotFound => "romfs программы не найден.";
@@ -709,6 +709,7 @@ public sealed class Russian : LocalizedStrings
     public override string HintDropFileOrFolder => "Перетащите файлы или папки сюда";
     public override string HintDropGameFileOrFolder => "Перетащите файлы/папки игры сюда";
     public override string HintDropImageFile => "Перетащите файл изображения";
+    public override string HintDropN3dsBrowserFile => "Перетащите сюда файл 3DS, CCI, ZCCI или CIA";
     public override string HintDropOrClickAudio => "Перетащите или щёлкните, чтобы выбрать аудиофайл";
     public override string HintDropPatchFile => "Перетащите файл патча";
     public override string HintDropPkgFile => "Перетащите PKG-файл сюда";
@@ -717,10 +718,10 @@ public sealed class Russian : LocalizedStrings
     public override string HintDropVitaPkg => "Перетащите файлы/папки PKG для PS Vita сюда";
     public override string HintDropWiiUFiles => "Перетащите папки WUP/Loadiine или файлы wud/wux/wua сюда";
     public override string HintEnterButtonCross => "На консоли также установите Enter Button = Cross в настройках Vita";
+    public override string HintFileBrowserSearch => "Поиск файлов и папок";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"Оставьте пустым, чтобы использовать {arg0} из папки exe";
     public override string HintPatchOutputFolder => "Выберите папку для сохранения экспортированных zip-файлов";
     public override string HintPatchTargetLink => "Выберите целевой файл в дереве слева, затем дважды щёлкните элемент справа или нажмите «Связать».";
-    public override string HintPkgBrowserSearch => "Поиск файлов и папок";
     public override string HintRepackReplaceRule => "Игра и обновление заменяются автоматически, DLC добавляются";
     public override string HintSearchGame => "Поиск игр...";
     public override string HintSearchTitleId => "Поиск по ID тайтла...";
@@ -758,6 +759,7 @@ public sealed class Russian : LocalizedStrings
     public override string LabelExpectedFileName => "Ожидаемое имя файла:";
     public override string LabelExperimental => "Экспериментально";
     public override string LabelFile => "Файл";
+    public override string LabelFileBrowserChecked(object? arg0) => $"Выбрано: {arg0}";
     public override string LabelFileCount(object? arg0) => $"Файлов: {arg0}";
     public override string LabelFileCountN(object? arg0) => $"Файлов: {arg0}";
     public override string LabelFolder => "Папка";
@@ -812,7 +814,6 @@ public sealed class Russian : LocalizedStrings
     public override string LabelPatchTargetNone => "Не задано";
     public override string LabelPatchTargetUnmatched => "Патч-файлы без цели";
     public override string LabelPbpPacking => "Упаковка PBP";
-    public override string LabelPkgBrowserChecked(object? arg0) => $"Выбрано: {arg0}";
     public override string LabelPkgBrowserSaveMode => "Режим сохранения";
     public override string LabelPkgCount(object? arg0) => $"PKG: {arg0}";
     public override string LabelPlay => "Воспроизвести";
@@ -953,6 +954,8 @@ public sealed class Russian : LocalizedStrings
     public override string LogFailedCount(object? arg0) => $"Ошибок: {arg0}";
     public override string LogFailedWithMessage(object? arg0) => $"Ошибка: {arg0}";
     public override string LogFileAnalyzeFailed(object? arg0, object? arg1) => $"{arg0}: ошибка анализа - {arg1}";
+    public override string LogFileBrowserOpened(object? arg0, object? arg1) => $"Открыто: {arg0} (файлов: {arg1})";
+    public override string LogFileBrowserSaved(object? arg0, object? arg1) => $"Сохранено файлов: {arg0} -> {arg1}";
     public override string LogFileDeleteFailed(object? arg0, object? arg1) => $"Не удалось удалить файл: {arg0} - {arg1}";
     public override string LogFileLoaded(object? arg0) => $"Файл загружен: {arg0}";
     public override string LogFileReplacedDetail(object? arg0, object? arg1, object? arg2) => $"Файл заменён: {arg0} (оригинал {arg1} → замена {arg2} байт)";
@@ -1060,8 +1063,6 @@ public sealed class Russian : LocalizedStrings
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"Пропущено файлов, не найденных в HDI: {arg0}.";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"Патчинг завершён: применено файлов — {arg0} → {arg1}";
     public override string LogPkgBrowserLicenseLinked(object? arg0) => $"Ключ автоматически подобран из TSV/файла ключа: {arg0}";
-    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"PKG открыт: {arg0} (файлов: {arg1})";
-    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"Сохранено файлов: {arg0} -> {arg1}";
     public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"Применена указанная цель: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"Кандидаты патча с частичным совпадением: файлов — {arg0}, применяются только к файлам с подходящим оригиналом{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"Патчинг завершён: файлов — {arg0}{arg1}";
@@ -1526,6 +1527,7 @@ public sealed class Russian : LocalizedStrings
     public override string TabDecrypt => "Расшифровка";
     public override string TabDownload => "Загрузка";
     public override string TabExtractCertsBin => "Извлечение certs.bin";
+    public override string TabFileBrowser => "Обозреватель файлов";
     public override string TabFormatConvert => "Конвертация формата";
     public override string TabGeneral => "Общие";
     public override string TabIgnoreVersion => "Игнорировать версию";

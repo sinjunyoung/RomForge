@@ -343,15 +343,5 @@ public class RepackService(Action<string, LogLevel> log, Func<string?> getPatchP
 
     private static PatchFileRef? FindRootFile(PatchFileIndex? index, string fileName) => index?.Entries.FirstOrDefault(e => e.RelativeDir.Length == 0 && e.Kind == PatchFileKind.Overwrite && string.Equals(e.BaseName, fileName, StringComparison.OrdinalIgnoreCase))?.File;
 
-    private async Task<INcsdSource> OpenSourceAsync(string inputPath, KeyStore keyStore, CancellationToken ct)
-    {
-        string ext = Path.GetExtension(inputPath).ToLowerInvariant();
-
-        return ext switch
-        {
-            ".cia" => await new CiaReader(keyStore).OpenAsync(inputPath, (msg, level) => log(msg, level), ct),
-            ".cci" or ".zcci" or ".3ds" => await CciSource.OpenAsync(inputPath, keyStore, (msg, level) => log(msg, level), ct),
-            _ => throw new NotSupportedException(Loc.S.ErrUnsupportedFormat(ext))
-        };
-    }
+    private Task<INcsdSource> OpenSourceAsync(string inputPath, KeyStore keyStore, CancellationToken ct) => NcsdSourceOpener.OpenAsync(inputPath, keyStore, (msg, level) => log(msg, level), ct);
 }

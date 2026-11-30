@@ -252,6 +252,7 @@ public sealed class English : LocalizedStrings
     public override string ErrExeFsNoFiles => "ExeFS contains no files.";
     public override string ErrExeFsTooManyEntries(object? arg0) => $"The maximum ExeFS file count ({arg0}) was exceeded";
     public override string ErrFat16VolumeNotFound => "Cannot find a FAT16 volume.";
+    public override string ErrFileBrowserSingleFileOnly => "Only one file can be opened at a time";
     public override string ErrFileDataNotRegistered(object? arg0) => $"File data not registered: {arg0}";
     public override string ErrFileNameTableExceeded => "The file name table exceeds the reserved header space.";
     public override string ErrFileNameTooLong(object? arg0) => $"The file name is too long: {arg0}";
@@ -433,7 +434,6 @@ public sealed class English : LocalizedStrings
     public override string ErrPathNotAllowed(object? arg0) => $"Path not allowed: {arg0}";
     public override string ErrPipeReaderCompleted => "The PipeReader has completed.";
     public override string ErrPkgBrowserLicenseRequired => "A key (zRIF or work.bin) is required to decrypt";
-    public override string ErrPkgBrowserSingleFileOnly => "Only one PKG file can be opened at a time";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck failed (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "The source file is too short to perform the blockcheck.";
     public override string ErrProgramRomfsNotFound => "The program romfs was not found.";
@@ -709,6 +709,7 @@ public sealed class English : LocalizedStrings
     public override string HintDropFileOrFolder => "Drag and drop files or folders here";
     public override string HintDropGameFileOrFolder => "Drag and drop game files/folders here";
     public override string HintDropImageFile => "Drag and drop an image file";
+    public override string HintDropN3dsBrowserFile => "Drag & drop a 3DS, CCI, ZCCI or CIA file here";
     public override string HintDropOrClickAudio => "Drag and drop or click to select an audio file";
     public override string HintDropPatchFile => "Drag and drop a patch file";
     public override string HintDropPkgFile => "Drag & drop a PKG file here";
@@ -717,10 +718,10 @@ public sealed class English : LocalizedStrings
     public override string HintDropVitaPkg => "Drag and drop PS Vita PKG files/folders here";
     public override string HintDropWiiUFiles => "Drag and drop WUP/Loadiine folders or wud/wux/wua files here";
     public override string HintEnterButtonCross => "On a real console, also set Enter Button to Cross in the Vita settings";
+    public override string HintFileBrowserSearch => "Search files and folders";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"Leave empty to use {arg0} in the exe folder";
     public override string HintPatchOutputFolder => "Select the folder to save the exported zip files";
     public override string HintPatchTargetLink => "Select a target file in the tree on the left, then double-click an item on the right or press Link.";
-    public override string HintPkgBrowserSearch => "Search files and folders";
     public override string HintRepackReplaceRule => "Base game and update are replaced automatically; DLC is added";
     public override string HintSearchGame => "Search games...";
     public override string HintSearchTitleId => "Title ID...";
@@ -758,6 +759,7 @@ public sealed class English : LocalizedStrings
     public override string LabelExpectedFileName => "Expected file name:";
     public override string LabelExperimental => "Experimental";
     public override string LabelFile => "File";
+    public override string LabelFileBrowserChecked(object? arg0) => $"{arg0} selected";
     public override string LabelFileCount(object? arg0) => $"{arg0} files";
     public override string LabelFileCountN(object? arg0) => $"Files: {arg0}";
     public override string LabelFolder => "Folder";
@@ -812,7 +814,6 @@ public sealed class English : LocalizedStrings
     public override string LabelPatchTargetNone => "Not set";
     public override string LabelPatchTargetUnmatched => "Patch files without a target";
     public override string LabelPbpPacking => "PBP packing";
-    public override string LabelPkgBrowserChecked(object? arg0) => $"{arg0} selected";
     public override string LabelPkgBrowserSaveMode => "Save Mode";
     public override string LabelPkgCount(object? arg0) => $"{arg0} PKG files";
     public override string LabelPlay => "Play";
@@ -953,6 +954,8 @@ public sealed class English : LocalizedStrings
     public override string LogFailedCount(object? arg0) => $"{arg0} failed";
     public override string LogFailedWithMessage(object? arg0) => $"Failed: {arg0}";
     public override string LogFileAnalyzeFailed(object? arg0, object? arg1) => $"{arg0}: Analysis failed - {arg1}";
+    public override string LogFileBrowserOpened(object? arg0, object? arg1) => $"Opened: {arg0} ({arg1} files)";
+    public override string LogFileBrowserSaved(object? arg0, object? arg1) => $"Saved {arg0} files -> {arg1}";
     public override string LogFileDeleteFailed(object? arg0, object? arg1) => $"Failed to delete the file: {arg0} - {arg1}";
     public override string LogFileLoaded(object? arg0) => $"File loaded: {arg0}";
     public override string LogFileReplacedDetail(object? arg0, object? arg1, object? arg2) => $"File replaced: {arg0} (original {arg1} → replacement {arg2} bytes)";
@@ -1060,8 +1063,6 @@ public sealed class English : LocalizedStrings
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"Skipped {arg0} files that were not found in the HDI.";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"Patching complete: {arg0} files applied → {arg1}";
     public override string LogPkgBrowserLicenseLinked(object? arg0) => $"Key linked automatically from TSV/key file: {arg0}";
-    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"PKG opened: {arg0} ({arg1} files)";
-    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"Saved {arg0} files -> {arg1}";
     public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"Using specified target: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"Loose-match patch candidates: {arg0} files, applied only to files with a matching source{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"Patching complete: {arg0} files{arg1}";
@@ -1526,6 +1527,7 @@ public sealed class English : LocalizedStrings
     public override string TabDecrypt => "Decrypt";
     public override string TabDownload => "Download";
     public override string TabExtractCertsBin => "Extract certs.bin";
+    public override string TabFileBrowser => "File Browser";
     public override string TabFormatConvert => "Format conversion";
     public override string TabGeneral => "General";
     public override string TabIgnoreVersion => "Ignore version";

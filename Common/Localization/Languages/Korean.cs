@@ -252,6 +252,7 @@ public sealed class Korean : LocalizedStrings
     public override string ErrExeFsNoFiles => "ExeFS에 파일이 없습니다.";
     public override string ErrExeFsTooManyEntries(object? arg0) => $"ExeFS 최대 파일 수({arg0}) 초과";
     public override string ErrFat16VolumeNotFound => "FAT16 볼륨을 찾을 수 없습니다.";
+    public override string ErrFileBrowserSingleFileOnly => "파일은 한 번에 하나만 열 수 있습니다";
     public override string ErrFileDataNotRegistered(object? arg0) => $"파일 데이터 미등록: {arg0}";
     public override string ErrFileNameTableExceeded => "파일명 테이블이 예약된 헤더 공간을 초과했습니다.";
     public override string ErrFileNameTooLong(object? arg0) => $"파일명이 너무 깁니다: {arg0}";
@@ -433,7 +434,6 @@ public sealed class Korean : LocalizedStrings
     public override string ErrPathNotAllowed(object? arg0) => $"허용되지 않는 경로입니다: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReader가 완료되었습니다.";
     public override string ErrPkgBrowserLicenseRequired => "복호화하려면 키(zRIF 또는 work.bin)가 필요합니다";
-    public override string ErrPkgBrowserSingleFileOnly => "PKG 파일은 한 번에 하나만 열 수 있습니다";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck 실패 (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "소스 파일이 너무 짧아 blockcheck를 수행할 수 없습니다.";
     public override string ErrProgramRomfsNotFound => "프로그램 romfs를 찾을 수 없습니다.";
@@ -709,6 +709,7 @@ public sealed class Korean : LocalizedStrings
     public override string HintDropFileOrFolder => "파일 또는 폴더를 여기에 드래그&드롭하세요";
     public override string HintDropGameFileOrFolder => "게임 파일/폴더를 여기에 드래그&드롭하세요";
     public override string HintDropImageFile => "이미지 파일을 드래그&드롭하세요";
+    public override string HintDropN3dsBrowserFile => "3DS, CCI, ZCCI, CIA 파일을 여기에 드래그&드롭하세요";
     public override string HintDropOrClickAudio => "오디오 파일을 드래그&드롭하거나 클릭하세요";
     public override string HintDropPatchFile => "패치 파일을 드래그&드롭하세요";
     public override string HintDropPkgFile => "PKG 파일을 여기에 드래그&드롭하세요";
@@ -717,10 +718,10 @@ public sealed class Korean : LocalizedStrings
     public override string HintDropVitaPkg => "PS Vita PKG 파일/폴더를 여기에 드래그&드롭하세요";
     public override string HintDropWiiUFiles => "WUP/Loadiine 폴더, wud/wux/wua 파일을 여기에 드래그&드롭하세요";
     public override string HintEnterButtonCross => "실기에서는 Vita 설정의 Enter Button도 Cross로 맞춰야 합니다";
+    public override string HintFileBrowserSearch => "파일, 폴더 검색";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"비워두면 exe 폴더의 {arg0}을(를) 사용합니다";
     public override string HintPatchOutputFolder => "내보낼 zip 파일을 저장할 폴더를 선택하세요";
     public override string HintPatchTargetLink => "왼쪽 트리에서 대상 파일을 선택한 뒤 오른쪽 항목을 더블클릭하거나 [연결]을 누르세요.";
-    public override string HintPkgBrowserSearch => "파일, 폴더 검색";
     public override string HintRepackReplaceRule => "본편/업데이트는 자동 교체, DLC는 계속 추가됩니다";
     public override string HintSearchGame => "게임 검색...";
     public override string HintSearchTitleId => "타이틀 ID 검색...";
@@ -758,6 +759,7 @@ public sealed class Korean : LocalizedStrings
     public override string LabelExpectedFileName => "예상 파일명:";
     public override string LabelExperimental => "실험적";
     public override string LabelFile => "파일";
+    public override string LabelFileBrowserChecked(object? arg0) => $"선택됨 {arg0}개";
     public override string LabelFileCount(object? arg0) => $"파일 {arg0}개";
     public override string LabelFileCountN(object? arg0) => $"파일: {arg0}개";
     public override string LabelFolder => "폴더";
@@ -812,7 +814,6 @@ public sealed class Korean : LocalizedStrings
     public override string LabelPatchTargetNone => "미지정";
     public override string LabelPatchTargetUnmatched => "대상 없는 패치 파일";
     public override string LabelPbpPacking => "PBP 패킹";
-    public override string LabelPkgBrowserChecked(object? arg0) => $"선택됨 {arg0}개";
     public override string LabelPkgBrowserSaveMode => "저장 방식";
     public override string LabelPkgCount(object? arg0) => $"PKG {arg0}개";
     public override string LabelPlay => "재생";
@@ -953,6 +954,8 @@ public sealed class Korean : LocalizedStrings
     public override string LogFailedCount(object? arg0) => $"실패 {arg0}개";
     public override string LogFailedWithMessage(object? arg0) => $"실패: {arg0}";
     public override string LogFileAnalyzeFailed(object? arg0, object? arg1) => $"{arg0}: 분석 실패 - {arg1}";
+    public override string LogFileBrowserOpened(object? arg0, object? arg1) => $"열기: {arg0} ({arg1}개 파일)";
+    public override string LogFileBrowserSaved(object? arg0, object? arg1) => $"{arg0}개 파일 저장 완료 -> {arg1}";
     public override string LogFileDeleteFailed(object? arg0, object? arg1) => $"파일 삭제 실패: {arg0} - {arg1}";
     public override string LogFileLoaded(object? arg0) => $"파일 로드됨: {arg0}";
     public override string LogFileReplacedDetail(object? arg0, object? arg1, object? arg2) => $"파일 교체: {arg0} (원본 {arg1} → 교체 {arg2} bytes)";
@@ -1060,8 +1063,6 @@ public sealed class Korean : LocalizedStrings
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"HDI에서 찾지 못한 파일 {arg0}개는 건너뛰었습니다.";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"패치 완료: {arg0}개 파일 적용 → {arg1}";
     public override string LogPkgBrowserLicenseLinked(object? arg0) => $"TSV/키 파일에서 키를 자동 연결했습니다: {arg0}";
-    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"PKG 열기: {arg0} ({arg1}개 파일)";
-    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"{arg0}개 파일 저장 완료 -> {arg1}";
     public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"지정 대상 적용: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"포함 매칭 패치 후보: {arg0}개 파일, 원본이 맞는 파일에만 적용{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"패치 적용 완료: {arg0}개 파일{arg1}";
@@ -1526,6 +1527,7 @@ public sealed class Korean : LocalizedStrings
     public override string TabDecrypt => "복호화";
     public override string TabDownload => "다운로드";
     public override string TabExtractCertsBin => "certs.bin 추출";
+    public override string TabFileBrowser => "파일 브라우저";
     public override string TabFormatConvert => "포맷 변환";
     public override string TabGeneral => "일반";
     public override string TabIgnoreVersion => "버전 무시";

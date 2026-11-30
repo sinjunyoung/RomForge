@@ -17,6 +17,8 @@ public class N3DSMainViewModel : MultiToolTabViewModel
 
     public DecryptorMainViewModel DecryptorVM { get; } = new();
 
+    public BrowserMainViewModel BrowserVM { get; } = new();
+
     public KeyOverlayViewModel KeyOverlay { get; }
 
     private bool _keysWereAvailable;
@@ -38,6 +40,7 @@ public class N3DSMainViewModel : MultiToolTabViewModel
         Tools.Add(InstallerVM);
         Tools.Add(ConverterVM);
         Tools.Add(DecryptorVM);
+        Tools.Add(BrowserVM);
 
         InitializeMultiTools();
     }

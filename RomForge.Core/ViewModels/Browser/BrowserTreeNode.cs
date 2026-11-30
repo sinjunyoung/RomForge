@@ -1,9 +1,8 @@
-﻿using System.Collections.ObjectModel;
-using RomForge.Core.ViewModels;
+using System.Collections.ObjectModel;
 
-namespace RomForge.Core.ViewModels.PSVita;
+namespace RomForge.Core.ViewModels.Browser;
 
-public sealed class PkgBrowserTreeNode(string? name, string fullPath, Action<PkgBrowserTreeNode> onSelected) : ViewModelBase
+public sealed class BrowserTreeNode(string? name, string fullPath, Action<BrowserTreeNode> onSelected) : ViewModelBase
 {
     public string? Name { get; } = name;
 
@@ -11,7 +10,7 @@ public sealed class PkgBrowserTreeNode(string? name, string fullPath, Action<Pkg
 
     public bool IsRoot => FullPath.Length == 0;
 
-    public ObservableCollection<PkgBrowserTreeNode> Children { get; } = [];
+    public ObservableCollection<BrowserTreeNode> Children { get; } = [];
 
     public bool IsExpanded { get; set { SetProperty(ref field, value); } }
 

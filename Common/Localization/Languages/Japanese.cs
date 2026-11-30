@@ -252,6 +252,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrExeFsNoFiles => "ExeFSにファイルがありません。";
     public override string ErrExeFsTooManyEntries(object? arg0) => $"ExeFSの最大ファイル数 ({arg0}) を超えました";
     public override string ErrFat16VolumeNotFound => "FAT16ボリュームが見つかりません。";
+    public override string ErrFileBrowserSingleFileOnly => "ファイルは一度に1つしか開けません";
     public override string ErrFileDataNotRegistered(object? arg0) => $"ファイルデータが未登録: {arg0}";
     public override string ErrFileNameTableExceeded => "ファイル名テーブルが予約済みヘッダー領域を超えました。";
     public override string ErrFileNameTooLong(object? arg0) => $"ファイル名が長すぎます: {arg0}";
@@ -433,7 +434,6 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrPathNotAllowed(object? arg0) => $"許可されていないパスです: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReaderは完了しました。";
     public override string ErrPkgBrowserLicenseRequired => "復号にはキー(zRIFまたはwork.bin)が必要です";
-    public override string ErrPkgBrowserSingleFileOnly => "PKGファイルは一度に1つしか開けません";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck失敗 (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "ソースファイルが短すぎるため、blockcheckを実行できません。";
     public override string ErrProgramRomfsNotFound => "プログラムのromfsが見つかりません。";
@@ -709,6 +709,7 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropFileOrFolder => "ファイルまたはフォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropGameFileOrFolder => "ゲームファイル/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropImageFile => "画像ファイルをドラッグ&ドロップしてください";
+    public override string HintDropN3dsBrowserFile => "3DS、CCI、ZCCI、CIAファイルをここにドラッグ&ドロップしてください";
     public override string HintDropOrClickAudio => "音声ファイルをドラッグ&ドロップするかクリックしてください";
     public override string HintDropPatchFile => "パッチファイルをドラッグ&ドロップしてください";
     public override string HintDropPkgFile => "PKGファイルをここにドラッグ&ドロップしてください";
@@ -717,10 +718,10 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropVitaPkg => "PS Vita PKGファイル/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropWiiUFiles => "WUP/Loadiineフォルダー、wud/wux/wuaファイルをここにドラッグ&ドロップしてください";
     public override string HintEnterButtonCross => "実機ではVitaの設定でEnter ButtonもCrossに合わせてください";
+    public override string HintFileBrowserSearch => "ファイル、フォルダーを検索";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"空の場合はexeフォルダーの{arg0}を使用します";
     public override string HintPatchOutputFolder => "エクスポートするZIPファイルの保存先フォルダーを選択してください";
     public override string HintPatchTargetLink => "左のツリーで対象ファイルを選択し、右の項目をダブルクリックするか［関連付け］を押してください。";
-    public override string HintPkgBrowserSearch => "ファイル、フォルダーを検索";
     public override string HintRepackReplaceRule => "本編/アップデートは自動的に置き換えられ、DLCは追加されます";
     public override string HintSearchGame => "ゲームを検索...";
     public override string HintSearchTitleId => "タイトルIDを検索...";
@@ -758,6 +759,7 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelExpectedFileName => "予想ファイル名:";
     public override string LabelExperimental => "実験的";
     public override string LabelFile => "ファイル";
+    public override string LabelFileBrowserChecked(object? arg0) => $"{arg0}個選択中";
     public override string LabelFileCount(object? arg0) => $"ファイル {arg0}個";
     public override string LabelFileCountN(object? arg0) => $"ファイル: {arg0}件";
     public override string LabelFolder => "フォルダー";
@@ -812,7 +814,6 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelPatchTargetNone => "未指定";
     public override string LabelPatchTargetUnmatched => "対象のないパッチファイル";
     public override string LabelPbpPacking => "PBPパッキング";
-    public override string LabelPkgBrowserChecked(object? arg0) => $"{arg0}個選択中";
     public override string LabelPkgBrowserSaveMode => "保存方式";
     public override string LabelPkgCount(object? arg0) => $"PKG {arg0}個";
     public override string LabelPlay => "再生";
@@ -953,6 +954,8 @@ public sealed class Japanese : LocalizedStrings
     public override string LogFailedCount(object? arg0) => $"失敗 {arg0}件";
     public override string LogFailedWithMessage(object? arg0) => $"失敗: {arg0}";
     public override string LogFileAnalyzeFailed(object? arg0, object? arg1) => $"{arg0}: 解析失敗 - {arg1}";
+    public override string LogFileBrowserOpened(object? arg0, object? arg1) => $"開きました: {arg0} ({arg1}個のファイル)";
+    public override string LogFileBrowserSaved(object? arg0, object? arg1) => $"{arg0}個のファイルを保存しました -> {arg1}";
     public override string LogFileDeleteFailed(object? arg0, object? arg1) => $"ファイルの削除に失敗: {arg0} - {arg1}";
     public override string LogFileLoaded(object? arg0) => $"ファイルを読み込みました: {arg0}";
     public override string LogFileReplacedDetail(object? arg0, object? arg1, object? arg2) => $"ファイル置換: {arg0} (元 {arg1} → 置換後 {arg2} bytes)";
@@ -1060,8 +1063,6 @@ public sealed class Japanese : LocalizedStrings
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"HDI内で見つからなかった{arg0}個のファイルはスキップしました。";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"パッチ完了: {arg0}個のファイルを適用 → {arg1}";
     public override string LogPkgBrowserLicenseLinked(object? arg0) => $"TSV/キーファイルからキーを自動連携しました: {arg0}";
-    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"PKGを開きました: {arg0} ({arg1}個のファイル)";
-    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"{arg0}個のファイルを保存しました -> {arg1}";
     public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"指定された対象を適用: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"包含マッチのパッチ候補: {arg0}個のファイル、元ファイルが一致するファイルにのみ適用{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"パッチ適用完了: {arg0}個のファイル{arg1}";
@@ -1526,6 +1527,7 @@ public sealed class Japanese : LocalizedStrings
     public override string TabDecrypt => "復号";
     public override string TabDownload => "ダウンロード";
     public override string TabExtractCertsBin => "certs.bin抽出";
+    public override string TabFileBrowser => "ファイルブラウザ";
     public override string TabFormatConvert => "フォーマット変換";
     public override string TabGeneral => "一般";
     public override string TabIgnoreVersion => "バージョン無視";

@@ -1,10 +1,11 @@
-﻿using Common.Services;
+using Common.Models;
+using Common.Services;
+using RomForge.Core.Services.Browser;
 using System.Windows;
-using Vita.Core.Models;
 
-namespace RomForge.Core.ViewModels.PSVita;
+namespace RomForge.Core.ViewModels.Browser;
 
-public sealed class PkgBrowserItemViewModel(Action<PkgBrowserItemViewModel, bool> onChecked) : ViewModelBase
+public sealed class BrowserItemViewModel(Action<BrowserItemViewModel, bool> onChecked) : ViewModelBase
 {
     private bool _suppress;
 
@@ -14,7 +15,7 @@ public sealed class PkgBrowserItemViewModel(Action<PkgBrowserItemViewModel, bool
 
     public bool IsDirectory { get; init; }
 
-    public PkgBrowserFile? File { get; init; }
+    public BrowserFile? File { get; init; }
 
     public string IconSource => IsDirectory ? "/Assets/Images/Folder.png" : "/RomForge.Core;component/Assets/Images/AddFile.png";
 
@@ -49,9 +50,6 @@ public sealed class PkgBrowserItemViewModel(Action<PkgBrowserItemViewModel, bool
         _suppress = false;
     }
 
-    public static PkgBrowserItemViewModel ForFolder(string name, string fullPath, Action<PkgBrowserItemViewModel, bool> onChecked)
-        => new(onChecked) { Name = name, FullPath = fullPath, IsDirectory = true };
-
-    public static PkgBrowserItemViewModel ForFile(PkgBrowserFile file, Action<PkgBrowserItemViewModel, bool> onChecked)
-        => new(onChecked) { Name = file.Path[(file.Path.LastIndexOf('/') + 1)..], FullPath = file.Path, File = file };
+    public static BrowserItemViewModel From(BrowserListEntry entry, Action<BrowserItemViewModel, bool> onChecked)
+        => new(onChecked) { Name = entry.Name, FullPath = entry.FullPath, IsDirectory = entry.IsDirectory, File = entry.File };
 }

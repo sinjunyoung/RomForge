@@ -252,6 +252,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrExeFsNoFiles => "ExeFS 中没有文件。";
     public override string ErrExeFsTooManyEntries(object? arg0) => $"超出 ExeFS 最大文件数 ({arg0})";
     public override string ErrFat16VolumeNotFound => "找不到 FAT16 卷。";
+    public override string ErrFileBrowserSingleFileOnly => "一次只能打开一个文件";
     public override string ErrFileDataNotRegistered(object? arg0) => $"文件数据未登记: {arg0}";
     public override string ErrFileNameTableExceeded => "文件名表超出了预留的头部空间。";
     public override string ErrFileNameTooLong(object? arg0) => $"文件名过长: {arg0}";
@@ -433,7 +434,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrPathNotAllowed(object? arg0) => $"不允许的路径: {arg0}";
     public override string ErrPipeReaderCompleted => "PipeReader 已完成。";
     public override string ErrPkgBrowserLicenseRequired => "解密需要密钥(zRIF 或 work.bin)";
-    public override string ErrPkgBrowserSingleFileOnly => "一次只能打开一个 PKG 文件";
     public override string ErrPpfBlockcheckFailed(object? arg0) => $"Blockcheck 失败 (PPF {arg0}.0)";
     public override string ErrPpfSourceTooShortBlockcheck => "源文件太短，无法执行 blockcheck。";
     public override string ErrProgramRomfsNotFound => "找不到程序 romfs。";
@@ -709,6 +709,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDropFileOrFolder => "请将文件或文件夹拖放到此处";
     public override string HintDropGameFileOrFolder => "请将游戏文件/文件夹拖放到此处";
     public override string HintDropImageFile => "请拖放图片文件";
+    public override string HintDropN3dsBrowserFile => "请将 3DS、CCI、ZCCI 或 CIA 文件拖放到此处";
     public override string HintDropOrClickAudio => "请拖放或点击选择音频文件";
     public override string HintDropPatchFile => "请拖放补丁文件";
     public override string HintDropPkgFile => "请将 PKG 文件拖放到此处";
@@ -717,10 +718,10 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDropVitaPkg => "请将 PS Vita PKG 文件/文件夹拖放到此处";
     public override string HintDropWiiUFiles => "请将 WUP/Loadiine 文件夹、wud/wux/wua 文件拖放到此处";
     public override string HintEnterButtonCross => "在真机上还需要在 Vita 设置中将 Enter Button 设为 Cross";
+    public override string HintFileBrowserSearch => "搜索文件、文件夹";
     public override string HintKeyFileEmptyUsesExeFolder(object? arg0) => $"留空则使用 exe 文件夹中的 {arg0}";
     public override string HintPatchOutputFolder => "请选择保存导出的 zip 文件的文件夹";
     public override string HintPatchTargetLink => "在左侧树中选择目标文件，然后双击右侧项目或点击“关联”。";
-    public override string HintPkgBrowserSearch => "搜索文件、文件夹";
     public override string HintRepackReplaceRule => "本体/更新会自动替换，DLC 会继续添加";
     public override string HintSearchGame => "搜索游戏...";
     public override string HintSearchTitleId => "搜索标题 ID...";
@@ -758,6 +759,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LabelExpectedFileName => "预计文件名:";
     public override string LabelExperimental => "实验性";
     public override string LabelFile => "文件";
+    public override string LabelFileBrowserChecked(object? arg0) => $"已选择 {arg0} 个";
     public override string LabelFileCount(object? arg0) => $"{arg0} 个文件";
     public override string LabelFileCountN(object? arg0) => $"文件: {arg0} 个";
     public override string LabelFolder => "文件夹";
@@ -812,7 +814,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LabelPatchTargetNone => "未指定";
     public override string LabelPatchTargetUnmatched => "无目标的补丁文件";
     public override string LabelPbpPacking => "PBP 打包";
-    public override string LabelPkgBrowserChecked(object? arg0) => $"已选择 {arg0} 个";
     public override string LabelPkgBrowserSaveMode => "保存方式";
     public override string LabelPkgCount(object? arg0) => $"{arg0} 个 PKG";
     public override string LabelPlay => "播放";
@@ -953,6 +954,8 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogFailedCount(object? arg0) => $"失败 {arg0} 个";
     public override string LogFailedWithMessage(object? arg0) => $"失败: {arg0}";
     public override string LogFileAnalyzeFailed(object? arg0, object? arg1) => $"{arg0}: 解析失败 - {arg1}";
+    public override string LogFileBrowserOpened(object? arg0, object? arg1) => $"已打开: {arg0} ({arg1} 个文件)";
+    public override string LogFileBrowserSaved(object? arg0, object? arg1) => $"已保存 {arg0} 个文件 -> {arg1}";
     public override string LogFileDeleteFailed(object? arg0, object? arg1) => $"删除文件失败: {arg0} - {arg1}";
     public override string LogFileLoaded(object? arg0) => $"已加载文件: {arg0}";
     public override string LogFileReplacedDetail(object? arg0, object? arg1, object? arg2) => $"替换文件: {arg0} (原始 {arg1} → 替换后 {arg2} bytes)";
@@ -1060,8 +1063,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogPc98MissingFilesSkipped(object? arg0) => $"已跳过在 HDI 中找不到的 {arg0} 个文件。";
     public override string LogPc98PatchDone(object? arg0, object? arg1) => $"补丁完成: 已应用 {arg0} 个文件 → {arg1}";
     public override string LogPkgBrowserLicenseLinked(object? arg0) => $"已从 TSV/密钥文件自动关联密钥: {arg0}";
-    public override string LogPkgBrowserOpened(object? arg0, object? arg1) => $"已打开 PKG: {arg0} ({arg1} 个文件)";
-    public override string LogPkgBrowserSaved(object? arg0, object? arg1) => $"已保存 {arg0} 个文件 -> {arg1}";
     public override string LogPlanExplicitTarget(object? arg0, object? arg1) => $"应用指定目标: {arg0} → {arg1}";
     public override string LogPlanLooseCandidates(object? arg0, object? arg1) => $"包含匹配的补丁候选: {arg0} 个文件，仅应用于原始文件匹配的文件{arg1}";
     public override string LogPlanPatchDone(object? arg0, object? arg1) => $"补丁应用完成: {arg0} 个文件{arg1}";
@@ -1526,6 +1527,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string TabDecrypt => "解密";
     public override string TabDownload => "下载";
     public override string TabExtractCertsBin => "提取 certs.bin";
+    public override string TabFileBrowser => "文件浏览器";
     public override string TabFormatConvert => "格式转换";
     public override string TabGeneral => "常规";
     public override string TabIgnoreVersion => "忽略版本";
