@@ -717,6 +717,8 @@ public sealed class Russian : LocalizedStrings
     public override string HintDropSwitchBrowserFile => "Перетащите сюда вместе файлы игры, обновления и DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Перетащите файлы (pkg, zip)/папки PS Vita сюда";
     public override string HintDropVitaPkg => "Перетащите файлы/папки PKG для PS Vita сюда";
+    public override string HintDropWiiBrowserFile => "Перетащите сюда файл Wii ISO, WBFS, RVZ или WIA";
+    public override string HintDropWiiUBrowserFile => "Перетащите сюда вместе файлы игры, обновления и DLC (файлы WUA, WUD, WUX или папки WUP/Loadiine)";
     public override string HintDropWiiUFiles => "Перетащите папки WUP/Loadiine или файлы wud/wux/wua сюда";
     public override string HintEnterButtonCross => "На консоли также установите Enter Button = Cross в настройках Vita";
     public override string HintFileBrowserSearch => "Поиск файлов и папок";

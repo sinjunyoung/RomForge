@@ -717,6 +717,8 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropSwitchBrowserFile => "本編・アップデート・DLC(NSP、NSZ、XCI、XCZ)ファイルをまとめてここにドラッグ&ドロップしてください";
     public override string HintDropVitaFiles => "PS Vitaファイル (pkg, zip)/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropVitaPkg => "PS Vita PKGファイル/フォルダーをここにドラッグ&ドロップしてください";
+    public override string HintDropWiiBrowserFile => "Wii の ISO、WBFS、RVZ、WIA ファイルをここにドラッグ&ドロップしてください";
+    public override string HintDropWiiUBrowserFile => "本編・アップデート・DLC(WUA、WUD、WUXファイル、またはWUP/Loadiineフォルダー)をまとめてここにドラッグ&ドロップしてください";
     public override string HintDropWiiUFiles => "WUP/Loadiineフォルダー、wud/wux/wuaファイルをここにドラッグ&ドロップしてください";
     public override string HintEnterButtonCross => "実機ではVitaの設定でEnter ButtonもCrossに合わせてください";
     public override string HintFileBrowserSearch => "ファイル、フォルダーを検索";

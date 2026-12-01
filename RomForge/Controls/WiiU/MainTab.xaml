@@ -28,6 +28,15 @@
                 </TabItem.Header>
                 <local:ConverterTab DataContext="{Binding ConverterVM}"/>
             </TabItem>
+            <TabItem IsEnabled="{Binding IsIdle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/Assets/Images/Browser.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.TabFileBrowser, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <controls:FileBrowserControl DataContext="{Binding BrowserVM}" DropHint="{Binding Path=Current.HintDropWiiUBrowserFile, Source={x:Static l:Loc.Instance}}" ShowLockColumn="False"/>
+            </TabItem>
         </TabControl>
         <controls:KeyMissingOverlay DataContext="{Binding KeyOverlay}"/>
     </Grid>

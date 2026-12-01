@@ -717,6 +717,8 @@ public abstract class LocalizedStrings
     public abstract string HintDropSwitchBrowserFile { get; }
     public abstract string HintDropVitaFiles { get; }
     public abstract string HintDropVitaPkg { get; }
+    public abstract string HintDropWiiBrowserFile { get; }
+    public abstract string HintDropWiiUBrowserFile { get; }
     public abstract string HintDropWiiUFiles { get; }
     public abstract string HintEnterButtonCross { get; }
     public abstract string HintFileBrowserSearch { get; }

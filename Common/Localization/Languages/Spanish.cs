@@ -717,6 +717,8 @@ public sealed class Spanish : LocalizedStrings
     public override string HintDropSwitchBrowserFile => "Arrastra y suelta aquí juntos el juego base, la actualización y los DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Arrastra y suelta archivos (pkg, zip)/carpetas de PS Vita aquí";
     public override string HintDropVitaPkg => "Arrastra y suelta archivos/carpetas PKG de PS Vita aquí";
+    public override string HintDropWiiBrowserFile => "Arrastra y suelta aquí un archivo Wii ISO, WBFS, RVZ o WIA";
+    public override string HintDropWiiUBrowserFile => "Arrastra y suelta aquí juntos el juego base, la actualización y los DLC (archivos WUA, WUD, WUX o carpetas WUP/Loadiine)";
     public override string HintDropWiiUFiles => "Arrastra y suelta carpetas WUP/Loadiine o archivos wud/wux/wua aquí";
     public override string HintEnterButtonCross => "En consola real, ajusta también Enter Button a Cross en los ajustes de la Vita";
     public override string HintFileBrowserSearch => "Buscar archivos y carpetas";

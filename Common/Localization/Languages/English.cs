@@ -717,6 +717,8 @@ public sealed class English : LocalizedStrings
     public override string HintDropSwitchBrowserFile => "Drag & drop the base game, update and DLC files (NSP, NSZ, XCI, XCZ) together here";
     public override string HintDropVitaFiles => "Drag and drop PS Vita files (pkg, zip)/folders here";
     public override string HintDropVitaPkg => "Drag and drop PS Vita PKG files/folders here";
+    public override string HintDropWiiBrowserFile => "Drag & drop a Wii ISO, WBFS, RVZ or WIA file here";
+    public override string HintDropWiiUBrowserFile => "Drag & drop the base game, update and DLC (WUA, WUD, WUX files or WUP/Loadiine folders) together here";
     public override string HintDropWiiUFiles => "Drag and drop WUP/Loadiine folders or wud/wux/wua files here";
     public override string HintEnterButtonCross => "On a real console, also set Enter Button to Cross in the Vita settings";
     public override string HintFileBrowserSearch => "Search files and folders";

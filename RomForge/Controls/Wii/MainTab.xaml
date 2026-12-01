@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RomForge.Controls.Wii"
+             xmlns:controls="clr-namespace:RomForge.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
     <Grid>
@@ -18,6 +19,16 @@
                     </StackPanel>
                 </TabItem.Header>
                 <local:RepackTab DataContext="{Binding RepackVM}"/>
+            </TabItem>
+
+            <TabItem IsEnabled="{Binding IsIdle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/Assets/Images/Browser.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.TabFileBrowser, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <controls:FileBrowserControl DataContext="{Binding BrowserVM}" DropHint="{Binding Path=Current.HintDropWiiBrowserFile, Source={x:Static l:Loc.Instance}}" ShowLockColumn="False"/>
             </TabItem>
 
         </TabControl>

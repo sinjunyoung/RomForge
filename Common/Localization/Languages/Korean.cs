@@ -717,6 +717,8 @@ public sealed class Korean : LocalizedStrings
     public override string HintDropSwitchBrowserFile => "본편, 업데이트, DLC(NSP, NSZ, XCI, XCZ) 파일을 함께 드래그&드롭하세요";
     public override string HintDropVitaFiles => "PS Vita 파일 (pkg, zip)/폴더를 여기에 드래그&드롭하세요";
     public override string HintDropVitaPkg => "PS Vita PKG 파일/폴더를 여기에 드래그&드롭하세요";
+    public override string HintDropWiiBrowserFile => "Wii ISO, WBFS, RVZ, WIA 파일을 여기에 드래그&드롭하세요";
+    public override string HintDropWiiUBrowserFile => "본편, 업데이트, DLC(WUA, WUD, WUX 파일 또는 WUP/Loadiine 폴더)를 함께 드래그&드롭하세요";
     public override string HintDropWiiUFiles => "WUP/Loadiine 폴더, wud/wux/wua 파일을 여기에 드래그&드롭하세요";
     public override string HintEnterButtonCross => "실기에서는 Vita 설정의 Enter Button도 Cross로 맞춰야 합니다";
     public override string HintFileBrowserSearch => "파일, 폴더 검색";

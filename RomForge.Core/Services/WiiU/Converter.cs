@@ -6,6 +6,12 @@ namespace RomForge.Core.Services.WiiU;
 
 public static class Converter
 {
+    private static readonly string[] SupportedExtensions = [".wud", ".wux", ".wua"];
+
+    public static bool IsSupportedInput(string path) => Directory.Exists(path) ? WupTitleSource.LooksLikeWupFolder(path) || LooksLikeLoadiineFolder(path) : File.Exists(path) && SupportedExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase);
+
+    private static bool LooksLikeLoadiineFolder(string path) => Directory.Exists(Path.Combine(path, "code")) && Directory.Exists(Path.Combine(path, "content")) && Directory.Exists(Path.Combine(path, "meta"));
+
     public static IReadOnlyList<ITitleSource> OpenSources(string path, string? keysTxtPath)
     {
         if (Directory.Exists(path))

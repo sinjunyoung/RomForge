@@ -717,6 +717,8 @@ public sealed class German : LocalizedStrings
     public override string HintDropSwitchBrowserFile => "Basisspiel, Update und DLC (NSP, NSZ, XCI, XCZ) gemeinsam hierher ziehen und ablegen";
     public override string HintDropVitaFiles => "PS-Vita-Dateien (pkg, zip)/-Ordner hierher ziehen und ablegen";
     public override string HintDropVitaPkg => "PS-Vita-PKG-Dateien/-Ordner hierher ziehen und ablegen";
+    public override string HintDropWiiBrowserFile => "Wii-ISO-, WBFS-, RVZ- oder WIA-Datei hierher ziehen und ablegen";
+    public override string HintDropWiiUBrowserFile => "Basisspiel, Update und DLC (WUA-, WUD-, WUX-Dateien oder WUP/Loadiine-Ordner) gemeinsam hierher ziehen und ablegen";
     public override string HintDropWiiUFiles => "WUP/Loadiine-Ordner oder wud/wux/wua-Dateien hierher ziehen und ablegen";
     public override string HintEnterButtonCross => "Auf echter Hardware auch Enter Button in den Vita-Einstellungen auf Cross stellen";
     public override string HintFileBrowserSearch => "Dateien und Ordner suchen";

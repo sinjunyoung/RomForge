@@ -12,6 +12,8 @@ public class WiiUMainViewModel : MultiToolTabViewModel
 
     public ConverterMainViewModel ConverterVM { get; } = new();
 
+    public BrowserMainViewModel BrowserVM { get; } = new();
+
     public KeyOverlayViewModel KeyOverlay { get; }
 
     public WiiUMainViewModel()
@@ -23,6 +25,7 @@ public class WiiUMainViewModel : MultiToolTabViewModel
 
         Tools.Add(RepackVM);
         Tools.Add(ConverterVM);
+        Tools.Add(BrowserVM);
 
         InitializeMultiTools();
     }

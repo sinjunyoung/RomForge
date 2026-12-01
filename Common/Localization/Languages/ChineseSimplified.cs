@@ -717,6 +717,8 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDropSwitchBrowserFile => "请将本体、更新和 DLC(NSP、NSZ、XCI、XCZ)文件一起拖放到此处";
     public override string HintDropVitaFiles => "请将 PS Vita 文件 (pkg, zip)/文件夹拖放到此处";
     public override string HintDropVitaPkg => "请将 PS Vita PKG 文件/文件夹拖放到此处";
+    public override string HintDropWiiBrowserFile => "请将 Wii 的 ISO、WBFS、RVZ 或 WIA 文件拖放到此处";
+    public override string HintDropWiiUBrowserFile => "请将本体、更新和 DLC(WUA、WUD、WUX 文件或 WUP/Loadiine 文件夹)一起拖放到此处";
     public override string HintDropWiiUFiles => "请将 WUP/Loadiine 文件夹、wud/wux/wua 文件拖放到此处";
     public override string HintEnterButtonCross => "在真机上还需要在 Vita 设置中将 Enter Button 设为 Cross";
     public override string HintFileBrowserSearch => "搜索文件、文件夹";
