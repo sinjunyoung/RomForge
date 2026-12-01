@@ -714,6 +714,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HintDropPatchFile => "請拖放修補檔";
     public override string HintDropPkgFile => "請將 PKG 檔案拖放到此處";
     public override string HintDropSourceNsp => "請拖放原始 NSP/NSZ 檔案";
+    public override string HintDropSwitchBrowserFile => "請將本體、更新和 DLC(NSP、NSZ、XCI、XCZ)檔案一併拖放到此處";
     public override string HintDropVitaFiles => "請將 PS Vita 檔案 (pkg, zip)/資料夾拖放到此處";
     public override string HintDropVitaPkg => "請將 PS Vita PKG 檔案/資料夾拖放到此處";
     public override string HintDropWiiUFiles => "請將 WUP/Loadiine 資料夾、wud/wux/wua 檔案拖放到此處";

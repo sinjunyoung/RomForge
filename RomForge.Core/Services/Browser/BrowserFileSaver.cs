@@ -7,8 +7,7 @@ namespace RomForge.Core.Services.Browser;
 
 public static class BrowserFileSaver
 {
-    public static List<(BrowserFile File, string Destination)> PlanFolder(IEnumerable<BrowserFile> files, string basePrefix, string folder)
-        => [.. files.Select(f => (f, Path.Combine(folder, f.Path[basePrefix.Length..].Replace('/', Path.DirectorySeparatorChar))))];
+    public static List<(BrowserFile File, string Destination)> PlanFolder(IEnumerable<BrowserFile> files, string basePrefix, string folder) => [.. files.Select(f => (f, Path.Combine(folder, f.Path[basePrefix.Length..].Replace('/', Path.DirectorySeparatorChar))))];
 
     public static void Write(IBrowserSession session, IReadOnlyList<(BrowserFile File, string Destination)> jobs, bool decrypted, IProgress<ProgressInfo> progress, CancellationToken ct)
     {
@@ -19,7 +18,6 @@ public static class BrowserFileSaver
         foreach (var (file, destination) in jobs)
         {
             ct.ThrowIfCancellationRequested();
-
             Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
 
             bool completed = false;
@@ -31,7 +29,6 @@ public static class BrowserFileSaver
                     session.Save(file, stream, decrypted, delta =>
                     {
                         ct.ThrowIfCancellationRequested();
-
                         reporter.AddProgress(delta);
                     });
                 }

@@ -714,6 +714,7 @@ public sealed class Russian : LocalizedStrings
     public override string HintDropPatchFile => "Перетащите файл патча";
     public override string HintDropPkgFile => "Перетащите PKG-файл сюда";
     public override string HintDropSourceNsp => "Перетащите исходный файл NSP/NSZ";
+    public override string HintDropSwitchBrowserFile => "Перетащите сюда вместе файлы игры, обновления и DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Перетащите файлы (pkg, zip)/папки PS Vita сюда";
     public override string HintDropVitaPkg => "Перетащите файлы/папки PKG для PS Vita сюда";
     public override string HintDropWiiUFiles => "Перетащите папки WUP/Loadiine или файлы wud/wux/wua сюда";

@@ -109,6 +109,8 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
 
     protected virtual bool DecryptOnSave => true;
 
+    protected virtual bool AllowMultiple => false;
+
     protected FileBrowserViewModelBase()
     {
         _tree = new BrowserTreeController(NavigateTo);
@@ -128,20 +130,22 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
 
     protected abstract Task<IBrowserSession> OpenSessionAsync(string path);
 
+    protected virtual Task<IBrowserSession> OpenSessionAsync(IReadOnlyList<string> paths) => OpenSessionAsync(paths[0]);
+
     protected virtual Task OnSessionOpenedAsync(string path, IBrowserSession session) => Task.CompletedTask;
 
     protected virtual string? PrepareSave(IBrowserSession session, IReadOnlyList<BrowserFile> files, bool decrypted) => null;
 
     public async Task OpenDroppedAsync(string[] files)
     {
-        if (files.Length != 1)
+        if (!AllowMultiple && files.Length != 1)
         {
             AppendLog(Loc.S.ErrFileBrowserSingleFileOnly, LogLevel.Error);
 
             return;
         }
 
-        await OpenSourceAsync(files[0]);
+        await OpenSourceAsync(files);
     }
 
     public void OpenItem(BrowserItemViewModel item)
@@ -224,18 +228,18 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
 
     private async Task AddAsync()
     {
-        var dialog = new OpenFileDialog { Filter = OpenFileFilter };
+        var dialog = new OpenFileDialog { Filter = OpenFileFilter, Multiselect = AllowMultiple };
 
         if (dialog.ShowDialog() == true)
-            await OpenSourceAsync(dialog.FileName);
+            await OpenSourceAsync(dialog.FileNames);
     }
 
-    private async Task OpenSourceAsync(string path)
+    private async Task OpenSourceAsync(IReadOnlyList<string> paths)
     {
-        if (IsLocked)
+        if (IsLocked || paths.Count == 0)
             return;
 
-        if (!IsSupported(path))
+        if (!paths.All(IsSupported))
         {
             AppendLog(Loc.S.ErrNotFormatFile(FormatName), LogLevel.Error);
 
@@ -246,13 +250,13 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         {
             try
             {
-                var session = await OpenSessionAsync(path);
+                var session = await OpenSessionAsync(paths);
 
                 _session?.Dispose();
                 _session = session;
                 _index = new BrowserFileIndex(session.Files);
 
-                SourcePath = path;
+                SourcePath = paths[0];
 
                 _checks.Clear();
                 _history.Clear();
@@ -264,9 +268,9 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
                 Navigate(string.Empty);
                 RefreshChecked();
 
-                await OnSessionOpenedAsync(path, session);
+                await OnSessionOpenedAsync(paths[0], session);
 
-                AppendLog(Loc.S.LogFileBrowserOpened(Path.GetFileName(path), session.Files.Count), LogLevel.Ok);
+                AppendLog(Loc.S.LogFileBrowserOpened(string.Join(", ", paths.Select(Path.GetFileName)), session.Files.Count), LogLevel.Ok);
             }
             catch (Exception ex)
             {

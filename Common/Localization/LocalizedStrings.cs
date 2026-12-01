@@ -714,6 +714,7 @@ public abstract class LocalizedStrings
     public abstract string HintDropPatchFile { get; }
     public abstract string HintDropPkgFile { get; }
     public abstract string HintDropSourceNsp { get; }
+    public abstract string HintDropSwitchBrowserFile { get; }
     public abstract string HintDropVitaFiles { get; }
     public abstract string HintDropVitaPkg { get; }
     public abstract string HintDropWiiUFiles { get; }

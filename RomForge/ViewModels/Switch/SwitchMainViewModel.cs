@@ -24,6 +24,8 @@ public class SwitchMainViewModel : MultiToolTabViewModel
 
     public RenameMainViewModel RenameVM { get; } = new();
 
+    public BrowserMainViewModel BrowserVM { get; } = new();
+
     public static bool KeysAvailable => KeySetProvider.Instance.KeySet != null;
 
     public KeyOverlayViewModel KeyOverlay { get; }
@@ -45,6 +47,7 @@ public class SwitchMainViewModel : MultiToolTabViewModel
         Tools.Add(ConvertSaturnVM);
         Tools.Add(KeygenVM);
         Tools.Add(RenameVM);
+        Tools.Add(BrowserVM);
 
         InitializeMultiTools();
 

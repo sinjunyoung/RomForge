@@ -714,6 +714,7 @@ public sealed class French : LocalizedStrings
     public override string HintDropPatchFile => "Glissez-déposez un fichier de patch";
     public override string HintDropPkgFile => "Glissez-déposez un fichier PKG ici";
     public override string HintDropSourceNsp => "Glissez-déposez le fichier NSP/NSZ source";
+    public override string HintDropSwitchBrowserFile => "Glissez-déposez ici ensemble le jeu de base, la mise à jour et les DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Glissez-déposez des fichiers (pkg, zip)/dossiers PS Vita ici";
     public override string HintDropVitaPkg => "Glissez-déposez des fichiers/dossiers PKG PS Vita ici";
     public override string HintDropWiiUFiles => "Glissez-déposez des dossiers WUP/Loadiine ou des fichiers wud/wux/wua ici";

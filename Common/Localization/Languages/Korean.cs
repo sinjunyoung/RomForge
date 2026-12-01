@@ -714,6 +714,7 @@ public sealed class Korean : LocalizedStrings
     public override string HintDropPatchFile => "패치 파일을 드래그&드롭하세요";
     public override string HintDropPkgFile => "PKG 파일을 여기에 드래그&드롭하세요";
     public override string HintDropSourceNsp => "원본 NSP/NSZ 파일을 드래그&드롭하세요";
+    public override string HintDropSwitchBrowserFile => "본편, 업데이트, DLC(NSP, NSZ, XCI, XCZ) 파일을 함께 드래그&드롭하세요";
     public override string HintDropVitaFiles => "PS Vita 파일 (pkg, zip)/폴더를 여기에 드래그&드롭하세요";
     public override string HintDropVitaPkg => "PS Vita PKG 파일/폴더를 여기에 드래그&드롭하세요";
     public override string HintDropWiiUFiles => "WUP/Loadiine 폴더, wud/wux/wua 파일을 여기에 드래그&드롭하세요";

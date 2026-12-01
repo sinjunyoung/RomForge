@@ -714,6 +714,7 @@ public sealed class German : LocalizedStrings
     public override string HintDropPatchFile => "Patch-Datei hierher ziehen und ablegen";
     public override string HintDropPkgFile => "PKG-Datei hierher ziehen und ablegen";
     public override string HintDropSourceNsp => "Original-NSP/NSZ-Datei hierher ziehen und ablegen";
+    public override string HintDropSwitchBrowserFile => "Basisspiel, Update und DLC (NSP, NSZ, XCI, XCZ) gemeinsam hierher ziehen und ablegen";
     public override string HintDropVitaFiles => "PS-Vita-Dateien (pkg, zip)/-Ordner hierher ziehen und ablegen";
     public override string HintDropVitaPkg => "PS-Vita-PKG-Dateien/-Ordner hierher ziehen und ablegen";
     public override string HintDropWiiUFiles => "WUP/Loadiine-Ordner oder wud/wux/wua-Dateien hierher ziehen und ablegen";

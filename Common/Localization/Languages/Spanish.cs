@@ -714,6 +714,7 @@ public sealed class Spanish : LocalizedStrings
     public override string HintDropPatchFile => "Arrastra y suelta un archivo de parche";
     public override string HintDropPkgFile => "Arrastra y suelta un archivo PKG aquí";
     public override string HintDropSourceNsp => "Arrastra y suelta el archivo NSP/NSZ de origen";
+    public override string HintDropSwitchBrowserFile => "Arrastra y suelta aquí juntos el juego base, la actualización y los DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Arrastra y suelta archivos (pkg, zip)/carpetas de PS Vita aquí";
     public override string HintDropVitaPkg => "Arrastra y suelta archivos/carpetas PKG de PS Vita aquí";
     public override string HintDropWiiUFiles => "Arrastra y suelta carpetas WUP/Loadiine o archivos wud/wux/wua aquí";

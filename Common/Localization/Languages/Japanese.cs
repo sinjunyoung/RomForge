@@ -714,6 +714,7 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropPatchFile => "パッチファイルをドラッグ&ドロップしてください";
     public override string HintDropPkgFile => "PKGファイルをここにドラッグ&ドロップしてください";
     public override string HintDropSourceNsp => "元のNSP/NSZファイルをドラッグ&ドロップしてください";
+    public override string HintDropSwitchBrowserFile => "本編・アップデート・DLC(NSP、NSZ、XCI、XCZ)ファイルをまとめてここにドラッグ&ドロップしてください";
     public override string HintDropVitaFiles => "PS Vitaファイル (pkg, zip)/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropVitaPkg => "PS Vita PKGファイル/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropWiiUFiles => "WUP/Loadiineフォルダー、wud/wux/wuaファイルをここにドラッグ&ドロップしてください";

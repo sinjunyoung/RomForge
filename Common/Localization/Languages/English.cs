@@ -714,6 +714,7 @@ public sealed class English : LocalizedStrings
     public override string HintDropPatchFile => "Drag and drop a patch file";
     public override string HintDropPkgFile => "Drag & drop a PKG file here";
     public override string HintDropSourceNsp => "Drag and drop the source NSP/NSZ file";
+    public override string HintDropSwitchBrowserFile => "Drag & drop the base game, update and DLC files (NSP, NSZ, XCI, XCZ) together here";
     public override string HintDropVitaFiles => "Drag and drop PS Vita files (pkg, zip)/folders here";
     public override string HintDropVitaPkg => "Drag and drop PS Vita PKG files/folders here";
     public override string HintDropWiiUFiles => "Drag and drop WUP/Loadiine folders or wud/wux/wua files here";
