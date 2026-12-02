@@ -60,6 +60,8 @@ public sealed class English : LocalizedStrings
     public override string DescAutoCompressByRule => "The format is selected automatically based on the rules below, then compressed or decompressed";
     public override string DescAutoMatchByExtension => "Automatically matched by file extension";
     public override string DescAutoVersionDateInName => "Reads the version and date from the patch file name and shows them in the output file name";
+    public override string DescBundlePack => "Pack files into a 3DS bundle (bcci/bcia)";
+    public override string DescBundleUnpack => "Extract a 3DS bundle (bcci/bcia) into its original files";
     public override string DescCalculateFileHash => "Calculates file hashes";
     public override string DescCertsBinUsedForCia => "The certs.bin file is used when creating CIA files";
     public override string DescClickOrDropToChange => "You can change it by clicking or dropping a file.";
@@ -94,9 +96,11 @@ public sealed class English : LocalizedStrings
 
     // Dialog
     public override string DialogSelect3dsRom => "Select 3DS ROM file";
+    public override string DialogSelectBundleToUnpack => "Select bundle files to unpack";
     public override string DialogSelectCiaFile => "Select CIA file";
     public override string DialogSelectDownloadFolder => "Select the folder to save the downloaded files";
     public override string DialogSelectFile => "Select file";
+    public override string DialogSelectFileToBundle => "Select files to bundle";
     public override string DialogSelectFileToConvert => "Select files to convert";
     public override string DialogSelectFileToDecrypt => "Select files to decrypt";
     public override string DialogSelectFileToInstall => "Select files to install";
@@ -170,6 +174,7 @@ public sealed class English : LocalizedStrings
     public override string ErrBpsSourceReadOutOfRange => "A SourceRead command is outside the source file range. Check the source file.";
     public override string ErrBpsTargetCopyInvalid => "The reference position of a TargetCopy command is invalid. The patch file may be corrupted.";
     public override string ErrBpsTargetReadOutOfRange => "A TargetRead command is outside the patch file range. The patch file may be corrupted.";
+    public override string ErrBundleInvalid(object? arg0) => $"'{arg0}' is not a valid 3DS bundle file.";
     public override string ErrBzip2RvzUnsupported => "bzip2-compressed RVZ/WIA is not supported yet.";
     public override string ErrCannotRestoreCci(object? arg0) => $"{arg0} files cannot be restored to CCI. (Only base games can be restored.)";
     public override string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"The sector range of Entry-based track {arg0} is outside the IMG file size or abnormal (start={arg1}, length={arg2}, imgSectors={arg3}): {arg4}";
@@ -655,6 +660,7 @@ public sealed class English : LocalizedStrings
     // Filter
     public override string FilterAllFiles => "All Files";
     public override string FilterArchiveFiles => "Archives";
+    public override string FilterBundleFiles => "3DS bundle files";
     public override string FilterFilesOfType(object? arg0) => $"{arg0} files";
     public override string FilterKoreanPatchArchive => "Korean patch archives";
     public override string FilterPatchFiles => "Patch files";
@@ -666,6 +672,7 @@ public sealed class English : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii disc files";
 
     // Header
+    public override string HeaderBundleEntryCount => "Files";
     public override string HeaderCompressionRatio => "Compression Ratio";
     public override string HeaderConvert => "Conversion";
     public override string HeaderDate => "Date";
@@ -743,6 +750,8 @@ public sealed class English : LocalizedStrings
     public override string LabelAllFormats => "All formats";
     public override string LabelBackgroundMusic => "Background music";
     public override string LabelBootLogo => "Boot logo";
+    public override string LabelBundleDependency => "Dependency";
+    public override string LabelBundleMain => "Main";
     public override string LabelCalculating => "Calculating...";
     public override string LabelCertsDropOrSelectFile => "Drag and drop a file or select one";
     public override string LabelCompression => "Compression";
@@ -864,6 +873,11 @@ public sealed class English : LocalizedStrings
     public override string LogBinCueExtractDone => "BIN/CUE extraction complete";
     public override string LogBulkAssignDone(object? arg0) => $"[Bulk assignment complete] {arg0}";
     public override string LogBulkAssignFailed(object? arg0) => $"[Bulk assignment failed] {arg0}";
+    public override string LogBundleFileLimit(object? arg0) => $"A bundle can hold up to {arg0} files.";
+    public override string LogBundlePackDone(object? arg0) => $"Bundle created: {arg0}";
+    public override string LogBundlePackStarting(object? arg0) => $"Starting bundle packing: {arg0}";
+    public override string LogBundleSingleMainOnly(object? arg0) => $"'{arg0}': only one main file (CCI/3DS/ZCCI) is allowed; the rest must be CIA.";
+    public override string LogBundleUnpackDone(object? arg0, object? arg1) => $"Unpacked {arg1} files to {arg0}";
     public override string LogCancellingCompress => "Cancelling the compression...";
     public override string LogCancellingConversion => "Cancelling the conversion...";
     public override string LogCannotAutoAddFolder(object? arg0) => $"'{arg0}' is not a WUP folder or a Loadiine (code/content/meta) folder, so it cannot be added automatically. Use the unpack → patch → repack flow instead.";
@@ -1524,6 +1538,9 @@ public sealed class English : LocalizedStrings
 
     // Tab
     public override string TabArcade => "Arcade";
+    public override string TabBundle => "Bundle";
+    public override string TabBundlePack => "Pack";
+    public override string TabBundleUnpack => "Unpack";
     public override string TabCalculateHash => "Hash calculation";
     public override string TabConvert => "Convert";
     public override string TabCreateCue => "Create Cue";

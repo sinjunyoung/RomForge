@@ -49,6 +49,15 @@
             <TabItem IsEnabled="{Binding IsIdle}">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Image Source="/Assets/Images/ZipFolder.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Path=Current.TabBundle, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <local:BundleMainTab DataContext="{Binding BundleVM}"/>
+            </TabItem>
+            <TabItem IsEnabled="{Binding IsIdle}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <Image Source="/Assets/Images/Browser.png" Width="20" Height="20" Margin="0,0,6,0" VerticalAlignment="Center"/>
                         <TextBlock Text="{Binding Path=Current.TabFileBrowser, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                     </StackPanel>

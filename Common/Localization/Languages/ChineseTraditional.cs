@@ -60,6 +60,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string DescAutoCompressByRule => "將依下列規則自動選擇格式並進行壓縮或解壓縮";
     public override string DescAutoMatchByExtension => "將依副檔名自動配對";
     public override string DescAutoVersionDateInName => "從修補檔名稱讀取版本與日期並顯示於結果檔名";
+    public override string DescBundlePack => "打包為 3DS 套件包(bcci/bcia)";
+    public override string DescBundleUnpack => "將 3DS 套件包(bcci/bcia)解包為原始檔案";
     public override string DescCalculateFileHash => "計算檔案雜湊";
     public override string DescCertsBinUsedForCia => "certs.bin 檔案於產生 CIA 檔案時使用";
     public override string DescClickOrDropToChange => "點擊或拖放檔案即可變更。";
@@ -94,9 +96,11 @@ public sealed class ChineseTraditional : LocalizedStrings
 
     // Dialog
     public override string DialogSelect3dsRom => "選擇 3DS ROM 檔案";
+    public override string DialogSelectBundleToUnpack => "選擇要解包的套件包檔案";
     public override string DialogSelectCiaFile => "選擇 CIA 檔案";
     public override string DialogSelectDownloadFolder => "請選擇儲存下載檔案的資料夾";
     public override string DialogSelectFile => "選擇檔案";
+    public override string DialogSelectFileToBundle => "選擇要打包的檔案";
     public override string DialogSelectFileToConvert => "選擇要轉換的檔案";
     public override string DialogSelectFileToDecrypt => "選擇要解密的檔案";
     public override string DialogSelectFileToInstall => "選擇要安裝的檔案";
@@ -170,6 +174,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrBpsSourceReadOutOfRange => "SourceRead 指令超出了原始檔案範圍。請檢查原始檔案。";
     public override string ErrBpsTargetCopyInvalid => "TargetCopy 指令的參照位置無效。修補檔案可能已損毀。";
     public override string ErrBpsTargetReadOutOfRange => "TargetRead 指令超出了修補檔案範圍。修補檔案可能已損毀。";
+    public override string ErrBundleInvalid(object? arg0) => $"「{arg0}」不是有效的 3DS 套件包檔案。";
     public override string ErrBzip2RvzUnsupported => "暫不支援 bzip2 壓縮的 RVZ/WIA。";
     public override string ErrCannotRestoreCci(object? arg0) => $"{arg0} 檔案無法還原為 CCI。(僅本體可還原)";
     public override string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"基於 Entry 的軌道 {arg0} 的磁區範圍超出 IMG 檔案大小或異常 (start={arg1}, length={arg2}, imgSectors={arg3}): {arg4}";
@@ -655,6 +660,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     // Filter
     public override string FilterAllFiles => "所有檔案";
     public override string FilterArchiveFiles => "壓縮檔";
+    public override string FilterBundleFiles => "3DS 套件包檔案";
     public override string FilterFilesOfType(object? arg0) => $"{arg0} 檔案";
     public override string FilterKoreanPatchArchive => "韓文修補檔壓縮檔";
     public override string FilterPatchFiles => "修補檔檔案";
@@ -666,6 +672,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 光碟檔案";
 
     // Header
+    public override string HeaderBundleEntryCount => "檔案數";
     public override string HeaderCompressionRatio => "壓縮率";
     public override string HeaderConvert => "轉換";
     public override string HeaderDate => "日期";
@@ -743,6 +750,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelAllFormats => "所有格式";
     public override string LabelBackgroundMusic => "背景音樂";
     public override string LabelBootLogo => "開機標誌";
+    public override string LabelBundleDependency => "相依";
+    public override string LabelBundleMain => "主檔案";
     public override string LabelCalculating => "正在計算...";
     public override string LabelCertsDropOrSelectFile => "請拖放檔案或選擇檔案";
     public override string LabelCompression => "壓縮";
@@ -864,6 +873,11 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogBinCueExtractDone => "BIN/CUE 提取完成";
     public override string LogBulkAssignDone(object? arg0) => $"[批次指定完成] {arg0}";
     public override string LogBulkAssignFailed(object? arg0) => $"[批次指定失敗] {arg0}";
+    public override string LogBundleFileLimit(object? arg0) => $"套件包最多可包含 {arg0} 個檔案。";
+    public override string LogBundlePackDone(object? arg0) => $"套件包已建立: {arg0}";
+    public override string LogBundlePackStarting(object? arg0) => $"開始打包套件包: {arg0}";
+    public override string LogBundleSingleMainOnly(object? arg0) => $"「{arg0}」: 只能加入一個主檔案(CCI/3DS/ZCCI),其餘必須為 CIA。";
+    public override string LogBundleUnpackDone(object? arg0, object? arg1) => $"解包完成: {arg1} 個檔案 → {arg0}";
     public override string LogCancellingCompress => "正在取消壓縮...";
     public override string LogCancellingConversion => "正在取消轉換...";
     public override string LogCannotAutoAddFolder(object? arg0) => $"'{arg0}' 不是 WUP 資料夾或 Loadiine (code/content/meta) 資料夾，無法自動新增。請使用 解包 → 修補檔 → 重新打包 的流程。";
@@ -1524,6 +1538,9 @@ public sealed class ChineseTraditional : LocalizedStrings
 
     // Tab
     public override string TabArcade => "街機";
+    public override string TabBundle => "套件包";
+    public override string TabBundlePack => "打包";
+    public override string TabBundleUnpack => "解包";
     public override string TabCalculateHash => "雜湊計算";
     public override string TabConvert => "轉換";
     public override string TabCreateCue => "產生 Cue";

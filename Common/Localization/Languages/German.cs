@@ -60,6 +60,8 @@ public sealed class German : LocalizedStrings
     public override string DescAutoCompressByRule => "Das Format wird anhand der folgenden Regeln automatisch gewählt und komprimiert oder dekomprimiert";
     public override string DescAutoMatchByExtension => "Die Zuordnung erfolgt automatisch anhand der Dateiendung";
     public override string DescAutoVersionDateInName => "Liest Version und Datum aus dem Patch-Dateinamen und zeigt sie im Ergebnisdateinamen an";
+    public override string DescBundlePack => "Dateien in ein 3DS-Bundle (bcci/bcia) packen";
+    public override string DescBundleUnpack => "Ein 3DS-Bundle (bcci/bcia) in die Originaldateien entpacken";
     public override string DescCalculateFileHash => "Berechnet Datei-Hashes";
     public override string DescCertsBinUsedForCia => "Die Datei certs.bin wird beim Erstellen von CIA-Dateien verwendet";
     public override string DescClickOrDropToChange => "Zum Ändern anklicken oder eine Datei ablegen.";
@@ -94,9 +96,11 @@ public sealed class German : LocalizedStrings
 
     // Dialog
     public override string DialogSelect3dsRom => "3DS-ROM-Datei auswählen";
+    public override string DialogSelectBundleToUnpack => "Zu entpackende Bundle-Dateien auswählen";
     public override string DialogSelectCiaFile => "CIA-Datei auswählen";
     public override string DialogSelectDownloadFolder => "Wählen Sie den Ordner zum Speichern der heruntergeladenen Dateien aus";
     public override string DialogSelectFile => "Datei auswählen";
+    public override string DialogSelectFileToBundle => "Dateien für das Bundle auswählen";
     public override string DialogSelectFileToConvert => "Zu konvertierende Dateien auswählen";
     public override string DialogSelectFileToDecrypt => "Zu entschlüsselnde Dateien auswählen";
     public override string DialogSelectFileToInstall => "Zu installierende Dateien auswählen";
@@ -170,6 +174,7 @@ public sealed class German : LocalizedStrings
     public override string ErrBpsSourceReadOutOfRange => "Ein SourceRead-Befehl liegt außerhalb des Quelldateibereichs. Überprüfen Sie die Quelldatei.";
     public override string ErrBpsTargetCopyInvalid => "Die Referenzposition eines TargetCopy-Befehls ist ungültig. Die Patch-Datei ist möglicherweise beschädigt.";
     public override string ErrBpsTargetReadOutOfRange => "Ein TargetRead-Befehl liegt außerhalb des Patch-Dateibereichs. Die Patch-Datei ist möglicherweise beschädigt.";
+    public override string ErrBundleInvalid(object? arg0) => $"„{arg0}“ ist keine gültige 3DS-Bundle-Datei.";
     public override string ErrBzip2RvzUnsupported => "bzip2-komprimierte RVZ/WIA werden noch nicht unterstützt.";
     public override string ErrCannotRestoreCci(object? arg0) => $"{arg0}-Dateien können nicht zu CCI wiederhergestellt werden. (Nur das Hauptspiel ist möglich.)";
     public override string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"Der Sektorbereich des Entry-basierten Tracks {arg0} liegt außerhalb der IMG-Dateigröße oder ist ungewöhnlich (start={arg1}, length={arg2}, imgSectors={arg3}): {arg4}";
@@ -655,6 +660,7 @@ public sealed class German : LocalizedStrings
     // Filter
     public override string FilterAllFiles => "Alle Dateien";
     public override string FilterArchiveFiles => "Archive";
+    public override string FilterBundleFiles => "3DS-Bundle-Dateien";
     public override string FilterFilesOfType(object? arg0) => $"{arg0}-Dateien";
     public override string FilterKoreanPatchArchive => "Archive des koreanischen Patches";
     public override string FilterPatchFiles => "Patch-Dateien";
@@ -666,6 +672,7 @@ public sealed class German : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii-Disc-Dateien";
 
     // Header
+    public override string HeaderBundleEntryCount => "Dateien";
     public override string HeaderCompressionRatio => "Kompressionsrate";
     public override string HeaderConvert => "Konvertierung";
     public override string HeaderDate => "Datum";
@@ -743,6 +750,8 @@ public sealed class German : LocalizedStrings
     public override string LabelAllFormats => "Alle Formate";
     public override string LabelBackgroundMusic => "Hintergrundmusik";
     public override string LabelBootLogo => "Boot-Logo";
+    public override string LabelBundleDependency => "Abhängigkeit";
+    public override string LabelBundleMain => "Haupt";
     public override string LabelCalculating => "Wird berechnet...";
     public override string LabelCertsDropOrSelectFile => "Datei hierher ziehen oder auswählen";
     public override string LabelCompression => "Komprimierung";
@@ -864,6 +873,11 @@ public sealed class German : LocalizedStrings
     public override string LogBinCueExtractDone => "BIN/CUE-Extraktion abgeschlossen";
     public override string LogBulkAssignDone(object? arg0) => $"[Massenzuweisung abgeschlossen] {arg0}";
     public override string LogBulkAssignFailed(object? arg0) => $"[Massenzuweisung fehlgeschlagen] {arg0}";
+    public override string LogBundleFileLimit(object? arg0) => $"Ein Bundle kann bis zu {arg0} Dateien enthalten.";
+    public override string LogBundlePackDone(object? arg0) => $"Bundle erstellt: {arg0}";
+    public override string LogBundlePackStarting(object? arg0) => $"Bundle-Packen wird gestartet: {arg0}";
+    public override string LogBundleSingleMainOnly(object? arg0) => $"„{arg0}“: Es ist nur eine Hauptdatei (CCI/3DS/ZCCI) erlaubt, alle weiteren müssen CIA sein.";
+    public override string LogBundleUnpackDone(object? arg0, object? arg1) => $"Entpackt: {arg1} Dateien → {arg0}";
     public override string LogCancellingCompress => "Komprimierung wird abgebrochen...";
     public override string LogCancellingConversion => "Konvertierung wird abgebrochen...";
     public override string LogCannotAutoAddFolder(object? arg0) => $"'{arg0}' ist weder ein WUP-Ordner noch ein Loadiine-Ordner (code/content/meta) und kann daher nicht automatisch hinzugefügt werden. Nutzen Sie stattdessen den Ablauf Entpacken → Patchen → Repack.";
@@ -1524,6 +1538,9 @@ public sealed class German : LocalizedStrings
 
     // Tab
     public override string TabArcade => "Arcade";
+    public override string TabBundle => "Bundle";
+    public override string TabBundlePack => "Packen";
+    public override string TabBundleUnpack => "Entpacken";
     public override string TabCalculateHash => "Hash-Berechnung";
     public override string TabConvert => "Konvertieren";
     public override string TabCreateCue => "Cue erstellen";

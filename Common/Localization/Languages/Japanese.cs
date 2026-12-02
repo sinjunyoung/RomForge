@@ -60,6 +60,8 @@ public sealed class Japanese : LocalizedStrings
     public override string DescAutoCompressByRule => "下記の基準に従ってフォーマットが自動選択され、圧縮または解凍されます";
     public override string DescAutoMatchByExtension => "拡張子に基づいて自動的にマッチングされます";
     public override string DescAutoVersionDateInName => "パッチファイル名からバージョンと日付を読み取り、結果ファイル名に表示します";
+    public override string DescBundlePack => "3DSバンドル(bcci/bcia)にパッケージ化します";
+    public override string DescBundleUnpack => "3DSバンドル(bcci/bcia)を元のファイルに展開します";
     public override string DescCalculateFileHash => "ファイルのハッシュを計算します";
     public override string DescCertsBinUsedForCia => "certs.binファイルはCIAファイルの作成時に使用されます";
     public override string DescClickOrDropToChange => "クリックするかファイルをドロップして変更できます。";
@@ -94,9 +96,11 @@ public sealed class Japanese : LocalizedStrings
 
     // Dialog
     public override string DialogSelect3dsRom => "3DS ROMファイルを選択";
+    public override string DialogSelectBundleToUnpack => "展開するバンドルファイルを選択";
     public override string DialogSelectCiaFile => "CIAファイルを選択";
     public override string DialogSelectDownloadFolder => "ダウンロードしたファイルの保存先フォルダーを選択してください";
     public override string DialogSelectFile => "ファイルを選択";
+    public override string DialogSelectFileToBundle => "バンドルに含めるファイルを選択";
     public override string DialogSelectFileToConvert => "変換するファイルを選択";
     public override string DialogSelectFileToDecrypt => "復号するファイルを選択";
     public override string DialogSelectFileToInstall => "インストールするファイルを選択";
@@ -170,6 +174,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrBpsSourceReadOutOfRange => "SourceReadコマンドが元ファイルの範囲を超えています。元ファイルを確認してください。";
     public override string ErrBpsTargetCopyInvalid => "TargetCopyコマンドの参照位置が無効です。パッチファイルが破損している可能性があります。";
     public override string ErrBpsTargetReadOutOfRange => "TargetReadコマンドがパッチファイルの範囲を超えています。パッチファイルが破損している可能性があります。";
+    public override string ErrBundleInvalid(object? arg0) => $"'{arg0}'は有効な3DSバンドルファイルではありません。";
     public override string ErrBzip2RvzUnsupported => "bzip2圧縮のRVZ/WIAはまだ対応していません。";
     public override string ErrCannotRestoreCci(object? arg0) => $"{arg0}ファイルはCCIに復元できません。(本編のみ可能)";
     public override string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"Entryベースのトラック{arg0}のセクター範囲がIMGファイルサイズを超えているか異常です (start={arg1}, length={arg2}, imgSectors={arg3}): {arg4}";
@@ -655,6 +660,7 @@ public sealed class Japanese : LocalizedStrings
     // Filter
     public override string FilterAllFiles => "すべてのファイル";
     public override string FilterArchiveFiles => "アーカイブ";
+    public override string FilterBundleFiles => "3DSバンドルファイル";
     public override string FilterFilesOfType(object? arg0) => $"{arg0}ファイル";
     public override string FilterKoreanPatchArchive => "韓国語パッチのアーカイブ";
     public override string FilterPatchFiles => "パッチファイル";
@@ -666,6 +672,7 @@ public sealed class Japanese : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wiiディスクファイル";
 
     // Header
+    public override string HeaderBundleEntryCount => "ファイル数";
     public override string HeaderCompressionRatio => "圧縮率";
     public override string HeaderConvert => "変換";
     public override string HeaderDate => "日付";
@@ -743,6 +750,8 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelAllFormats => "すべてのフォーマット";
     public override string LabelBackgroundMusic => "BGM";
     public override string LabelBootLogo => "ブートロゴ";
+    public override string LabelBundleDependency => "依存";
+    public override string LabelBundleMain => "メイン";
     public override string LabelCalculating => "計算中...";
     public override string LabelCertsDropOrSelectFile => "ファイルをドラッグ&ドロップするか選択してください";
     public override string LabelCompression => "圧縮";
@@ -864,6 +873,11 @@ public sealed class Japanese : LocalizedStrings
     public override string LogBinCueExtractDone => "BIN/CUEの抽出完了";
     public override string LogBulkAssignDone(object? arg0) => $"[一括指定完了] {arg0}";
     public override string LogBulkAssignFailed(object? arg0) => $"[一括指定失敗] {arg0}";
+    public override string LogBundleFileLimit(object? arg0) => $"バンドルには最大{arg0}個のファイルを含められます。";
+    public override string LogBundlePackDone(object? arg0) => $"バンドルを作成しました: {arg0}";
+    public override string LogBundlePackStarting(object? arg0) => $"バンドルのパッケージ化を開始します: {arg0}";
+    public override string LogBundleSingleMainOnly(object? arg0) => $"'{arg0}': メインファイル(CCI/3DS/ZCCI)は1つだけで、残りはCIAのみ追加できます。";
+    public override string LogBundleUnpackDone(object? arg0, object? arg1) => $"展開完了: {arg1}個のファイル → {arg0}";
     public override string LogCancellingCompress => "圧縮をキャンセル中...";
     public override string LogCancellingConversion => "変換をキャンセル中...";
     public override string LogCannotAutoAddFolder(object? arg0) => $"'{arg0}'はWUPフォルダーでもLoadiine (code/content/meta) フォルダーでもないため、自動追加できません。アンパック → パッチ → リパックの流れをご利用ください。";
@@ -1524,6 +1538,9 @@ public sealed class Japanese : LocalizedStrings
 
     // Tab
     public override string TabArcade => "アーケード";
+    public override string TabBundle => "バンドル";
+    public override string TabBundlePack => "パッケージ化";
+    public override string TabBundleUnpack => "展開";
     public override string TabCalculateHash => "ハッシュ計算";
     public override string TabConvert => "変換";
     public override string TabCreateCue => "Cue作成";

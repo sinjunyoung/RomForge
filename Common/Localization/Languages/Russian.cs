@@ -60,6 +60,8 @@ public sealed class Russian : LocalizedStrings
     public override string DescAutoCompressByRule => "Формат выбирается автоматически по правилам ниже, затем выполняется сжатие или распаковка";
     public override string DescAutoMatchByExtension => "Сопоставление выполняется автоматически по расширению";
     public override string DescAutoVersionDateInName => "Считывает версию и дату из имени файла патча и показывает их в имени результирующего файла";
+    public override string DescBundlePack => "Упаковка в бандл 3DS (bcci/bcia)";
+    public override string DescBundleUnpack => "Распаковка бандла 3DS (bcci/bcia) в исходные файлы";
     public override string DescCalculateFileHash => "Вычисляет хеши файлов";
     public override string DescCertsBinUsedForCia => "Файл certs.bin используется при создании файлов CIA";
     public override string DescClickOrDropToChange => "Щёлкните или перетащите файл, чтобы изменить.";
@@ -94,9 +96,11 @@ public sealed class Russian : LocalizedStrings
 
     // Dialog
     public override string DialogSelect3dsRom => "Выберите файл ROM 3DS";
+    public override string DialogSelectBundleToUnpack => "Выберите бандлы для распаковки";
     public override string DialogSelectCiaFile => "Выберите файл CIA";
     public override string DialogSelectDownloadFolder => "Выберите папку для сохранения загруженных файлов";
     public override string DialogSelectFile => "Выберите файл";
+    public override string DialogSelectFileToBundle => "Выберите файлы для бандла";
     public override string DialogSelectFileToConvert => "Выберите файлы для конвертации";
     public override string DialogSelectFileToDecrypt => "Выберите файлы для расшифровки";
     public override string DialogSelectFileToInstall => "Выберите файлы для установки";
@@ -170,6 +174,7 @@ public sealed class Russian : LocalizedStrings
     public override string ErrBpsSourceReadOutOfRange => "Команда SourceRead выходит за пределы исходного файла. Проверьте исходный файл.";
     public override string ErrBpsTargetCopyInvalid => "Недопустимая позиция ссылки в команде TargetCopy. Возможно, файл патча повреждён.";
     public override string ErrBpsTargetReadOutOfRange => "Команда TargetRead выходит за пределы файла патча. Возможно, файл патча повреждён.";
+    public override string ErrBundleInvalid(object? arg0) => $"«{arg0}» не является допустимым бандлом 3DS.";
     public override string ErrBzip2RvzUnsupported => "RVZ/WIA со сжатием bzip2 пока не поддерживается.";
     public override string ErrCannotRestoreCci(object? arg0) => $"Файлы {arg0} нельзя восстановить в CCI. (Возможно только для базовой игры.)";
     public override string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"Диапазон секторов трека {arg0} на основе Entry выходит за размер файла IMG или аномален (start={arg1}, length={arg2}, imgSectors={arg3}): {arg4}";
@@ -655,6 +660,7 @@ public sealed class Russian : LocalizedStrings
     // Filter
     public override string FilterAllFiles => "Все файлы";
     public override string FilterArchiveFiles => "Архивы";
+    public override string FilterBundleFiles => "Бандлы 3DS";
     public override string FilterFilesOfType(object? arg0) => $"Файлы {arg0}";
     public override string FilterKoreanPatchArchive => "Архивы корейского патча";
     public override string FilterPatchFiles => "Файлы патчей";
@@ -666,6 +672,7 @@ public sealed class Russian : LocalizedStrings
     public override string FilterWiiDiscFiles => "Файлы дисков Wii";
 
     // Header
+    public override string HeaderBundleEntryCount => "Файлов";
     public override string HeaderCompressionRatio => "Коэффициент сжатия";
     public override string HeaderConvert => "Конвертация";
     public override string HeaderDate => "Дата";
@@ -743,6 +750,8 @@ public sealed class Russian : LocalizedStrings
     public override string LabelAllFormats => "Все форматы";
     public override string LabelBackgroundMusic => "Фоновая музыка";
     public override string LabelBootLogo => "Загрузочный логотип";
+    public override string LabelBundleDependency => "Зависимость";
+    public override string LabelBundleMain => "Основной";
     public override string LabelCalculating => "Вычисление...";
     public override string LabelCertsDropOrSelectFile => "Перетащите файл или выберите его";
     public override string LabelCompression => "Сжатие";
@@ -864,6 +873,11 @@ public sealed class Russian : LocalizedStrings
     public override string LogBinCueExtractDone => "Извлечение BIN/CUE завершено";
     public override string LogBulkAssignDone(object? arg0) => $"[Массовое назначение завершено] {arg0}";
     public override string LogBulkAssignFailed(object? arg0) => $"[Сбой массового назначения] {arg0}";
+    public override string LogBundleFileLimit(object? arg0) => $"Бандл может содержать не более {arg0} файлов.";
+    public override string LogBundlePackDone(object? arg0) => $"Бандл создан: {arg0}";
+    public override string LogBundlePackStarting(object? arg0) => $"Начало упаковки бандла: {arg0}";
+    public override string LogBundleSingleMainOnly(object? arg0) => $"«{arg0}»: допускается только один основной файл (CCI/3DS/ZCCI), остальные должны быть CIA.";
+    public override string LogBundleUnpackDone(object? arg0, object? arg1) => $"Распаковано файлов: {arg1} → {arg0}";
     public override string LogCancellingCompress => "Отмена сжатия...";
     public override string LogCancellingConversion => "Отмена конвертации...";
     public override string LogCannotAutoAddFolder(object? arg0) => $"'{arg0}' не является папкой WUP или Loadiine (code/content/meta), поэтому её нельзя добавить автоматически. Используйте последовательность «распаковка → патч → перепаковка».";
@@ -1524,6 +1538,9 @@ public sealed class Russian : LocalizedStrings
 
     // Tab
     public override string TabArcade => "Аркады";
+    public override string TabBundle => "Бандл";
+    public override string TabBundlePack => "Упаковка";
+    public override string TabBundleUnpack => "Распаковка";
     public override string TabCalculateHash => "Вычисление хеша";
     public override string TabConvert => "Конвертация";
     public override string TabCreateCue => "Создание Cue";

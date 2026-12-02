@@ -60,6 +60,8 @@ public abstract class LocalizedStrings
     public abstract string DescAutoCompressByRule { get; }
     public abstract string DescAutoMatchByExtension { get; }
     public abstract string DescAutoVersionDateInName { get; }
+    public abstract string DescBundlePack { get; }
+    public abstract string DescBundleUnpack { get; }
     public abstract string DescCalculateFileHash { get; }
     public abstract string DescCertsBinUsedForCia { get; }
     public abstract string DescClickOrDropToChange { get; }
@@ -94,9 +96,11 @@ public abstract class LocalizedStrings
 
     // Dialog
     public abstract string DialogSelect3dsRom { get; }
+    public abstract string DialogSelectBundleToUnpack { get; }
     public abstract string DialogSelectCiaFile { get; }
     public abstract string DialogSelectDownloadFolder { get; }
     public abstract string DialogSelectFile { get; }
+    public abstract string DialogSelectFileToBundle { get; }
     public abstract string DialogSelectFileToConvert { get; }
     public abstract string DialogSelectFileToDecrypt { get; }
     public abstract string DialogSelectFileToInstall { get; }
@@ -170,6 +174,7 @@ public abstract class LocalizedStrings
     public abstract string ErrBpsSourceReadOutOfRange { get; }
     public abstract string ErrBpsTargetCopyInvalid { get; }
     public abstract string ErrBpsTargetReadOutOfRange { get; }
+    public abstract string ErrBundleInvalid(object? arg0);
     public abstract string ErrBzip2RvzUnsupported { get; }
     public abstract string ErrCannotRestoreCci(object? arg0);
     public abstract string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4);
@@ -655,6 +660,7 @@ public abstract class LocalizedStrings
     // Filter
     public abstract string FilterAllFiles { get; }
     public abstract string FilterArchiveFiles { get; }
+    public abstract string FilterBundleFiles { get; }
     public abstract string FilterFilesOfType(object? arg0);
     public abstract string FilterKoreanPatchArchive { get; }
     public abstract string FilterPatchFiles { get; }
@@ -666,6 +672,7 @@ public abstract class LocalizedStrings
     public abstract string FilterWiiDiscFiles { get; }
 
     // Header
+    public abstract string HeaderBundleEntryCount { get; }
     public abstract string HeaderCompressionRatio { get; }
     public abstract string HeaderConvert { get; }
     public abstract string HeaderDate { get; }
@@ -743,6 +750,8 @@ public abstract class LocalizedStrings
     public abstract string LabelAllFormats { get; }
     public abstract string LabelBackgroundMusic { get; }
     public abstract string LabelBootLogo { get; }
+    public abstract string LabelBundleDependency { get; }
+    public abstract string LabelBundleMain { get; }
     public abstract string LabelCalculating { get; }
     public abstract string LabelCertsDropOrSelectFile { get; }
     public abstract string LabelCompression { get; }
@@ -864,6 +873,11 @@ public abstract class LocalizedStrings
     public abstract string LogBinCueExtractDone { get; }
     public abstract string LogBulkAssignDone(object? arg0);
     public abstract string LogBulkAssignFailed(object? arg0);
+    public abstract string LogBundleFileLimit(object? arg0);
+    public abstract string LogBundlePackDone(object? arg0);
+    public abstract string LogBundlePackStarting(object? arg0);
+    public abstract string LogBundleSingleMainOnly(object? arg0);
+    public abstract string LogBundleUnpackDone(object? arg0, object? arg1);
     public abstract string LogCancellingCompress { get; }
     public abstract string LogCancellingConversion { get; }
     public abstract string LogCannotAutoAddFolder(object? arg0);
@@ -1524,6 +1538,9 @@ public abstract class LocalizedStrings
 
     // Tab
     public abstract string TabArcade { get; }
+    public abstract string TabBundle { get; }
+    public abstract string TabBundlePack { get; }
+    public abstract string TabBundleUnpack { get; }
     public abstract string TabCalculateHash { get; }
     public abstract string TabConvert { get; }
     public abstract string TabCreateCue { get; }

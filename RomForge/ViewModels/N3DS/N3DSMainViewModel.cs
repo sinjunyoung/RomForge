@@ -17,6 +17,8 @@ public class N3DSMainViewModel : MultiToolTabViewModel
 
     public DecryptorMainViewModel DecryptorVM { get; } = new();
 
+    public BundleMainViewModel BundleVM { get; } = new();
+
     public BrowserMainViewModel BrowserVM { get; } = new();
 
     public KeyOverlayViewModel KeyOverlay { get; }
@@ -40,6 +42,7 @@ public class N3DSMainViewModel : MultiToolTabViewModel
         Tools.Add(InstallerVM);
         Tools.Add(ConverterVM);
         Tools.Add(DecryptorVM);
+        Tools.Add(BundleVM);
         Tools.Add(BrowserVM);
 
         InitializeMultiTools();

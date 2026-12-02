@@ -60,6 +60,8 @@ public sealed class Korean : LocalizedStrings
     public override string DescAutoCompressByRule => "하기 기준에 따라 포맷이 자동 선택되고 압축 또는 해제됩니다";
     public override string DescAutoMatchByExtension => "확장자 기준으로 자동 매칭됩니다";
     public override string DescAutoVersionDateInName => "패치 파일명에서 버전과 날짜를 읽어와 결과 파일명에 표시합니다";
+    public override string DescBundlePack => "3DS 번들(bcci/bcia) 파일로 패키징합니다";
+    public override string DescBundleUnpack => "3DS 번들(bcci/bcia)을 원본 파일로 풀어냅니다";
     public override string DescCalculateFileHash => "파일 해시를 계산합니다";
     public override string DescCertsBinUsedForCia => "certs.bin 파일은 CIA 파일 생성 시에 사용됩니다";
     public override string DescClickOrDropToChange => "클릭하거나 파일을 드롭하여 변경할 수 있습니다.";
@@ -94,9 +96,11 @@ public sealed class Korean : LocalizedStrings
 
     // Dialog
     public override string DialogSelect3dsRom => "3DS 롬 파일 선택";
+    public override string DialogSelectBundleToUnpack => "언패키징할 번들 파일 선택";
     public override string DialogSelectCiaFile => "CIA 파일 선택";
     public override string DialogSelectDownloadFolder => "다운로드 파일을 저장할 폴더를 선택하세요";
     public override string DialogSelectFile => "파일 선택";
+    public override string DialogSelectFileToBundle => "번들에 담을 파일 선택";
     public override string DialogSelectFileToConvert => "변환할 파일 선택";
     public override string DialogSelectFileToDecrypt => "복호화할 파일 선택";
     public override string DialogSelectFileToInstall => "설치할 파일 선택";
@@ -170,6 +174,7 @@ public sealed class Korean : LocalizedStrings
     public override string ErrBpsSourceReadOutOfRange => "SourceRead 명령이 원본 파일 범위를 벗어납니다. 원본 파일을 확인하세요.";
     public override string ErrBpsTargetCopyInvalid => "TargetCopy 명령의 참조 위치가 유효하지 않습니다. 패치 파일이 손상되었을 수 있습니다.";
     public override string ErrBpsTargetReadOutOfRange => "TargetRead 명령이 패치 파일 범위를 벗어납니다. 패치 파일이 손상되었을 수 있습니다.";
+    public override string ErrBundleInvalid(object? arg0) => $"'{arg0}'은(는) 올바른 3DS 번들 파일이 아닙니다.";
     public override string ErrBzip2RvzUnsupported => "bzip2 압축 RVZ/WIA는 아직 지원하지 않습니다.";
     public override string ErrCannotRestoreCci(object? arg0) => $"{arg0} 파일은 CCI 복원이 불가능합니다. (본편만 가능)";
     public override string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"Entry 기반 트랙 {arg0}의 섹터 범위가 IMG 파일 크기를 벗어나거나 비정상입니다 (start={arg1}, length={arg2}, imgSectors={arg3}): {arg4}";
@@ -655,6 +660,7 @@ public sealed class Korean : LocalizedStrings
     // Filter
     public override string FilterAllFiles => "모든 파일";
     public override string FilterArchiveFiles => "압축파일";
+    public override string FilterBundleFiles => "3DS 번들 파일";
     public override string FilterFilesOfType(object? arg0) => $"{arg0} 파일";
     public override string FilterKoreanPatchArchive => "한글패치 압축파일";
     public override string FilterPatchFiles => "패치 파일";
@@ -666,6 +672,7 @@ public sealed class Korean : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 디스크 파일";
 
     // Header
+    public override string HeaderBundleEntryCount => "파일 수";
     public override string HeaderCompressionRatio => "압축률";
     public override string HeaderConvert => "변환";
     public override string HeaderDate => "날짜";
@@ -743,6 +750,8 @@ public sealed class Korean : LocalizedStrings
     public override string LabelAllFormats => "모든 포맷";
     public override string LabelBackgroundMusic => "배경음";
     public override string LabelBootLogo => "부트 로고";
+    public override string LabelBundleDependency => "의존";
+    public override string LabelBundleMain => "메인";
     public override string LabelCalculating => "계산 중...";
     public override string LabelCertsDropOrSelectFile => "파일을 드래그&드롭하거나 선택하세요";
     public override string LabelCompression => "압축";
@@ -864,6 +873,11 @@ public sealed class Korean : LocalizedStrings
     public override string LogBinCueExtractDone => "BIN/CUE 추출 완료";
     public override string LogBulkAssignDone(object? arg0) => $"[일괄 지정 완료] {arg0}";
     public override string LogBulkAssignFailed(object? arg0) => $"[일괄 지정 실패] {arg0}";
+    public override string LogBundleFileLimit(object? arg0) => $"번들에는 최대 {arg0}개 파일까지 담을 수 있습니다.";
+    public override string LogBundlePackDone(object? arg0) => $"번들 생성 완료: {arg0}";
+    public override string LogBundlePackStarting(object? arg0) => $"번들 패키징을 시작합니다: {arg0}";
+    public override string LogBundleSingleMainOnly(object? arg0) => $"'{arg0}': 메인 파일(CCI/3DS/ZCCI)은 하나만 추가할 수 있고 나머지는 CIA만 가능합니다.";
+    public override string LogBundleUnpackDone(object? arg0, object? arg1) => $"언패키징 완료: {arg1}개 파일 → {arg0}";
     public override string LogCancellingCompress => "압축 취소 중...";
     public override string LogCancellingConversion => "변환 취소 중...";
     public override string LogCannotAutoAddFolder(object? arg0) => $"'{arg0}'는 WUP 폴더나 로드라인(code/content/meta) 폴더가 아니라서 자동 추가할 수 없습니다. 언팩 → 패치 → 리팩 흐름을 이용해주세요.";
@@ -1524,6 +1538,9 @@ public sealed class Korean : LocalizedStrings
 
     // Tab
     public override string TabArcade => "아케이드";
+    public override string TabBundle => "번들";
+    public override string TabBundlePack => "패키징";
+    public override string TabBundleUnpack => "언패키징";
     public override string TabCalculateHash => "해시 계산";
     public override string TabConvert => "변환";
     public override string TabCreateCue => "Cue 생성";

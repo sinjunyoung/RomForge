@@ -60,6 +60,8 @@ public sealed class Spanish : LocalizedStrings
     public override string DescAutoCompressByRule => "El formato se selecciona automáticamente según las reglas siguientes y se comprime o descomprime";
     public override string DescAutoMatchByExtension => "La coincidencia se realiza automáticamente según la extensión";
     public override string DescAutoVersionDateInName => "Lee la versión y la fecha del nombre del archivo de parche y las muestra en el nombre del archivo resultante";
+    public override string DescBundlePack => "Empaqueta archivos en un paquete 3DS (bcci/bcia)";
+    public override string DescBundleUnpack => "Extrae un paquete 3DS (bcci/bcia) a sus archivos originales";
     public override string DescCalculateFileHash => "Calcula los hashes de los archivos";
     public override string DescCertsBinUsedForCia => "El archivo certs.bin se usa al crear archivos CIA";
     public override string DescClickOrDropToChange => "Haz clic o suelta un archivo para cambiarlo.";
@@ -94,9 +96,11 @@ public sealed class Spanish : LocalizedStrings
 
     // Dialog
     public override string DialogSelect3dsRom => "Seleccionar archivo ROM de 3DS";
+    public override string DialogSelectBundleToUnpack => "Seleccionar paquetes para desempaquetar";
     public override string DialogSelectCiaFile => "Seleccionar archivo CIA";
     public override string DialogSelectDownloadFolder => "Selecciona la carpeta donde guardar los archivos descargados";
     public override string DialogSelectFile => "Seleccionar archivo";
+    public override string DialogSelectFileToBundle => "Seleccionar archivos para empaquetar";
     public override string DialogSelectFileToConvert => "Seleccionar archivos para convertir";
     public override string DialogSelectFileToDecrypt => "Seleccionar archivos para descifrar";
     public override string DialogSelectFileToInstall => "Seleccionar archivos para instalar";
@@ -170,6 +174,7 @@ public sealed class Spanish : LocalizedStrings
     public override string ErrBpsSourceReadOutOfRange => "Un comando SourceRead está fuera del rango del archivo original. Comprueba el archivo original.";
     public override string ErrBpsTargetCopyInvalid => "La posición de referencia de un comando TargetCopy no es válida. Es posible que el archivo de parche esté dañado.";
     public override string ErrBpsTargetReadOutOfRange => "Un comando TargetRead está fuera del rango del archivo de parche. Es posible que el archivo de parche esté dañado.";
+    public override string ErrBundleInvalid(object? arg0) => $"«{arg0}» no es un paquete 3DS válido.";
     public override string ErrBzip2RvzUnsupported => "RVZ/WIA comprimido con bzip2 aún no es compatible.";
     public override string ErrCannotRestoreCci(object? arg0) => $"Los archivos {arg0} no se pueden restaurar a CCI. (Solo es posible con el juego base.)";
     public override string ErrCcdEntryTrackSectorRangeInvalid(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4) => $"El rango de sectores de la pista {arg0} basada en Entry excede el tamaño del archivo IMG o es anómalo (start={arg1}, length={arg2}, imgSectors={arg3}): {arg4}";
@@ -655,6 +660,7 @@ public sealed class Spanish : LocalizedStrings
     // Filter
     public override string FilterAllFiles => "Todos los archivos";
     public override string FilterArchiveFiles => "Archivos comprimidos";
+    public override string FilterBundleFiles => "Archivos de paquete 3DS";
     public override string FilterFilesOfType(object? arg0) => $"Archivos {arg0}";
     public override string FilterKoreanPatchArchive => "Archivos comprimidos del parche coreano";
     public override string FilterPatchFiles => "Archivos de parche";
@@ -666,6 +672,7 @@ public sealed class Spanish : LocalizedStrings
     public override string FilterWiiDiscFiles => "Archivos de disco Wii";
 
     // Header
+    public override string HeaderBundleEntryCount => "Archivos";
     public override string HeaderCompressionRatio => "Relación de compresión";
     public override string HeaderConvert => "Conversión";
     public override string HeaderDate => "Fecha";
@@ -743,6 +750,8 @@ public sealed class Spanish : LocalizedStrings
     public override string LabelAllFormats => "Todos los formatos";
     public override string LabelBackgroundMusic => "Música de fondo";
     public override string LabelBootLogo => "Logo de arranque";
+    public override string LabelBundleDependency => "Dependencia";
+    public override string LabelBundleMain => "Principal";
     public override string LabelCalculating => "Calculando...";
     public override string LabelCertsDropOrSelectFile => "Arrastra y suelta un archivo o selecciona uno";
     public override string LabelCompression => "Compresión";
@@ -864,6 +873,11 @@ public sealed class Spanish : LocalizedStrings
     public override string LogBinCueExtractDone => "Extracción de BIN/CUE completada";
     public override string LogBulkAssignDone(object? arg0) => $"[Asignación masiva completada] {arg0}";
     public override string LogBulkAssignFailed(object? arg0) => $"[Error en la asignación masiva] {arg0}";
+    public override string LogBundleFileLimit(object? arg0) => $"Un paquete puede contener hasta {arg0} archivos.";
+    public override string LogBundlePackDone(object? arg0) => $"Paquete creado: {arg0}";
+    public override string LogBundlePackStarting(object? arg0) => $"Iniciando empaquetado del paquete: {arg0}";
+    public override string LogBundleSingleMainOnly(object? arg0) => $"«{arg0}»: solo se permite un archivo principal (CCI/3DS/ZCCI); el resto deben ser CIA.";
+    public override string LogBundleUnpackDone(object? arg0, object? arg1) => $"Desempaquetado: {arg1} archivos → {arg0}";
     public override string LogCancellingCompress => "Cancelando la compresión...";
     public override string LogCancellingConversion => "Cancelando la conversión...";
     public override string LogCannotAutoAddFolder(object? arg0) => $"'{arg0}' no es una carpeta WUP ni una carpeta Loadiine (code/content/meta), por lo que no se puede agregar automáticamente. Usa el flujo desempaquetar → parchear → reempaquetar.";
@@ -1524,6 +1538,9 @@ public sealed class Spanish : LocalizedStrings
 
     // Tab
     public override string TabArcade => "Arcade";
+    public override string TabBundle => "Paquete";
+    public override string TabBundlePack => "Empaquetar";
+    public override string TabBundleUnpack => "Desempaquetar";
     public override string TabCalculateHash => "Cálculo de hash";
     public override string TabConvert => "Conversión";
     public override string TabCreateCue => "Crear Cue";
