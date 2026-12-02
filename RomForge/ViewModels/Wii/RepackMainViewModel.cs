@@ -574,7 +574,7 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         if (!RiivolutionWorkspace.IsArchive(path))
             return RiivolutionWorkspace.OpenLocal(path);
 
-        var opened = await PasswordPromptWindow.OpenWithPasswordPromptAsync(path, Application.Current.MainWindow);
+        var opened = await PasswordPromptWindow.OpenWithPasswordPromptAsync(path, Application.Current.MainWindow, ct);
 
         if (opened == null)
         {

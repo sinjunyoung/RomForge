@@ -21,6 +21,7 @@ namespace RomForge.Controls.Switch;
 public partial class RepackListControl : SwitchListControlBase
 {
     private readonly RepackRowViewModel _viewModel;
+    private CancellationTokenSource? _patchOpenCts;
 
     public ObservableCollection<GameFile> GameFiles => _viewModel.GameFiles;
 
@@ -112,7 +113,7 @@ public partial class RepackListControl : SwitchListControlBase
 
         try
         {
-            var opened = await PasswordPromptWindow.OpenWithPasswordPromptAsync(dlg.FileName, Window.GetWindow(this));
+            var opened = await PasswordPromptWindow.OpenWithPasswordPromptAsync(dlg.FileName, Window.GetWindow(this), BeginPatchOpen());
 
             if (opened == null)
                 return;
@@ -121,6 +122,9 @@ public partial class RepackListControl : SwitchListControlBase
             var report = BulkPatchMatcher.MatchFromArchive(targets, archive, dlg.FileName, opened.Value.Password, _viewModel.GetExpectedIds);
 
             _viewModel.ProcessBulkPatchResult(report);
+        }
+        catch (OperationCanceledException)
+        {
         }
         catch (Exception ex)
         {
@@ -216,11 +220,19 @@ public partial class RepackListControl : SwitchListControlBase
             _viewModel.TryAssignPatch(file, PatchSource.FromFolder(path), null);
     }
 
+    private CancellationToken BeginPatchOpen()
+    {
+        _patchOpenCts?.Cancel();
+        _patchOpenCts = new CancellationTokenSource();
+
+        return _patchOpenCts.Token;
+    }
+
     private async Task<bool> TryAssignArchivePatchAsync(GameFile file, string archivePath)
     {
         try
         {
-            var opened = await PasswordPromptWindow.OpenWithPasswordPromptAsync(archivePath, Window.GetWindow(this));
+            var opened = await PasswordPromptWindow.OpenWithPasswordPromptAsync(archivePath, Window.GetWindow(this), BeginPatchOpen());
 
             if (opened == null)
                 return false;
@@ -230,6 +242,10 @@ public partial class RepackListControl : SwitchListControlBase
             opened.Value.Archive.Dispose();
 
             return _viewModel.TryAssignPatch(file, source, opened.Value.Password);
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
         }
         catch (Exception ex)
         {

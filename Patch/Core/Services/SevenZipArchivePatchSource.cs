@@ -15,7 +15,7 @@ public sealed class SevenZipArchivePatchSource : IArchivePatchSource
 
     public bool SupportsCheapRepeatedOpen => true;
 
-    public SevenZipArchivePatchSource(string path, string? password = null)
+    public SevenZipArchivePatchSource(string path, string? password = null, CancellationToken ct = default)
     {
         NativeSevenZip.EnsureInitialized();
 
@@ -23,7 +23,7 @@ public sealed class SevenZipArchivePatchSource : IArchivePatchSource
 
         try
         {
-            using var extractor = string.IsNullOrEmpty(password) ? new SevenZipExtractor(path) : new SevenZipExtractor(path, password);
+            using var extractor = CancellableSevenZip.Open(path, password, ct);
 
             foreach (var info in extractor.ArchiveFileData)
             {
@@ -39,7 +39,7 @@ public sealed class SevenZipArchivePatchSource : IArchivePatchSource
             Directory.CreateDirectory(_tempDir);
 
             int[] allIndexes = [.. _byKey.Values.Select(info => (int)info.Index)];
-            extractor.ExtractFiles(_tempDir, allIndexes);
+            CancellableSevenZip.ExtractFiles(extractor, _tempDir, allIndexes, ct);
 
             foreach (var kvp in _byKey)
             {
@@ -50,8 +50,13 @@ public sealed class SevenZipArchivePatchSource : IArchivePatchSource
                     _extractedPaths[kvp.Key] = destPath;
             }
         }
-        catch (Exception ex) when (ex is not InvalidOperationException && ex is not ArchivePasswordRequiredException)
+        catch (Exception ex)
         {
+            DeleteTempDir();
+
+            if (ex is InvalidOperationException or ArchivePasswordRequiredException or OperationCanceledException)
+                throw;
+
             throw new ArchivePasswordRequiredException(path);
         }
 
@@ -74,7 +79,9 @@ public sealed class SevenZipArchivePatchSource : IArchivePatchSource
         return new Entry(this, info, path);
     }
 
-    public void Dispose()
+    public void Dispose() => DeleteTempDir();
+
+    private void DeleteTempDir()
     {
         try
         {

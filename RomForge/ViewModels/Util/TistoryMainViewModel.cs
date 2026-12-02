@@ -367,7 +367,7 @@ public class TistoryMainViewModel : BatchToolTabViewModel
                     BatchItemProgress(group, p);
                 });
 
-                var extractDir = await Task.Run(() => TistoryArchiveExtractor.ExtractAndDeleteSource(firstItem.SavedPath!, allPaths, extractProgress), token);
+                var extractDir = await Task.Run(() => TistoryArchiveExtractor.ExtractAndDeleteSource(firstItem.SavedPath!, allPaths, extractProgress, token), token);
                 var displayName = Path.GetFileName(extractDir);
 
                 foreach (var item in items)

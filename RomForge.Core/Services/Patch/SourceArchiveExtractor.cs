@@ -54,7 +54,7 @@ public static partial class SourceArchiveExtractor
     public static Task<ArchiveExtractResult> AnalyzeAndExtractAsync(string archivePath, string extractDir, IProgress<ProgressInfo> progress, CancellationToken ct) =>
         Task.Run(() =>
         {
-            using var session = OpenSession(archivePath);
+            using var session = OpenSession(archivePath, ct);
             var entries = session.Entries.Where(e => !e.IsDirectory).ToList();
 
             if (entries.Count == 0)
@@ -120,7 +120,7 @@ public static partial class SourceArchiveExtractor
     public static Task<string> ExtractCandidateAsync(string archivePath, string extractDir, string entryKey, IProgress<ProgressInfo> progress, CancellationToken ct) =>
         Task.Run(() =>
         {
-            using var session = OpenSession(archivePath);
+            using var session = OpenSession(archivePath, ct);
             var entries = session.Entries.Where(e => !e.IsDirectory).ToList();
             var entry = entries.FirstOrDefault(e => string.Equals(e.Key, entryKey, StringComparison.Ordinal));
 
@@ -155,7 +155,7 @@ public static partial class SourceArchiveExtractor
     public static Task<int> ComputeHashesAsync(string archivePath, Action<string, RomHashResult> onEntry, IProgress<double>? progress, CancellationToken ct) =>
         Task.Run(() =>
         {
-            using var session = OpenSession(archivePath);
+            using var session = OpenSession(archivePath, ct);
             var targets = PickHashTargets(session, ct, out int skipped);
             long totalBytes = Math.Max(1, targets.Sum(e => e.Size));
             long doneBytes = 0;
@@ -447,7 +447,7 @@ public static partial class SourceArchiveExtractor
 
     private static Dictionary<string, string> ExtractEntries(IArchiveSession session, List<ArchiveEntryInfo> entries, string extractDir, IProgress<ProgressInfo> progress, CancellationToken ct) => session.Extract([.. entries.Select(e => e.Key)], extractDir, progress, ct);
 
-    private static IArchiveSession OpenSession(string archivePath) => string.Equals(Path.GetExtension(archivePath), ".7z", StringComparison.OrdinalIgnoreCase) ? new NativeSevenZipSession(archivePath) : new SharpCompressSession(archivePath);
+    private static IArchiveSession OpenSession(string archivePath, CancellationToken ct) => string.Equals(Path.GetExtension(archivePath), ".7z", StringComparison.OrdinalIgnoreCase) ? new NativeSevenZipSession(archivePath, ct) : new SharpCompressSession(archivePath);
 
     private readonly record struct ArchiveEntryInfo(string Key, long Size, bool IsDirectory);
 
@@ -550,11 +550,9 @@ public static partial class SourceArchiveExtractor
 
         public IReadOnlyList<ArchiveEntryInfo> Entries { get; }
 
-        public NativeSevenZipSession(string archivePath)
+        public NativeSevenZipSession(string archivePath, CancellationToken ct)
         {
-            NativeSevenZip.EnsureInitialized();
-
-            _extractor = new SevenZipExtractor(archivePath);
+            _extractor = CancellableSevenZip.Open(archivePath, null, ct);
             _byKey = new Dictionary<string, ArchiveFileInfo>(StringComparer.Ordinal);
 
             var entries = new List<ArchiveEntryInfo>();
@@ -576,26 +574,10 @@ public static partial class SourceArchiveExtractor
             long totalBytes = keys.Sum(k => (long)_byKey[k].Size);
             var reporter = new ProgressReporter(Loc.S.ProgressExtractingSource, string.Empty, totalBytes, progress);
 
-            void OnExtracting(object? sender, ProgressEventArgs e)
-            {
-                ct.ThrowIfCancellationRequested();
-                reporter.ReportPercent(e.PercentDone / 100.0);
-            }
+            int[] indexes = [.. keys.Select(k => (int)_byKey[k].Index)];
 
-            _extractor.Extracting += OnExtracting;
+            CancellableSevenZip.ExtractFiles(_extractor, extractDir, indexes, ct, percent => reporter.ReportPercent(percent / 100.0));
 
-            try
-            {
-                int[] indexes = [.. keys.Select(k => (int)_byKey[k].Index)];
-
-                _extractor.ExtractFiles(extractDir, indexes);
-            }
-            finally
-            {
-                _extractor.Extracting -= OnExtracting;
-            }
-
-            ct.ThrowIfCancellationRequested();
             reporter.ForceReport();
 
             var result = new Dictionary<string, string>();

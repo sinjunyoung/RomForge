@@ -15,21 +15,23 @@ public sealed class NestedArchivePatchSource : IArchivePatchSource
 
     public bool SupportsCheapRepeatedOpen => false;
 
-    public NestedArchivePatchSource(IArchivePatchSource root, int maxDepth = 4)
+    public NestedArchivePatchSource(IArchivePatchSource root, int maxDepth = 4, CancellationToken ct = default)
     {
         _ownedSources.Add(root);
 
-        Expand(root, string.Empty, maxDepth, isRoot: true);
+        Expand(root, string.Empty, maxDepth, isRoot: true, ct);
         EntryPaths = [.. _byFlatPath.Keys];
     }
 
-    private void Expand(IArchivePatchSource source, string prefix, int depthRemaining, bool isRoot)
+    private void Expand(IArchivePatchSource source, string prefix, int depthRemaining, bool isRoot, CancellationToken ct)
     {
         if (!isRoot)
             _ownedSources.Add(source);
 
         foreach (string path in source.EntryPaths)
         {
+            ct.ThrowIfCancellationRequested();
+
             string flatPath = prefix.Length == 0 ? path : $"{prefix}/{path}";
             string ext = Path.GetExtension(path);
             bool isNestedArchive = NestedExtensions.Contains(ext, StringComparer.OrdinalIgnoreCase);
@@ -50,8 +52,12 @@ public sealed class NestedArchivePatchSource : IArchivePatchSource
 
                 try
                 {
-                    var nested = ArchivePatchSourceFactory.OpenRaw(tempFile.Path);
-                    Expand(nested, flatPath, depthRemaining - 1, isRoot: false);
+                    var nested = ArchivePatchSourceFactory.OpenRaw(tempFile.Path, null, ct);
+                    Expand(nested, flatPath, depthRemaining - 1, isRoot: false, ct);
+                }
+                catch (OperationCanceledException)
+                {
+                    throw;
                 }
                 catch
                 {

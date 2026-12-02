@@ -22,7 +22,7 @@ public static class Converter
 
     public static void ConvertToWup(ITitleSource source, string outputFolder, Action<int, int, string>? onFileProgress, CancellationToken ct)
     {
-        var (files, patchZipHandle) = RepackService.BuildFileEntries(source, patchPath: null);
+        var (files, patchZipHandle) = RepackService.BuildFileEntries(source, patchPath: null, ct: ct);
         using var _ = patchZipHandle;
         ulong titleId = Convert.ToUInt64(source.TitleIdHex, 16);
 

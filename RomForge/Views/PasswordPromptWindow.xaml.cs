@@ -63,7 +63,7 @@ public partial class PasswordPromptWindow : Window
         Close();
     }
 
-    public static async Task<(IArchivePatchSource Archive, string? Password)?> OpenWithPasswordPromptAsync(string archivePath, Window? owner)
+    public static async Task<(IArchivePatchSource Archive, string? Password)?> OpenWithPasswordPromptAsync(string archivePath, Window? owner, CancellationToken ct = default)
     {
         bool wrongPassword = false;
         string? password = null;
@@ -73,7 +73,7 @@ public partial class PasswordPromptWindow : Window
             try
             {
                 string? attemptedPassword = password;
-                var archive = await Task.Run(() => ArchivePatchSourceFactory.Open(archivePath, attemptedPassword));
+                var archive = await Task.Run(() => ArchivePatchSourceFactory.Open(archivePath, attemptedPassword, ct), ct);
 
                 return (archive, password);
             }

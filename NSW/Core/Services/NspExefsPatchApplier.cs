@@ -30,7 +30,7 @@ public static class NspExefsPatchApplier
         return (buildId, Read);
     }
 
-    public static int ApplyFolderExefsPatches(string patchPath, IFileStore? exefs, IProgress<ProgressInfo> progress, Action<string, LogLevel> log)
+    public static int ApplyFolderExefsPatches(string patchPath, IFileStore? exefs, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, CancellationToken ct = default)
     {
         if (exefs == null || !Directory.Exists(patchPath))
             return 0;
@@ -56,7 +56,11 @@ public static class NspExefsPatchApplier
 
                 try
                 {
-                    archive = ArchivePatchSourceFactory.Open(archivePath);
+                    archive = ArchivePatchSourceFactory.Open(archivePath, null, ct);
+                }
+                catch (OperationCanceledException)
+                {
+                    throw;
                 }
                 catch (Exception ex)
                 {

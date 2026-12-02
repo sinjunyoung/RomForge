@@ -128,23 +128,13 @@ public static class PatchArchivePreparer
 
     private static void ExtractSevenZip(string archivePath, string folderPath, bool deleteOnFailure, CancellationToken ct)
     {
-        NativeSevenZip.EnsureInitialized();
         Directory.CreateDirectory(folderPath);
 
         try
         {
-            using (var extractor = new SevenZipExtractor(archivePath))
-            {
-                extractor.FileExtractionStarted += (_, e) =>
-                {
-                    if (ct.IsCancellationRequested)
-                        e.Cancel = true;
-                };
+            using var extractor = CancellableSevenZip.Open(archivePath, null, ct);
 
-                extractor.ExtractArchive(folderPath);
-            }
-
-            ct.ThrowIfCancellationRequested();
+            CancellableSevenZip.ExtractArchive(extractor, folderPath, ct);
         }
         catch
         {

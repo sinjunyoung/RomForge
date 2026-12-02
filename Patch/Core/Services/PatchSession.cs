@@ -14,9 +14,9 @@ public sealed class PatchSession : IDisposable
         Plan = plan;
     }
 
-    public static PatchSession Open(string patchPath, string[] anchors, IEnumerable<string> targetPaths, Action<string, LogLevel>? log = null, string? label = null)
+    public static PatchSession Open(string patchPath, string[] anchors, IEnumerable<string> targetPaths, Action<string, LogLevel>? log = null, string? label = null, CancellationToken ct = default)
     {
-        var source = PatchSource.Open(patchPath, anchors);
+        var source = PatchSource.Open(patchPath, anchors, ct);
 
         try
         {

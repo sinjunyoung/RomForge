@@ -97,7 +97,7 @@ public class RepackService(Action<string, LogLevel> log, Func<string?> getPatchP
         byte[]? exHeaderPart0 = null;
         byte[]? exefsBlockPart0 = null;
         string? titleId = null;
-        using var patchCtx = PatchSourceContext.Open(getPatchPath(), log);
+        using var patchCtx = PatchSourceContext.Open(getPatchPath(), log, ct);
         bool patchDirSpecified = patchCtx.HasSource;
         var partitionIndices = Directory.GetDirectories(unpackedPath, "partition*")
             .Select(Path.GetFileName)
@@ -252,7 +252,7 @@ public class RepackService(Action<string, LogLevel> log, Func<string?> getPatchP
         PatchFolderFileSource? romfsPatchSource = null;
         byte[]? exHeaderPart0 = null;
         byte[]? exefsBlockPart0 = null;
-        using var patchCtx = PatchSourceContext.Open(getPatchPath(), log);
+        using var patchCtx = PatchSourceContext.Open(getPatchPath(), log, ct);
         bool patchDirSpecified = patchCtx.HasSource;
 
         foreach (var content in source.Contents)

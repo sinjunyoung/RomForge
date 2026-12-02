@@ -11,7 +11,7 @@ namespace NSW.Core.Services;
 
 public static class NspPatchApplier
 {
-    public static void ApplyPatch(string patchPath, UnpackResult unpackResult, byte sourceIdOffset, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string? patchPassword = null)
+    public static void ApplyPatch(string patchPath, UnpackResult unpackResult, byte sourceIdOffset, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string? patchPassword = null, CancellationToken ct = default)
     {
         string exefsDir = unpackResult.ExefsDirs.GetValueOrDefault(sourceIdOffset, string.Empty);
         string romfsDir = unpackResult.RomfsDirs.GetValueOrDefault(sourceIdOffset, string.Empty);
@@ -32,7 +32,7 @@ public static class NspPatchApplier
         if (ArchivePatchSourceFactory.IsArchivePath(patchPath))
         {
             bool keepAlive = exefsTarget is VirtualRomfs || romfsTarget is VirtualRomfs;
-            var archive = OpenArchive(patchPath, patchPassword, keepAlive, unpackResult.Resources);
+            var archive = OpenArchive(patchPath, patchPassword, keepAlive, unpackResult.Resources, ct);
 
             try
             {
@@ -48,7 +48,7 @@ public static class NspPatchApplier
         else if (Directory.Exists(patchPath))
         {
             matchedCount += ApplyIndex(PatchIndex.FromFolder(patchPath), exefsTarget, romfsTarget, progress, log, Loc.S.LabelKoreanPatch);
-            matchedCount += NspExefsPatchApplier.ApplyFolderExefsPatches(patchPath, exefsStore, progress, log);
+            matchedCount += NspExefsPatchApplier.ApplyFolderExefsPatches(patchPath, exefsStore, progress, log, ct);
         }
 
         if (matchedCount == 0)
@@ -91,15 +91,15 @@ public static class NspPatchApplier
 
     private static bool IsTitleIdName(string name) => name.Length == 16 && name.All(Uri.IsHexDigit);
 
-    public static void ApplyDlcPatch(string patchPath, string titleIdStr, string romfsDir, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string? patchPassword = null)
+    public static void ApplyDlcPatch(string patchPath, string titleIdStr, string romfsDir, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string? patchPassword = null, CancellationToken ct = default)
     {
         var target = DiskTarget(romfsDir);
 
         if (target != null)
-            ApplyDlcPatch(patchPath, titleIdStr, target, [], progress, log, patchPassword);
+            ApplyDlcPatch(patchPath, titleIdStr, target, [], progress, log, patchPassword, ct);
     }
 
-    public static void ApplyDlcPatch(string patchPath, string titleIdStr, IPatchTarget romfsTarget, ICollection<IDisposable> owner, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string? patchPassword = null)
+    public static void ApplyDlcPatch(string patchPath, string titleIdStr, IPatchTarget romfsTarget, ICollection<IDisposable> owner, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string? patchPassword = null, CancellationToken ct = default)
     {
         int matchedCount = 0;
         string label = Loc.S.LabelDlcPatch(titleIdStr);
@@ -107,7 +107,7 @@ public static class NspPatchApplier
         if (ArchivePatchSourceFactory.IsArchivePath(patchPath))
         {
             bool keepAlive = romfsTarget is VirtualRomfs;
-            var archive = OpenArchive(patchPath, patchPassword, keepAlive, owner);
+            var archive = OpenArchive(patchPath, patchPassword, keepAlive, owner, ct);
 
             try
             {
@@ -131,9 +131,9 @@ public static class NspPatchApplier
             log(Loc.S.LogPatchTargetMissing, LogLevel.Error);
     }
 
-    private static IArchivePatchSource OpenArchive(string patchPath, string? password, bool keepAlive, ICollection<IDisposable> owner)
+    private static IArchivePatchSource OpenArchive(string patchPath, string? password, bool keepAlive, ICollection<IDisposable> owner, CancellationToken ct)
     {
-        var archive = ArchivePatchSourceFactory.Open(patchPath, password);
+        var archive = ArchivePatchSourceFactory.Open(patchPath, password, ct);
 
         if (keepAlive)
             owner.Add(archive);

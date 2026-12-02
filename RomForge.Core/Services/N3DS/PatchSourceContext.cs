@@ -22,7 +22,7 @@ public sealed class PatchSourceContext : IDisposable
         HasSource = hasSource;
     }
 
-    public static PatchSourceContext Open(string? rawPath, Action<string, LogLevel> log)
+    public static PatchSourceContext Open(string? rawPath, Action<string, LogLevel> log, CancellationToken ct = default)
     {
         if (string.IsNullOrEmpty(rawPath))
             return new PatchSourceContext(null, null, false);
@@ -31,7 +31,11 @@ public sealed class PatchSourceContext : IDisposable
         {
             try
             {
-                return new PatchSourceContext(null, ArchivePatchSourceFactory.Open(rawPath), true);
+                return new PatchSourceContext(null, ArchivePatchSourceFactory.Open(rawPath, null, ct), true);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
             }
             catch (Exception ex)
             {

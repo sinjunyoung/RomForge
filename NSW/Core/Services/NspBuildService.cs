@@ -203,7 +203,7 @@ public static class NspBuildService
         progress.ReportStatus(Loc.S.ProgressBuildingProgram, 0);
 
         if (req.HasPatch)
-            NspPatchApplier.ApplyPatch(req.PatchDir, unpackResult, settings.SourceIdOffset, progress, log, req.PatchPassword);
+            NspPatchApplier.ApplyPatch(req.PatchDir, unpackResult, settings.SourceIdOffset, progress, log, req.PatchPassword, ct);
 
         if (unpackResult.VirtualParts.TryGetValue(settings.SourceIdOffset, out var parts))
         {

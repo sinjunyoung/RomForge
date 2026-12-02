@@ -37,7 +37,7 @@ public sealed class WiiURepackService
 
                 if (entry.PatchFolder is not null)
                 {
-                    patch = PatchSession.Open(entry.PatchFolder, PatchAnchors, sourcePaths, log, titleFolder);
+                    patch = PatchSession.Open(entry.PatchFolder, PatchAnchors, sourcePaths, log, titleFolder, ct);
 
                     sessions.Add(patch);
                 }

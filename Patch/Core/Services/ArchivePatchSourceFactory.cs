@@ -27,14 +27,14 @@ public static class ArchivePatchSourceFactory
 
     public static string CombineScope(string archivePath, string scope) => string.IsNullOrEmpty(scope) ? archivePath : $"{archivePath}{ScopeSeparator}{scope}";
 
-    public static IArchivePatchSource Open(string path, string? password = null) => new NestedArchivePatchSource(OpenRaw(path, password));
+    public static IArchivePatchSource Open(string path, string? password = null, CancellationToken ct = default) => new NestedArchivePatchSource(OpenRaw(path, password, ct), ct: ct);
 
-    internal static IArchivePatchSource OpenRaw(string path, string? password = null)
+    internal static IArchivePatchSource OpenRaw(string path, string? password = null, CancellationToken ct = default)
     {
         var (archivePath, scope) = SplitScope(path);
         string ext = Path.GetExtension(archivePath);
 
-        IArchivePatchSource baseArchive = string.Equals(ext, ".7z", StringComparison.OrdinalIgnoreCase) ? new SevenZipArchivePatchSource(archivePath, password) : string.Equals(ext, ".zip", StringComparison.OrdinalIgnoreCase)
+        IArchivePatchSource baseArchive = string.Equals(ext, ".7z", StringComparison.OrdinalIgnoreCase) ? new SevenZipArchivePatchSource(archivePath, password, ct) : string.Equals(ext, ".zip", StringComparison.OrdinalIgnoreCase)
             ? new ZipArchivePatchSource(archivePath, password) : throw new NotSupportedException(Loc.S.ErrUnsupportedArchiveType(ext));
 
         return scope.Length == 0 ? baseArchive : new ScopedArchivePatchSource(baseArchive, scope);

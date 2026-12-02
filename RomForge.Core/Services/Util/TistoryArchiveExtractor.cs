@@ -89,7 +89,7 @@ public static partial class TistoryArchiveExtractor
         return true;
     }
 
-    public static string ExtractAndDeleteSource(string firstPartPath, IReadOnlyList<string> allPartPaths, IProgress<int>? progress = null)
+    public static string ExtractAndDeleteSource(string firstPartPath, IReadOnlyList<string> allPartPaths, IProgress<int>? progress = null, CancellationToken ct = default)
     {
         string dir = Path.GetDirectoryName(firstPartPath) ?? string.Empty;
         string displayName = GetDisplayName(Path.GetFileName(firstPartPath));
@@ -97,10 +97,23 @@ public static partial class TistoryArchiveExtractor
 
         Directory.CreateDirectory(extractDir);
 
-        if (IsSevenZipFormat(Path.GetFileName(firstPartPath)))
-            ExtractSevenZip(firstPartPath, extractDir, progress);
-        else
-            ExtractSharpCompress(firstPartPath, extractDir, progress);
+        try
+        {
+            if (IsSevenZipFormat(Path.GetFileName(firstPartPath)))
+                ExtractSevenZip(firstPartPath, extractDir, progress, ct);
+            else
+                ExtractSharpCompress(firstPartPath, extractDir, progress, ct);
+        }
+        catch
+        {
+            try
+            {
+                Directory.Delete(extractDir, true);
+            }
+            catch { }
+
+            throw;
+        }
 
         foreach (var path in allPartPaths)
             File.Delete(path);
@@ -150,20 +163,15 @@ public static partial class TistoryArchiveExtractor
         return Path.GetFileNameWithoutExtension(fileName);
     }
 
-    private static void ExtractSevenZip(string archivePath, string extractDir, IProgress<int>? progress)
+    private static void ExtractSevenZip(string archivePath, string extractDir, IProgress<int>? progress, CancellationToken ct)
     {
-        NativeSevenZip.EnsureInitialized();
+        using var extractor = CancellableSevenZip.Open(archivePath, null, ct);
 
-        using var extractor = new SevenZipExtractor(archivePath);
-
-        if (progress != null)
-            extractor.Extracting += (s, e) => progress.Report(e.PercentDone);
-
-        extractor.ExtractArchive(extractDir);
+        CancellableSevenZip.ExtractArchive(extractor, extractDir, ct, progress is null ? null : progress.Report);
         progress?.Report(100);
     }
 
-    private static void ExtractSharpCompress(string archivePath, string extractDir, IProgress<int>? progress)
+    private static void ExtractSharpCompress(string archivePath, string extractDir, IProgress<int>? progress, CancellationToken ct)
     {
         using var archive = ArchiveFactory.OpenArchive(archivePath);
         var options = new ExtractionOptions { ExtractFullPath = true, Overwrite = true };
@@ -173,6 +181,8 @@ public static partial class TistoryArchiveExtractor
 
         foreach (var entry in entries)
         {
+            ct.ThrowIfCancellationRequested();
+
             entry.WriteToDirectory(extractDir, options);
 
             extractedSize += entry.Size;

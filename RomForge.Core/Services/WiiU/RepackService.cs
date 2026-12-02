@@ -174,11 +174,11 @@ public sealed class RepackService()
         return sources[entry.SubTitleIndex];
     }
 
-    public static (List<WupFileEntry> Files, IDisposable? PatchZipHandle) BuildFileEntries(ITitleSource source, string? patchPath, Action<string, LogLevel>? log = null)
+    public static (List<WupFileEntry> Files, IDisposable? PatchZipHandle) BuildFileEntries(ITitleSource source, string? patchPath, Action<string, LogLevel>? log = null, CancellationToken ct = default)
     {
         var result = new List<WupFileEntry>();
         var sourceFiles = new HashSet<string>(source.EnumerateFiles(), StringComparer.Ordinal);
-        PatchSession? patch = patchPath is null ? null : PatchSession.Open(patchPath, WiiURepackService.PatchAnchors, sourceFiles, log);
+        PatchSession? patch = patchPath is null ? null : PatchSession.Open(patchPath, WiiURepackService.PatchAnchors, sourceFiles, log, ct: ct);
 
         foreach (string relPath in sourceFiles)
         {
@@ -369,7 +369,7 @@ public sealed class RepackService()
             long entryTotal = entries[i].TotalBytes;
             long entryOffset = offset;
             string? patchPath = repackEntries[i].PatchFolder;
-            var (files, patchZipHandle) = BuildFileEntries(source, patchPath, log);
+            var (files, patchZipHandle) = BuildFileEntries(source, patchPath, log, ct);
             using var _ = patchZipHandle;
             ulong titleId = entries[i].GetRoleCorrectedTitleId();
             ushort titleVersion = (ushort)source.TitleVersion;

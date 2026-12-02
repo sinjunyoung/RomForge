@@ -14,7 +14,7 @@ public sealed class PatchSource : IDisposable
         _archive = archive;
     }
 
-    public static PatchSource Open(string path, params string[] anchors)
+    public static PatchSource Open(string path, string[] anchors, CancellationToken ct = default)
     {
         if (!ArchivePatchSourceFactory.IsArchivePath(path))
         {
@@ -22,7 +22,7 @@ public sealed class PatchSource : IDisposable
             return new PatchSource(PatchFileIndex.Build(root), null);
         }
 
-        var archive = ArchivePatchSourceFactory.Open(path);
+        var archive = ArchivePatchSourceFactory.Open(path, null, ct);
 
         try
         {
