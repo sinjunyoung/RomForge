@@ -111,6 +111,12 @@ public partial class ArcadeTab : UserControl
             ViewModel.PatchVM.ArcadeVM.SourcePath = openFileDialog.FileName;
     }
 
+    private void GuideDemo_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.NewValue is false)
+            GuideDemoCombo.SelectedIndex = -1;
+    }
+
     private void PatchPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (sender is not ComboBox combo)

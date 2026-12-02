@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RomForge.Controls.Patch"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
@@ -20,7 +21,7 @@
                 <ColumnDefinition Width="2"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Border IsEnabled="{Binding IsIdle}" Grid.Column="0" Style="{StaticResource DropZone}" Height="65" AllowDrop="True" Drop="ArcadeSourceDrop_Drop" MouseLeftButtonDown="ArcadeSourceDrop_MouseLeftButtonDown" Cursor="Hand">
+            <Border guide:GuideTarget.Key="Arcade.Source" IsEnabled="{Binding IsIdle}" Grid.Column="0" Style="{StaticResource DropZone}" Height="65" AllowDrop="True" Drop="ArcadeSourceDrop_Drop" MouseLeftButtonDown="ArcadeSourceDrop_MouseLeftButtonDown" Cursor="Hand">
                 <Grid Margin="14,0">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Image Source="/Assets/Images/ArcadeCartridge.png" Width="28" Height="28" Margin="0,0,6,0" VerticalAlignment="Center" ToolTip="{Binding PatchVM.ArcadeVM.SourcePath}"/>
@@ -29,7 +30,7 @@
                     <TextBlock Text="{Binding Path=Current.LabelSource, Source={x:Static l:Loc.Instance}}" Foreground="#888" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,-8,0" ToolTip="{Binding PatchVM.ArcadeVM.SourcePath}"/>
                 </Grid>
             </Border>
-            <Border IsEnabled="{Binding IsIdle}" Grid.Column="2" Style="{StaticResource DropZone}" Height="65" AllowDrop="True" Drop="ArcadePatchDrop_Drop" MouseLeftButtonDown="ArcadePatchDrop_MouseLeftButtonDown" Cursor="Hand">
+            <Border guide:GuideTarget.Key="Arcade.Patch" IsEnabled="{Binding IsIdle}" Grid.Column="2" Style="{StaticResource DropZone}" Height="65" AllowDrop="True" Drop="ArcadePatchDrop_Drop" MouseLeftButtonDown="ArcadePatchDrop_MouseLeftButtonDown" Cursor="Hand">
                 <Border.ContextMenu>
                     <ContextMenu>
                         <MenuItem Header="{Binding Path=Current.MenuSelectFolder, Source={x:Static l:Loc.Instance}}" Click="SelectFolder_Click">
@@ -54,7 +55,7 @@
             </Border>
         </Grid>
 
-        <Grid Grid.Row="1" Margin="2,5,0,0">
+        <Grid guide:GuideTarget.Key="Arcade.Package" Grid.Row="1" Margin="2,5,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
@@ -70,7 +71,7 @@
             </ComboBox>
         </Grid>
 
-        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer guide:GuideTarget.Key="Arcade.MatchList" Grid.Row="2" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding PatchVM.ArcadeVM.MatchItems}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -191,6 +192,113 @@
                 <TextBlock Text="{Binding Path=Current.DescAutoMatchByExtension, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
             </StackPanel>
         </Border>
+
+        <StackPanel x:Name="GuideDemo" Grid.Row="2" VerticalAlignment="Top" IsVisibleChanged="GuideDemo_IsVisibleChanged">
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding PatchVM.ArcadeVM.IsGuideDemoVisible}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+            <TextBlock Text="{Binding Path=Current.GuideArcadeSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+            <Border Margin="2,2" Padding="5,5" CornerRadius="4" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#1E1E1E" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="3" Padding="8,4" VerticalAlignment="Center">
+                        <TextBlock Text="sample_game_a.zip" Foreground="#DCDCDC" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="→" Foreground="#555555" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="2" Background="#1E1E1E" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="3" Padding="8,4" VerticalAlignment="Center">
+                        <TextBlock Text="sample_game_a.ips" Foreground="#DCDCDC" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                    </Border>
+                    <Border Grid.Column="4" Background="#2D7D46" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0">
+                        <TextBlock Text="{Binding Path=Current.StatusMatched, Source={x:Static l:Loc.Instance}}" Foreground="#AAFFAA" FontWeight="Bold" FontSize="11"/>
+                    </Border>
+                </Grid>
+            </Border>
+            <Border Margin="2,2" Padding="5,5" CornerRadius="4" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="#1E1E1E" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="3" Padding="8,4" VerticalAlignment="Center">
+                        <TextBlock Text="sample_game_b.zip" Foreground="#DCDCDC" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="→" Foreground="#555555" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <Border Grid.Column="2" Background="#1E1E1E" BorderThickness="1" CornerRadius="3" Padding="8,4" VerticalAlignment="Center">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="BorderBrush" Value="#3F3F46"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedIndex, ElementName=GuideDemoCombo}" Value="-1">
+                                        <Setter Property="BorderBrush" Value="#FF6B6B"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock FontSize="12" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding SelectedItem.Content, ElementName=GuideDemoCombo}"/>
+                                    <Setter Property="Foreground" Value="#DCDCDC"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=GuideDemoCombo}" Value="-1">
+                                            <Setter Property="Text" Value="{Binding Path=Current.HintDropPatchFile, Source={x:Static l:Loc.Instance}}"/>
+                                            <Setter Property="Foreground" Value="#555555"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+                    <ComboBox x:Name="GuideDemoCombo" Grid.Column="3" Width="140" Height="22" Margin="4,0,0,0" Padding="2,0" FontSize="11" VerticalAlignment="Center" SelectedIndex="-1">
+                        <ComboBoxItem Content="sample_patch_a.ips" Foreground="White"/>
+                        <ComboBoxItem Content="sample_patch_b.ips" Foreground="White"/>
+                        <ComboBoxItem Content="sample_patch_c.ips" Foreground="White"/>
+                    </ComboBox>
+                    <Border Grid.Column="4" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="#2D7D46"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedIndex, ElementName=GuideDemoCombo}" Value="-1">
+                                        <Setter Property="Background" Value="#7D2D2D"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock FontWeight="Bold" FontSize="11">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding Path=Current.StatusMatched, Source={x:Static l:Loc.Instance}}"/>
+                                    <Setter Property="Foreground" Value="#AAFFAA"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedIndex, ElementName=GuideDemoCombo}" Value="-1">
+                                            <Setter Property="Text" Value="{Binding Path=Current.StatusUnmatched, Source={x:Static l:Loc.Instance}}"/>
+                                            <Setter Property="Foreground" Value="#FFAAAA"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+                </Grid>
+            </Border>
+        </StackPanel>
 
         <Border Grid.Row="4" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Margin="0,2,0,0" Padding="8,0">
             <Grid Height="28">

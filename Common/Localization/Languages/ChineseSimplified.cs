@@ -672,6 +672,11 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 光盘文件";
 
     // Guide
+    public override string GuideArcadeMatchList => "指定原始文件和补丁后，会像这样按文件显示匹配结果。绿色标记表示自动匹配成功，红色表示未匹配。未匹配时请拖入补丁文件或从列表中手动选择。可以在下面的示例中试着选一选！";
+    public override string GuideArcadePackage => "如果补丁中包含多个补丁包，可在此选择要使用的补丁包。更改后下方的匹配列表会重新计算。";
+    public override string GuideArcadePatch => "请指定补丁。可拖入文件夹或 IPS/ZIP 文件，也可点击后在弹出的菜单中选择。";
+    public override string GuideArcadeSample => "示例画面（并非真实文件）";
+    public override string GuideArcadeSource => "请指定原始 ZIP。可将文件拖到此处，或点击选择。";
     public override string GuideButtonClose => "关闭";
     public override string GuideButtonDone => "完成";
     public override string GuideButtonNext => "下一步";
@@ -680,6 +685,11 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePatchPatch => "请指定补丁文件。可通过右侧的 + 按钮最多连续添加 4 个补丁。";
     public override string GuidePatchSource => "请指定原始 ROM。可将文件拖到此处，或点击选择。也支持压缩文件。";
     public override string GuidePatchStart => "一切就绪后，点击开始按钮应用补丁。";
+    public override string GuidePc98Info => "会按逻辑路径查找并替换 HDI（FAT12/16）内的文件。挂载路径会自动检测，无需额外设置。";
+    public override string GuidePc98Log => "进度会以日志形式显示在这里。也可以查看已替换的文件数，以及因缺失而被跳过的文件数。";
+    public override string GuidePc98Patch => "请指定补丁。可拖入文件夹或 ZIP/IPS 文件，也可点击后在弹出的菜单中选择。";
+    public override string GuidePc98Source => "请指定原始磁盘映像。可拖入 HDI、NHD、THD 文件，或点击选择。";
+    public override string GuidePc98Start => "点击开始后，会在原始文件所在文件夹的 output 文件夹中生成已打补丁的映像，完成后会自动打开该文件夹。";
 
     // Header
     public override string HeaderBundleEntryCount => "文件数";

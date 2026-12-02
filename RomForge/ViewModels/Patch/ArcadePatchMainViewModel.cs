@@ -4,6 +4,7 @@ using Common.Services;
 using RomForge.Core.Models.Patch;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Patch;
+using RomForge.Core.UI.Guide;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.IO.Compression;
@@ -88,11 +89,30 @@ public class ArcadePatchMainViewModel : BatchToolTabViewModel, IPatchViewModel
 
     public string PatchLabel => Path.GetFileName(PatchPath) ?? Loc.S.HintDragOrClickPatchFolderIpsZip;
 
-    public Visibility HintVisibility => MatchItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => MatchItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility MismatchVisibility => MismatchReason is not null ? Visibility.Visible : Visibility.Collapsed;
 
     public override string? HelpPageKey => "patch-arcade";
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Arcade.Source", () => Loc.S.GuideArcadeSource, this, () => !string.IsNullOrEmpty(SourcePath)),
+        new GuideStep("Arcade.Patch", () => Loc.S.GuideArcadePatch, this, () => !string.IsNullOrEmpty(PatchPath)),
+        new GuideStep("Arcade.Package", () => Loc.S.GuideArcadePackage),
+        new GuideStep("Arcade.MatchList", () => Loc.S.GuideArcadeMatchList, onEnter: () => IsGuideDemoVisible = MatchItems.Count == 0, onExit: () => IsGuideDemoVisible = false),
+        new GuideStep("Patch.Start", () => Loc.S.GuidePatchStart)
+    ];
 
     public ArcadePatchMainViewModel()
     {

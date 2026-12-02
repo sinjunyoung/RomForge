@@ -672,6 +672,11 @@ public abstract class LocalizedStrings
     public abstract string FilterWiiDiscFiles { get; }
 
     // Guide
+    public abstract string GuideArcadeMatchList { get; }
+    public abstract string GuideArcadePackage { get; }
+    public abstract string GuideArcadePatch { get; }
+    public abstract string GuideArcadeSample { get; }
+    public abstract string GuideArcadeSource { get; }
     public abstract string GuideButtonClose { get; }
     public abstract string GuideButtonDone { get; }
     public abstract string GuideButtonNext { get; }
@@ -680,6 +685,11 @@ public abstract class LocalizedStrings
     public abstract string GuidePatchPatch { get; }
     public abstract string GuidePatchSource { get; }
     public abstract string GuidePatchStart { get; }
+    public abstract string GuidePc98Info { get; }
+    public abstract string GuidePc98Log { get; }
+    public abstract string GuidePc98Patch { get; }
+    public abstract string GuidePc98Source { get; }
+    public abstract string GuidePc98Start { get; }
 
     // Header
     public abstract string HeaderBundleEntryCount { get; }

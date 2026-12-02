@@ -672,6 +672,11 @@ public sealed class French : LocalizedStrings
     public override string FilterWiiDiscFiles => "Fichiers de disque Wii";
 
     // Guide
+    public override string GuideArcadeMatchList => "Une fois la source et le patch définis, les résultats de correspondance par fichier s’affichent ainsi. Un badge vert indique une correspondance automatique, un badge rouge une absence de correspondance. Dans ce cas, déposez un fichier de patch ou choisissez-en un dans la liste. Essayez avec l’exemple ci-dessous !";
+    public override string GuideArcadePackage => "Si le patch contient plusieurs paquets de patch, choisissez ici celui à utiliser. La liste de correspondance ci-dessous est alors recalculée.";
+    public override string GuideArcadePatch => "Sélectionnez le patch. Glissez un dossier ou un fichier IPS/ZIP, ou cliquez pour choisir dans le menu.";
+    public override string GuideArcadeSample => "Exemple (fichiers fictifs)";
+    public override string GuideArcadeSource => "Sélectionnez le ZIP source. Glissez un fichier ici ou cliquez pour parcourir.";
     public override string GuideButtonClose => "Fermer";
     public override string GuideButtonDone => "Terminé";
     public override string GuideButtonNext => "Suivant";
@@ -680,6 +685,11 @@ public sealed class French : LocalizedStrings
     public override string GuidePatchPatch => "Sélectionnez le fichier de patch. Le bouton + à droite permet d’enchaîner jusqu’à 4 patchs.";
     public override string GuidePatchSource => "Sélectionnez la ROM source. Glissez un fichier ici ou cliquez pour parcourir. Les archives sont aussi acceptées.";
     public override string GuidePatchStart => "Quand tout est prêt, appuyez sur le bouton de démarrage pour appliquer le patch.";
+    public override string GuidePc98Info => "Les fichiers de l’image HDI (FAT12/16) sont recherchés par chemin logique puis remplacés. Le chemin de montage est détecté automatiquement, rien à configurer.";
+    public override string GuidePc98Log => "La progression s’affiche ici sous forme de journal. Vous y voyez aussi le nombre de fichiers remplacés et ceux ignorés car manquants.";
+    public override string GuidePc98Patch => "Sélectionnez le patch. Glissez un dossier ou un fichier ZIP/IPS, ou cliquez pour choisir dans le menu.";
+    public override string GuidePc98Source => "Sélectionnez l’image disque source. Glissez un fichier HDI, NHD ou THD, ou cliquez pour parcourir.";
+    public override string GuidePc98Start => "Appuyez sur le bouton de démarrage pour créer l’image patchée dans un dossier output à côté du fichier source ; il s’ouvre à la fin.";
 
     // Header
     public override string HeaderBundleEntryCount => "Fichiers";

@@ -1,8 +1,9 @@
-using Common.Localization;
+﻿using Common.Localization;
 using Common.Models;
 using Common.Services;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Patch;
+using RomForge.Core.UI.Guide;
 using System.IO;
 using System.Windows.Input;
 
@@ -17,6 +18,17 @@ public class Pc98PatchMainViewModel : ProgressToolTabViewModel, IPatchViewModel
     public string SourceLabel => Path.GetFileName(SourcePath) ?? Loc.S.HintDragOrClickSourceHdi;
 
     public string PatchLabel => Path.GetFileName(PatchPath) ?? Loc.S.HintDragOrClickPatchFolderZip;
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Pc98.Source", () => Loc.S.GuidePc98Source, this, () => !string.IsNullOrEmpty(SourcePath)),
+        new GuideStep("Pc98.Patch", () => Loc.S.GuidePc98Patch, this, () => !string.IsNullOrEmpty(PatchPath)),
+        new GuideStep("Pc98.Info", () => Loc.S.GuidePc98Info),
+        new GuideStep("Pc98.Log", () => Loc.S.GuidePc98Log),
+        new GuideStep("Patch.Start", () => Loc.S.GuidePc98Start)
+    ];
 
     public Pc98PatchMainViewModel()
     {

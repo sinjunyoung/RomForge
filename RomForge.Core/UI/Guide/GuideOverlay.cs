@@ -117,10 +117,21 @@ public sealed class GuideOverlay : Grid
         while (++_index < _steps.Count)
         {
             var step = _steps[_index];
+
+            if (step.OnEnter != null)
+            {
+                step.OnEnter();
+                _scope.UpdateLayout();
+            }
+
             var target = GuideTarget.Find(_scope, step.TargetKey);
 
             if (target == null)
+            {
+                step.OnExit?.Invoke();
+
                 continue;
+            }
 
             _current = step;
             _target = target;
@@ -162,11 +173,15 @@ public sealed class GuideOverlay : Grid
 
     private void Detach()
     {
-        if (_current?.Source != null)
-            _current.Source.PropertyChanged -= OnSourceChanged;
+        var step = _current;
+
+        if (step?.Source != null)
+            step.Source.PropertyChanged -= OnSourceChanged;
 
         _current = null;
         _target = null;
+
+        step?.OnExit?.Invoke();
     }
 
     private void Close()
@@ -214,7 +229,8 @@ public sealed class GuideOverlay : Grid
 
         var bubbleSize = _bubble.DesiredSize;
         var below = rect.Bottom + 12;
-        var top = below + bubbleSize.Height <= size.Height ? below : Math.Max(8, rect.Top - bubbleSize.Height - 12);
+        var above = rect.Top - bubbleSize.Height - 12;
+        var top = below + bubbleSize.Height <= size.Height ? below : above >= 8 ? above : Math.Max(8, rect.Bottom - bubbleSize.Height - 12);
         var left = Math.Clamp(rect.Left, 8, Math.Max(8, size.Width - bubbleSize.Width - 8));
 
         _bubble.Margin = new Thickness(left, top, 0, 0);

@@ -672,6 +672,11 @@ public sealed class Russian : LocalizedStrings
     public override string FilterWiiDiscFiles => "Файлы дисков Wii";
 
     // Guide
+    public override string GuideArcadeMatchList => "После выбора исходника и патча здесь появятся результаты сопоставления по файлам. Зелёный значок — автоматическое совпадение, красный — не совпало. Для несовпавших перетащите файл патча или выберите его из списка. Попробуйте выбрать в примере ниже!";
+    public override string GuideArcadePackage => "Если в патче несколько пакетов патча, здесь можно выбрать нужный. После смены список сопоставления ниже пересчитывается.";
+    public override string GuideArcadePatch => "Укажите патч. Перетащите папку или файл IPS/ZIP либо нажмите и выберите в меню.";
+    public override string GuideArcadeSample => "Пример экрана (не настоящие файлы)";
+    public override string GuideArcadeSource => "Укажите исходный ZIP. Перетащите файл сюда или нажмите, чтобы выбрать.";
     public override string GuideButtonClose => "Закрыть";
     public override string GuideButtonDone => "Готово";
     public override string GuideButtonNext => "Далее";
@@ -680,6 +685,11 @@ public sealed class Russian : LocalizedStrings
     public override string GuidePatchPatch => "Укажите файл патча. Кнопкой + справа можно добавить до 4 патчей для последовательного применения.";
     public override string GuidePatchSource => "Укажите исходный ROM. Перетащите файл сюда или нажмите, чтобы выбрать. Архивы тоже поддерживаются.";
     public override string GuidePatchStart => "Когда всё готово, нажмите кнопку запуска, чтобы применить патч.";
+    public override string GuidePc98Info => "Файлы внутри образа HDI (FAT12/16) ищутся по логическому пути и заменяются. Путь монтирования определяется автоматически, настраивать ничего не нужно.";
+    public override string GuidePc98Log => "Ход выполнения отображается здесь в виде журнала. Также видно, сколько файлов заменено и сколько пропущено из-за отсутствия.";
+    public override string GuidePc98Patch => "Укажите патч. Перетащите папку или файл ZIP/IPS либо нажмите и выберите в меню.";
+    public override string GuidePc98Source => "Укажите исходный образ диска. Перетащите файл HDI, NHD или THD либо нажмите, чтобы выбрать.";
+    public override string GuidePc98Start => "После нажатия кнопки запуска пропатченный образ создаётся в папке output рядом с исходным файлом, а по завершении эта папка открывается.";
 
     // Header
     public override string HeaderBundleEntryCount => "Файлов";

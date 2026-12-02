@@ -672,6 +672,11 @@ public sealed class Japanese : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wiiディスクファイル";
 
     // Guide
+    public override string GuideArcadeMatchList => "元ファイルとパッチを指定すると、このようにファイルごとのマッチング結果が表示されます。緑のバッジは自動マッチ成功、赤は未マッチです。未マッチの場合はパッチファイルをドロップするか、リストから選んでください。下の例で選んでみましょう！";
+    public override string GuideArcadePackage => "パッチに複数のパッチパッケージが含まれている場合は、ここで使用するパッケージを選べます。変更すると下のマッチ一覧が再計算されます。";
+    public override string GuideArcadePatch => "パッチを指定してください。フォルダまたはIPS/ZIPファイルをドラッグするか、クリックして表示されるメニューから選択できます。";
+    public override string GuideArcadeSample => "サンプル画面（実際のファイルではありません）";
+    public override string GuideArcadeSource => "元のZIPを指定してください。ファイルをここにドラッグするか、クリックして選択します。";
     public override string GuideButtonClose => "閉じる";
     public override string GuideButtonDone => "完了";
     public override string GuideButtonNext => "次へ";
@@ -680,6 +685,11 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePatchPatch => "パッチファイルを指定してください。右側の+ボタンで最大4つまで連続パッチを追加できます。";
     public override string GuidePatchSource => "元のROMを指定してください。ファイルをここにドラッグするか、クリックして選択します。圧縮ファイルも指定できます。";
     public override string GuidePatchStart => "準備ができたら、開始ボタンを押してパッチを適用します。";
+    public override string GuidePc98Info => "HDI（FAT12/16）内のファイルを論理パスで探して置き換えます。マウントパスは自動で検出されるので、設定は不要です。";
+    public override string GuidePc98Log => "進行状況がここにログとして表示されます。置き換えたファイル数や、不足のためスキップされたファイル数も確認できます。";
+    public override string GuidePc98Patch => "パッチを指定してください。フォルダまたはZIP/IPSファイルをドラッグするか、クリックして表示されるメニューから選択できます。";
+    public override string GuidePc98Source => "元のディスクイメージを指定してください。HDI、NHD、THDファイルをドラッグするか、クリックして選択します。";
+    public override string GuidePc98Start => "開始を押すと、元ファイルのあるフォルダ内のoutputフォルダにパッチ済みイメージが作成され、完了するとそのフォルダが開きます。";
 
     // Header
     public override string HeaderBundleEntryCount => "ファイル数";

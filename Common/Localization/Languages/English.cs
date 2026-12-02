@@ -672,6 +672,11 @@ public sealed class English : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii disc files";
 
     // Guide
+    public override string GuideArcadeMatchList => "Once the source and patch are set, per-file match results appear like this. A green badge means auto-matched, red means unmatched. For unmatched files, drop a patch file or pick one from the list. Try picking one in the example below!";
+    public override string GuideArcadePackage => "If the patch contains several patch packages, choose the one to use here. Changing it recalculates the match list below.";
+    public override string GuideArcadePatch => "Select the patch. Drag a folder or an IPS/ZIP file here, or click to choose from the menu.";
+    public override string GuideArcadeSample => "Example view (not real files)";
+    public override string GuideArcadeSource => "Select the source ZIP. Drag a file here or click to browse.";
     public override string GuideButtonClose => "Close";
     public override string GuideButtonDone => "Done";
     public override string GuideButtonNext => "Next";
@@ -680,6 +685,11 @@ public sealed class English : LocalizedStrings
     public override string GuidePatchPatch => "Select the patch file. Use the + button on the right to chain up to 4 patches.";
     public override string GuidePatchSource => "Select the source ROM. Drag a file here or click to browse. Archives are accepted too.";
     public override string GuidePatchStart => "When everything is ready, press Start to apply the patch.";
+    public override string GuidePc98Info => "Files inside the HDI (FAT12/16) image are found and replaced by logical path. The mount path is detected automatically, so there is nothing to configure.";
+    public override string GuidePc98Log => "Progress is shown here as a log. You can also see how many files were replaced and how many were skipped as missing.";
+    public override string GuidePc98Patch => "Select the patch. Drag a folder or a ZIP/IPS file here, or click to choose from the menu.";
+    public override string GuidePc98Source => "Select the source disk image. Drag an HDI, NHD or THD file here, or click to browse.";
+    public override string GuidePc98Start => "Press Start to create the patched image in an output folder next to the source file. The folder opens when it finishes.";
 
     // Header
     public override string HeaderBundleEntryCount => "Files";

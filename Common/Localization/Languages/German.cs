@@ -672,6 +672,11 @@ public sealed class German : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii-Disc-Dateien";
 
     // Guide
+    public override string GuideArcadeMatchList => "Sobald Quelle und Patch festgelegt sind, erscheinen die Zuordnungsergebnisse pro Datei so wie hier. Ein grünes Badge bedeutet automatische Zuordnung, ein rotes keine Zuordnung. Ziehen Sie dann eine Patch-Datei hinein oder wählen Sie eine aus der Liste. Probieren Sie es im Beispiel unten aus!";
+    public override string GuideArcadePackage => "Enthält der Patch mehrere Patch-Pakete, können Sie hier das zu verwendende auswählen. Nach dem Wechsel wird die Zuordnungsliste unten neu berechnet.";
+    public override string GuideArcadePatch => "Wählen Sie den Patch aus. Ziehen Sie einen Ordner oder eine IPS/ZIP-Datei hierher oder klicken Sie und wählen Sie im Menü.";
+    public override string GuideArcadeSample => "Beispielansicht (keine echten Dateien)";
+    public override string GuideArcadeSource => "Wählen Sie die Quell-ZIP aus. Ziehen Sie eine Datei hierher oder klicken Sie zum Durchsuchen.";
     public override string GuideButtonClose => "Schließen";
     public override string GuideButtonDone => "Fertig";
     public override string GuideButtonNext => "Weiter";
@@ -680,6 +685,11 @@ public sealed class German : LocalizedStrings
     public override string GuidePatchPatch => "Wählen Sie die Patch-Datei aus. Über die +-Schaltfläche rechts lassen sich bis zu 4 Patches nacheinander anwenden.";
     public override string GuidePatchSource => "Wählen Sie die Quell-ROM aus. Ziehen Sie eine Datei hierher oder klicken Sie zum Durchsuchen. Archive werden ebenfalls unterstützt.";
     public override string GuidePatchStart => "Wenn alles bereit ist, klicken Sie auf die Start-Schaltfläche, um den Patch anzuwenden.";
+    public override string GuidePc98Info => "Dateien im HDI-Abbild (FAT12/16) werden über den logischen Pfad gefunden und ersetzt. Der Einhängepfad wird automatisch erkannt, es ist nichts einzustellen.";
+    public override string GuidePc98Log => "Der Fortschritt wird hier als Protokoll angezeigt. Außerdem sehen Sie, wie viele Dateien ersetzt und wie viele als fehlend übersprungen wurden.";
+    public override string GuidePc98Patch => "Wählen Sie den Patch aus. Ziehen Sie einen Ordner oder eine ZIP/IPS-Datei hierher oder klicken Sie und wählen Sie im Menü.";
+    public override string GuidePc98Source => "Wählen Sie das Quell-Abbild aus. Ziehen Sie eine HDI-, NHD- oder THD-Datei hierher oder klicken Sie zum Durchsuchen.";
+    public override string GuidePc98Start => "Mit dem Start-Button wird das gepatchte Abbild in einem Ordner output neben der Quelldatei erstellt; der Ordner öffnet sich danach.";
 
     // Header
     public override string HeaderBundleEntryCount => "Dateien";

@@ -672,6 +672,11 @@ public sealed class Korean : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 디스크 파일";
 
     // Guide
+    public override string GuideArcadeMatchList => "원본과 패치를 지정하면 이렇게 파일별로 매칭 결과가 나와요. 초록 배지는 자동 매칭 성공, 빨간 배지는 미매칭이에요. 미매칭이면 패치 파일을 드롭하거나 목록에서 직접 골라주세요. 아래 예시에서 한번 골라보세요!";
+    public override string GuideArcadePackage => "패치 안에 패치 패키지가 여러 개 들어 있으면 여기서 사용할 패키지를 고를 수 있어요. 바꾸면 아래 매칭 목록이 다시 계산돼요.";
+    public override string GuideArcadePatch => "패치를 지정하세요. 폴더나 IPS/ZIP 파일을 드래그하거나, 클릭해서 나오는 메뉴에서 선택할 수 있어요.";
+    public override string GuideArcadeSample => "예시 화면 (실제 파일이 아니에요)";
+    public override string GuideArcadeSource => "원본 ZIP을 지정하세요. 파일을 여기에 드래그하거나 클릭해서 선택할 수 있어요.";
     public override string GuideButtonClose => "종료";
     public override string GuideButtonDone => "완료";
     public override string GuideButtonNext => "다음";
@@ -680,6 +685,11 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePatchPatch => "패치 파일을 지정하세요. 오른쪽 + 버튼으로 최대 4개까지 연속 패치를 추가할 수 있어요.";
     public override string GuidePatchSource => "원본 ROM을 지정하세요. 파일을 여기에 드래그하거나 클릭해서 선택할 수 있어요. 압축파일도 지정할 수 있어요.";
     public override string GuidePatchStart => "준비가 끝났다면 시작 버튼을 눌러 패치를 진행하세요.";
+    public override string GuidePc98Info => "HDI(FAT12/16) 안의 파일을 논리 경로로 찾아서 교체해요. 마운트 경로는 자동으로 감지되니 따로 설정하지 않아도 돼요.";
+    public override string GuidePc98Log => "진행 상황이 여기에 로그로 표시돼요. 교체가 끝난 파일 수와, 누락되어 건너뛴 파일이 있으면 그 수도 여기서 확인할 수 있어요.";
+    public override string GuidePc98Patch => "패치를 지정하세요. 폴더나 ZIP/IPS 파일을 드래그하거나, 클릭해서 나오는 메뉴에서 선택할 수 있어요.";
+    public override string GuidePc98Source => "원본 디스크 이미지를 지정하세요. HDI, NHD, THD 파일을 드래그하거나 클릭해서 선택할 수 있어요.";
+    public override string GuidePc98Start => "시작을 누르면 원본이 있는 폴더의 output 폴더에 패치된 이미지가 만들어지고, 끝나면 그 폴더가 열려요.";
 
     // Header
     public override string HeaderBundleEntryCount => "파일 수";

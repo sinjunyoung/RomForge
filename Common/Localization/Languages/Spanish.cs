@@ -672,6 +672,11 @@ public sealed class Spanish : LocalizedStrings
     public override string FilterWiiDiscFiles => "Archivos de disco Wii";
 
     // Guide
+    public override string GuideArcadeMatchList => "Cuando indiques el origen y el parche, aquí aparecerán así los resultados de coincidencia por archivo. La etiqueta verde indica coincidencia automática y la roja, sin coincidencia. En ese caso, suelta un archivo de parche o elige uno de la lista. ¡Prueba a elegir uno en el ejemplo de abajo!";
+    public override string GuideArcadePackage => "Si el parche contiene varios paquetes de parche, elige aquí el que quieras usar. Al cambiarlo se recalcula la lista de coincidencias.";
+    public override string GuideArcadePatch => "Selecciona el parche. Arrastra una carpeta o un archivo IPS/ZIP, o haz clic para elegir en el menú.";
+    public override string GuideArcadeSample => "Vista de ejemplo (no son archivos reales)";
+    public override string GuideArcadeSource => "Selecciona el ZIP de origen. Arrastra un archivo aquí o haz clic para elegirlo.";
     public override string GuideButtonClose => "Cerrar";
     public override string GuideButtonDone => "Listo";
     public override string GuideButtonNext => "Siguiente";
@@ -680,6 +685,11 @@ public sealed class Spanish : LocalizedStrings
     public override string GuidePatchPatch => "Selecciona el archivo de parche. Con el botón + de la derecha puedes encadenar hasta 4 parches.";
     public override string GuidePatchSource => "Selecciona la ROM de origen. Arrastra un archivo aquí o haz clic para elegirlo. También se admiten archivos comprimidos.";
     public override string GuidePatchStart => "Cuando todo esté listo, pulsa el botón de inicio para aplicar el parche.";
+    public override string GuidePc98Info => "Los archivos dentro de la imagen HDI (FAT12/16) se buscan por ruta lógica y se reemplazan. La ruta de montaje se detecta automáticamente, no hay que configurar nada.";
+    public override string GuidePc98Log => "El progreso se muestra aquí como registro. También verás cuántos archivos se reemplazaron y cuántos se omitieron por faltar.";
+    public override string GuidePc98Patch => "Selecciona el parche. Arrastra una carpeta o un archivo ZIP/IPS, o haz clic para elegir en el menú.";
+    public override string GuidePc98Source => "Selecciona la imagen de disco de origen. Arrastra un archivo HDI, NHD o THD, o haz clic para elegirlo.";
+    public override string GuidePc98Start => "Pulsa el botón de inicio para crear la imagen parcheada en una carpeta output junto al archivo de origen; se abre al terminar.";
 
     // Header
     public override string HeaderBundleEntryCount => "Archivos";

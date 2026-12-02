@@ -672,6 +672,11 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 光碟檔案";
 
     // Guide
+    public override string GuideArcadeMatchList => "指定原始檔案與修補檔後，會像這樣依檔案顯示比對結果。綠色標籤表示自動比對成功，紅色表示未比對。未比對時請拖入修補檔或從清單中手動選擇。可以在下方範例中試著選選看！";
+    public override string GuideArcadePackage => "若修補檔中包含多個修補套件，可在此選擇要使用的套件。變更後下方的比對清單會重新計算。";
+    public override string GuideArcadePatch => "請指定修補檔。可拖入資料夾或 IPS/ZIP 檔案，也可點擊後從彈出的選單中選擇。";
+    public override string GuideArcadeSample => "範例畫面（並非真實檔案）";
+    public override string GuideArcadeSource => "請指定原始 ZIP。可將檔案拖曳到此處，或點擊選擇。";
     public override string GuideButtonClose => "關閉";
     public override string GuideButtonDone => "完成";
     public override string GuideButtonNext => "下一步";
@@ -680,6 +685,11 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuidePatchPatch => "請指定修補檔。可透過右側的 + 按鈕最多連續加入 4 個修補檔。";
     public override string GuidePatchSource => "請指定原始 ROM。可將檔案拖曳到此處，或點擊選擇。也支援壓縮檔。";
     public override string GuidePatchStart => "一切就緒後，按下開始按鈕套用修補。";
+    public override string GuidePc98Info => "會依邏輯路徑尋找並取代 HDI（FAT12/16）內的檔案。掛載路徑會自動偵測，無需額外設定。";
+    public override string GuidePc98Log => "進度會以記錄形式顯示在這裡。也可以查看已取代的檔案數，以及因缺少而被略過的檔案數。";
+    public override string GuidePc98Patch => "請指定修補檔。可拖入資料夾或 ZIP/IPS 檔案，也可點擊後從彈出的選單中選擇。";
+    public override string GuidePc98Source => "請指定原始磁碟映像。可拖入 HDI、NHD、THD 檔案，或點擊選擇。";
+    public override string GuidePc98Start => "按下開始後，會在原始檔案所在資料夾的 output 資料夾中產生已修補的映像，完成後會自動開啟該資料夾。";
 
     // Header
     public override string HeaderBundleEntryCount => "檔案數";
