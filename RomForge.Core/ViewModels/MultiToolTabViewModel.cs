@@ -1,4 +1,5 @@
 ﻿using RomForge.Core.Models;
+using RomForge.Core.UI.Guide;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Windows;
@@ -33,6 +34,8 @@ public abstract class MultiToolTabViewModel : ToolTabViewModel
     public ToolTabViewModel? SelectedTool => (SubTabIndex >= 0 && SubTabIndex < Tools.Count) ? Tools[SubTabIndex] : null;
 
     public override string? HelpPageKey => SelectedViewModel?.HelpPageKey;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() => SelectedViewModel?.BuildGuide();
 
     protected void InitializeMultiTools()
     {

@@ -1,0 +1,222 @@
+﻿using Common.Localization;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
+using System.Windows.Shapes;
+
+namespace RomForge.Core.UI.Guide;
+
+public sealed class GuideOverlay : Grid
+{
+    private readonly Path _dim = new() { Fill = new SolidColorBrush(Color.FromArgb(170, 0, 0, 0)) };
+
+    private readonly Border _ring = new()
+    {
+        BorderBrush = new SolidColorBrush(Color.FromRgb(255, 170, 0)),
+        BorderThickness = new Thickness(3),
+        CornerRadius = new CornerRadius(8),
+        IsHitTestVisible = false,
+        HorizontalAlignment = HorizontalAlignment.Left,
+        VerticalAlignment = VerticalAlignment.Top
+    };
+
+    private readonly Border _bubble = new()
+    {
+        Background = new SolidColorBrush(Color.FromRgb(0x25, 0x25, 0x26)),
+        BorderBrush = new SolidColorBrush(Color.FromRgb(0x3F, 0x3F, 0x46)),
+        BorderThickness = new Thickness(1),
+        CornerRadius = new CornerRadius(10),
+        Padding = new Thickness(14),
+        MaxWidth = 320,
+        HorizontalAlignment = HorizontalAlignment.Left,
+        VerticalAlignment = VerticalAlignment.Top,
+        Effect = new DropShadowEffect { BlurRadius = 14, Opacity = 0.5, ShadowDepth = 2 }
+    };
+
+    private readonly TextBlock _text = new() { TextWrapping = TextWrapping.Wrap, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xDC, 0xDC, 0xDC)) };
+    private readonly TextBlock _counter = new() { FontSize = 11, Foreground = new SolidColorBrush(Color.FromRgb(0x88, 0x88, 0x88)), Margin = new Thickness(0, 0, 0, 6) };
+    private readonly Button _next = new() { Padding = new Thickness(14, 5, 14, 5), Margin = new Thickness(0, 0, 6, 0) };
+    private readonly Button _close = new() { Padding = new Thickness(14, 5, 14, 5) };
+
+    private readonly FrameworkElement _scope;
+    private readonly IReadOnlyList<GuideStep> _steps;
+    private int _index = -1;
+    private bool _advancing;
+    private FrameworkElement? _target;
+    private GuideStep? _current;
+    private Rect _lastRect = Rect.Empty;
+    private Size _lastSize;
+
+    private GuideOverlay(FrameworkElement scope, IReadOnlyList<GuideStep> steps)
+    {
+        _scope = scope;
+        _steps = steps;
+
+        if (Application.Current?.TryFindResource("RunButton") is Style runStyle)
+            _next.Style = runStyle;
+
+        if (Application.Current?.TryFindResource("GrayButton") is Style grayStyle)
+            _close.Style = grayStyle;
+
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
+
+        buttons.Children.Add(_next);
+        buttons.Children.Add(_close);
+
+        var panel = new StackPanel();
+
+        panel.Children.Add(_counter);
+        panel.Children.Add(_text);
+        panel.Children.Add(buttons);
+        _bubble.Child = panel;
+
+        Children.Add(_dim);
+        Children.Add(_ring);
+        Children.Add(_bubble);
+
+        Focusable = true;
+
+        _next.Click += (_, _) => Advance();
+        _close.Click += (_, _) => Close();
+        LayoutUpdated += (_, _) => Reposition();
+        PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
+
+        _ring.BeginAnimation(OpacityProperty, new DoubleAnimation(1.0, 0.25, TimeSpan.FromMilliseconds(600))
+        {
+            AutoReverse = true,
+            RepeatBehavior = RepeatBehavior.Forever
+        });
+    }
+
+    public static void Start(Grid host, IReadOnlyList<GuideStep> steps, int row, int rowSpan)
+    {
+        foreach (var old in host.Children.OfType<GuideOverlay>().ToList())
+            old.Close();
+
+        var overlay = new GuideOverlay(host, steps);
+
+        SetRow(overlay, row);
+        SetRowSpan(overlay, rowSpan);
+        host.Children.Add(overlay);
+        overlay.Focus();
+        overlay.Advance();
+    }
+
+    private void Advance()
+    {
+        Detach();
+
+        while (++_index < _steps.Count)
+        {
+            var step = _steps[_index];
+            var target = GuideTarget.Find(_scope, step.TargetKey);
+
+            if (target == null)
+                continue;
+
+            _current = step;
+            _target = target;
+            _text.Text = step.Text();
+            _counter.Text = $"{_index + 1} / {_steps.Count}";
+            _next.Content = _index == _steps.Count - 1 ? Loc.S.GuideButtonDone : Loc.S.GuideButtonNext;
+            _close.Content = Loc.S.GuideButtonClose;
+            _lastRect = Rect.Empty;
+
+            if (step.Source != null && step.IsCompleted != null)
+                step.Source.PropertyChanged += OnSourceChanged;
+
+            target.BringIntoView();
+            Reposition();
+
+            return;
+        }
+
+        Close();
+    }
+
+    private void OnSourceChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        var step = _current;
+
+        if (_advancing || step?.IsCompleted?.Invoke() != true)
+            return;
+
+        _advancing = true;
+
+        Dispatcher.BeginInvoke(() =>
+        {
+            _advancing = false;
+
+            if (_current == step)
+                Advance();
+        });
+    }
+
+    private void Detach()
+    {
+        if (_current?.Source != null)
+            _current.Source.PropertyChanged -= OnSourceChanged;
+
+        _current = null;
+        _target = null;
+    }
+
+    private void Close()
+    {
+        Detach();
+        (Parent as Panel)?.Children.Remove(this);
+    }
+
+    private void Reposition()
+    {
+        if (_target == null || !_target.IsVisible || ActualWidth <= 0 || ActualHeight <= 0)
+            return;
+
+        Rect rect;
+
+        try
+        {
+            rect = _target.TransformToVisual(this).TransformBounds(new Rect(0, 0, _target.ActualWidth, _target.ActualHeight));
+        }
+        catch (InvalidOperationException)
+        {
+            return;
+        }
+
+        rect.Inflate(6, 6);
+
+        var size = new Size(ActualWidth, ActualHeight);
+
+        if (rect == _lastRect && size == _lastSize)
+            return;
+
+        _lastRect = rect;
+        _lastSize = size;
+
+        _dim.Data = new CombinedGeometry(
+            GeometryCombineMode.Exclude,
+            new RectangleGeometry(new Rect(0, 0, size.Width, size.Height)),
+            new RectangleGeometry(rect, 8, 8));
+
+        _ring.Margin = new Thickness(rect.Left, rect.Top, 0, 0);
+        _ring.Width = rect.Width;
+        _ring.Height = rect.Height;
+
+        _bubble.Measure(size);
+
+        var bubbleSize = _bubble.DesiredSize;
+        var below = rect.Bottom + 12;
+        var top = below + bubbleSize.Height <= size.Height ? below : Math.Max(8, rect.Top - bubbleSize.Height - 12);
+        var left = Math.Clamp(rect.Left, 8, Math.Max(8, size.Width - bubbleSize.Width - 8));
+
+        _bubble.Margin = new Thickness(left, top, 0, 0);
+    }
+}

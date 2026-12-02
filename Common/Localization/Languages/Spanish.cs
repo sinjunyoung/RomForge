@@ -671,6 +671,16 @@ public sealed class Spanish : LocalizedStrings
     public override string FilterSwitchFiles => "Archivos de Switch";
     public override string FilterWiiDiscFiles => "Archivos de disco Wii";
 
+    // Guide
+    public override string GuideButtonClose => "Cerrar";
+    public override string GuideButtonDone => "Listo";
+    public override string GuideButtonNext => "Siguiente";
+    public override string GuidePatchAutoCompress => "Compresión automática tras el parche. Si está activada, el resultado se comprime automáticamente.";
+    public override string GuidePatchNaming => "Nombre automático del archivo resultante. Si está activado, se añaden versión y fecha al nombre; el nombre esperado aparece debajo.";
+    public override string GuidePatchPatch => "Selecciona el archivo de parche. Con el botón + de la derecha puedes encadenar hasta 4 parches.";
+    public override string GuidePatchSource => "Selecciona la ROM de origen. Arrastra un archivo aquí o haz clic para elegirlo. También se admiten archivos comprimidos.";
+    public override string GuidePatchStart => "Cuando todo esté listo, pulsa el botón de inicio para aplicar el parche.";
+
     // Header
     public override string HeaderBundleEntryCount => "Archivos";
     public override string HeaderCompressionRatio => "Relación de compresión";

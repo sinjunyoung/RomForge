@@ -671,6 +671,16 @@ public sealed class Japanese : LocalizedStrings
     public override string FilterSwitchFiles => "Nintendo Switchファイル";
     public override string FilterWiiDiscFiles => "Wiiディスクファイル";
 
+    // Guide
+    public override string GuideButtonClose => "閉じる";
+    public override string GuideButtonDone => "完了";
+    public override string GuideButtonNext => "次へ";
+    public override string GuidePatchAutoCompress => "パッチ適用後に自動圧縮します。オンにすると、パッチ適用後の結果が自動的に圧縮されます。";
+    public override string GuidePatchNaming => "結果ファイル名の自動表記です。オンにするとバージョンや日付がファイル名に付き、下の予想ファイル名で確認できます。";
+    public override string GuidePatchPatch => "パッチファイルを指定してください。右側の+ボタンで最大4つまで連続パッチを追加できます。";
+    public override string GuidePatchSource => "元のROMを指定してください。ファイルをここにドラッグするか、クリックして選択します。圧縮ファイルも指定できます。";
+    public override string GuidePatchStart => "準備ができたら、開始ボタンを押してパッチを適用します。";
+
     // Header
     public override string HeaderBundleEntryCount => "ファイル数";
     public override string HeaderCompressionRatio => "圧縮率";

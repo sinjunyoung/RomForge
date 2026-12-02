@@ -671,6 +671,16 @@ public sealed class English : LocalizedStrings
     public override string FilterSwitchFiles => "Switch Files";
     public override string FilterWiiDiscFiles => "Wii disc files";
 
+    // Guide
+    public override string GuideButtonClose => "Close";
+    public override string GuideButtonDone => "Done";
+    public override string GuideButtonNext => "Next";
+    public override string GuidePatchAutoCompress => "Auto-compress after patching. When on, the patched result is compressed automatically.";
+    public override string GuidePatchNaming => "Automatic result file naming. When on, version and date info is added to the file name; check the expected file name below.";
+    public override string GuidePatchPatch => "Select the patch file. Use the + button on the right to chain up to 4 patches.";
+    public override string GuidePatchSource => "Select the source ROM. Drag a file here or click to browse. Archives are accepted too.";
+    public override string GuidePatchStart => "When everything is ready, press Start to apply the patch.";
+
     // Header
     public override string HeaderBundleEntryCount => "Files";
     public override string HeaderCompressionRatio => "Compression Ratio";

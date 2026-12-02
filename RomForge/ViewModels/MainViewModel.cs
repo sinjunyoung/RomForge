@@ -4,6 +4,7 @@ using RomForge.Controls.Settings;
 using RomForge.Controls.Util;
 using RomForge.Core;
 using RomForge.Core.Models;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.UI.Helpers;
 using RomForge.Core.ViewModels;
 using RomForge.ViewModels.N3DS;
@@ -134,6 +135,8 @@ public class MainViewModel : ToolTabViewModel
     public override bool HasHelpKey => SelectedViewModel?.HasHelpKey ?? false;
 
     public override string? HelpPageKey => SelectedViewModel?.HelpPageKey;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() => SelectedViewModel?.BuildGuide();
 
     internal static MainViewModel? Current { get; set; }
 

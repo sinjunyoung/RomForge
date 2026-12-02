@@ -12,6 +12,7 @@ using RomForge.Core.Services;
 using RomForge.Core.Services.Compression;
 using RomForge.Core.Services.Naming;
 using RomForge.Core.Services.Patch;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.Patch;
 using System.Diagnostics;
 using System.IO;
@@ -112,6 +113,15 @@ public class NormalPatchMainViewModel : ProgressToolTabViewModel, IPatchViewMode
 
     public override string? HelpPageKey => "patch-general";
 
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Patch.Source", () => Loc.S.GuidePatchSource, this, () => HasSource),
+        new GuideStep("Patch.PatchFile", () => Loc.S.GuidePatchPatch, this, () => PatchPaths.Count > 0),
+        new GuideStep("Patch.AutoCompress", () => Loc.S.GuidePatchAutoCompress),
+        new GuideStep("Patch.Naming", () => Loc.S.GuidePatchNaming),
+        new GuideStep("Patch.Start", () => Loc.S.GuidePatchStart)
+    ];
+
     public NormalPatchMainViewModel()
     {
         PatchSlots.Add(CreateSlot());
@@ -188,6 +198,8 @@ public class NormalPatchMainViewModel : ProgressToolTabViewModel, IPatchViewMode
             if (e.PropertyName == nameof(PatchSlotViewModel.FilePath))
             {
                 _lastProcessedPatchPath = null;
+
+                OnPropertyChanged(nameof(PatchPaths));
 
                 TriggerPreviewUpdate();
                 CommandManager.InvalidateRequerySuggested();

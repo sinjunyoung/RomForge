@@ -59,7 +59,7 @@
     <Window.TaskbarItemInfo>
         <TaskbarItemInfo ProgressValue="{Binding TaskbarProgressValue}" ProgressState="{Binding TaskbarProgressState}" />
     </Window.TaskbarItemInfo>
-    <Grid Background="#1E1E1E">
+    <Grid x:Name="RootGrid" Background="#1E1E1E">
         <Grid.Style>
             <Style TargetType="Grid">
                 <Style.Triggers>

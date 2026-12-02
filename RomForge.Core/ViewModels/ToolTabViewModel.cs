@@ -1,5 +1,6 @@
 ﻿using Common.Models;
 using RomForge.Core.Models;
+using RomForge.Core.UI.Guide;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
@@ -26,6 +27,8 @@ public abstract class ToolTabViewModel : ViewModelBase
     public virtual bool HasHelpKey => HelpPageKey != null;
 
     public virtual string? HelpPageKey => null;
+
+    public virtual IReadOnlyList<GuideStep>? BuildGuide() => null;
 
     protected CancellationTokenSource? CancellationTokenSource { get; set; }
 

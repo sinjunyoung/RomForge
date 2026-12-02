@@ -671,6 +671,16 @@ public sealed class Korean : LocalizedStrings
     public override string FilterSwitchFiles => "Switch 파일";
     public override string FilterWiiDiscFiles => "Wii 디스크 파일";
 
+    // Guide
+    public override string GuideButtonClose => "종료";
+    public override string GuideButtonDone => "완료";
+    public override string GuideButtonNext => "다음";
+    public override string GuidePatchAutoCompress => "패치 후 자동 압축 옵션이에요. 켜면 패치가 끝난 결과물을 자동으로 압축해줘요.";
+    public override string GuidePatchNaming => "결과 파일명 자동 표기 옵션이에요. 켜면 버전·날짜 정보가 파일명에 붙고, 아래 예상 파일명에서 미리 확인할 수 있어요.";
+    public override string GuidePatchPatch => "패치 파일을 지정하세요. 오른쪽 + 버튼으로 최대 4개까지 연속 패치를 추가할 수 있어요.";
+    public override string GuidePatchSource => "원본 ROM을 지정하세요. 파일을 여기에 드래그하거나 클릭해서 선택할 수 있어요. 압축파일도 지정할 수 있어요.";
+    public override string GuidePatchStart => "준비가 끝났다면 시작 버튼을 눌러 패치를 진행하세요.";
+
     // Header
     public override string HeaderBundleEntryCount => "파일 수";
     public override string HeaderCompressionRatio => "압축률";

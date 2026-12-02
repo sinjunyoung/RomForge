@@ -671,6 +671,16 @@ public abstract class LocalizedStrings
     public abstract string FilterSwitchFiles { get; }
     public abstract string FilterWiiDiscFiles { get; }
 
+    // Guide
+    public abstract string GuideButtonClose { get; }
+    public abstract string GuideButtonDone { get; }
+    public abstract string GuideButtonNext { get; }
+    public abstract string GuidePatchAutoCompress { get; }
+    public abstract string GuidePatchNaming { get; }
+    public abstract string GuidePatchPatch { get; }
+    public abstract string GuidePatchSource { get; }
+    public abstract string GuidePatchStart { get; }
+
     // Header
     public abstract string HeaderBundleEntryCount { get; }
     public abstract string HeaderCompressionRatio { get; }

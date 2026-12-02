@@ -3,6 +3,7 @@ using Common.Services;
 using RomForge.Core;
 using RomForge.Core.Models;
 using RomForge.Core.Services;
+using RomForge.Core.UI.Guide;
 using RomForge.ViewModels;
 using System.ComponentModel;
 using System.Windows;
@@ -165,5 +166,17 @@ public partial class MainWindow : Window
 
     private void UrlButton_Click(object sender, RoutedEventArgs e) => "https://github.com/sinjunyoung/RomForge/releases/latest".OpenUrl();
 
-    private void HelpButton_Click(object sender, RoutedEventArgs e) => (ViewModel.HelpPageKey != null ? "https://sinjunyoung.github.io/RomForge/" + ViewModel.HelpPageKey : null)?.OpenUrl();
+    private void HelpButton_Click(object sender, RoutedEventArgs e)
+    {
+        var guide = ViewModel.BuildGuide();
+
+        if (guide is { Count: > 0 })
+        {
+            GuideOverlay.Start(RootGrid, guide, 1, 3);
+
+            return;
+        }
+
+        (ViewModel.HelpPageKey != null ? "https://sinjunyoung.github.io/RomForge/" + ViewModel.HelpPageKey : null)?.OpenUrl();
+    }
 }

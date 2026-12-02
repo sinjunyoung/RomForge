@@ -671,6 +671,16 @@ public sealed class Russian : LocalizedStrings
     public override string FilterSwitchFiles => "Файлы Switch";
     public override string FilterWiiDiscFiles => "Файлы дисков Wii";
 
+    // Guide
+    public override string GuideButtonClose => "Закрыть";
+    public override string GuideButtonDone => "Готово";
+    public override string GuideButtonNext => "Далее";
+    public override string GuidePatchAutoCompress => "Автосжатие после патча. Если включено, результат патчинга будет сжат автоматически.";
+    public override string GuidePatchNaming => "Автоматическое имя результата. Если включено, к имени файла добавляются версия и дата; ожидаемое имя файла показано ниже.";
+    public override string GuidePatchPatch => "Укажите файл патча. Кнопкой + справа можно добавить до 4 патчей для последовательного применения.";
+    public override string GuidePatchSource => "Укажите исходный ROM. Перетащите файл сюда или нажмите, чтобы выбрать. Архивы тоже поддерживаются.";
+    public override string GuidePatchStart => "Когда всё готово, нажмите кнопку запуска, чтобы применить патч.";
+
     // Header
     public override string HeaderBundleEntryCount => "Файлов";
     public override string HeaderCompressionRatio => "Коэффициент сжатия";

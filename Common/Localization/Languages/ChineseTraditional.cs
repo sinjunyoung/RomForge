@@ -671,6 +671,16 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string FilterSwitchFiles => "Switch 檔案";
     public override string FilterWiiDiscFiles => "Wii 光碟檔案";
 
+    // Guide
+    public override string GuideButtonClose => "關閉";
+    public override string GuideButtonDone => "完成";
+    public override string GuideButtonNext => "下一步";
+    public override string GuidePatchAutoCompress => "修補完成後自動壓縮。開啟後，修補後的結果會被自動壓縮。";
+    public override string GuidePatchNaming => "自動標示結果檔名。開啟後會在檔名中加入版本與日期，可在下方查看預計檔名。";
+    public override string GuidePatchPatch => "請指定修補檔。可透過右側的 + 按鈕最多連續加入 4 個修補檔。";
+    public override string GuidePatchSource => "請指定原始 ROM。可將檔案拖曳到此處，或點擊選擇。也支援壓縮檔。";
+    public override string GuidePatchStart => "一切就緒後，按下開始按鈕套用修補。";
+
     // Header
     public override string HeaderBundleEntryCount => "檔案數";
     public override string HeaderCompressionRatio => "壓縮率";

@@ -671,6 +671,16 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string FilterSwitchFiles => "Switch 文件";
     public override string FilterWiiDiscFiles => "Wii 光盘文件";
 
+    // Guide
+    public override string GuideButtonClose => "关闭";
+    public override string GuideButtonDone => "完成";
+    public override string GuideButtonNext => "下一步";
+    public override string GuidePatchAutoCompress => "补丁完成后自动压缩。开启后，打补丁的结果会被自动压缩。";
+    public override string GuidePatchNaming => "自动标注结果文件名。开启后会在文件名中加入版本和日期，可在下方查看预计文件名。";
+    public override string GuidePatchPatch => "请指定补丁文件。可通过右侧的 + 按钮最多连续添加 4 个补丁。";
+    public override string GuidePatchSource => "请指定原始 ROM。可将文件拖到此处，或点击选择。也支持压缩文件。";
+    public override string GuidePatchStart => "一切就绪后，点击开始按钮应用补丁。";
+
     // Header
     public override string HeaderBundleEntryCount => "文件数";
     public override string HeaderCompressionRatio => "压缩率";
