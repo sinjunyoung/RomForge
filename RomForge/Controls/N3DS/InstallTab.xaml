@@ -82,6 +82,20 @@
                                                 </TextBlock.Effect>
                                             </TextBlock>
                                         </Border>
+                                        <Border Background="#1AD4AF37" BorderBrush="#55D4AF37" BorderThickness="1" CornerRadius="6" Padding="10,4" Margin="4,0">
+                                            <TextBlock Text="BCCI" Foreground="#FFD76A" FontWeight="Bold" FontSize="11" VerticalAlignment="Center">
+                                                <TextBlock.Effect>
+                                                    <DropShadowEffect BlurRadius="4" ShadowDepth="0" Color="#FFD76A" Opacity="0.4"/>
+                                                </TextBlock.Effect>
+                                            </TextBlock>
+                                        </Border>
+                                        <Border Background="#1AD4AF37" BorderBrush="#55D4AF37" BorderThickness="1" CornerRadius="6" Padding="10,4" Margin="4,0">
+                                            <TextBlock Text="BCIA" Foreground="#FFD76A" FontWeight="Bold" FontSize="11" VerticalAlignment="Center">
+                                                <TextBlock.Effect>
+                                                    <DropShadowEffect BlurRadius="4" ShadowDepth="0" Color="#FFD76A" Opacity="0.4"/>
+                                                </TextBlock.Effect>
+                                            </TextBlock>
+                                        </Border>
                                     </ItemsControl.Items>
                                 </ItemsControl>
                             </StackPanel>
@@ -102,7 +116,7 @@
                         </GridViewColumn.Header>
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{Binding RowIndent}">
                                     <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0">
                                         <Border.Background>
                                             <ImageBrush ImageSource="{Binding Icon}" Stretch="UniformToFill"/>
@@ -171,7 +185,7 @@
                         </GridViewColumn.Header>
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <ComboBox Margin="4,2" ItemsSource="{Binding LanguageCandidates}" SelectedItem="{Binding ForcedLanguage, Mode=TwoWay}" ToolTip="{Binding Path=Current.ToolTipForcedLanguage, Source={x:Static l:Loc.Instance}}">
+                                <ComboBox Margin="4,2" IsEnabled="{Binding CanChooseLanguage}" ItemsSource="{Binding LanguageCandidates}" SelectedItem="{Binding ForcedLanguage, Mode=TwoWay}" ToolTip="{Binding Path=Current.ToolTipForcedLanguage, Source={x:Static l:Loc.Instance}}">
                                     <ComboBox.ItemTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding Converter={StaticResource LanguageLabelConverter}}" FontSize="11"/>

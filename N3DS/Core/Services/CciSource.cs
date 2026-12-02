@@ -29,10 +29,10 @@ public class CciSource : IInstallSource
 
     public Action<string, LogLevel>? Log { get; init; }
 
-    public static async Task<CciSource> OpenAsync(string path, KeyStore keyStore, Action<string, LogLevel>? log = null, CancellationToken ct = default)
-    {
-        Stream stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+    public static Task<CciSource> OpenAsync(string path, KeyStore keyStore, Action<string, LogLevel>? log = null, CancellationToken ct = default) => OpenAsync(File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read), keyStore, log, ct);
 
+    public static async Task<CciSource> OpenAsync(Stream stream, KeyStore keyStore, Action<string, LogLevel>? log = null, CancellationToken ct = default)
+    {
         try
         {
             byte[] magic = new byte[4];

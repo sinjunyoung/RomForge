@@ -703,7 +703,7 @@ public sealed class Spanish : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "Arrastra o haz clic para elegir una carpeta de parches o IPS/ZIP";
     public override string HintDragOrClickPatchFolderZip => "Arrastra o haz clic para elegir una carpeta de parches o ZIP";
     public override string HintDragOrClickRiivolutionPatch => "Arrastra o haz clic para elegir una carpeta de parche Riivolution o un zip/7z/xml";
-    public override string HintDragOrClickRom3ds => "Arrastra o haz clic para elegir un archivo ROM (.3ds, .cci, .zcci, .cia)";
+    public override string HintDragOrClickRom3ds => "Arrastra o haz clic para elegir un archivo ROM (.3ds, .cci, .zcci, .cia, .bcci, .bcia)";
     public override string HintDragOrClickSourceFile => "Arrastra o haz clic para elegir el archivo original";
     public override string HintDragOrClickSourceHdi => "Arrastra o haz clic para elegir el HDI original";
     public override string HintDragOrClickSourceZip => "Arrastra o haz clic para elegir el ZIP original";

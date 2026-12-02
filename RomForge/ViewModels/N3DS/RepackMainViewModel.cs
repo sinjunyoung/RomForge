@@ -420,7 +420,7 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
             Title = Loc.S.DialogSelectSourceFile,
-            Filter = $"{Loc.S.FilterRomFiles3ds}|*.cci;*.zcci;*.3ds;*.cia"
+            Filter = $"{Loc.S.FilterRomFiles3ds}|*.cci;*.zcci;*.3ds;*.cia;*.bcci;*.bcia"
         };
 
         if (dlg.ShowDialog() == true)

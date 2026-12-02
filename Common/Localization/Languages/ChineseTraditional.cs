@@ -703,7 +703,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "請拖入或點擊選擇修補檔資料夾或 IPS/ZIP";
     public override string HintDragOrClickPatchFolderZip => "請拖入或點擊選擇修補檔資料夾或 ZIP";
     public override string HintDragOrClickRiivolutionPatch => "請拖入或點擊選擇 Riivolution 修補檔資料夾或 zip/7z/xml";
-    public override string HintDragOrClickRom3ds => "請拖入或點擊選擇 ROM 檔案 (.3ds, .cci, .zcci, .cia)";
+    public override string HintDragOrClickRom3ds => "請拖入或點擊選擇 ROM 檔案 (.3ds, .cci, .zcci, .cia, .bcci, .bcia)";
     public override string HintDragOrClickSourceFile => "請拖入或點擊選擇原始檔案";
     public override string HintDragOrClickSourceHdi => "請拖入或點擊選擇原始 HDI";
     public override string HintDragOrClickSourceZip => "請拖入或點擊選擇原始 ZIP";

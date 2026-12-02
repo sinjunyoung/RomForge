@@ -703,7 +703,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "请拖入或点击选择补丁文件夹或 IPS/ZIP";
     public override string HintDragOrClickPatchFolderZip => "请拖入或点击选择补丁文件夹或 ZIP";
     public override string HintDragOrClickRiivolutionPatch => "请拖入或点击选择 Riivolution 补丁文件夹或 zip/7z/xml";
-    public override string HintDragOrClickRom3ds => "请拖入或点击选择 ROM 文件 (.3ds, .cci, .zcci, .cia)";
+    public override string HintDragOrClickRom3ds => "请拖入或点击选择 ROM 文件 (.3ds, .cci, .zcci, .cia, .bcci, .bcia)";
     public override string HintDragOrClickSourceFile => "请拖入或点击选择原始文件";
     public override string HintDragOrClickSourceHdi => "请拖入或点击选择原始 HDI";
     public override string HintDragOrClickSourceZip => "请拖入或点击选择原始 ZIP";

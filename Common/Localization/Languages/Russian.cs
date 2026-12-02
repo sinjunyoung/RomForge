@@ -703,7 +703,7 @@ public sealed class Russian : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "Перетащите папку патча или IPS/ZIP либо нажмите";
     public override string HintDragOrClickPatchFolderZip => "Перетащите папку патча или ZIP либо нажмите";
     public override string HintDragOrClickRiivolutionPatch => "Перетащите или щёлкните, чтобы выбрать папку патча Riivolution или zip/7z/xml";
-    public override string HintDragOrClickRom3ds => "Перетащите или щёлкните, чтобы выбрать файл ROM (.3ds, .cci, .zcci, .cia)";
+    public override string HintDragOrClickRom3ds => "Перетащите или щёлкните, чтобы выбрать файл ROM (.3ds, .cci, .zcci, .cia, .bcci, .bcia)";
     public override string HintDragOrClickSourceFile => "Перетащите исходный файл или нажмите";
     public override string HintDragOrClickSourceHdi => "Перетащите исходный HDI или нажмите";
     public override string HintDragOrClickSourceZip => "Перетащите исходный ZIP или нажмите";

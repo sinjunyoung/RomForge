@@ -388,7 +388,7 @@ public class InstallerMainViewModel : ProgressToolTabViewModel
 
     public async Task InstallAsync(TitleViewModel selected, CancellationToken ct)
     {
-        if (selected.Progress == 100)
+        if (selected.IsBundleHeader || selected.Progress == 100)
             return;
 
         using (Install.BeginWork())
@@ -443,24 +443,50 @@ public class InstallerMainViewModel : ProgressToolTabViewModel
                     ProgressSpeed = p.Speed;
                 });
 
-                string ext = Path.GetExtension(selected.FilePath).ToLowerInvariant();
-
-                switch (ext)
+                if (selected.IsBundleEntry)
                 {
-                    case ".cia":
-                        var reader = new CiaReader(_keyStore!);
+                    var bundleEntry = (await BundleExtractor.ReadEntriesAsync(selected.FilePath, ct)).First(e => e.Name == selected.EntryName);
+                    string bundleEntryExt = Path.GetExtension(bundleEntry.Name).ToLowerInvariant();
 
-                        await using (var cia = await reader.OpenAsync(selected.FilePath, ct: ct))
-                            await installer.InstallAsync(cia, installProgress, ct);
-                        break;
-                    case ".cci":
-                    case ".3ds":
-                    case ".zcci":
-                        await using (var cci = await CciSource.OpenAsync(selected.FilePath, _keyStore!, ct: ct))
-                            await installer.InstallAsync(cci, installProgress, ct);
-                        break;
-                    default:
-                        throw new NotSupportedException(Loc.S.ErrUnsupportedFormat(ext));
+                    await using var entryStream = BundleExtractor.OpenEntry(selected.FilePath, bundleEntry);
+
+                    switch (bundleEntryExt)
+                    {
+                        case ".cia":
+                            await using (var bundleCia = await new CiaReader(_keyStore!).ParseAsync(entryStream, null, ct))
+                                await installer.InstallAsync(bundleCia, installProgress, ct);
+                            break;
+                        case ".cci":
+                        case ".3ds":
+                        case ".zcci":
+                            await using (var bundleCci = await CciSource.OpenAsync(entryStream, _keyStore!, null, ct))
+                                await installer.InstallAsync(bundleCci, installProgress, ct);
+                            break;
+                        default:
+                            throw new NotSupportedException(Loc.S.ErrUnsupportedFormat(bundleEntryExt));
+                    }
+                }
+                else
+                {
+                    string ext = Path.GetExtension(selected.FilePath).ToLowerInvariant();
+
+                    switch (ext)
+                    {
+                        case ".cia":
+                            var reader = new CiaReader(_keyStore!);
+
+                            await using (var cia = await reader.OpenAsync(selected.FilePath, ct: ct))
+                                await installer.InstallAsync(cia, installProgress, ct);
+                            break;
+                        case ".cci":
+                        case ".3ds":
+                        case ".zcci":
+                            await using (var cci = await CciSource.OpenAsync(selected.FilePath, _keyStore!, ct: ct))
+                                await installer.InstallAsync(cci, installProgress, ct);
+                            break;
+                        default:
+                            throw new NotSupportedException(Loc.S.ErrUnsupportedFormat(ext));
+                    }
                 }
 
                 StatusMessage = Loc.S.StatusInstallDone(selected.ShortDescription);

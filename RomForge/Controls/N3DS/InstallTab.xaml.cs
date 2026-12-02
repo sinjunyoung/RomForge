@@ -118,7 +118,7 @@ public partial class InstallTab : UserControl
         {
             foreach (var item in InstallListView.Items)
             {
-                if (item is not TitleViewModel title) 
+                if (item is not TitleViewModel title || title.IsBundleHeader) 
                     continue;
 
                 if (_installCts.IsCancellationRequested) 

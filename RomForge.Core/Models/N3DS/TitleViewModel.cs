@@ -3,6 +3,7 @@ using Common.Localization;
 using N3DS.Core.Enums;
 using N3DS.Core.Models;
 using RomForge.Core.ViewModels;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -17,7 +18,21 @@ public class TitleViewModel : ViewModelBase
 
     public string TitleId => Title.TitleId.ToUpperInvariant();
 
-    public string SizeText => FileSize.FormatSize((long)Title.ContentSize);
+    public string SizeText => FileSize.FormatSize(IsBundleHeader ? BundleChildren.Sum(c => (long)c.Title.ContentSize) : (long)Title.ContentSize);
+
+    public string? EntryName { get; init; }
+
+    public bool IsBundleHeader { get; init; }
+
+    public bool IsBundleEntry => !string.IsNullOrEmpty(EntryName);
+
+    public TitleViewModel? BundleHeader { get; set; }
+
+    public List<TitleViewModel> BundleChildren { get; } = [];
+
+    public Thickness RowIndent => IsBundleEntry ? new Thickness(24, 0, 0, 0) : new Thickness(0);
+
+    public bool CanChooseLanguage => !IsBundleHeader;
 
     public BitmapSource? Icon { get; set { SetProperty(ref field, value); }}
 
@@ -54,13 +69,22 @@ public class TitleViewModel : ViewModelBase
 
     public bool Crypto { get; set { SetProperty(ref field, value); } } = false;
 
-    public double Progress { get; set { SetProperty(ref field, value); OnPropertyChanged(nameof(ProgressText)); } }
+    public double Progress
+    {
+        get;
+        set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(ProgressText));
+            BundleHeader?.RefreshBundleProgress();
+        }
+    }
 
     public string ProgressText => $"{Progress:F0}";
 
-    public string TypeLabel => TitleTypeText.Of(Title.Type);
+    public string TypeLabel => IsBundleHeader ? Loc.S.TabBundle : TitleTypeText.Of(Title.Type);
 
-    public SolidColorBrush TypeBadgeColor => Title.Type switch
+    public SolidColorBrush TypeBadgeColor => IsBundleHeader ? new SolidColorBrush(Color.FromRgb(0xD4, 0xAF, 0x37)) : Title.Type switch
     {
         TitleType.Application => new SolidColorBrush(Color.FromRgb(0x4F, 0x8E, 0xF7)),
         TitleType.SystemApplication => new SolidColorBrush(Color.FromRgb(0xF7, 0x9A, 0x3D)),
@@ -68,6 +92,19 @@ public class TitleViewModel : ViewModelBase
         TitleType.DlcContent => new SolidColorBrush(Color.FromRgb(0xC9, 0x7B, 0xF7)),
         _ => new SolidColorBrush(Color.FromRgb(0x55, 0x55, 0x6A)),
     };
+
+    public void RefreshBundleProgress()
+    {
+        double total = BundleChildren.Sum(c => (double)c.Title.ContentSize);
+
+        Progress = BundleChildren.Count == 0 ? 0 : total <= 0 ? BundleChildren.Average(c => c.Progress) : BundleChildren.Sum(c => c.Progress * c.Title.ContentSize) / total;
+    }
+
+    public void RefreshBundleSummary()
+    {
+        RefreshBundleProgress();
+        OnPropertyChanged(nameof(SizeText));
+    }
 
     public void CommitOriginalValues()
     {

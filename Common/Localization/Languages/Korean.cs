@@ -703,7 +703,7 @@ public sealed class Korean : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "패치 폴더 또는 IPS/ZIP를 드래그하거나 클릭하세요";
     public override string HintDragOrClickPatchFolderZip => "패치 폴더 또는 ZIP를 드래그하거나 클릭하세요";
     public override string HintDragOrClickRiivolutionPatch => "Riivolution 패치 폴더 또는 zip/7z/xml을 드래그하거나 클릭하세요";
-    public override string HintDragOrClickRom3ds => "롬 파일 (.3ds, .cci, .zcci, .cia)을 드래그하거나 클릭하세요";
+    public override string HintDragOrClickRom3ds => "롬 파일 (.3ds, .cci, .zcci, .cia, .bcci, .bcia)을 드래그하거나 클릭하세요";
     public override string HintDragOrClickSourceFile => "원본 파일을 드래그하거나 클릭하세요";
     public override string HintDragOrClickSourceHdi => "원본 HDI를 드래그하거나 클릭하세요";
     public override string HintDragOrClickSourceZip => "원본 ZIP를 드래그하거나 클릭하세요";

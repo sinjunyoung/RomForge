@@ -703,7 +703,7 @@ public sealed class French : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "Faites glisser un dossier de patch ou un IPS/ZIP, ou cliquez";
     public override string HintDragOrClickPatchFolderZip => "Faites glisser un dossier de patch ou un ZIP, ou cliquez";
     public override string HintDragOrClickRiivolutionPatch => "Faites glisser ou cliquez pour choisir un dossier de patch Riivolution ou un zip/7z/xml";
-    public override string HintDragOrClickRom3ds => "Faites glisser ou cliquez pour choisir un fichier ROM (.3ds, .cci, .zcci, .cia)";
+    public override string HintDragOrClickRom3ds => "Faites glisser ou cliquez pour choisir un fichier ROM (.3ds, .cci, .zcci, .cia, .bcci, .bcia)";
     public override string HintDragOrClickSourceFile => "Faites glisser le fichier source ou cliquez";
     public override string HintDragOrClickSourceHdi => "Faites glisser le HDI source ou cliquez";
     public override string HintDragOrClickSourceZip => "Faites glisser le ZIP source ou cliquez";

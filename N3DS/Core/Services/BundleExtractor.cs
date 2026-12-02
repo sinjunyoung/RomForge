@@ -1,4 +1,5 @@
-using Common.Models;
+﻿using Common.Models;
+using N3DS.Core.IO;
 using System.Text;
 
 namespace N3DS.Core.Services;
@@ -52,6 +53,15 @@ public static class BundleExtractor
 
         return entries;
     }
+
+    public static async Task<BundleEntry> FindMainEntryAsync(string path, CancellationToken ct = default)
+    {
+        var entries = await ReadEntriesAsync(path, ct);
+
+        return entries.FirstOrDefault(e => BundleFormat.IsSourceExtension(e.Name)) ?? throw new InvalidDataException(path);
+    }
+
+    public static Stream OpenEntry(string bundlePath, BundleEntry entry) => new BundleEntryStream(File.Open(bundlePath, FileMode.Open, FileAccess.Read, FileShare.Read), entry.Offset, entry.Size);
 
     public static async Task<string> ExtractAsync(string bundlePath, string outputFolder, IProgress<ProgressInfo>? progress = null, Action<string, LogLevel>? log = null, CancellationToken ct = default)
     {

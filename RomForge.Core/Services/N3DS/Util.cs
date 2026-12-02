@@ -13,8 +13,23 @@ public static class Util
 {
     public static async Task<TitleParseResult> ParseFile(string path)
     {
-        string ext = Path.GetExtension(path).ToLowerInvariant();
+        if (BundleFormat.IsBundleExtension(path))
+            return await ParseBundleEntryAsync(path, await BundleExtractor.FindMainEntryAsync(path));
 
+        await using var file = File.OpenRead(path);
+
+        return await ParseStreamAsync(file, Path.GetExtension(path).ToLowerInvariant(), path, file.Length);
+    }
+
+    public static async Task<TitleParseResult> ParseBundleEntryAsync(string bundlePath, BundleEntry entry)
+    {
+        await using var stream = BundleExtractor.OpenEntry(bundlePath, entry);
+
+        return await ParseStreamAsync(stream, Path.GetExtension(entry.Name).ToLowerInvariant(), bundlePath, entry.Size);
+    }
+
+    private static async Task<TitleParseResult> ParseStreamAsync(Stream stream, string ext, string path, long size)
+    {
         InstalledTitle? title = null;
         SmdhInfo? smdhInfo = null;
         NcchHeader? ncchHeader = null;
@@ -24,7 +39,6 @@ public static class Util
         {
             case ".cia":
                 {
-                    await using var stream = File.OpenRead(path);
                     var reader = new CiaReader(keyStore);
                     var ciaSource = await reader.ParseAsync(stream);
 
@@ -37,7 +51,7 @@ public static class Util
                         Contents = [.. ciaSource.Contents],
                         TitleId = ciaSource.TmdHeader.TitleId.ToString("x16"),
                         Version = ciaSource.TmdHeader.Version,
-                        ContentSize = (ulong)new FileInfo(path).Length,
+                        ContentSize = (ulong)size,
                         ContentPath = path,
                         Type = (TitleType)(ciaSource.TmdHeader.TitleId >> 32)
                     };
@@ -46,20 +60,17 @@ public static class Util
             case ".cci":
             case ".3ds":
                 {
-                    await using var stream = File.OpenRead(path);
-
                     (ncchHeader, smdhInfo) = await ParseNcchFromCciStreamAsync(stream, keyStore);
-                    title = TitleFromNcch(ncchHeader!, path);
+                    title = TitleFromNcch(ncchHeader!, path, size);
                     break;
                 }
             case ".zcci":
                 {
-                    await using var fileStream = File.OpenRead(path);
-                    var z3dsHeader = Z3dsFormat.ParseZ3dsHeader(fileStream);
-                    await using var decompStream = new ZcciDecompressStream(fileStream, z3dsHeader);
+                    var z3dsHeader = Z3dsFormat.ParseZ3dsHeader(stream);
+                    await using var decompStream = new ZcciDecompressStream(stream, z3dsHeader);
 
                     (ncchHeader, smdhInfo) = await ParseNcchFromCciStreamAsync(decompStream, keyStore);
-                    title = TitleFromNcch(ncchHeader!, path);
+                    title = TitleFromNcch(ncchHeader!, path, size);
                     break;
                 }
         }
@@ -77,11 +88,11 @@ public static class Util
         };
     }
 
-    public static InstalledTitle TitleFromNcch(NcchHeader h, string path) => new()
+    public static InstalledTitle TitleFromNcch(NcchHeader h, string path, long? size = null) => new()
     {
         TitleId = h.ProgramId.ToString("x16"),
         Version = h.Version,
-        ContentSize = (ulong)new FileInfo(path).Length,
+        ContentSize = (ulong)(size ?? new FileInfo(path).Length),
         ContentPath = path,
         Type = (TitleType)(h.ProgramId >> 32)
     };

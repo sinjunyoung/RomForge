@@ -13,7 +13,7 @@ namespace RomForge.Controls.N3DS;
 
 public partial class RepackTab : UserControl
 {
-    private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase) { ".3ds", ".cci", ".zcci", ".cia" };
+    private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase) { ".3ds", ".cci", ".zcci", ".cia", ".bcci", ".bcia" };
 
     RepackMainViewModel ViewModel => (RepackMainViewModel)DataContext;
 
@@ -97,7 +97,7 @@ public partial class RepackTab : UserControl
     {
         var dlg = new OpenFileDialog
         {
-            Filter = $"{Loc.S.FilterRomFiles3ds}|*.3ds;*.cci;*.zcci;*.cia|{Loc.S.FilterAllFiles}|*.*",
+            Filter = $"{Loc.S.FilterRomFiles3ds}|*.3ds;*.cci;*.zcci;*.cia;*.bcci;*.bcia|{Loc.S.FilterAllFiles}|*.*",
             Title = Loc.S.DialogSelect3dsRom
         };
 

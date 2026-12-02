@@ -703,7 +703,7 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "パッチフォルダーまたはIPS/ZIPをドラッグするかクリックしてください";
     public override string HintDragOrClickPatchFolderZip => "パッチフォルダーまたはZIPをドラッグするかクリックしてください";
     public override string HintDragOrClickRiivolutionPatch => "Riivolutionパッチフォルダーまたはzip/7z/xmlをドラッグするかクリックしてください";
-    public override string HintDragOrClickRom3ds => "ROMファイル (.3ds, .cci, .zcci, .cia) をドラッグするかクリックしてください";
+    public override string HintDragOrClickRom3ds => "ROMファイル (.3ds, .cci, .zcci, .cia, .bcci, .bcia) をドラッグするかクリックしてください";
     public override string HintDragOrClickSourceFile => "元のファイルをドラッグするかクリックしてください";
     public override string HintDragOrClickSourceHdi => "元のHDIをドラッグするかクリックしてください";
     public override string HintDragOrClickSourceZip => "元のZIPをドラッグするかクリックしてください";

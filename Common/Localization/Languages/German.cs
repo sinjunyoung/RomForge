@@ -703,7 +703,7 @@ public sealed class German : LocalizedStrings
     public override string HintDragOrClickPatchFolderIpsZip => "Patch-Ordner oder IPS/ZIP hierher ziehen oder klicken";
     public override string HintDragOrClickPatchFolderZip => "Patch-Ordner oder ZIP hierher ziehen oder klicken";
     public override string HintDragOrClickRiivolutionPatch => "Riivolution-Patch-Ordner oder zip/7z/xml ziehen oder anklicken";
-    public override string HintDragOrClickRom3ds => "ROM-Datei (.3ds, .cci, .zcci, .cia) ziehen oder anklicken";
+    public override string HintDragOrClickRom3ds => "ROM-Datei (.3ds, .cci, .zcci, .cia, .bcci, .bcia) ziehen oder anklicken";
     public override string HintDragOrClickSourceFile => "Quelldatei hierher ziehen oder klicken";
     public override string HintDragOrClickSourceHdi => "Quell-HDI hierher ziehen oder klicken";
     public override string HintDragOrClickSourceZip => "Quell-ZIP hierher ziehen oder klicken";
