@@ -2,7 +2,10 @@
 using Common.Localization;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Switch;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.Switch;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 
@@ -13,6 +16,25 @@ public class KeygenMainViewModel : ProgressToolTabViewModel
     private readonly Stopwatch _totalSw = new();
 
     public override string? HelpPageKey => "switch-version-ignore";
+
+    public override IReadOnlyList<GuideStep>? BuildGuide()
+    {
+        var files = GuideFiles;
+
+        GuideStep ListStep(string key, Func<string> text, INotifyPropertyChanged? source = null, Func<bool>? isCompleted = null) =>
+            new(key, text, source, isCompleted, () => IsGuideDemoVisible = files == null || files.Count == 0, () => IsGuideDemoVisible = false);
+
+        return
+        [
+            ListStep("Switch.Keygen.List", () => Loc.S.GuideSwitchKeygenList, files, () => files?.Count > 0),
+            ListStep("Switch.Keygen.ListButtons", () => Loc.S.GuideSwitchKeygenListButtons),
+            new GuideStep("Switch.Keygen.Start", () => Loc.S.GuideSwitchKeygenStart)
+        ];
+    }
+
+    public ObservableCollection<GameFile>? GuideFiles { get; set; }
+
+    public bool IsGuideDemoVisible { get; private set { SetProperty(ref field, value); } }
 
     public KeygenMainViewModel() { }
 

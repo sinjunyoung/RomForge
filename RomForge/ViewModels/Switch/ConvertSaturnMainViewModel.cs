@@ -7,6 +7,7 @@ using RomForge.Core;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Switch;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -82,6 +83,17 @@ namespace RomForge.ViewModels.Switch
         public bool IsConverting { get; set { SetProperty(ref field, value); } }
 
         public override string? HelpPageKey => "switch-nsp-convert";
+
+        public override IReadOnlyList<GuideStep>? BuildGuide() =>
+        [
+            new GuideStep("Switch.Saturn.Cue", () => Loc.S.GuideSwitchSaturnCue),
+            new GuideStep("Switch.Saturn.Nsp", () => Loc.S.GuideSwitchSaturnNsp),
+            new GuideStep("Switch.Saturn.Work", () => Loc.S.GuideSwitchSaturnWork),
+            new GuideStep("Switch.Saturn.Cover", () => Loc.S.GuideSwitchSaturnCover),
+            new GuideStep("Switch.Saturn.Info", () => Loc.S.GuideSwitchSaturnInfo),
+            new GuideStep("Switch.Saturn.Settings", () => Loc.S.GuideSwitchSaturnSettings),
+            new GuideStep("Switch.Saturn.Start", () => Loc.S.GuideSwitchSaturnStart)
+        ];
 
         public Visibility CueHintVisibility => string.IsNullOrEmpty(CuePath) ? Visibility.Visible : Visibility.Collapsed;
 

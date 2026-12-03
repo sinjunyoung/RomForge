@@ -6,6 +6,7 @@ using RomForge.Core.Models.Switch;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Switch;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -23,7 +24,24 @@ public class ConverterMainViewModel : ToolTabViewModel
 
     public override string? HelpPageKey => "switch-format";
 
-    public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Switch.Converter.List", () => Loc.S.GuideSwitchConverterList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("Switch.Converter.Buttons", () => Loc.S.GuideSwitchConverterButtons),
+        new GuideStep("Switch.Converter.Start", () => Loc.S.GuideSwitchConverterStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public ICommand RunCommand { get; }
 

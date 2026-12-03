@@ -701,6 +701,18 @@ public abstract class LocalizedStrings
     public abstract string GuidePc98Source { get; }
     public abstract string GuidePc98Start { get; }
     public abstract string GuideSample { get; }
+    public abstract string GuideSwitchConverterButtons { get; }
+    public abstract string GuideSwitchConverterList { get; }
+    public abstract string GuideSwitchConverterStart { get; }
+    public abstract string GuideSwitchKeygenList { get; }
+    public abstract string GuideSwitchKeygenListButtons { get; }
+    public abstract string GuideSwitchKeygenStart { get; }
+    public abstract string GuideSwitchLz4Format { get; }
+    public abstract string GuideSwitchLz4List { get; }
+    public abstract string GuideSwitchLz4ListButtons { get; }
+    public abstract string GuideSwitchLz4Output { get; }
+    public abstract string GuideSwitchLz4Ratio { get; }
+    public abstract string GuideSwitchLz4Start { get; }
     public abstract string GuideSwitchMergeFormat { get; }
     public abstract string GuideSwitchMergeList { get; }
     public abstract string GuideSwitchMergeListButtons { get; }
@@ -720,6 +732,13 @@ public abstract class LocalizedStrings
     public abstract string GuideSwitchRepackRebuild { get; }
     public abstract string GuideSwitchRepackStart { get; }
     public abstract string GuideSwitchRepackUnpack { get; }
+    public abstract string GuideSwitchSaturnCover { get; }
+    public abstract string GuideSwitchSaturnCue { get; }
+    public abstract string GuideSwitchSaturnInfo { get; }
+    public abstract string GuideSwitchSaturnNsp { get; }
+    public abstract string GuideSwitchSaturnSettings { get; }
+    public abstract string GuideSwitchSaturnStart { get; }
+    public abstract string GuideSwitchSaturnWork { get; }
     public abstract string GuideSwitchSplitFormat { get; }
     public abstract string GuideSwitchSplitList { get; }
     public abstract string GuideSwitchSplitListButtons { get; }

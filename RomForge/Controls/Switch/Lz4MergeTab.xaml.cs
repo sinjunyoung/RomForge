@@ -17,6 +17,24 @@ public partial class Lz4MergeTab : UserControl
         InitializeComponent();
 
         fileMgr.LogRequested += (message, level) => ViewModel?.AppendLog(message, level);
+
+        Loaded += Lz4MergeTab_Loaded;
+    }
+
+    private bool _guideHooked;
+
+    private void Lz4MergeTab_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (_guideHooked || DataContext is not Lz4MergeMainViewModel vm)
+            return;
+
+        _guideHooked = true;
+        vm.GuideFiles = fileMgr.GameFiles;
+        vm.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName == nameof(Lz4MergeMainViewModel.IsGuideDemoVisible))
+                fileMgr.SetGuideDemo(vm.IsGuideDemoVisible);
+        };
     }
 
     protected override void OnVisualParentChanged(DependencyObject oldParent)

@@ -18,6 +18,8 @@ public partial class CommonListControl : CommonListControlBase
 
     public Action? ExtraButton2Clicked;
 
+    public void SetGuideDemo(bool value) => dropHint.Visibility = !value && GameFiles.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
     protected override ListView? TargetListView => lvFiles;
 
     protected override FrameworkElement? DropHintElement => dropHint;

@@ -8,7 +8,27 @@ public partial class KeygenTab : UserControl
 {
     private KeygenMainViewModel ViewModel => (KeygenMainViewModel)DataContext;
 
-    public KeygenTab() => InitializeComponent();
+    private bool _guideHooked;
+
+    public KeygenTab()
+    {
+        InitializeComponent();
+        Loaded += KeygenTab_Loaded;
+    }
+
+    private void KeygenTab_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (_guideHooked || DataContext is not KeygenMainViewModel vm)
+            return;
+
+        _guideHooked = true;
+        vm.GuideFiles = fileMgr.GameFiles;
+        vm.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName == nameof(KeygenMainViewModel.IsGuideDemoVisible))
+                fileMgr.SetGuideDemo(vm.IsGuideDemoVisible);
+        };
+    }
 
     protected override void OnVisualParentChanged(DependencyObject oldParent)
     {

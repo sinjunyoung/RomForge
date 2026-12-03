@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d" 
              d:DesignHeight="580" d:DesignWidth="800">
     <Grid>
@@ -18,7 +19,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="5,0,5,0">
-            <Grid Height="36">
+            <Grid guide:GuideTarget.Key="Switch.Saturn.Cue" Height="36">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -33,7 +34,7 @@
                     <Image Source="/RomForge.Core;component/Assets/Images/AddFile.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Button>
             </Grid>
-            <Grid Height="36">
+            <Grid guide:GuideTarget.Key="Switch.Saturn.Nsp" Height="36">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -48,7 +49,7 @@
                     <Image Source="/RomForge.Core;component/Assets/Images/AddFile.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Button>
             </Grid>
-            <Grid Height="36">
+            <Grid guide:GuideTarget.Key="Switch.Saturn.Work" Height="36">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -70,7 +71,7 @@
                 <ColumnDefinition Width="200"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Border x:Name="borderCover" Grid.Column="0" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0" CornerRadius="15" AllowDrop="True" PreviewDrop="Cover_Drop" PreviewDragOver="OnPreviewDragOver" IsEnabled="{Binding IsIdle}">
+            <Border guide:GuideTarget.Key="Switch.Saturn.Cover" x:Name="borderCover" Grid.Column="0" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0" CornerRadius="15" AllowDrop="True" PreviewDrop="Cover_Drop" PreviewDragOver="OnPreviewDragOver" IsEnabled="{Binding IsIdle}">
                 <Border.OpacityMask>
                     <VisualBrush>
                         <VisualBrush.Visual>
@@ -131,7 +132,7 @@
                 </Grid>
             </Border>
 
-            <StackPanel Grid.Column="1" Margin="15,0,0,0">
+            <StackPanel guide:GuideTarget.Key="Switch.Saturn.Info" Grid.Column="1" Margin="15,0,0,0">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -173,7 +174,7 @@
             </StackPanel>
         </Grid>
 
-        <Border Grid.Row="2" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="5,0,5,5" IsEnabled="{Binding IsIdle}">
+        <Border guide:GuideTarget.Key="Switch.Saturn.Settings" Grid.Row="2" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="5,0,5,5" IsEnabled="{Binding IsIdle}">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="{Binding Path=Current.LabelSettings, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="12" FontWeight="Bold" Margin="0,0,15,0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 <CheckBox Style="{StaticResource SplitCheckBoxStyle}" IsChecked="{Binding WideScreen}" Foreground="#DDDDDD" FontSize="11" VerticalAlignment="Center" Margin="5,0,5,0"/>
@@ -194,7 +195,7 @@
         </Border>
 
         <Grid Grid.Row="4" Margin="5,0,5,5">
-            <core:IconButton DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsConverting}" Click="BtnStart_Click"/>
+            <core:IconButton guide:GuideTarget.Key="Switch.Saturn.Start" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsConverting}" Click="BtnStart_Click"/>
         </Grid>
 
         <Border Grid.Row="5" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Margin="5,0,5,5" Padding="8,0">

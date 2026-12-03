@@ -6,7 +6,10 @@ using RomForge.Core.Models.Switch;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Switch;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.Switch;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -27,6 +30,30 @@ public class Lz4MergeMainViewModel : BatchToolTabViewModel
     public Visibility OutputHintVisibility => string.IsNullOrEmpty(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
 
     public ICommand OpenWorkSpaceCommand { get; }
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide()
+    {
+        var files = GuideFiles;
+
+        GuideStep ListStep(string key, Func<string> text, INotifyPropertyChanged? source = null, Func<bool>? isCompleted = null) =>
+            new(key, text, source, isCompleted, () => IsGuideDemoVisible = files == null || files.Count == 0, () => IsGuideDemoVisible = false);
+
+        return
+        [
+            ListStep("Switch.Lz4.List", () => Loc.S.GuideSwitchLz4List, files, () => files?.Count > 0),
+            ListStep("Switch.Lz4.ListButtons", () => Loc.S.GuideSwitchLz4ListButtons),
+            ListStep("Switch.Lz4.Ratio", () => Loc.S.GuideSwitchLz4Ratio),
+            new GuideStep("Switch.Lz4.Format", () => Loc.S.GuideSwitchLz4Format),
+            new GuideStep("Switch.Lz4.Output", () => Loc.S.GuideSwitchLz4Output),
+            new GuideStep("Switch.Lz4.Start", () => Loc.S.GuideSwitchLz4Start)
+        ];
+    }
+
+    public ObservableCollection<GameFile>? GuideFiles { get; set; }
+
+    public bool IsGuideDemoVisible { get; private set { SetProperty(ref field, value); } }
 
     public Lz4MergeMainViewModel()
     {

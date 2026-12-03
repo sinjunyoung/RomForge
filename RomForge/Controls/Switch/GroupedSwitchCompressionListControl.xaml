@@ -6,6 +6,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d" 
              d:DesignHeight="400" d:DesignWidth="800">
     <Border BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Background="#12FFFFFF" Padding="10">
@@ -124,7 +125,7 @@
                             <GridViewColumn Width="Auto">
                                 <GridViewColumn.Header>
                                     <GridViewColumnHeader Tag="EstimatedRatio">
-                                        <local:IconHeader Icon="/Assets/Images/Compressed.png" Text="{Binding Path=Current.HeaderCompressionRatio, Source={x:Static l:Loc.Instance}}"/>
+                                        <local:IconHeader guide:GuideTarget.Key="Switch.Lz4.Ratio" Icon="/Assets/Images/Compressed.png" Text="{Binding Path=Current.HeaderCompressionRatio, Source={x:Static l:Loc.Instance}}"/>
                                     </GridViewColumnHeader>
                                 </GridViewColumn.Header>
                                 <GridViewColumn.CellTemplate>
@@ -167,7 +168,7 @@
                 </ListView>
             </Grid>
 
-            <StackPanel Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Top">
+            <StackPanel guide:GuideTarget.Key="Switch.Lz4.ListButtons" Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Top">
                 <Button x:Name="btnAddFile" ToolTip="{Binding Path=Current.ToolTipAddFile, Source={x:Static l:Loc.Instance}}" Style="{StaticResource ListToolButton}" Click="BtnAddFile_Click">
                     <Image Source="/RomForge.Core;component/Assets/Images/AddFile.png" Style="{StaticResource ListToolIcon}"/>
                 </Button>

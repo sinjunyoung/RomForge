@@ -51,6 +51,8 @@ public partial class GroupedSwitchCompressionListControl : CommonListControlBase
         UpdateDropHint();
     }
 
+    public void SetGuideDemo(bool value) => dropHint.Visibility = !value && GameFiles.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+
     public static bool KeyExists() => KeySetProvider.Instance.KeySet != null;
 
     public void RecalcKeyMissingFiles(Action onCompleted) => _ = RecalcKeyMissingFilesAsync(onCompleted);

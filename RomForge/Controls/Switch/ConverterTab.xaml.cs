@@ -33,6 +33,15 @@ public partial class ConverterTab : UserControl
             newVm.ScrollToItemRequested += OnScrollToItemRequested;
     }
 
+    private void GuideDemo_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (GuideDemo.IsVisible)
+            return;
+
+        GuideDemoCombo1.SelectedIndex = 0;
+        GuideDemoCombo2.SelectedIndex = 0;
+    }
+
     private void OnScrollToItemRequested(ConverterFileItem item) => Dispatcher.InvokeAsync(() => lvFiles.ScrollIntoView(item), DispatcherPriority.Background);
 
     private void LvFiles_DragOver(object sender, DragEventArgs e)

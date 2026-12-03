@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"  
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:local="clr-namespace:RomForge.Controls.Switch"
              xmlns:models="clr-namespace:RomForge.Core.Models.Switch;assembly=RomForge.Core"
@@ -16,9 +17,85 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <local:GroupedSwitchCompressionListControl x:Name="fileMgr" Grid.Row="0" Margin="5,0,5,5" IsEnabled="{Binding IsIdle}"/>
-        <local:SwitchOutputFormatSelector Grid.Row="1" Margin="10,0,0,5" Format="{Binding OutputFormat, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"/>
-        <Grid Grid.Row="2" Margin="0,0,0,5">
+        <Grid Grid.Row="0" guide:GuideTarget.Key="Switch.Lz4.List">
+            <local:GroupedSwitchCompressionListControl x:Name="fileMgr" Margin="5,0,5,5" IsEnabled="{Binding IsIdle}"/>
+                    <StackPanel x:Name="GuideDemo" Margin="15,46,66,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                        <TextBlock Text="Sample Game" FontSize="12" FontWeight="Bold" Foreground="#D4AF37" Margin="4,4,4,2"/>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#320078D4" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="B" Foreground="#64B4FF" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0"><TextBlock Text="0100AAAA00000000" FontSize="10" Foreground="Gray"/><Border Background="#3C0096FF" CornerRadius="2" Padding="3,0" Margin="6,0,0,0" VerticalAlignment="Center"><TextBlock Text="nsp" Foreground="#64C8FF" FontSize="9" FontWeight="Bold"/></Border><TextBlock Text="1.0.0" FontSize="10" Foreground="Gray" Margin="8,0,0,0"/></StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"><TextBlock Text="5.2 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right"/><TextBlock Text="3.1 GB" FontSize="11" Foreground="#54FFB5" HorizontalAlignment="Right" Margin="0,2,0,0"/></StackPanel>
+                                <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right"><TextBlock FontSize="11" HorizontalAlignment="Right"><Run Text="{Binding Path=Current.LabelEstimated, Source={x:Static l:Loc.Instance}, Mode=OneWay}" Foreground="#8888A8"/><Run Text=" 40%" Foreground="#DCDCDC"/></TextBlock></StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#32107C10" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="U" Foreground="#64D264" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0"><TextBlock Text="0100AAAA00000800" FontSize="10" Foreground="Gray"/><Border Background="#3C0096FF" CornerRadius="2" Padding="3,0" Margin="6,0,0,0" VerticalAlignment="Center"><TextBlock Text="nsp" Foreground="#64C8FF" FontSize="9" FontWeight="Bold"/></Border><TextBlock Text="1.1.0" FontSize="10" Foreground="Gray" Margin="8,0,0,0"/></StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"><TextBlock Text="0.4 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right"/><TextBlock Text="0.3 GB" FontSize="11" Foreground="#54FFB5" HorizontalAlignment="Right" Margin="0,2,0,0"/></StackPanel>
+                                <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right"><TextBlock FontSize="11" HorizontalAlignment="Right"><Run Text="{Binding Path=Current.LabelEstimated, Source={x:Static l:Loc.Instance}, Mode=OneWay}" Foreground="#8888A8"/><Run Text=" 25%" Foreground="#DCDCDC"/></TextBlock></StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#32C88200" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="D" Foreground="#FFBE50" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game (DLC 1001)" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0"><TextBlock Text="0100AAAA00001001" FontSize="10" Foreground="Gray"/><Border Background="#3C0096FF" CornerRadius="2" Padding="3,0" Margin="6,0,0,0" VerticalAlignment="Center"><TextBlock Text="nsp" Foreground="#64C8FF" FontSize="9" FontWeight="Bold"/></Border><TextBlock Text="1.0.0" FontSize="10" Foreground="Gray" Margin="8,0,0,0"/></StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"><TextBlock Text="0.1 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right"/><TextBlock Text="0.1 GB" FontSize="11" Foreground="#54FFB5" HorizontalAlignment="Right" Margin="0,2,0,0"/></StackPanel>
+                                <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right"><TextBlock FontSize="11" HorizontalAlignment="Right"><Run Text="{Binding Path=Current.LabelEstimated, Source={x:Static l:Loc.Instance}, Mode=OneWay}" Foreground="#8888A8"/><Run Text=" 10%" Foreground="#DCDCDC"/></TextBlock></StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+        </Grid>
+        <local:SwitchOutputFormatSelector guide:GuideTarget.Key="Switch.Lz4.Format" Grid.Row="1" Margin="10,0,0,5" Format="{Binding OutputFormat, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"/>
+        <Grid Grid.Row="2" Margin="0,0,0,5" guide:GuideTarget.Key="Switch.Lz4.Output">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -47,7 +124,7 @@
         </Grid>
 
         <Grid Grid.Row="3" Margin="5,0,0,5">
-            <core:IconButton x:Name="btnStart" Margin="0,0,5,0" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" 
+            <core:IconButton guide:GuideTarget.Key="Switch.Lz4.Start" x:Name="btnStart" Margin="0,0,5,0" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" 
                                  IsRunning="{Binding IsLocked, Mode=OneWay}" Click="BtnStart_Click"/>
         </Grid>
     </Grid>
