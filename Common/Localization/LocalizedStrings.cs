@@ -701,6 +701,12 @@ public abstract class LocalizedStrings
     public abstract string GuidePc98Source { get; }
     public abstract string GuidePc98Start { get; }
     public abstract string GuideSample { get; }
+    public abstract string GuideSwitchMergeFormat { get; }
+    public abstract string GuideSwitchMergeList { get; }
+    public abstract string GuideSwitchMergeListButtons { get; }
+    public abstract string GuideSwitchMergeMode { get; }
+    public abstract string GuideSwitchMergeOutput { get; }
+    public abstract string GuideSwitchMergeStart { get; }
     public abstract string GuideSwitchRepackCover { get; }
     public abstract string GuideSwitchRepackFields { get; }
     public abstract string GuideSwitchRepackForceLanguage { get; }
@@ -714,6 +720,12 @@ public abstract class LocalizedStrings
     public abstract string GuideSwitchRepackRebuild { get; }
     public abstract string GuideSwitchRepackStart { get; }
     public abstract string GuideSwitchRepackUnpack { get; }
+    public abstract string GuideSwitchSplitFormat { get; }
+    public abstract string GuideSwitchSplitList { get; }
+    public abstract string GuideSwitchSplitListButtons { get; }
+    public abstract string GuideSwitchSplitOutput { get; }
+    public abstract string GuideSwitchSplitSelect { get; }
+    public abstract string GuideSwitchSplitStart { get; }
 
     // Header
     public abstract string HeaderBundleEntryCount { get; }

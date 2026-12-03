@@ -701,6 +701,12 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePc98Source => "元のディスクイメージを指定してください。HDI、NHD、THDファイルをドラッグするか、クリックして選択します。";
     public override string GuidePc98Start => "開始を押すと、元ファイルのあるフォルダ内のoutputフォルダにパッチ済みイメージが作成され、完了するとそのフォルダが開きます。";
     public override string GuideSample => "サンプル画面（実際のファイルではありません）";
+    public override string GuideSwitchMergeFormat => "出力するファイル形式を選びます。NSP/NSZはNSP形式、XCI/XCZはXCI形式で、NSZとXCZは圧縮して作成します。圧縮レベルと方式は設定に保存された値を使います。";
+    public override string GuideSwitchMergeList => "結合するゲームファイルやフォルダーをここにドラッグしてください。下は追加後のリスト例です。タイトルIDの先頭12桁が同じファイル(本編・アップデート・DLC)は1つのグループにまとめて表示され、同じパスのファイルは二重に追加されません。列見出しをクリックすると並べ替えられます。";
+    public override string GuideSwitchMergeListButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除と全削除でリストを整理できます。";
+    public override string GuideSwitchMergeMode => "結合方式を選びます。「タイトルIDごとにグループ化」はグループごとに別々のファイルへ結合し、「すべて」はリスト全体を1つのファイルに結合します。";
+    public override string GuideSwitchMergeOutput => "結果ファイルが作成される出力フォルダーです。フォルダーをドラッグするか、右のボタンで選んでください。左のボタンは出力フォルダーを開きます。フォルダーがなければ実行時に作成されます。最後に使ったフォルダーは記憶されます。";
+    public override string GuideSwitchMergeStart => "準備ができたら開始を押して結合してください。リストが空の場合やキーがない場合は実行されません。実行中はボタンがキャンセルボタンに変わり、終わると出力フォルダーが開きます。";
     public override string GuideSwitchRepackCover => "選択した言語のカバー画像です。画像ファイル(PNG、JPG、GIF、BMP、WEBP)をドロップすると変更でき、画像を外へドラッグするとファイルとして保存できます。";
     public override string GuideSwitchRepackFields => "ゲーム名と販売元は選択した言語ごとに変更できます。IDに16桁の16進数を入力するとTitle IDが変わり、空欄なら元のIDを使います。マルチROMインデックスを選ぶと、そのインデックスのタイトルだけが作成されます。";
     public override string GuideSwitchRepackForceLanguage => "言語を強制設定を押すと、リストで選んだ言語だけをオンにし、残りはすべてオフにしてリパックします。元に戻すには強制言語を解除を押してください。";
@@ -714,6 +720,12 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideSwitchRepackRebuild => "すでにアンパックしてあるunpackedフォルダーの内容からNSP/NSZを作成します。元ファイルがリストになくても実行できますが、unpackedフォルダーがないと実行できません。このボタンでは、リストに指定したパッチは適用されません。";
     public override string GuideSwitchRepackStart => "アンパックとリパックをストリーミング方式で一度に行います。リストに指定したパッチはこのボタンで適用されます。実行中はボタンがキャンセルボタンに変わり、進行状況は下のバーで確認できます。";
     public override string GuideSwitchRepackUnpack => "元ファイルを展開して、作業フォルダー内のunpackedフォルダーに保存します。リストに本編が必要で、すでにunpackedフォルダーがある場合は、削除して作り直す前に確認します。";
+    public override string GuideSwitchSplitFormat => "出力するファイル形式を選びます。NSP/NSZはNSP形式、XCI/XCZはXCI形式で、NSZとXCZは圧縮して作成します。圧縮レベルと方式は設定に保存された値を使います。";
+    public override string GuideSwitchSplitList => "分割するゲームファイルやフォルダーをここにドラッグしてください(NSP、NSZ、XCI、XCZ)。下は解析後のリスト例です。種類列のB+U+2Dのような表示は、1つのファイルに本編・アップデート・DLC 2つが入っているという意味で、先頭の展開ボタンで開いて項目ごとに選べます。";
+    public override string GuideSwitchSplitListButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除と全削除でリストを整理できます。";
+    public override string GuideSwitchSplitOutput => "分割したファイルが作成される出力フォルダーです。フォルダーをドラッグするか、右のボタンで選んでください。左のボタンは出力フォルダーを開きます。最後に使ったフォルダーは記憶されます。";
+    public override string GuideSwitchSplitSelect => "チェックした項目だけが分割されます。一番上のチェックボックスで全選択・全解除ができ、展開した項目は1つずつチェックできます。何もチェックしていないと実行されません。";
+    public override string GuideSwitchSplitStart => "準備ができたら開始を押して、チェックした項目を分割してください。リストが空の場合やキーがない場合は実行されません。実行中はボタンがキャンセルボタンに変わり、終わると出力フォルダーが開きます。";
 
     // Header
     public override string HeaderBundleEntryCount => "ファイル数";

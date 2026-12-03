@@ -701,6 +701,12 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePc98Source => "원본 디스크 이미지를 지정하세요. HDI, NHD, THD 파일을 드래그하거나 클릭해서 선택할 수 있어요.";
     public override string GuidePc98Start => "시작을 누르면 원본이 있는 폴더의 output 폴더에 패치된 이미지가 만들어지고, 끝나면 그 폴더가 열려요.";
     public override string GuideSample => "예시 화면 (실제 파일이 아니에요)";
+    public override string GuideSwitchMergeFormat => "만들 파일 형식을 고르세요. NSP/NSZ는 NSP 형식, XCI/XCZ는 XCI 형식이고, NSZ와 XCZ는 압축해서 만들어요. 압축 레벨과 방식은 설정에 저장된 값을 사용해요.";
+    public override string GuideSwitchMergeList => "병합할 게임 파일이나 폴더를 여기로 드래그하세요. 아래는 추가했을 때 나오는 목록 예시예요. 타이틀 ID 앞 12자리가 같은 파일(본편·업데이트·DLC)은 하나의 그룹으로 묶여 보이고, 같은 경로의 파일은 두 번 추가되지 않아요. 열 머리글을 누르면 정렬할 수 있어요.";
+    public override string GuideSwitchMergeListButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제와 비우기로 목록을 정리하세요.";
+    public override string GuideSwitchMergeMode => "병합 방식을 고르세요. '타이틀 ID별 그룹핑'은 그룹마다 각각 별도의 파일로 병합하고, '전체'는 목록 전체를 하나의 파일로 병합해요.";
+    public override string GuideSwitchMergeOutput => "결과 파일이 만들어질 출력 폴더예요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. 왼쪽 버튼은 출력 폴더를 열고, 폴더가 없으면 작업할 때 새로 만들어요. 마지막에 쓴 폴더는 기억돼요.";
+    public override string GuideSwitchMergeStart => "준비가 끝나면 시작을 눌러 병합하세요. 목록이 비어 있거나 키가 없으면 실행되지 않아요. 진행 중에는 버튼이 취소 버튼으로 바뀌고, 끝나면 출력 폴더가 열려요.";
     public override string GuideSwitchRepackCover => "선택한 언어의 커버 이미지예요. 이미지 파일(PNG, JPG, GIF, BMP, WEBP)을 끌어다 놓으면 바꿀 수 있고, 반대로 이미지를 밖으로 끌어내면 파일로 저장할 수 있어요.";
     public override string GuideSwitchRepackFields => "게임명과 배급사는 선택한 언어별로 바꿀 수 있어요. ID에 16자리 16진수를 넣으면 Title ID가 바뀌고, 비워두면 원본 ID를 써요. 멀티롬 인덱스를 고르면 해당 인덱스의 타이틀만 만들어져요.";
     public override string GuideSwitchRepackForceLanguage => "강제 언어 설정을 누르면 목록에서 고른 언어만 켜고 나머지는 전부 끄고 리팩해요. 되돌리려면 강제 언어 취소를 누르세요.";
@@ -714,6 +720,12 @@ public sealed class Korean : LocalizedStrings
     public override string GuideSwitchRepackRebuild => "이미 언팩해 둔 unpacked 폴더의 내용으로 NSP/NSZ를 만들어요. 원본 파일이 목록에 없어도 실행할 수 있고, unpacked 폴더가 없으면 실행되지 않아요. 이 버튼에서는 목록에 지정한 한글패치가 적용되지 않아요.";
     public override string GuideSwitchRepackStart => "언팩과 리팩을 한 번에 스트리밍 방식으로 진행해요. 목록에 지정한 한글패치는 이 버튼에서 적용돼요. 진행 중에는 버튼이 취소 버튼으로 바뀌고, 진행률은 아래 막대에서 볼 수 있어요.";
     public override string GuideSwitchRepackUnpack => "원본 파일을 풀어서 작업 폴더의 unpacked 폴더에 저장해요. 목록에 본편이 있어야 하고, 이미 unpacked 폴더가 있으면 지우고 새로 만들기 전에 먼저 물어봐요.";
+    public override string GuideSwitchSplitFormat => "만들 파일 형식을 고르세요. NSP/NSZ는 NSP 형식, XCI/XCZ는 XCI 형식이고, NSZ와 XCZ는 압축해서 만들어요. 압축 레벨과 방식은 설정에 저장된 값을 사용해요.";
+    public override string GuideSwitchSplitList => "분리할 게임 파일이나 폴더를 여기로 드래그하세요(NSP, NSZ, XCI, XCZ). 아래는 분석이 끝난 뒤의 목록 예시예요. 종류 열의 B+U+2D 같은 표시는 한 파일에 본편·업데이트·DLC 2개가 함께 들어 있다는 뜻이고, 맨 앞의 펼치기 버튼으로 펼쳐서 항목별로 고를 수 있어요.";
+    public override string GuideSwitchSplitListButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제와 비우기로 목록을 정리하세요.";
+    public override string GuideSwitchSplitOutput => "분리한 파일이 만들어질 출력 폴더예요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. 왼쪽 버튼은 출력 폴더를 열어요. 마지막에 쓴 폴더는 기억돼요.";
+    public override string GuideSwitchSplitSelect => "체크된 항목만 분리해요. 맨 위 체크박스로 전체를 선택하거나 해제할 수 있고, 펼친 항목은 하나씩 체크할 수 있어요. 아무것도 체크하지 않으면 실행되지 않아요.";
+    public override string GuideSwitchSplitStart => "준비가 끝나면 시작을 눌러 체크한 항목을 분리하세요. 목록이 비어 있거나 키가 없으면 실행되지 않아요. 진행 중에는 버튼이 취소 버튼으로 바뀌고, 끝나면 출력 폴더가 열려요.";
 
     // Header
     public override string HeaderBundleEntryCount => "파일 수";

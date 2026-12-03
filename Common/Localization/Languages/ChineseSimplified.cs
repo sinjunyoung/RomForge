@@ -701,6 +701,12 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePc98Source => "请指定原始磁盘映像。可拖入 HDI、NHD、THD 文件，或点击选择。";
     public override string GuidePc98Start => "点击开始后，会在原始文件所在文件夹的 output 文件夹中生成已打补丁的映像，完成后会自动打开该文件夹。";
     public override string GuideSample => "示例画面（并非真实文件）";
+    public override string GuideSwitchMergeFormat => "选择输出文件格式。NSP/NSZ 为 NSP 格式，XCI/XCZ 为 XCI 格式，NSZ 和 XCZ 会压缩生成。压缩级别和方式使用设置中保存的值。";
+    public override string GuideSwitchMergeList => "请把要合并的游戏文件或文件夹拖到这里。下面是添加后的列表示例。标题 ID 前 12 位相同的文件(本体、更新、DLC)会显示为一个分组，相同路径的文件不会重复添加。点击列标题可以排序。";
+    public override string GuideSwitchMergeListButtons => "也可以用添加文件、添加文件夹按钮来添加。可用删除所选和清空整理列表。";
+    public override string GuideSwitchMergeMode => "选择合并方式。“按标题 ID 分组”会把每个分组分别合并为单独的文件，“全部”则把整个列表合并为一个文件。";
+    public override string GuideSwitchMergeOutput => "这是生成结果文件的输出文件夹。可拖入文件夹，或用右侧按钮选择。左侧按钮用于打开输出文件夹，文件夹不存在时会在执行时创建。会记住最后使用的文件夹。";
+    public override string GuideSwitchMergeStart => "准备好后点击开始进行合并。列表为空或缺少密钥时不会运行。运行时按钮会变为取消按钮，完成后会打开输出文件夹。";
     public override string GuideSwitchRepackCover => "这是所选语言的封面图片。将图片文件(PNG、JPG、GIF、BMP、WEBP)拖入即可更换，也可以把图片拖出来保存为文件。";
     public override string GuideSwitchRepackFields => "游戏名称和发行商可按所选语言分别修改。在 ID 中输入 16 位十六进制数可更改 Title ID，留空则使用原始 ID。选择多 ROM 索引后，只会生成该索引对应的标题。";
     public override string GuideSwitchRepackForceLanguage => "点击强制设置语言后，重新打包时只开启列表中选中的语言，其余全部关闭。要恢复请点击取消强制语言。";
@@ -714,6 +720,12 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideSwitchRepackRebuild => "使用已经解包好的 unpacked 文件夹内容来生成 NSP/NSZ。即使列表中没有源文件也可以运行，但没有 unpacked 文件夹时无法运行。此按钮不会应用列表中指定的补丁。";
     public override string GuideSwitchRepackStart => "以流式处理一次完成解包和重新打包。列表中指定的补丁会在此按钮中应用。运行时按钮会变为取消按钮，进度可在下方进度条中查看。";
     public override string GuideSwitchRepackUnpack => "将源文件解包到工作文件夹内的 unpacked 文件夹。列表中必须有本体；如果已存在 unpacked 文件夹，会在删除并重新创建前先询问。";
+    public override string GuideSwitchSplitFormat => "选择输出文件格式。NSP/NSZ 为 NSP 格式，XCI/XCZ 为 XCI 格式，NSZ 和 XCZ 会压缩生成。压缩级别和方式使用设置中保存的值。";
+    public override string GuideSwitchSplitList => "请把要拆分的游戏文件或文件夹拖到这里(NSP、NSZ、XCI、XCZ)。下面是分析完成后的列表示例。类型列中的 B+U+2D 表示一个文件里同时包含本体、更新和 2 个 DLC，可以用最前面的展开按钮展开后逐项选择。";
+    public override string GuideSwitchSplitListButtons => "也可以用添加文件、添加文件夹按钮来添加。可用删除所选和清空整理列表。";
+    public override string GuideSwitchSplitOutput => "这是拆分后文件的输出文件夹。可拖入文件夹，或用右侧按钮选择。左侧按钮用于打开输出文件夹。会记住最后使用的文件夹。";
+    public override string GuideSwitchSplitSelect => "只会拆分已勾选的项目。最上方的复选框可全选或全部取消，展开后的项目可以逐个勾选。如果什么都没勾选则不会运行。";
+    public override string GuideSwitchSplitStart => "准备好后点击开始，拆分已勾选的项目。列表为空或缺少密钥时不会运行。运行时按钮会变为取消按钮，完成后会打开输出文件夹。";
 
     // Header
     public override string HeaderBundleEntryCount => "文件数";

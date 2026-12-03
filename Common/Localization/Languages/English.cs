@@ -701,6 +701,12 @@ public sealed class English : LocalizedStrings
     public override string GuidePc98Source => "Select the source disk image. Drag an HDI, NHD or THD file here, or click to browse.";
     public override string GuidePc98Start => "Press Start to create the patched image in an output folder next to the source file. The folder opens when it finishes.";
     public override string GuideSample => "Example view (not real files)";
+    public override string GuideSwitchMergeFormat => "Choose the output file format. NSP and NSZ produce NSP files, XCI and XCZ produce XCI files, and NSZ and XCZ are compressed. The compression level and mode use the values saved in settings.";
+    public override string GuideSwitchMergeList => "Drag the game files or folders you want to merge here. Below is an example of the list after adding them. Files whose title IDs share the same first 12 digits (base game, update, DLC) are shown as one group, and a file with the same path is never added twice. Click a column header to sort.";
+    public override string GuideSwitchMergeListButtons => "You can also add files with the Add file and Add folder buttons. Use Remove selected and Clear to tidy the list.";
+    public override string GuideSwitchMergeMode => "Choose how to merge. Group by title ID merges each group into its own separate file, while All merges the whole list into a single file.";
+    public override string GuideSwitchMergeOutput => "This is the output folder for the resulting files. Drag a folder here or pick one with the button on the right. The button on the left opens the output folder, and the folder is created when the job runs if it does not exist. The last folder used is remembered.";
+    public override string GuideSwitchMergeStart => "When you are ready, press Start to merge. It does not run if the list is empty or the keys are missing. While running, the button becomes a cancel button, and the output folder opens when it finishes.";
     public override string GuideSwitchRepackCover => "This is the cover image of the selected language. Drop an image file (PNG, JPG, GIF, BMP, WEBP) here to replace it, or drag the image out to save it as a file.";
     public override string GuideSwitchRepackFields => "Game name and publisher can be edited per selected language. Enter a 16-digit hex value in ID to change the Title ID; leave it empty to keep the original. Choosing a Multi-ROM index builds only the title with that index.";
     public override string GuideSwitchRepackForceLanguage => "Force language keeps only the language selected in the list turned on and turns all others off when repacking. Press Cancel forced language to undo it.";
@@ -714,6 +720,12 @@ public sealed class English : LocalizedStrings
     public override string GuideSwitchRepackRebuild => "Builds the NSP/NSZ from the contents of an already unpacked unpacked folder. It can run even if no source file is in the list, but not if the unpacked folder does not exist. Patches assigned in the list are not applied by this button.";
     public override string GuideSwitchRepackStart => "Unpacks and repacks in one go using streaming. Patches assigned in the list are applied by this button. While running, the button becomes a cancel button, and progress is shown on the bar below.";
     public override string GuideSwitchRepackUnpack => "Unpacks the source files into the unpacked folder inside the work folder. A base game must be in the list, and if an unpacked folder already exists you are asked before it is deleted and recreated.";
+    public override string GuideSwitchSplitFormat => "Choose the output file format. NSP and NSZ produce NSP files, XCI and XCZ produce XCI files, and NSZ and XCZ are compressed. The compression level and mode use the values saved in settings.";
+    public override string GuideSwitchSplitList => "Drag the game files or folders you want to split here (NSP, NSZ, XCI, XCZ). Below is an example of the list after analysis. A type such as B+U+2D means one file contains a base game, an update and 2 DLC, and you can expand it with the button at the front to choose items individually.";
+    public override string GuideSwitchSplitListButtons => "You can also add files with the Add file and Add folder buttons. Use Remove selected and Clear to tidy the list.";
+    public override string GuideSwitchSplitOutput => "This is the output folder for the split files. Drag a folder here or pick one with the button on the right. The button on the left opens the output folder. The last folder used is remembered.";
+    public override string GuideSwitchSplitSelect => "Only checked items are split. The top checkbox selects or clears everything, and expanded items can be checked one by one. It does not run if nothing is checked.";
+    public override string GuideSwitchSplitStart => "When you are ready, press Start to split the checked items. It does not run if the list is empty or the keys are missing. While running, the button becomes a cancel button, and the output folder opens when it finishes.";
 
     // Header
     public override string HeaderBundleEntryCount => "Files";

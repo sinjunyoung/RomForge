@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d"
              d:DesignHeight="400" d:DesignWidth="800">
     <Border BorderBrush="#33FFFFFF" BorderThickness="1" CornerRadius="8" Background="#12FFFFFF" Padding="10">
@@ -18,7 +19,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="1">
-                    <local:SwitchDropHint x:Name="dropHint" Title="{Binding Path=Current.HintDropGameFileOrFolder, Source={x:Static l:Loc.Instance}}" Subtitle="{Binding Path=Current.HintSplitExpandRule, Source={x:Static l:Loc.Instance}}" Visibility="{Binding HasFiles, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                    <local:SwitchDropHint x:Name="dropHint" Title="{Binding Path=Current.HintDropGameFileOrFolder, Source={x:Static l:Loc.Instance}}" Subtitle="{Binding Path=Current.HintSplitExpandRule, Source={x:Static l:Loc.Instance}}" Visibility="{Binding IsHintVisible, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                     <ListView x:Name="lvFiles" ItemsSource="{Binding Rows}" AllowDrop="True" DragEnter="LvFiles_DragEnter" Drop="LvFiles_Drop" KeyUp="LvFiles_KeyUp" SelectionMode="Extended" ContextMenuOpening="LvFiles_ContextMenuOpening" GridViewColumnHeader.Click="GridViewColumnHeader_Click">
                         <ListView.ContextMenu>
                             <ContextMenu>
@@ -44,7 +45,7 @@
                             <GridView>
                                 <GridViewColumn Width="64">
                                     <GridViewColumn.Header>
-                                        <CheckBox Style="{StaticResource SplitCheckBoxStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="True" ToolTip="{Binding Path=Current.ToolTipSelectAllToggle, Source={x:Static l:Loc.Instance}}" Click="HeaderCheckBox_Click"/>
+                                        <CheckBox guide:GuideTarget.Key="Switch.Split.Select" Style="{StaticResource SplitCheckBoxStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="True" ToolTip="{Binding Path=Current.ToolTipSelectAllToggle, Source={x:Static l:Loc.Instance}}" Click="HeaderCheckBox_Click"/>
                                     </GridViewColumn.Header>
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
@@ -167,7 +168,7 @@
                     </ListView>
                 </Grid>
             </Grid>
-            <StackPanel Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Top">
+            <StackPanel guide:GuideTarget.Key="Switch.Split.ListButtons" Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Top">
                 <Button ToolTip="{Binding Path=Current.ToolTipAddFile, Source={x:Static l:Loc.Instance}}" Style="{StaticResource ListToolButton}" Click="BtnAddFile_Click">
                     <Image Source="/RomForge.Core;component/Assets/Images/AddFile.png" Style="{StaticResource ListToolIcon}"/>
                 </Button>

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"  
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:local="clr-namespace:RomForge.Controls.Switch"
              xmlns:models="clr-namespace:RomForge.Core.Models.Switch;assembly=RomForge.Core"
@@ -18,7 +19,89 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <local:GroupedSwitchListControl x:Name="fileMgr" Grid.Row="0" Margin="5,0,5,5" IsEnabled="{Binding IsIdle}"/>
+        <Grid Grid.Row="0" guide:GuideTarget.Key="Switch.Merge.List">
+            <local:GroupedSwitchListControl x:Name="fileMgr" Margin="5,0,5,5" IsEnabled="{Binding IsIdle}"/>
+                    <StackPanel x:Name="GuideDemo" Margin="15,46,66,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                        <TextBlock Text="Sample Game" FontSize="12" FontWeight="Bold" Foreground="#D4AF37" Margin="4,4,4,2"/>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#320078D4" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="B" Foreground="#64B4FF" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00000000" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="2" Text="1.0.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                <Border Grid.Column="3" Background="#3C0096FF" CornerRadius="4" Padding="6,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="nsp" Foreground="#64C8FF" FontSize="11" FontWeight="Bold"/></Border>
+                                <TextBlock Grid.Column="4" Text="5.2 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#32107C10" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="U" Foreground="#64D264" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00000800" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="2" Text="1.1.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                <Border Grid.Column="3" Background="#3C0096FF" CornerRadius="4" Padding="6,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="nsp" Foreground="#64C8FF" FontSize="11" FontWeight="Bold"/></Border>
+                                <TextBlock Grid.Column="4" Text="0.4 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#32C88200" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="D" Foreground="#FFBE50" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game (DLC 1001)" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00001001" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="2" Text="1.0.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                <Border Grid.Column="3" Background="#3C0096FF" CornerRadius="4" Padding="6,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="nsp" Foreground="#64C8FF" FontSize="11" FontWeight="Bold"/></Border>
+                                <TextBlock Grid.Column="4" Text="0.1 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+        </Grid>
 
         <Grid Grid.Row="1" Margin="0,0,0,5">
             <Grid.ColumnDefinitions>
@@ -28,19 +111,23 @@
             <Border Grid.Column="0" IsEnabled="{Binding IsIdle}">
                 <StackPanel VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal" Margin="10,0">
+                        <StackPanel Orientation="Horizontal" guide:GuideTarget.Key="Switch.Merge.Mode">
                         <TextBlock Text="{Binding Path=Current.LabelMergeMode, Source={x:Static l:Loc.Instance}}" Foreground="White" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <RadioButton Content="{Binding Path=Current.RadioMergeGroupByTitleId, Source={x:Static l:Loc.Instance}}" GroupName="MergeMode" IsChecked="{Binding MergeMode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:MergeMode.ByTitleId}}" 
                                      Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="{Binding Path=Current.ToolTipMergeGroupByTitleId, Source={x:Static l:Loc.Instance}}"/>
                         <RadioButton Content="{Binding Path=Current.RadioMergeAll, Source={x:Static l:Loc.Instance}}" GroupName="MergeMode" IsChecked="{Binding MergeMode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:MergeMode.AllInOne}}" 
                                      Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,16,0" ToolTip="{Binding Path=Current.ToolTipMergeAll, Source={x:Static l:Loc.Instance}}"/>
+                        </StackPanel>
 
                         <Border Width="1" Height="18" Background="#444" Margin="0,0,15,0"/>
 
+                        <StackPanel Orientation="Horizontal" guide:GuideTarget.Key="Switch.Merge.Format">
                         <TextBlock Text="{Binding Path=Current.LabelOutputFormat, Source={x:Static l:Loc.Instance}}" Foreground="White" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <RadioButton Content="NSP" GroupName="MergeFormat" IsChecked="{Binding OutputFormat, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:OutputFormat.NSP}}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <RadioButton Content="NSZ" GroupName="MergeFormat" IsChecked="{Binding OutputFormat, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:OutputFormat.NSZ}}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <RadioButton Content="XCI" GroupName="MergeFormat" IsChecked="{Binding OutputFormat, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:OutputFormat.XCI}}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
                         <RadioButton Content="XCZ" GroupName="MergeFormat" IsChecked="{Binding OutputFormat, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:OutputFormat.XCZ}}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        </StackPanel>
                     </StackPanel>
                 </StackPanel>
             </Border>
@@ -48,7 +135,7 @@
             <StackPanel Grid.Column="1" Margin="5,0,5,0" Orientation="Horizontal" VerticalAlignment="Center" IsEnabled="{Binding IsIdle}"/>
         </Grid>
 
-        <Grid Grid.Row="2" Margin="0,0,0,5">
+        <Grid Grid.Row="2" Margin="0,0,0,5" guide:GuideTarget.Key="Switch.Merge.Output">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -77,7 +164,7 @@
         </Grid>
 
         <Grid Grid.Row="3" Margin="5,0,0,5">
-            <core:IconButton x:Name="btnMergeStart" Margin="0,0,5,0" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" 
+            <core:IconButton guide:GuideTarget.Key="Switch.Merge.Start" x:Name="btnMergeStart" Margin="0,0,5,0" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" 
                              IsRunning="{Binding IsLocked, Mode=OneWay}" Click="BtnMergeStart_Click"/>
         </Grid>
         <Border Grid.Row="4" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Margin="5,0,5,5" Padding="8,0">

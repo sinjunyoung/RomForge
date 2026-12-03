@@ -4,11 +4,13 @@ using RomForge.Core;
 using RomForge.Core.Models.Switch;
 using RomForge.Core.Services.Switch;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.Services;
 using RomForge.Core.ViewModels.Switch;
 using Common.Models;
@@ -86,6 +88,7 @@ public class SplitMainViewModel : ProgressToolTabViewModel
         }
 
         OnPropertyChanged(nameof(HasFiles));
+        OnPropertyChanged(nameof(IsHintVisible));
 
         foreach (var row in added)
         {
@@ -244,6 +247,7 @@ public class SplitMainViewModel : ProgressToolTabViewModel
         }
 
         OnPropertyChanged(nameof(HasFiles));
+        OnPropertyChanged(nameof(IsHintVisible));
     }
 
     public void ClearAll()
@@ -251,6 +255,7 @@ public class SplitMainViewModel : ProgressToolTabViewModel
         Rows.Clear();
         _files.Clear();
         OnPropertyChanged(nameof(HasFiles));
+        OnPropertyChanged(nameof(IsHintVisible));
     }
 
     public void SelectAll(bool isChecked)
@@ -264,6 +269,36 @@ public class SplitMainViewModel : ProgressToolTabViewModel
         foreach (var file in _files)
             file.SetExceptBase();
     }
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide()
+    {
+        GuideStep ListStep(string key, Func<string> text, INotifyPropertyChanged? source = null, Func<bool>? isCompleted = null) =>
+            new(key, text, source, isCompleted, () => IsGuideDemoVisible = Rows.Count == 0, () => IsGuideDemoVisible = false);
+
+        return
+        [
+            ListStep("Switch.Split.List", () => Loc.S.GuideSwitchSplitList, Rows, () => Rows.Count > 0),
+            ListStep("Switch.Split.ListButtons", () => Loc.S.GuideSwitchSplitListButtons),
+            ListStep("Switch.Split.Select", () => Loc.S.GuideSwitchSplitSelect),
+            new GuideStep("Switch.Split.Format", () => Loc.S.GuideSwitchSplitFormat),
+            new GuideStep("Switch.Split.Output", () => Loc.S.GuideSwitchSplitOutput),
+            new GuideStep("Switch.Split.Start", () => Loc.S.GuideSwitchSplitStart)
+        ];
+    }
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(IsHintVisible));
+        }
+    }
+
+    public bool IsHintVisible => !HasFiles && !IsGuideDemoVisible;
 
     public async Task SplitAsync()
     {

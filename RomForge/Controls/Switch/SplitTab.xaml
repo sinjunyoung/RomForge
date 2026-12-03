@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:local="clr-namespace:RomForge.Controls.Switch"
              xmlns:models="clr-namespace:RomForge.Core.Models.Switch;assembly=RomForge.Core"
              mc:Ignorable="d" 
@@ -17,14 +18,149 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <local:SplitListControl Grid.Row="0" Margin="5,0,5,5" IsEnabled="{Binding IsIdle}"/>
+        <Grid Grid.Row="0" guide:GuideTarget.Key="Switch.Split.List">
+            <local:SplitListControl Margin="5,0,5,5" IsEnabled="{Binding IsIdle}"/>
+                    <StackPanel x:Name="GuideDemo" Margin="15,46,66,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0"><Path Data="M 0,0 L 4,4 L 0,8" Stroke="#1C97EA" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,6,0"><Path.RenderTransform><RotateTransform Angle="90"/></Path.RenderTransform></Path><CheckBox Style="{StaticResource SplitCheckBoxStyle}" IsChecked="True" IsThreeState="False"/></StackPanel>
+                                <Border Grid.Column="1" Background="#327800D4" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="B+U+2D" Foreground="#B464FF" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00000000" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="3" Text="1.1.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                <Border Grid.Column="4" Background="#3C0096FF" CornerRadius="4" Padding="6,2" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="nsp" Foreground="#64C8FF" FontSize="11" FontWeight="Bold"/></Border>
+                                <TextBlock Grid.Column="5" Text="6.0 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0"><Grid Width="24"/><CheckBox Style="{StaticResource SplitCheckBoxStyle}" IsChecked="True" IsThreeState="False"/></StackPanel>
+                                <Border Grid.Column="1" Background="#320078D4" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="B" Foreground="#64B4FF" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00000000" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="3" Text="1.0.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                
+                                <TextBlock Grid.Column="5" Text="5.2 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0"><Grid Width="24"/><CheckBox Style="{StaticResource SplitCheckBoxStyle}" IsChecked="True" IsThreeState="False"/></StackPanel>
+                                <Border Grid.Column="1" Background="#32107C10" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="U" Foreground="#64D264" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00000800" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="3" Text="1.1.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                
+                                <TextBlock Grid.Column="5" Text="0.4 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0"><Grid Width="24"/><CheckBox Style="{StaticResource SplitCheckBoxStyle}" IsChecked="False" IsThreeState="False"/></StackPanel>
+                                <Border Grid.Column="1" Background="#32C88200" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="D1" Foreground="#FFBE50" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game (DLC 1001)" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00001001" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="3" Text="1.0.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                
+                                <TextBlock Grid.Column="5" Text="0.1 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="64"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0"><Grid Width="24"/><CheckBox Style="{StaticResource SplitCheckBoxStyle}" IsChecked="False" IsThreeState="False"/></StackPanel>
+                                <Border Grid.Column="1" Background="#32C88200" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="D2" Foreground="#FFBE50" FontWeight="Bold" FontSize="11"/></Border>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Sample Game (DLC 1002)" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                    <TextBlock Text="0100AAAA00001002" FontSize="10" Foreground="Gray"/>
+                                </StackPanel>
+                            </StackPanel>
+                                <TextBlock Grid.Column="3" Text="1.0.0" FontSize="12" Foreground="#DCDCDC" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
+                                
+                                <TextBlock Grid.Column="5" Text="0.1 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+        </Grid>
         <Grid Grid.Row="1" Margin="0,0,0,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Border Grid.Column="0" IsEnabled="{Binding IsIdle}">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0" guide:GuideTarget.Key="Switch.Split.Format">
                     <TextBlock Text="{Binding Path=Current.LabelOutputFormat, Source={x:Static l:Loc.Instance}}" Foreground="White" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
                     <RadioButton Content="NSP" GroupName="SplitFormat" IsChecked="{Binding OutputFormat, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:OutputFormat.NSP}}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
                     <RadioButton Content="NSZ" GroupName="SplitFormat" IsChecked="{Binding OutputFormat, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static models:OutputFormat.NSZ}}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
@@ -36,7 +172,7 @@
             <StackPanel Grid.Column="1" Margin="5,0,5,0" Orientation="Horizontal" VerticalAlignment="Center" IsEnabled="{Binding IsIdle}"/>
         </Grid>
 
-        <Grid Grid.Row="2" Margin="0,0,0,5">
+        <Grid Grid.Row="2" Margin="0,0,0,5" guide:GuideTarget.Key="Switch.Split.Output">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -65,7 +201,7 @@
         </Grid>
 
         <Grid Grid.Row="3" Margin="5,0,0,5">
-            <core:IconButton x:Name="btnSplitStart" Margin="0,0,5,0" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" 
+            <core:IconButton guide:GuideTarget.Key="Switch.Split.Start" x:Name="btnSplitStart" Margin="0,0,5,0" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" 
                                  IsRunning="{Binding IsLocked, Mode=OneWay}" Click="BtnSplitStart_Click"/>
         </Grid>
         <Border Grid.Row="4" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Margin="5,0,5,5" Padding="8,0">

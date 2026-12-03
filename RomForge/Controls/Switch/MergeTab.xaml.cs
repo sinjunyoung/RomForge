@@ -12,7 +12,27 @@ public partial class MergeTab : UserControl
 {
     private MergeMainViewModel ViewModel => (MergeMainViewModel)DataContext;
 
-    public MergeTab() => InitializeComponent();
+    private bool _guideHooked;
+
+    public MergeTab()
+    {
+        InitializeComponent();
+        Loaded += MergeTab_Loaded;
+    }
+
+    private void MergeTab_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (_guideHooked || DataContext is not MergeMainViewModel vm)
+            return;
+
+        _guideHooked = true;
+        vm.GuideFiles = fileMgr.GameFiles;
+        vm.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName == nameof(MergeMainViewModel.IsGuideDemoVisible))
+                fileMgr.SetGuideDemo(vm.IsGuideDemoVisible);
+        };
+    }
 
     protected override void OnVisualParentChanged(DependencyObject oldParent)
     {
