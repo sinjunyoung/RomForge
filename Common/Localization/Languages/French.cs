@@ -680,6 +680,15 @@ public sealed class French : LocalizedStrings
     public override string GuideButtonClose => "Fermer";
     public override string GuideButtonDone => "Terminé";
     public override string GuideButtonNext => "Suivant";
+    public override string GuideCompressButtons => "Vous pouvez aussi ajouter des fichiers avec les boutons d’ajout de fichier et de dossier. Les boutons de suppression de la sélection et de vidage permettent de ranger la liste.";
+    public override string GuideCompressList => "Glissez ici les fichiers ou dossiers à compresser. Voici un exemple de la liste obtenue après l’ajout. Le badge de la colonne de conversion indique le format cible, déterminé automatiquement selon des règles (ISO→CHD, NSP→NSZ, CHD→ISO, etc.).";
+    public override string GuideCompressOutput => "C’est l’emplacement où les fichiers résultants sont créés. Activez l’interrupteur et choisissez un dossier pour y enregistrer ; désactivé, l’emplacement par défaut est utilisé.";
+    public override string GuideCompressSettings => "Pour modifier les options de compression, appuyez sur le bouton des paramètres ; il ouvre la page correspondante.";
+    public override string GuideCompressStart => "Quand tout est prêt, appuyez sur le bouton de démarrage pour traiter les fichiers de la liste un par un. La progression s’affiche sur chaque ligne et le bouton d’annulation permet d’arrêter.";
+    public override string GuideConvertButtons => "Vous pouvez aussi ajouter des fichiers avec les boutons d’ajout de fichier et de dossier. Les boutons de suppression de la sélection et de vidage permettent de ranger la liste.";
+    public override string GuideConvertList => "Glissez ici les fichiers à convertir. Après l’ajout, la liste ressemble à l’exemple ci-dessous ; la colonne d’entrée indique le format source. Choisissez le format cible de chaque fichier dans la liste déroulante de la colonne de sortie. Essayez dans l’exemple !";
+    public override string GuideConvertOutput => "C’est l’emplacement où les fichiers résultants sont créés. Activez l’interrupteur et choisissez un dossier pour y enregistrer ; désactivé, l’emplacement par défaut est utilisé.";
+    public override string GuideConvertStart => "Quand tout est prêt, appuyez sur le bouton de démarrage pour convertir les fichiers de la liste un par un. La progression s’affiche sur chaque ligne et le bouton d’annulation permet d’arrêter.";
     public override string GuidePatchAutoCompress => "Compression automatique après le patch. Si activée, le résultat est compressé automatiquement.";
     public override string GuidePatchNaming => "Nom de fichier automatique. Si activé, la version et la date sont ajoutées au nom ; le nom attendu s’affiche en dessous.";
     public override string GuidePatchPatch => "Sélectionnez le fichier de patch. Le bouton + à droite permet d’enchaîner jusqu’à 4 patchs.";
@@ -690,6 +699,7 @@ public sealed class French : LocalizedStrings
     public override string GuidePc98Patch => "Sélectionnez le patch. Glissez un dossier ou un fichier ZIP/IPS, ou cliquez pour choisir dans le menu.";
     public override string GuidePc98Source => "Sélectionnez l’image disque source. Glissez un fichier HDI, NHD ou THD, ou cliquez pour parcourir.";
     public override string GuidePc98Start => "Appuyez sur le bouton de démarrage pour créer l’image patchée dans un dossier output à côté du fichier source ; il s’ouvre à la fin.";
+    public override string GuideSample => "Exemple (fichiers fictifs)";
 
     // Header
     public override string HeaderBundleEntryCount => "Fichiers";

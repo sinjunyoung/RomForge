@@ -680,6 +680,15 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideButtonClose => "閉じる";
     public override string GuideButtonDone => "完了";
     public override string GuideButtonNext => "次へ";
+    public override string GuideCompressButtons => "ファイル追加・フォルダ追加ボタンでも一覧に追加できます。選択削除と初期化で一覧を整理できます。";
+    public override string GuideCompressList => "圧縮するファイルやフォルダをここにドラッグしてください。下は追加後に表示される一覧の例です。変換列のバッジは変換後の形式を示し、形式ごとのルールで自動的に決まります（ISO→CHD、NSP→NSZ、CHD→ISO など）。";
+    public override string GuideCompressOutput => "結果ファイルが作成される場所です。トグルをオンにしてフォルダを指定するとそこに保存され、オフなら既定の場所に作成されます。";
+    public override string GuideCompressSettings => "圧縮に関する設定を変更するには設定ボタンを押してください。該当する設定画面に移動します。";
+    public override string GuideCompressStart => "準備ができたら開始を押すと、一覧のファイルを順番に処理します。進行状況は各行の進行列で確認でき、キャンセルボタンで中断できます。";
+    public override string GuideConvertButtons => "ファイル追加・フォルダ追加ボタンでも一覧に追加できます。選択削除と初期化で一覧を整理できます。";
+    public override string GuideConvertList => "変換するファイルをここにドラッグしてください。追加すると下の例のような一覧になり、入力列が元の形式です。出力列のドロップダウンでファイルごとに変換先の形式を選べます。例で選んでみましょう！";
+    public override string GuideConvertOutput => "結果ファイルが作成される場所です。トグルをオンにしてフォルダを指定するとそこに保存され、オフなら既定の場所に作成されます。";
+    public override string GuideConvertStart => "準備ができたら開始を押すと、一覧のファイルを順番に変換します。進行状況は各行の進行列で確認でき、キャンセルボタンで中断できます。";
     public override string GuidePatchAutoCompress => "パッチ適用後に自動圧縮します。オンにすると、パッチ適用後の結果が自動的に圧縮されます。";
     public override string GuidePatchNaming => "結果ファイル名の自動表記です。オンにするとバージョンや日付がファイル名に付き、下の予想ファイル名で確認できます。";
     public override string GuidePatchPatch => "パッチファイルを指定してください。右側の+ボタンで最大4つまで連続パッチを追加できます。";
@@ -690,6 +699,7 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePc98Patch => "パッチを指定してください。フォルダまたはZIP/IPSファイルをドラッグするか、クリックして表示されるメニューから選択できます。";
     public override string GuidePc98Source => "元のディスクイメージを指定してください。HDI、NHD、THDファイルをドラッグするか、クリックして選択します。";
     public override string GuidePc98Start => "開始を押すと、元ファイルのあるフォルダ内のoutputフォルダにパッチ済みイメージが作成され、完了するとそのフォルダが開きます。";
+    public override string GuideSample => "サンプル画面（実際のファイルではありません）";
 
     // Header
     public override string HeaderBundleEntryCount => "ファイル数";

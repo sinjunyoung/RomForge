@@ -680,6 +680,15 @@ public sealed class Russian : LocalizedStrings
     public override string GuideButtonClose => "Закрыть";
     public override string GuideButtonDone => "Готово";
     public override string GuideButtonNext => "Далее";
+    public override string GuideCompressButtons => "Файлы можно добавить и кнопками «Добавить файл» и «Добавить папку». Кнопками удаления выбранного и очистки можно привести список в порядок.";
+    public override string GuideCompressList => "Перетащите сюда файлы или папки для сжатия. Ниже пример списка после добавления. Значок в столбце преобразования показывает целевой формат, который определяется автоматически по правилам (ISO→CHD, NSP→NSZ, CHD→ISO и т. д.).";
+    public override string GuideCompressOutput => "Здесь создаются результирующие файлы. Включите переключатель и выберите папку, чтобы сохранять в неё; если выключен, используется папка по умолчанию.";
+    public override string GuideCompressSettings => "Чтобы изменить параметры сжатия, нажмите кнопку настроек — откроется нужный раздел настроек.";
+    public override string GuideCompressStart => "Когда всё готово, нажмите кнопку запуска: файлы из списка будут обработаны по очереди. Прогресс виден в каждой строке, остановить можно кнопкой отмены.";
+    public override string GuideConvertButtons => "Файлы можно добавить и кнопками «Добавить файл» и «Добавить папку». Кнопками удаления выбранного и очистки можно привести список в порядок.";
+    public override string GuideConvertList => "Перетащите сюда файлы для конвертации. После добавления список будет выглядеть как в примере ниже; столбец входа — исходный формат. В выпадающем списке столбца выхода выберите целевой формат для каждого файла. Попробуйте в примере!";
+    public override string GuideConvertOutput => "Здесь создаются результирующие файлы. Включите переключатель и выберите папку, чтобы сохранять в неё; если выключен, используется папка по умолчанию.";
+    public override string GuideConvertStart => "Когда всё готово, нажмите кнопку запуска: файлы из списка будут конвертированы по очереди. Прогресс виден в каждой строке, остановить можно кнопкой отмены.";
     public override string GuidePatchAutoCompress => "Автосжатие после патча. Если включено, результат патчинга будет сжат автоматически.";
     public override string GuidePatchNaming => "Автоматическое имя результата. Если включено, к имени файла добавляются версия и дата; ожидаемое имя файла показано ниже.";
     public override string GuidePatchPatch => "Укажите файл патча. Кнопкой + справа можно добавить до 4 патчей для последовательного применения.";
@@ -690,6 +699,7 @@ public sealed class Russian : LocalizedStrings
     public override string GuidePc98Patch => "Укажите патч. Перетащите папку или файл ZIP/IPS либо нажмите и выберите в меню.";
     public override string GuidePc98Source => "Укажите исходный образ диска. Перетащите файл HDI, NHD или THD либо нажмите, чтобы выбрать.";
     public override string GuidePc98Start => "После нажатия кнопки запуска пропатченный образ создаётся в папке output рядом с исходным файлом, а по завершении эта папка открывается.";
+    public override string GuideSample => "Пример экрана (не настоящие файлы)";
 
     // Header
     public override string HeaderBundleEntryCount => "Файлов";

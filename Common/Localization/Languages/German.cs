@@ -680,6 +680,15 @@ public sealed class German : LocalizedStrings
     public override string GuideButtonClose => "Schließen";
     public override string GuideButtonDone => "Fertig";
     public override string GuideButtonNext => "Weiter";
+    public override string GuideCompressButtons => "Dateien lassen sich auch über die Schaltflächen zum Hinzufügen von Dateien und Ordnern aufnehmen. Mit „Auswahl entfernen“ und „Leeren“ räumen Sie die Liste auf.";
+    public override string GuideCompressList => "Ziehen Sie die zu komprimierenden Dateien oder Ordner hierher. Unten sehen Sie ein Beispiel der Liste nach dem Hinzufügen. Das Etikett in der Konvertierungsspalte zeigt das Zielformat, das automatisch nach Regeln bestimmt wird (ISO→CHD, NSP→NSZ, CHD→ISO usw.).";
+    public override string GuideCompressOutput => "Hier werden die Ergebnisdateien erstellt. Aktivieren Sie den Schalter und wählen Sie einen Ordner, um dort zu speichern; ausgeschaltet wird der Standardort verwendet.";
+    public override string GuideCompressSettings => "Um die Komprimierungsoptionen zu ändern, klicken Sie auf Einstellungen; Sie gelangen zur passenden Einstellungsseite.";
+    public override string GuideCompressStart => "Wenn alles bereit ist, klicken Sie auf Start, um die Dateien der Liste nacheinander zu verarbeiten. Jede Zeile zeigt ihren Fortschritt, mit Abbrechen können Sie stoppen.";
+    public override string GuideConvertButtons => "Dateien lassen sich auch über die Schaltflächen zum Hinzufügen von Dateien und Ordnern aufnehmen. Mit „Auswahl entfernen“ und „Leeren“ räumen Sie die Liste auf.";
+    public override string GuideConvertList => "Ziehen Sie die zu konvertierenden Dateien hierher. Nach dem Hinzufügen sieht die Liste wie im Beispiel unten aus; die Eingabespalte zeigt das Quellformat. Wählen Sie in der Ausgabespalte per Dropdown das Zielformat jeder Datei. Probieren Sie es im Beispiel aus!";
+    public override string GuideConvertOutput => "Hier werden die Ergebnisdateien erstellt. Aktivieren Sie den Schalter und wählen Sie einen Ordner, um dort zu speichern; ausgeschaltet wird der Standardort verwendet.";
+    public override string GuideConvertStart => "Wenn alles bereit ist, klicken Sie auf Start, um die Dateien der Liste nacheinander zu konvertieren. Jede Zeile zeigt ihren Fortschritt, mit Abbrechen können Sie stoppen.";
     public override string GuidePatchAutoCompress => "Automatische Komprimierung nach dem Patchen. Wenn aktiviert, wird das Ergebnis automatisch komprimiert.";
     public override string GuidePatchNaming => "Automatische Benennung der Ergebnisdatei. Wenn aktiviert, werden Version und Datum an den Dateinamen angehängt; der erwartete Dateiname wird darunter angezeigt.";
     public override string GuidePatchPatch => "Wählen Sie die Patch-Datei aus. Über die +-Schaltfläche rechts lassen sich bis zu 4 Patches nacheinander anwenden.";
@@ -690,6 +699,7 @@ public sealed class German : LocalizedStrings
     public override string GuidePc98Patch => "Wählen Sie den Patch aus. Ziehen Sie einen Ordner oder eine ZIP/IPS-Datei hierher oder klicken Sie und wählen Sie im Menü.";
     public override string GuidePc98Source => "Wählen Sie das Quell-Abbild aus. Ziehen Sie eine HDI-, NHD- oder THD-Datei hierher oder klicken Sie zum Durchsuchen.";
     public override string GuidePc98Start => "Mit dem Start-Button wird das gepatchte Abbild in einem Ordner output neben der Quelldatei erstellt; der Ordner öffnet sich danach.";
+    public override string GuideSample => "Beispielansicht (keine echten Dateien)";
 
     // Header
     public override string HeaderBundleEntryCount => "Dateien";

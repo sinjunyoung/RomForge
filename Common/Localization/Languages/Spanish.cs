@@ -680,6 +680,15 @@ public sealed class Spanish : LocalizedStrings
     public override string GuideButtonClose => "Cerrar";
     public override string GuideButtonDone => "Listo";
     public override string GuideButtonNext => "Siguiente";
+    public override string GuideCompressButtons => "También puedes añadir archivos con los botones de añadir archivo y añadir carpeta. Con los botones de quitar seleccionados y vaciar puedes ordenar la lista.";
+    public override string GuideCompressList => "Arrastra aquí los archivos o carpetas que quieras comprimir. Abajo hay un ejemplo de la lista tras añadirlos. La etiqueta de la columna de conversión muestra el formato de destino, que se decide automáticamente según reglas (ISO→CHD, NSP→NSZ, CHD→ISO, etc.).";
+    public override string GuideCompressOutput => "Es la ubicación donde se crean los archivos resultantes. Activa el interruptor y elige una carpeta para guardarlos allí; si está desactivado, se usa la ubicación predeterminada.";
+    public override string GuideCompressSettings => "Para cambiar las opciones de compresión, pulsa el botón de ajustes; te lleva a la página correspondiente.";
+    public override string GuideCompressStart => "Cuando todo esté listo, pulsa el botón de inicio para procesar los archivos de la lista uno a uno. Cada fila muestra su progreso y puedes detenerlo con el botón de cancelar.";
+    public override string GuideConvertButtons => "También puedes añadir archivos con los botones de añadir archivo y añadir carpeta. Con los botones de quitar seleccionados y vaciar puedes ordenar la lista.";
+    public override string GuideConvertList => "Arrastra aquí los archivos que quieras convertir. Tras añadirlos, la lista se verá como el ejemplo de abajo; la columna de entrada es el formato de origen. Elige el formato de destino de cada archivo en el desplegable de la columna de salida. ¡Pruébalo en el ejemplo!";
+    public override string GuideConvertOutput => "Es la ubicación donde se crean los archivos resultantes. Activa el interruptor y elige una carpeta para guardarlos allí; si está desactivado, se usa la ubicación predeterminada.";
+    public override string GuideConvertStart => "Cuando todo esté listo, pulsa el botón de inicio para convertir los archivos de la lista uno a uno. Cada fila muestra su progreso y puedes detenerlo con el botón de cancelar.";
     public override string GuidePatchAutoCompress => "Compresión automática tras el parche. Si está activada, el resultado se comprime automáticamente.";
     public override string GuidePatchNaming => "Nombre automático del archivo resultante. Si está activado, se añaden versión y fecha al nombre; el nombre esperado aparece debajo.";
     public override string GuidePatchPatch => "Selecciona el archivo de parche. Con el botón + de la derecha puedes encadenar hasta 4 parches.";
@@ -690,6 +699,7 @@ public sealed class Spanish : LocalizedStrings
     public override string GuidePc98Patch => "Selecciona el parche. Arrastra una carpeta o un archivo ZIP/IPS, o haz clic para elegir en el menú.";
     public override string GuidePc98Source => "Selecciona la imagen de disco de origen. Arrastra un archivo HDI, NHD o THD, o haz clic para elegirlo.";
     public override string GuidePc98Start => "Pulsa el botón de inicio para crear la imagen parcheada en una carpeta output junto al archivo de origen; se abre al terminar.";
+    public override string GuideSample => "Vista de ejemplo (no son archivos reales)";
 
     // Header
     public override string HeaderBundleEntryCount => "Archivos";

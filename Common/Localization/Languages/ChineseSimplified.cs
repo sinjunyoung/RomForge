@@ -680,6 +680,15 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideButtonClose => "关闭";
     public override string GuideButtonDone => "完成";
     public override string GuideButtonNext => "下一步";
+    public override string GuideCompressButtons => "也可以用“添加文件”“添加文件夹”按钮把文件加入列表。可用“删除所选”和“清空”整理列表。";
+    public override string GuideCompressList => "请将要压缩的文件或文件夹拖到这里。下面是添加后列表的示例。转换列的标记显示将转换成的格式，由格式规则自动决定（ISO→CHD、NSP→NSZ、CHD→ISO 等）。";
+    public override string GuideCompressOutput => "这里是结果文件的生成位置。开启开关并指定文件夹后会保存到该文件夹，关闭则使用默认位置。";
+    public override string GuideCompressSettings => "要更改压缩相关设置，请点击设置按钮，会跳转到对应的设置页面。";
+    public override string GuideCompressStart => "准备好后点击开始，会依次处理列表中的文件。每一行都会显示进度，也可以用取消按钮中止。";
+    public override string GuideConvertButtons => "也可以用“添加文件”“添加文件夹”按钮把文件加入列表。可用“删除所选”和“清空”整理列表。";
+    public override string GuideConvertList => "请将要转换的文件拖到这里。添加后会像下面的示例一样显示列表，输入列是原始格式。可在输出列的下拉框中为每个文件选择目标格式。快在示例里试试吧！";
+    public override string GuideConvertOutput => "这里是结果文件的生成位置。开启开关并指定文件夹后会保存到该文件夹，关闭则使用默认位置。";
+    public override string GuideConvertStart => "准备好后点击开始，会依次转换列表中的文件。每一行都会显示进度，也可以用取消按钮中止。";
     public override string GuidePatchAutoCompress => "补丁完成后自动压缩。开启后，打补丁的结果会被自动压缩。";
     public override string GuidePatchNaming => "自动标注结果文件名。开启后会在文件名中加入版本和日期，可在下方查看预计文件名。";
     public override string GuidePatchPatch => "请指定补丁文件。可通过右侧的 + 按钮最多连续添加 4 个补丁。";
@@ -690,6 +699,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePc98Patch => "请指定补丁。可拖入文件夹或 ZIP/IPS 文件，也可点击后在弹出的菜单中选择。";
     public override string GuidePc98Source => "请指定原始磁盘映像。可拖入 HDI、NHD、THD 文件，或点击选择。";
     public override string GuidePc98Start => "点击开始后，会在原始文件所在文件夹的 output 文件夹中生成已打补丁的映像，完成后会自动打开该文件夹。";
+    public override string GuideSample => "示例画面（并非真实文件）";
 
     // Header
     public override string HeaderBundleEntryCount => "文件数";

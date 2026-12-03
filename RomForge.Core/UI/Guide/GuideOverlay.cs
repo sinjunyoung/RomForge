@@ -225,12 +225,25 @@ public sealed class GuideOverlay : Grid
         _ring.Width = rect.Width;
         _ring.Height = rect.Height;
 
+        var isLarge = rect.Height > size.Height * 0.4;
+
+        if (isLarge)
+        {
+            _bubble.HorizontalAlignment = HorizontalAlignment.Right;
+            _bubble.VerticalAlignment = VerticalAlignment.Bottom;
+            _bubble.Margin = new Thickness(0, 0, 12, 12);
+
+            return;
+        }
+
+        _bubble.HorizontalAlignment = HorizontalAlignment.Left;
+        _bubble.VerticalAlignment = VerticalAlignment.Top;
         _bubble.Measure(size);
 
         var bubbleSize = _bubble.DesiredSize;
         var below = rect.Bottom + 12;
         var above = rect.Top - bubbleSize.Height - 12;
-        var top = below + bubbleSize.Height <= size.Height ? below : above >= 8 ? above : Math.Max(8, rect.Bottom - bubbleSize.Height - 12);
+        var top = below + bubbleSize.Height <= size.Height ? below : Math.Max(8, above);
         var left = Math.Clamp(rect.Left, 8, Math.Max(8, size.Width - bubbleSize.Width - 8));
 
         _bubble.Margin = new Thickness(left, top, 0, 0);

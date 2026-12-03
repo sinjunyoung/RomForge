@@ -680,6 +680,15 @@ public abstract class LocalizedStrings
     public abstract string GuideButtonClose { get; }
     public abstract string GuideButtonDone { get; }
     public abstract string GuideButtonNext { get; }
+    public abstract string GuideCompressButtons { get; }
+    public abstract string GuideCompressList { get; }
+    public abstract string GuideCompressOutput { get; }
+    public abstract string GuideCompressSettings { get; }
+    public abstract string GuideCompressStart { get; }
+    public abstract string GuideConvertButtons { get; }
+    public abstract string GuideConvertList { get; }
+    public abstract string GuideConvertOutput { get; }
+    public abstract string GuideConvertStart { get; }
     public abstract string GuidePatchAutoCompress { get; }
     public abstract string GuidePatchNaming { get; }
     public abstract string GuidePatchPatch { get; }
@@ -690,6 +699,7 @@ public abstract class LocalizedStrings
     public abstract string GuidePc98Patch { get; }
     public abstract string GuidePc98Source { get; }
     public abstract string GuidePc98Start { get; }
+    public abstract string GuideSample { get; }
 
     // Header
     public abstract string HeaderBundleEntryCount { get; }

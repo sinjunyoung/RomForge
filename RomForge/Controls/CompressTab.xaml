@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RomForge.Controls"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
@@ -14,7 +15,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <ListView x:Name="lvFiles" Grid.Row="0" Margin="5,0,5,0" ItemsSource="{Binding CompressVM.FileItems}" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
+        <ListView x:Name="lvFiles" guide:GuideTarget.Key="Compress.List" Grid.Row="0" Margin="5,0,5,0" ItemsSource="{Binding CompressVM.FileItems}" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
                   KeyUp="LvFiles_KeyUp" Drop="LvFiles_Drop" DragOver="LvFiles_DragOver" GridViewColumnHeader.Click="GridViewColumnHeader_Click" ContextMenuOpening="LvFiles_ContextMenuOpening">
             <ListView.ContextMenu>
                 <ContextMenu>
@@ -198,7 +199,84 @@
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="1" Margin="5" CornerRadius="6" Height="36" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}">
+        <StackPanel x:Name="GuideDemo" Grid.Row="0" Margin="10,30,10,0" VerticalAlignment="Top">
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding CompressVM.IsGuideDemoVisible}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+            <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+            <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="1" Foreground="#888888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="sample_game_a.iso" Foreground="#DCDCDC" Padding="6,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Border Grid.Column="2" Background="#FFF9A6" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center">
+                        <TextBlock Text="ISO→CHD" Foreground="#111111" FontWeight="Bold" FontSize="11"/>
+                    </Border>
+                    <TextBlock Grid.Column="3" Text="620.4 MB" Foreground="#AAAAAA" Padding="6,0" VerticalAlignment="Center"/>
+                    <Grid Grid.Column="4" Margin="6,0">
+                        <ProgressBar Value="0" Maximum="100" Style="{StaticResource ProgressBarStyle}"/>
+                        <TextBlock Text="0%" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="2" Foreground="#888888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="sample_game_b.nsp" Foreground="#DCDCDC" Padding="6,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Border Grid.Column="2" Background="#FFA4B3" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center">
+                        <TextBlock Text="NSP→NSZ" Foreground="#111111" FontWeight="Bold" FontSize="11"/>
+                    </Border>
+                    <TextBlock Grid.Column="3" Text="3.2 GB" Foreground="#AAAAAA" Padding="6,0" VerticalAlignment="Center"/>
+                    <Grid Grid.Column="4" Margin="6,0">
+                        <ProgressBar Value="0" Maximum="100" Style="{StaticResource ProgressBarStyle}"/>
+                        <TextBlock Text="0%" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="110"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="3" Foreground="#888888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="sample_game_c.chd" Foreground="#DCDCDC" Padding="6,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Border Grid.Column="2" Background="#A2C4FC" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center">
+                        <TextBlock Text="CHD→ISO" Foreground="#111111" FontWeight="Bold" FontSize="11"/>
+                    </Border>
+                    <TextBlock Grid.Column="3" Text="410.8 MB" Foreground="#AAAAAA" Padding="6,0" VerticalAlignment="Center"/>
+                    <Grid Grid.Column="4" Margin="6,0">
+                        <ProgressBar Value="0" Maximum="100" Style="{StaticResource ProgressBarStyle}"/>
+                        <TextBlock Text="0%" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <Border guide:GuideTarget.Key="Compress.Output" Grid.Row="1" Margin="5" CornerRadius="6" Height="36" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}">
             <Border.Style>
                 <Style TargetType="Border">
                     <Setter Property="Background" Value="#12FFFFFF"/>
@@ -239,7 +317,7 @@
         <Border Grid.Row="2" Margin="5,0,5,5" Background="#252526" Padding="8,6" BorderBrush="#2D2D30" BorderThickness="0,1,0,0" CornerRadius="5">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource RunButton}" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}" Command="{Binding CompressVM.RunCommand}" Margin="0,0,6,0">
+                    <Button guide:GuideTarget.Key="Compress.Start" Style="{StaticResource RunButton}" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}" Command="{Binding CompressVM.RunCommand}" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/Run.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>
                             <TextBlock Text="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
@@ -252,7 +330,7 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal">
+                <StackPanel guide:GuideTarget.Key="Compress.Buttons" Orientation="Horizontal">
                     <Button Style="{StaticResource GrayButton}" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}" Click="BtnAddFiles_Click" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/RomForge.Core;component/Assets/Images/AddFile.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>
@@ -277,7 +355,7 @@
                             <TextBlock Text="{Binding Path=Current.ButtonClear, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Style="{StaticResource GrayButton}" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}" Click="BtnSettings_Click" Margin="0,0,6,0">
+                    <Button guide:GuideTarget.Key="Compress.Settings" Style="{StaticResource GrayButton}" IsEnabled="{Binding CompressVM.IsLocked, Converter={StaticResource InverseBool}}" Click="BtnSettings_Click" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/RomForge.Core;component/Assets/Images/Settings.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>
                             <TextBlock Text="{Binding Path=Current.ButtonSettings, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>

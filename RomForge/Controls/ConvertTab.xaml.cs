@@ -55,6 +55,16 @@ public partial class ConvertTab : UserControl
         ViewModel.UnifiedConvertVM.RemoveItems([.. lvFiles.SelectedItems.Cast<object>()]);
     }
 
+    private void GuideDemo_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (e.NewValue is not false)
+            return;
+
+        GuideDemoCombo1.SelectedIndex = 0;
+        GuideDemoCombo2.SelectedIndex = 0;
+        GuideDemoCombo3.SelectedIndex = 0;
+    }
+
     private async void BtnAddFiles_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new OpenFileDialog

@@ -680,6 +680,15 @@ public sealed class English : LocalizedStrings
     public override string GuideButtonClose => "Close";
     public override string GuideButtonDone => "Done";
     public override string GuideButtonNext => "Next";
+    public override string GuideCompressButtons => "You can also add files with the Add File and Add Folder buttons. Use Remove Selected and Clear to tidy up the list.";
+    public override string GuideCompressList => "Drag the files or folders to compress here. Below is an example of the list you get after adding them. The badge in the convert column shows the target format, decided automatically by format rules (ISO→CHD, NSP→NSZ, CHD→ISO and so on).";
+    public override string GuideCompressOutput => "This is where result files are created. Turn the toggle on and pick a folder to save there; leave it off to use the default location.";
+    public override string GuideCompressSettings => "Press Settings to change compression-related options. It takes you to the matching settings page.";
+    public override string GuideCompressStart => "When ready, press Start to process the listed files one by one. Each row shows its progress, and you can stop with Cancel.";
+    public override string GuideConvertButtons => "You can also add files with the Add File and Add Folder buttons. Use Remove Selected and Clear to tidy up the list.";
+    public override string GuideConvertList => "Drag the files to convert here. After adding, the list looks like the example below; the input column is the source format. Pick the target format for each file in the output column's drop-down. Try it in the example!";
+    public override string GuideConvertOutput => "This is where result files are created. Turn the toggle on and pick a folder to save there; leave it off to use the default location.";
+    public override string GuideConvertStart => "When ready, press Start to convert the listed files one by one. Each row shows its progress, and you can stop with Cancel.";
     public override string GuidePatchAutoCompress => "Auto-compress after patching. When on, the patched result is compressed automatically.";
     public override string GuidePatchNaming => "Automatic result file naming. When on, version and date info is added to the file name; check the expected file name below.";
     public override string GuidePatchPatch => "Select the patch file. Use the + button on the right to chain up to 4 patches.";
@@ -690,6 +699,7 @@ public sealed class English : LocalizedStrings
     public override string GuidePc98Patch => "Select the patch. Drag a folder or a ZIP/IPS file here, or click to choose from the menu.";
     public override string GuidePc98Source => "Select the source disk image. Drag an HDI, NHD or THD file here, or click to browse.";
     public override string GuidePc98Start => "Press Start to create the patched image in an output folder next to the source file. The folder opens when it finishes.";
+    public override string GuideSample => "Example view (not real files)";
 
     // Header
     public override string HeaderBundleEntryCount => "Files";

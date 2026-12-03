@@ -680,6 +680,15 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuideButtonClose => "關閉";
     public override string GuideButtonDone => "完成";
     public override string GuideButtonNext => "下一步";
+    public override string GuideCompressButtons => "也可以使用「新增檔案」「新增資料夾」按鈕將檔案加入清單。可用「移除所選」和「清空」整理清單。";
+    public override string GuideCompressList => "請將要壓縮的檔案或資料夾拖曳到這裡。下方是加入後清單的範例。轉換欄的標籤顯示將轉換成的格式，由格式規則自動決定（ISO→CHD、NSP→NSZ、CHD→ISO 等）。";
+    public override string GuideCompressOutput => "這裡是結果檔案的產生位置。開啟開關並指定資料夾後會儲存到該資料夾，關閉則使用預設位置。";
+    public override string GuideCompressSettings => "若要變更壓縮相關設定，請按設定按鈕，會前往對應的設定頁面。";
+    public override string GuideCompressStart => "準備好後按下開始，會依序處理清單中的檔案。每一列都會顯示進度，也可以用取消按鈕中止。";
+    public override string GuideConvertButtons => "也可以使用「新增檔案」「新增資料夾」按鈕將檔案加入清單。可用「移除所選」和「清空」整理清單。";
+    public override string GuideConvertList => "請將要轉換的檔案拖曳到這裡。加入後會像下方範例一樣顯示清單，輸入欄是原始格式。可在輸出欄的下拉選單中為每個檔案選擇目標格式。快在範例中試試吧！";
+    public override string GuideConvertOutput => "這裡是結果檔案的產生位置。開啟開關並指定資料夾後會儲存到該資料夾，關閉則使用預設位置。";
+    public override string GuideConvertStart => "準備好後按下開始，會依序轉換清單中的檔案。每一列都會顯示進度，也可以用取消按鈕中止。";
     public override string GuidePatchAutoCompress => "修補完成後自動壓縮。開啟後，修補後的結果會被自動壓縮。";
     public override string GuidePatchNaming => "自動標示結果檔名。開啟後會在檔名中加入版本與日期，可在下方查看預計檔名。";
     public override string GuidePatchPatch => "請指定修補檔。可透過右側的 + 按鈕最多連續加入 4 個修補檔。";
@@ -690,6 +699,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuidePc98Patch => "請指定修補檔。可拖入資料夾或 ZIP/IPS 檔案，也可點擊後從彈出的選單中選擇。";
     public override string GuidePc98Source => "請指定原始磁碟映像。可拖入 HDI、NHD、THD 檔案，或點擊選擇。";
     public override string GuidePc98Start => "按下開始後，會在原始檔案所在資料夾的 output 資料夾中產生已修補的映像，完成後會自動開啟該資料夾。";
+    public override string GuideSample => "範例畫面（並非真實檔案）";
 
     // Header
     public override string HeaderBundleEntryCount => "檔案數";

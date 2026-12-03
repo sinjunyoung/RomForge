@@ -680,6 +680,15 @@ public sealed class Korean : LocalizedStrings
     public override string GuideButtonClose => "종료";
     public override string GuideButtonDone => "완료";
     public override string GuideButtonNext => "다음";
+    public override string GuideCompressButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제와 초기화로 목록을 정리할 수 있어요.";
+    public override string GuideCompressList => "압축할 파일이나 폴더를 여기로 드래그하세요. 아래는 추가했을 때 나오는 목록 예시예요. 변환 열의 배지는 어떤 형식으로 바뀌는지 알려주고, 형식별 규칙에 따라 자동으로 정해져요 (ISO→CHD, NSP→NSZ, CHD→ISO 등).";
+    public override string GuideCompressOutput => "결과 파일이 만들어질 위치예요. 토글을 켜고 폴더를 지정하면 그 폴더에 저장하고, 끄면 기본 위치에 만들어져요.";
+    public override string GuideCompressSettings => "압축 관련 설정을 바꾸려면 설정 버튼을 누르세요. 해당 설정 화면으로 이동해요.";
+    public override string GuideCompressStart => "준비가 끝나면 시작을 눌러 목록의 파일을 차례로 처리하세요. 진행률은 각 행의 진행도 열에서 볼 수 있고, 취소 버튼으로 중단할 수 있어요.";
+    public override string GuideConvertButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제와 초기화로 목록을 정리할 수 있어요.";
+    public override string GuideConvertList => "변환할 파일을 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나오고, 입력 열은 원본 형식이에요. 출력 열의 콤보박스에서 파일마다 변환할 형식을 고를 수 있어요. 예시에서 직접 골라보세요!";
+    public override string GuideConvertOutput => "결과 파일이 만들어질 위치예요. 토글을 켜고 폴더를 지정하면 그 폴더에 저장하고, 끄면 기본 위치에 만들어져요.";
+    public override string GuideConvertStart => "준비가 끝나면 시작을 눌러 목록의 파일을 차례로 변환하세요. 진행률은 각 행의 진행도 열에서 볼 수 있고, 취소 버튼으로 중단할 수 있어요.";
     public override string GuidePatchAutoCompress => "패치 후 자동 압축 옵션이에요. 켜면 패치가 끝난 결과물을 자동으로 압축해줘요.";
     public override string GuidePatchNaming => "결과 파일명 자동 표기 옵션이에요. 켜면 버전·날짜 정보가 파일명에 붙고, 아래 예상 파일명에서 미리 확인할 수 있어요.";
     public override string GuidePatchPatch => "패치 파일을 지정하세요. 오른쪽 + 버튼으로 최대 4개까지 연속 패치를 추가할 수 있어요.";
@@ -690,6 +699,7 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePc98Patch => "패치를 지정하세요. 폴더나 ZIP/IPS 파일을 드래그하거나, 클릭해서 나오는 메뉴에서 선택할 수 있어요.";
     public override string GuidePc98Source => "원본 디스크 이미지를 지정하세요. HDI, NHD, THD 파일을 드래그하거나 클릭해서 선택할 수 있어요.";
     public override string GuidePc98Start => "시작을 누르면 원본이 있는 폴더의 output 폴더에 패치된 이미지가 만들어지고, 끝나면 그 폴더가 열려요.";
+    public override string GuideSample => "예시 화면 (실제 파일이 아니에요)";
 
     // Header
     public override string HeaderBundleEntryCount => "파일 수";

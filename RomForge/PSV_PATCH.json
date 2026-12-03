@@ -1399,7 +1399,7 @@
       ]
     },
     {
-      "titleId": "PCSG00649",
+      "titleId": "PCSG00502",
       "region": "JP",
       "name": "유우키 유우나는 용사다: 수해의 기억",
       "version": "1.0",
@@ -1409,10 +1409,81 @@
       "date": "2026-12-01",
       "patchType": "Patch",
       "installType": "All",
-      "enabled": true,
+      "enabled": false,
       "linkMode": "Individual",
       "links": [
         { "url": "https://drive.google.com/drive/folders/1GBR7ei399uH-QbsPPtb0oPXIt6NfKQXf?usp=sharing" }
+      ]
+    },
+    {
+      "titleId": "PCSG00841",
+      "region": "JP",
+      "name": "던전 트래블러즈 2-2 타락한 소녀와 시작의 서",
+      "version": "20261202 R5",
+      "requiredUpdateVersion": "1.05",
+      "user": "고양이추장",
+      "releaseLink": "https://healed.tistory.com/entry/%EB%8D%98%EC%A0%84-%ED%8A%B8%EB%9E%98%EB%B8%94%EB%9F%AC%EC%A6%882-2-PS-Vita-%ED%95%9C%EA%B8%80%ED%8C%A8%EC%B9%98%EF%BD%9C%EC%8B%A4%EA%B8%B0%C2%B7Vita3K-%EC%84%A4%EC%B9%98-%EB%B0%A9%EB%B2%95-100%C2%B7105",
+      "date": "2026-12-02",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { 
+          "url": "https://drive.google.com/drive/folders/17OYa0xC6xJthS9kLmQCqV_wcCGObKjq5?usp=drive_link",
+	  "fileName": "DT2-2_PS-Vita실기용_1.05기준_한글패치_DLC호환_최종통합_20261202-r8.zip"
+        }
+      ]
+    },
+    {
+      "titleId": "PCSG00167",
+      "region": "JP",
+      "name": "데드 오어 얼라이브 5 플러스",
+      "version": "1.1",
+      "requiredUpdateVersion": "1.01",
+      "user": "부끄지",
+      "releaseLink": "https://github.com/snake759494/doa5-plus-vita-korean-patch",
+      "date": "2026-12-02",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/snake759494/doa5-plus-vita-korean-patch/releases/download/v1.2/DOA5Plus_Vita_KO_v1.2.zip" }
+      ],
+      "patchTargets": [
+        {
+          "patch": "common_KR.xdelta",
+          "target": "common.lnk"
+        },
+        {
+          "patch": "message_KR.xdelta",
+          "target": "message.lnk"
+        },
+        {
+          "patch": "patch_02_catalog_KR.xdelta",
+          "target": "patch_02_catalog.lnk"
+        },
+        {
+          "patch": "patch_02_title_update_KR.xdelta",
+          "target": "patch_02_title_update.lnk"
+        },
+        {
+          "patch": "patch_cross_play_KR.xdelta",
+          "target": "patch_cross_play.lnk"
+        },
+        {
+          "patch": "rtm_common_KR.xdelta",
+          "target": "rtm_common.lnk"
+        },
+        {
+          "patch": "sprite_common_KR.xdelta",
+          "target": "sprite_common.lnk"
+        },
+        {
+          "patch": "sprite_ingame_KR.xdelta",
+          "target": "sprite_ingame.lnk"
+        }
       ]
     }
   ]

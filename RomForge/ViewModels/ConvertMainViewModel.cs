@@ -23,6 +23,7 @@ using RomForge.Core.Services.PSP;
 using RomForge.Core.Services.Switch;
 using RomForge.Core.Services.WiiU;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -74,7 +75,25 @@ public class ConvertMainViewModel : ToolTabViewModel
 
     public override string? HelpPageKey => "convert";
 
-    public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Convert.List", () => Loc.S.GuideConvertList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("Convert.Buttons", () => Loc.S.GuideConvertButtons),
+        new GuideStep("Convert.Output", () => Loc.S.GuideConvertOutput),
+        new GuideStep("Convert.Start", () => Loc.S.GuideConvertStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public ICommand RunCommand { get; }
 
