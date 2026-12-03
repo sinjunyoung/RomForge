@@ -32,6 +32,8 @@ public partial class RepackTab : UserControl
         if (titleList.DataContext is RepackRowViewModel vm)
             vm.LogAction = (msg, level) => ViewModel.AppendLog(msg, level);
 
+        ViewModel.GuideFiles = titleList.GameFiles;
+
         titleList.FileListChanged += SyncAll;
 
         if (!_unpackedWatchStarted)
@@ -49,6 +51,8 @@ public partial class RepackTab : UserControl
     {
         if (e.PropertyName == nameof(RepackMainViewModel.OutputPath))
             _ = LoadUnpackedAsync(500);
+        else if (e.PropertyName == nameof(RepackMainViewModel.IsGuideDemoVisible))
+            titleList.SetGuideDemo(ViewModel.IsGuideDemoVisible);
     }
 
     private async Task LoadUnpackedAsync(int delayMs)

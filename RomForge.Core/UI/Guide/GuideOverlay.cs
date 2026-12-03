@@ -1,9 +1,11 @@
 ﻿using Common.Localization;
 using System.ComponentModel;
+using System.Windows.Data;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
@@ -39,8 +41,10 @@ public sealed class GuideOverlay : Grid
 
     private readonly TextBlock _text = new() { TextWrapping = TextWrapping.Wrap, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xDC, 0xDC, 0xDC)) };
     private readonly TextBlock _counter = new() { FontSize = 11, Foreground = new SolidColorBrush(Color.FromRgb(0x88, 0x88, 0x88)), Margin = new Thickness(0, 0, 0, 6) };
-    private readonly Button _next = new() { Padding = new Thickness(14, 5, 14, 5), Margin = new Thickness(0, 0, 6, 0) };
-    private readonly Button _close = new() { Padding = new Thickness(14, 5, 14, 5) };
+    private readonly Button _prev = new() { Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0), Visibility = Visibility.Collapsed };
+    private readonly Button _next = new() { Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0) };
+    private readonly Button _close = new() { Padding = new Thickness(12, 5, 12, 5) };
+    private readonly Stack<int> _history = [];
 
     private readonly FrameworkElement _scope;
     private readonly IReadOnlyList<GuideStep> _steps;
@@ -60,10 +64,18 @@ public sealed class GuideOverlay : Grid
             _next.Style = runStyle;
 
         if (Application.Current?.TryFindResource("GrayButton") is Style grayStyle)
+        {
             _close.Style = grayStyle;
+            _prev.Style = grayStyle;
+        }
+
+        _prev.Content = CreateIcon(button: _prev, "M 8 1 L 2 7 L 8 13");
+        _next.Content = CreateIcon(button: _next, "M 2 1 L 8 7 L 2 13");
+        _close.Content = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/Assets/Images/Clear.png")), Width = 24, Height = 24 };
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 12, 0, 0) };
 
+        buttons.Children.Add(_prev);
         buttons.Children.Add(_next);
         buttons.Children.Add(_close);
 
@@ -80,6 +92,7 @@ public sealed class GuideOverlay : Grid
 
         Focusable = true;
 
+        _prev.Click += (_, _) => Retreat();
         _next.Click += (_, _) => Advance();
         _close.Click += (_, _) => Close();
         LayoutUpdated += (_, _) => Reposition();
@@ -110,10 +123,52 @@ public sealed class GuideOverlay : Grid
         overlay.Advance();
     }
 
+    private static Path CreateIcon(Button button, string data)
+    {
+        var path = new Path
+        {
+            Data = Geometry.Parse(data),
+            StrokeThickness = 2.5,
+            StrokeStartLineCap = PenLineCap.Round,
+            StrokeEndLineCap = PenLineCap.Round,
+            StrokeLineJoin = PenLineJoin.Round,
+            Width = 12,
+            Height = 14,
+            Stretch = Stretch.Uniform,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+
+        path.SetBinding(Shape.StrokeProperty, new Binding(nameof(Control.Foreground)) { Source = button });
+
+        return path;
+    }
+
     private void Advance()
     {
+        var shown = _current != null ? _index : -1;
+
         Detach();
 
+        if (shown >= 0)
+            _history.Push(shown);
+
+        ShowFromIndex();
+    }
+
+    private void Retreat()
+    {
+        if (_history.Count == 0)
+            return;
+
+        Detach();
+
+        _index = _history.Pop() - 1;
+
+        ShowFromIndex();
+    }
+
+    private void ShowFromIndex()
+    {
         while (++_index < _steps.Count)
         {
             var step = _steps[_index];
@@ -137,8 +192,14 @@ public sealed class GuideOverlay : Grid
             _target = target;
             _text.Text = step.Text();
             _counter.Text = $"{_index + 1} / {_steps.Count}";
-            _next.Content = _index == _steps.Count - 1 ? Loc.S.GuideButtonDone : Loc.S.GuideButtonNext;
-            _close.Content = Loc.S.GuideButtonClose;
+
+            var isLast = _index == _steps.Count - 1;
+
+            _next.Content = CreateIcon(_next, isLast ? "M 1 7 L 5 11 L 13 2" : "M 2 1 L 8 7 L 2 13");
+            _next.ToolTip = isLast ? Loc.S.GuideButtonDone : Loc.S.GuideButtonNext;
+            _prev.ToolTip = Loc.S.GuideButtonPrevious;
+            _close.ToolTip = Loc.S.GuideButtonClose;
+            _prev.Visibility = _history.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             _lastRect = Rect.Empty;
 
             if (step.Source != null && step.IsCompleted != null)

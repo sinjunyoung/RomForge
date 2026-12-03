@@ -680,6 +680,7 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideButtonClose => "閉じる";
     public override string GuideButtonDone => "完了";
     public override string GuideButtonNext => "次へ";
+    public override string GuideButtonPrevious => "前へ";
     public override string GuideCompressButtons => "ファイル追加・フォルダ追加ボタンでも一覧に追加できます。選択削除と初期化で一覧を整理できます。";
     public override string GuideCompressList => "圧縮するファイルやフォルダをここにドラッグしてください。下は追加後に表示される一覧の例です。変換列のバッジは変換後の形式を示し、形式ごとのルールで自動的に決まります（ISO→CHD、NSP→NSZ、CHD→ISO など）。";
     public override string GuideCompressOutput => "結果ファイルが作成される場所です。トグルをオンにしてフォルダを指定するとそこに保存され、オフなら既定の場所に作成されます。";
@@ -700,6 +701,19 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePc98Source => "元のディスクイメージを指定してください。HDI、NHD、THDファイルをドラッグするか、クリックして選択します。";
     public override string GuidePc98Start => "開始を押すと、元ファイルのあるフォルダ内のoutputフォルダにパッチ済みイメージが作成され、完了するとそのフォルダが開きます。";
     public override string GuideSample => "サンプル画面（実際のファイルではありません）";
+    public override string GuideSwitchRepackCover => "選択した言語のカバー画像です。画像ファイル(PNG、JPG、GIF、BMP、WEBP)をドロップすると変更でき、画像を外へドラッグするとファイルとして保存できます。";
+    public override string GuideSwitchRepackFields => "ゲーム名と販売元は選択した言語ごとに変更できます。IDに16桁の16進数を入力するとTitle IDが変わり、空欄なら元のIDを使います。マルチROMインデックスを選ぶと、そのインデックスのタイトルだけが作成されます。";
+    public override string GuideSwitchRepackForceLanguage => "言語を強制設定を押すと、リストで選んだ言語だけをオンにし、残りはすべてオフにしてリパックします。元に戻すには強制言語を解除を押してください。";
+    public override string GuideSwitchRepackFormat => "出力するファイル形式を選びます。NSZを選ぶと圧縮して作成します。圧縮レベルと方式は設定に保存された値を使います。";
+    public override string GuideSwitchRepackLanguages => "リストにファイルを入れると、対応言語がここに表示されます。言語を選ぶと右側にその言語の情報が表示されます。チェックを外した言語は「アンパック + リパック」実行時にオフになります。";
+    public override string GuideSwitchRepackList => "ゲームファイル(NSP、NSZ、XCI、XCZ)やフォルダーをここにドラッグしてください。下は追加後のリスト例です。本編(B)とアップデート(U)は後から入れたファイルに置き換わり(バージョンは比較しません)、DLC(D)はタイトルIDが違えば追加され続けます。";
+    public override string GuideSwitchRepackListButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。パッチ型のボタンは韓国語パッチをタイトルID基準で一括指定するボタンで、押すとフォルダーから探す / 圧縮ファイル(zip/7z)から探すメニューが出ます。選択削除と全削除でリストを整理できます。";
+    public override string GuideSwitchRepackLz4 => "チェックすると、そのタイトルのromfsをLz4で圧縮します。本編とアップデートは1つに統合されるので、どちらか一方にチェックすれば十分です。一番上のチェックボックスは全選択・全解除です。";
+    public override string GuideSwitchRepackOutput => "作業フォルダーです。フォルダーをドラッグするか、右のボタンで選んでください。この中にunpackedフォルダーがあると、リストに自動で読み込まれます。作業が終わるとこのフォルダーが開き、最後に使ったフォルダーは記憶されます。";
+    public override string GuideSwitchRepackPatch => "各行のパッチ欄に韓国語パッチを指定してください。欄をクリックするとフォルダー選択 / 圧縮ファイル選択(zip/7z) / 選択解除のメニューが出ます。フォルダーや圧縮ファイルを欄にドラッグしても指定できます。本編とアップデートは片方に指定すると、もう片方にも同じものが指定されます。";
+    public override string GuideSwitchRepackRebuild => "すでにアンパックしてあるunpackedフォルダーの内容からNSP/NSZを作成します。元ファイルがリストになくても実行できますが、unpackedフォルダーがないと実行できません。このボタンでは、リストに指定したパッチは適用されません。";
+    public override string GuideSwitchRepackStart => "アンパックとリパックをストリーミング方式で一度に行います。リストに指定したパッチはこのボタンで適用されます。実行中はボタンがキャンセルボタンに変わり、進行状況は下のバーで確認できます。";
+    public override string GuideSwitchRepackUnpack => "元ファイルを展開して、作業フォルダー内のunpackedフォルダーに保存します。リストに本編が必要で、すでにunpackedフォルダーがある場合は、削除して作り直す前に確認します。";
 
     // Header
     public override string HeaderBundleEntryCount => "ファイル数";

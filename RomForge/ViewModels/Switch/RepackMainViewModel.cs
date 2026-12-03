@@ -10,7 +10,10 @@ using RomForge.Core.Models.Switch;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Switch;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.Switch;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -107,6 +110,40 @@ namespace RomForge.ViewModels.Switch
         }
 
         public override string? HelpPageKey => "switch-unpack-repack";
+
+        public override IReadOnlyList<GuideStep>? BuildGuide()
+        {
+            var files = GuideFiles;
+
+            GuideStep ListStep(string key, Func<string> text, INotifyPropertyChanged? source = null, Func<bool>? isCompleted = null) =>
+                new(key, text, source, isCompleted, () => { InnerTabIndex = 0; IsGuideDemoVisible = files == null || files.Count == 0; }, () => IsGuideDemoVisible = false);
+
+            GuideStep SettingsStep(string key, Func<string> text) =>
+                new(key, text, null, null, () => InnerTabIndex = 1, () => InnerTabIndex = 0);
+
+            return
+            [
+                ListStep("Switch.Repack.List", () => Loc.S.GuideSwitchRepackList, files, () => files?.Count > 0),
+                ListStep("Switch.Repack.ListButtons", () => Loc.S.GuideSwitchRepackListButtons),
+                ListStep("Switch.Repack.Patch", () => Loc.S.GuideSwitchRepackPatch),
+                ListStep("Switch.Repack.Lz4", () => Loc.S.GuideSwitchRepackLz4),
+                SettingsStep("Switch.Repack.Languages", () => Loc.S.GuideSwitchRepackLanguages),
+                SettingsStep("Switch.Repack.Cover", () => Loc.S.GuideSwitchRepackCover),
+                SettingsStep("Switch.Repack.Fields", () => Loc.S.GuideSwitchRepackFields),
+                SettingsStep("Switch.Repack.ForceLanguage", () => Loc.S.GuideSwitchRepackForceLanguage),
+                new GuideStep("Switch.Repack.Format", () => Loc.S.GuideSwitchRepackFormat),
+                new GuideStep("Switch.Repack.Output", () => Loc.S.GuideSwitchRepackOutput),
+                new GuideStep("Switch.Repack.Unpack", () => Loc.S.GuideSwitchRepackUnpack),
+                new GuideStep("Switch.Repack.Rebuild", () => Loc.S.GuideSwitchRepackRebuild),
+                new GuideStep("Switch.Repack.Start", () => Loc.S.GuideSwitchRepackStart)
+            ];
+        }
+
+        public ObservableCollection<GameFile>? GuideFiles { get; set; }
+
+        public bool IsGuideDemoVisible { get; private set { SetProperty(ref field, value); } }
+
+        public int InnerTabIndex { get; set { SetProperty(ref field, value); } }
 
         private void NotifyButtonStates()
         {

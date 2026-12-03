@@ -49,7 +49,15 @@ public partial class RepackListControl : SwitchListControlBase
 
     public Task LoadUnpackedAsync(string unpackedDir, CancellationToken ct = default) => _viewModel.LoadUnpackedAsync(unpackedDir, ct);
 
-    private void UpdateDropHint() => dropHint.Visibility = _viewModel.GameFiles.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    private bool _guideDemo;
+
+    public void SetGuideDemo(bool value)
+    {
+        _guideDemo = value;
+        UpdateDropHint();
+    }
+
+    private void UpdateDropHint() => dropHint.Visibility = _viewModel.GameFiles.Count == 0 && !_guideDemo ? Visibility.Visible : Visibility.Collapsed;
 
     protected override ListView? FileListView => lvFiles;
 

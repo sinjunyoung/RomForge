@@ -680,6 +680,7 @@ public abstract class LocalizedStrings
     public abstract string GuideButtonClose { get; }
     public abstract string GuideButtonDone { get; }
     public abstract string GuideButtonNext { get; }
+    public abstract string GuideButtonPrevious { get; }
     public abstract string GuideCompressButtons { get; }
     public abstract string GuideCompressList { get; }
     public abstract string GuideCompressOutput { get; }
@@ -700,6 +701,19 @@ public abstract class LocalizedStrings
     public abstract string GuidePc98Source { get; }
     public abstract string GuidePc98Start { get; }
     public abstract string GuideSample { get; }
+    public abstract string GuideSwitchRepackCover { get; }
+    public abstract string GuideSwitchRepackFields { get; }
+    public abstract string GuideSwitchRepackForceLanguage { get; }
+    public abstract string GuideSwitchRepackFormat { get; }
+    public abstract string GuideSwitchRepackLanguages { get; }
+    public abstract string GuideSwitchRepackList { get; }
+    public abstract string GuideSwitchRepackListButtons { get; }
+    public abstract string GuideSwitchRepackLz4 { get; }
+    public abstract string GuideSwitchRepackOutput { get; }
+    public abstract string GuideSwitchRepackPatch { get; }
+    public abstract string GuideSwitchRepackRebuild { get; }
+    public abstract string GuideSwitchRepackStart { get; }
+    public abstract string GuideSwitchRepackUnpack { get; }
 
     // Header
     public abstract string HeaderBundleEntryCount { get; }

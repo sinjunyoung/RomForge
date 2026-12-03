@@ -680,6 +680,7 @@ public sealed class English : LocalizedStrings
     public override string GuideButtonClose => "Close";
     public override string GuideButtonDone => "Done";
     public override string GuideButtonNext => "Next";
+    public override string GuideButtonPrevious => "Previous";
     public override string GuideCompressButtons => "You can also add files with the Add File and Add Folder buttons. Use Remove Selected and Clear to tidy up the list.";
     public override string GuideCompressList => "Drag the files or folders to compress here. Below is an example of the list you get after adding them. The badge in the convert column shows the target format, decided automatically by format rules (ISO→CHD, NSP→NSZ, CHD→ISO and so on).";
     public override string GuideCompressOutput => "This is where result files are created. Turn the toggle on and pick a folder to save there; leave it off to use the default location.";
@@ -700,6 +701,19 @@ public sealed class English : LocalizedStrings
     public override string GuidePc98Source => "Select the source disk image. Drag an HDI, NHD or THD file here, or click to browse.";
     public override string GuidePc98Start => "Press Start to create the patched image in an output folder next to the source file. The folder opens when it finishes.";
     public override string GuideSample => "Example view (not real files)";
+    public override string GuideSwitchRepackCover => "This is the cover image of the selected language. Drop an image file (PNG, JPG, GIF, BMP, WEBP) here to replace it, or drag the image out to save it as a file.";
+    public override string GuideSwitchRepackFields => "Game name and publisher can be edited per selected language. Enter a 16-digit hex value in ID to change the Title ID; leave it empty to keep the original. Choosing a Multi-ROM index builds only the title with that index.";
+    public override string GuideSwitchRepackForceLanguage => "Force language keeps only the language selected in the list turned on and turns all others off when repacking. Press Cancel forced language to undo it.";
+    public override string GuideSwitchRepackFormat => "Choose the output file format. NSZ produces a compressed file. The compression level and mode use the values saved in settings.";
+    public override string GuideSwitchRepackLanguages => "When files are in the list, their supported languages appear here. Select a language to see its details on the right. Languages you uncheck are turned off when you run 'Unpack + Repack'.";
+    public override string GuideSwitchRepackList => "Drag game files (NSP, NSZ, XCI, XCZ) or folders here. Below is an example of the list after adding them. A base game (B) or update (U) is replaced by the file you add later (versions are not compared), and DLC (D) keeps being added as long as the title ID differs.";
+    public override string GuideSwitchRepackListButtons => "You can also add files with the Add file and Add folder buttons. The patch-shaped button assigns Korean patches in bulk by title ID; click it to choose Find in folder or Find in archive (zip/7z). Use Remove selected and Clear to tidy the list.";
+    public override string GuideSwitchRepackLz4 => "Check this to compress the title's romfs with Lz4. Base game and update are merged into one, so checking either one is enough. The top checkbox selects or clears all.";
+    public override string GuideSwitchRepackOutput => "This is the work folder. Drag a folder here or pick one with the button on the right. If it contains an unpacked folder, it is loaded into the list automatically. The folder opens when a job finishes, and the last one used is remembered.";
+    public override string GuideSwitchRepackPatch => "Assign a Korean patch in each row's patch cell. Click the cell for Select folder / Select archive (zip/7z) / Deselect, or drag a folder or archive onto it. For base game and update, assigning one also assigns the other.";
+    public override string GuideSwitchRepackRebuild => "Builds the NSP/NSZ from the contents of an already unpacked unpacked folder. It can run even if no source file is in the list, but not if the unpacked folder does not exist. Patches assigned in the list are not applied by this button.";
+    public override string GuideSwitchRepackStart => "Unpacks and repacks in one go using streaming. Patches assigned in the list are applied by this button. While running, the button becomes a cancel button, and progress is shown on the bar below.";
+    public override string GuideSwitchRepackUnpack => "Unpacks the source files into the unpacked folder inside the work folder. A base game must be in the list, and if an unpacked folder already exists you are asked before it is deleted and recreated.";
 
     // Header
     public override string HeaderBundleEntryCount => "Files";

@@ -680,6 +680,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideButtonClose => "关闭";
     public override string GuideButtonDone => "完成";
     public override string GuideButtonNext => "下一步";
+    public override string GuideButtonPrevious => "上一步";
     public override string GuideCompressButtons => "也可以用“添加文件”“添加文件夹”按钮把文件加入列表。可用“删除所选”和“清空”整理列表。";
     public override string GuideCompressList => "请将要压缩的文件或文件夹拖到这里。下面是添加后列表的示例。转换列的标记显示将转换成的格式，由格式规则自动决定（ISO→CHD、NSP→NSZ、CHD→ISO 等）。";
     public override string GuideCompressOutput => "这里是结果文件的生成位置。开启开关并指定文件夹后会保存到该文件夹，关闭则使用默认位置。";
@@ -700,6 +701,19 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePc98Source => "请指定原始磁盘映像。可拖入 HDI、NHD、THD 文件，或点击选择。";
     public override string GuidePc98Start => "点击开始后，会在原始文件所在文件夹的 output 文件夹中生成已打补丁的映像，完成后会自动打开该文件夹。";
     public override string GuideSample => "示例画面（并非真实文件）";
+    public override string GuideSwitchRepackCover => "这是所选语言的封面图片。将图片文件(PNG、JPG、GIF、BMP、WEBP)拖入即可更换，也可以把图片拖出来保存为文件。";
+    public override string GuideSwitchRepackFields => "游戏名称和发行商可按所选语言分别修改。在 ID 中输入 16 位十六进制数可更改 Title ID，留空则使用原始 ID。选择多 ROM 索引后，只会生成该索引对应的标题。";
+    public override string GuideSwitchRepackForceLanguage => "点击强制设置语言后，重新打包时只开启列表中选中的语言，其余全部关闭。要恢复请点击取消强制语言。";
+    public override string GuideSwitchRepackFormat => "选择输出文件格式。选择 NSZ 会生成压缩文件。压缩级别和方式使用设置中保存的值。";
+    public override string GuideSwitchRepackLanguages => "向列表添加文件后，支持的语言会显示在这里。选择语言后，右侧会显示该语言的信息。取消勾选的语言会在执行“解包 + 重新打包”时被关闭。";
+    public override string GuideSwitchRepackList => "请把游戏文件(NSP、NSZ、XCI、XCZ)或文件夹拖到这里。下面是添加后的列表示例。本体(B)和更新(U)会被后添加的文件替换(不比较版本)，DLC(D)只要标题 ID 不同就会继续添加。";
+    public override string GuideSwitchRepackListButtons => "也可以用添加文件、添加文件夹按钮来添加。补丁形状的按钮可按标题 ID 批量指定韩文补丁，点击后会出现从文件夹查找 / 从压缩文件(zip/7z)查找菜单。可用删除所选和全部清除整理列表。";
+    public override string GuideSwitchRepackLz4 => "勾选后，会用 Lz4 压缩该标题的 romfs。本体和更新会合并为一个，因此勾选其中一个即可。最上方的复选框用于全选或全部取消。";
+    public override string GuideSwitchRepackOutput => "这是工作文件夹。可拖入文件夹，或用右侧按钮选择。如果其中有 unpacked 文件夹，会自动加载到列表中。任务完成后会打开该文件夹，并记住最后使用的文件夹。";
+    public override string GuideSwitchRepackPatch => "请在每一行的补丁栏指定韩文补丁。点击该栏会出现选择文件夹 / 选择压缩文件(zip/7z) / 取消选择菜单，也可以把文件夹或压缩文件拖到该栏。本体和更新只需指定其中一个，另一个会同步指定。";
+    public override string GuideSwitchRepackRebuild => "使用已经解包好的 unpacked 文件夹内容来生成 NSP/NSZ。即使列表中没有源文件也可以运行，但没有 unpacked 文件夹时无法运行。此按钮不会应用列表中指定的补丁。";
+    public override string GuideSwitchRepackStart => "以流式处理一次完成解包和重新打包。列表中指定的补丁会在此按钮中应用。运行时按钮会变为取消按钮，进度可在下方进度条中查看。";
+    public override string GuideSwitchRepackUnpack => "将源文件解包到工作文件夹内的 unpacked 文件夹。列表中必须有本体；如果已存在 unpacked 文件夹，会在删除并重新创建前先询问。";
 
     // Header
     public override string HeaderBundleEntryCount => "文件数";

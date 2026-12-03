@@ -680,6 +680,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuideButtonClose => "關閉";
     public override string GuideButtonDone => "完成";
     public override string GuideButtonNext => "下一步";
+    public override string GuideButtonPrevious => "上一步";
     public override string GuideCompressButtons => "也可以使用「新增檔案」「新增資料夾」按鈕將檔案加入清單。可用「移除所選」和「清空」整理清單。";
     public override string GuideCompressList => "請將要壓縮的檔案或資料夾拖曳到這裡。下方是加入後清單的範例。轉換欄的標籤顯示將轉換成的格式，由格式規則自動決定（ISO→CHD、NSP→NSZ、CHD→ISO 等）。";
     public override string GuideCompressOutput => "這裡是結果檔案的產生位置。開啟開關並指定資料夾後會儲存到該資料夾，關閉則使用預設位置。";
@@ -700,6 +701,19 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuidePc98Source => "請指定原始磁碟映像。可拖入 HDI、NHD、THD 檔案，或點擊選擇。";
     public override string GuidePc98Start => "按下開始後，會在原始檔案所在資料夾的 output 資料夾中產生已修補的映像，完成後會自動開啟該資料夾。";
     public override string GuideSample => "範例畫面（並非真實檔案）";
+    public override string GuideSwitchRepackCover => "這是所選語言的封面圖片。將圖片檔(PNG、JPG、GIF、BMP、WEBP)拖入即可更換，也可以把圖片拖出來儲存為檔案。";
+    public override string GuideSwitchRepackFields => "遊戲名稱和發行商可依所選語言分別修改。在 ID 中輸入 16 位十六進位數可變更 Title ID，留空則使用原始 ID。選擇多 ROM 索引後，只會產生該索引對應的標題。";
+    public override string GuideSwitchRepackForceLanguage => "按下強制設定語言後，重新打包時只開啟清單中選取的語言，其餘全部關閉。要還原請按取消強制語言。";
+    public override string GuideSwitchRepackFormat => "選擇輸出檔案格式。選擇 NSZ 會產生壓縮檔。壓縮等級和方式使用設定中儲存的值。";
+    public override string GuideSwitchRepackLanguages => "將檔案加入清單後，支援的語言會顯示在這裡。選擇語言後，右側會顯示該語言的資訊。取消勾選的語言會在執行「解包 + 重新打包」時被關閉。";
+    public override string GuideSwitchRepackList => "請把遊戲檔案(NSP、NSZ、XCI、XCZ)或資料夾拖到這裡。下方是加入後的清單範例。本體(B)和更新(U)會被後加入的檔案取代(不比較版本)，DLC(D)只要標題 ID 不同就會持續新增。";
+    public override string GuideSwitchRepackListButtons => "也可以用新增檔案、新增資料夾按鈕來加入。修補檔形狀的按鈕可依標題 ID 批次指定韓文修補檔，點擊後會出現從資料夾尋找 / 從壓縮檔(zip/7z)尋找選單。可用刪除所選和全部清除整理清單。";
+    public override string GuideSwitchRepackLz4 => "勾選後，會用 Lz4 壓縮該標題的 romfs。本體和更新會合併為一個，因此勾選其中一個即可。最上方的核取方塊用於全選或全部取消。";
+    public override string GuideSwitchRepackOutput => "這是工作資料夾。可拖入資料夾，或用右側按鈕選擇。如果其中有 unpacked 資料夾，會自動載入到清單中。工作完成後會開啟該資料夾，並記住最後使用的資料夾。";
+    public override string GuideSwitchRepackPatch => "請在每一列的修補檔欄位指定韓文修補檔。點擊該欄會出現選擇資料夾 / 選擇壓縮檔(zip/7z) / 取消選擇選單，也可以把資料夾或壓縮檔拖到該欄。本體和更新只需指定其中一個，另一個會同步指定。";
+    public override string GuideSwitchRepackRebuild => "使用已經解包好的 unpacked 資料夾內容來產生 NSP/NSZ。即使清單中沒有來源檔案也可以執行，但沒有 unpacked 資料夾時無法執行。此按鈕不會套用清單中指定的修補檔。";
+    public override string GuideSwitchRepackStart => "以串流方式一次完成解包和重新打包。清單中指定的修補檔會在此按鈕中套用。執行時按鈕會變為取消按鈕，進度可在下方進度列中查看。";
+    public override string GuideSwitchRepackUnpack => "將來源檔案解包到工作資料夾內的 unpacked 資料夾。清單中必須有本體；如果已存在 unpacked 資料夾，會在刪除並重新建立前先詢問。";
 
     // Header
     public override string HeaderBundleEntryCount => "檔案數";

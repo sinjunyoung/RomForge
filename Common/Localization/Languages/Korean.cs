@@ -680,6 +680,7 @@ public sealed class Korean : LocalizedStrings
     public override string GuideButtonClose => "종료";
     public override string GuideButtonDone => "완료";
     public override string GuideButtonNext => "다음";
+    public override string GuideButtonPrevious => "이전";
     public override string GuideCompressButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제와 초기화로 목록을 정리할 수 있어요.";
     public override string GuideCompressList => "압축할 파일이나 폴더를 여기로 드래그하세요. 아래는 추가했을 때 나오는 목록 예시예요. 변환 열의 배지는 어떤 형식으로 바뀌는지 알려주고, 형식별 규칙에 따라 자동으로 정해져요 (ISO→CHD, NSP→NSZ, CHD→ISO 등).";
     public override string GuideCompressOutput => "결과 파일이 만들어질 위치예요. 토글을 켜고 폴더를 지정하면 그 폴더에 저장하고, 끄면 기본 위치에 만들어져요.";
@@ -700,6 +701,19 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePc98Source => "원본 디스크 이미지를 지정하세요. HDI, NHD, THD 파일을 드래그하거나 클릭해서 선택할 수 있어요.";
     public override string GuidePc98Start => "시작을 누르면 원본이 있는 폴더의 output 폴더에 패치된 이미지가 만들어지고, 끝나면 그 폴더가 열려요.";
     public override string GuideSample => "예시 화면 (실제 파일이 아니에요)";
+    public override string GuideSwitchRepackCover => "선택한 언어의 커버 이미지예요. 이미지 파일(PNG, JPG, GIF, BMP, WEBP)을 끌어다 놓으면 바꿀 수 있고, 반대로 이미지를 밖으로 끌어내면 파일로 저장할 수 있어요.";
+    public override string GuideSwitchRepackFields => "게임명과 배급사는 선택한 언어별로 바꿀 수 있어요. ID에 16자리 16진수를 넣으면 Title ID가 바뀌고, 비워두면 원본 ID를 써요. 멀티롬 인덱스를 고르면 해당 인덱스의 타이틀만 만들어져요.";
+    public override string GuideSwitchRepackForceLanguage => "강제 언어 설정을 누르면 목록에서 고른 언어만 켜고 나머지는 전부 끄고 리팩해요. 되돌리려면 강제 언어 취소를 누르세요.";
+    public override string GuideSwitchRepackFormat => "만들 파일 형식을 고르세요. NSZ를 고르면 압축해서 만들어요. 압축 레벨과 방식은 설정에 저장된 값을 사용해요.";
+    public override string GuideSwitchRepackLanguages => "목록에 파일을 넣으면 지원 언어가 여기에 나타나요. 언어를 고르면 오른쪽에 그 언어의 정보가 보여요. 체크를 해제한 언어는 '언팩 + 리팩'을 실행할 때 꺼져요.";
+    public override string GuideSwitchRepackList => "게임 파일(NSP, NSZ, XCI, XCZ)이나 폴더를 여기로 드래그하세요. 아래는 추가했을 때 나오는 목록 예시예요. 본편(B)과 업데이트(U)는 새로 넣은 파일로 교체되고(버전은 비교하지 않아요), DLC(D)는 타이틀 ID가 다르면 계속 추가돼요.";
+    public override string GuideSwitchRepackListButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 패치 모양 버튼은 한글패치를 타이틀 ID 기준으로 한 번에 지정하는 버튼이고, 누르면 폴더에서 찾기 / 압축파일(zip/7z)에서 찾기 메뉴가 나와요. 선택 삭제와 전체 삭제로 목록을 정리하세요.";
+    public override string GuideSwitchRepackLz4 => "체크하면 해당 타이틀의 romfs를 Lz4로 압축해요. 본편과 업데이트는 하나로 합쳐지니 둘 중 하나만 체크해도 돼요. 맨 위 체크박스는 전체 선택·해제예요.";
+    public override string GuideSwitchRepackOutput => "작업 폴더예요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. 이 폴더 안에 unpacked 폴더가 있으면 목록에 자동으로 불러와요. 작업이 끝나면 이 폴더가 열리고, 마지막에 쓴 폴더는 기억돼요.";
+    public override string GuideSwitchRepackPatch => "각 줄의 패치 칸에 한글패치를 지정하세요. 칸을 클릭하면 폴더 선택 / 압축파일 선택(zip/7z) / 선택 해제 메뉴가 나오고, 폴더나 압축파일을 칸에 드래그해도 돼요. 본편과 업데이트는 한쪽에 지정하면 다른 쪽에도 같이 지정돼요.";
+    public override string GuideSwitchRepackRebuild => "이미 언팩해 둔 unpacked 폴더의 내용으로 NSP/NSZ를 만들어요. 원본 파일이 목록에 없어도 실행할 수 있고, unpacked 폴더가 없으면 실행되지 않아요. 이 버튼에서는 목록에 지정한 한글패치가 적용되지 않아요.";
+    public override string GuideSwitchRepackStart => "언팩과 리팩을 한 번에 스트리밍 방식으로 진행해요. 목록에 지정한 한글패치는 이 버튼에서 적용돼요. 진행 중에는 버튼이 취소 버튼으로 바뀌고, 진행률은 아래 막대에서 볼 수 있어요.";
+    public override string GuideSwitchRepackUnpack => "원본 파일을 풀어서 작업 폴더의 unpacked 폴더에 저장해요. 목록에 본편이 있어야 하고, 이미 unpacked 폴더가 있으면 지우고 새로 만들기 전에 먼저 물어봐요.";
 
     // Header
     public override string HeaderBundleEntryCount => "파일 수";

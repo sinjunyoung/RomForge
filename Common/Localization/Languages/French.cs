@@ -680,6 +680,7 @@ public sealed class French : LocalizedStrings
     public override string GuideButtonClose => "Fermer";
     public override string GuideButtonDone => "Terminé";
     public override string GuideButtonNext => "Suivant";
+    public override string GuideButtonPrevious => "Précédent";
     public override string GuideCompressButtons => "Vous pouvez aussi ajouter des fichiers avec les boutons d’ajout de fichier et de dossier. Les boutons de suppression de la sélection et de vidage permettent de ranger la liste.";
     public override string GuideCompressList => "Glissez ici les fichiers ou dossiers à compresser. Voici un exemple de la liste obtenue après l’ajout. Le badge de la colonne de conversion indique le format cible, déterminé automatiquement selon des règles (ISO→CHD, NSP→NSZ, CHD→ISO, etc.).";
     public override string GuideCompressOutput => "C’est l’emplacement où les fichiers résultants sont créés. Activez l’interrupteur et choisissez un dossier pour y enregistrer ; désactivé, l’emplacement par défaut est utilisé.";
@@ -700,6 +701,19 @@ public sealed class French : LocalizedStrings
     public override string GuidePc98Source => "Sélectionnez l’image disque source. Glissez un fichier HDI, NHD ou THD, ou cliquez pour parcourir.";
     public override string GuidePc98Start => "Appuyez sur le bouton de démarrage pour créer l’image patchée dans un dossier output à côté du fichier source ; il s’ouvre à la fin.";
     public override string GuideSample => "Exemple (fichiers fictifs)";
+    public override string GuideSwitchRepackCover => "Voici la jaquette de la langue sélectionnée. Déposez un fichier image (PNG, JPG, GIF, BMP, WEBP) pour la remplacer, ou faites glisser l'image à l'extérieur pour l'enregistrer en fichier.";
+    public override string GuideSwitchRepackFields => "Le nom du jeu et l'éditeur se modifient pour chaque langue sélectionnée. Saisissez 16 chiffres hexadécimaux dans ID pour changer le Title ID ; laissez vide pour garder l'original. Choisir un index multi-ROM ne génère que le titre de cet index.";
+    public override string GuideSwitchRepackForceLanguage => "Forcer la langue ne laisse activée que la langue choisie dans la liste et désactive toutes les autres lors du repack. Pour annuler, cliquez sur Annuler la langue forcée.";
+    public override string GuideSwitchRepackFormat => "Choisissez le format du fichier de sortie. NSZ produit un fichier compressé. Le niveau et le mode de compression utilisent les valeurs enregistrées dans les paramètres.";
+    public override string GuideSwitchRepackLanguages => "Quand la liste contient des fichiers, leurs langues prises en charge apparaissent ici. Sélectionnez une langue pour voir ses informations à droite. Les langues décochées sont désactivées lors de « Extraire + Repack ».";
+    public override string GuideSwitchRepackList => "Faites glisser ici des fichiers de jeu (NSP, NSZ, XCI, XCZ) ou des dossiers. Voici un exemple de liste après ajout. Le jeu de base (B) et la mise à jour (U) sont remplacés par le fichier ajouté en dernier (les versions ne sont pas comparées), et les DLC (D) continuent de s'ajouter tant que le title ID diffère.";
+    public override string GuideSwitchRepackListButtons => "Vous pouvez aussi ajouter des fichiers avec les boutons Ajouter un fichier et Ajouter un dossier. Le bouton en forme de patch attribue les patchs coréens en lot selon le title ID ; cliquez dessus pour choisir Chercher dans un dossier ou Chercher dans une archive (zip/7z). Utilisez Supprimer la sélection et Tout effacer pour ranger la liste.";
+    public override string GuideSwitchRepackLz4 => "Cochez pour compresser le romfs du titre en Lz4. Le jeu de base et la mise à jour sont fusionnés en un seul : cocher l'un des deux suffit. La case du haut sélectionne ou désélectionne tout.";
+    public override string GuideSwitchRepackOutput => "C'est le dossier de travail. Faites-y glisser un dossier ou choisissez-en un avec le bouton de droite. S'il contient un dossier unpacked, il est chargé automatiquement dans la liste. Le dossier s'ouvre à la fin d'un traitement et le dernier utilisé est mémorisé.";
+    public override string GuideSwitchRepackPatch => "Attribuez un patch coréen dans la case patch de chaque ligne. Cliquez dessus pour Sélectionner un dossier / Sélectionner une archive (zip/7z) / Désélectionner, ou faites-y glisser un dossier ou une archive. Pour le jeu de base et la mise à jour, l'attribution à l'un l'attribue aussi à l'autre.";
+    public override string GuideSwitchRepackRebuild => "Crée le NSP/NSZ à partir du contenu d'un dossier unpacked déjà extrait. Il peut s'exécuter même sans fichier source dans la liste, mais pas si le dossier unpacked n'existe pas. Les patchs attribués dans la liste ne sont pas appliqués par ce bouton.";
+    public override string GuideSwitchRepackStart => "Extrait et repacke en une seule fois en mode streaming. Les patchs attribués dans la liste sont appliqués par ce bouton. Pendant l'exécution, le bouton devient un bouton d'annulation et la progression s'affiche sur la barre ci-dessous.";
+    public override string GuideSwitchRepackUnpack => "Extrait les fichiers sources dans le dossier unpacked du dossier de travail. Un jeu de base doit figurer dans la liste, et si un dossier unpacked existe déjà, une confirmation est demandée avant de le supprimer et de le recréer.";
 
     // Header
     public override string HeaderBundleEntryCount => "Fichiers";

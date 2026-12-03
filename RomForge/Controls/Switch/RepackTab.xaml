@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:local="clr-namespace:RomForge.Controls.Switch"
              mc:Ignorable="d" 
              d:DesignHeight="580" d:DesignWidth="800">
@@ -16,7 +17,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <TabControl Grid.Row="0" Margin="0,0,0,5" SelectedIndex="0" Background="Transparent" BorderThickness="0">
+            <TabControl Grid.Row="0" Margin="0,0,0,5" SelectedIndex="{Binding InnerTabIndex, Mode=TwoWay}" Background="Transparent" BorderThickness="0">
                 <TabItem IsEnabled="{Binding IsIdle}">
                     <TabItem.Header>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -24,7 +25,118 @@
                             <TextBlock Text="{Binding Path=Current.LabelFile, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                         </StackPanel>
                     </TabItem.Header>
+                    <Grid guide:GuideTarget.Key="Switch.Repack.List">
                     <local:RepackListControl x:Name="titleList" IsEnabled="{Binding IsIdle}" Margin="5,0,5,0" />
+                    <StackPanel x:Name="GuideDemo" Margin="15,46,66,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                            <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#320078D4" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="B" Foreground="#64B4FF" FontWeight="Bold" FontSize="11"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                <TextBlock Text="0100AAAA00000000" FontSize="10" Foreground="Gray"/>
+                                                <Border Background="#3C0096FF" CornerRadius="2" Padding="3,0" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="nsp" Foreground="#64C8FF" FontSize="9" FontWeight="Bold"/>
+                                                </Border>
+                                                <TextBlock Text="1.0.0" FontSize="10" Foreground="Gray" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Width="32" Height="32" CornerRadius="4" Background="#3A3A40" BorderBrush="#5A5A62" BorderThickness="1" HorizontalAlignment="Center">
+                                        <Image Source="/Assets/Images/Patch.png" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="5.2 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <CheckBox Grid.Column="4" Style="{StaticResource SplitCheckBoxStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="True" IsThreeState="False"/>
+                                </Grid>
+                            </Border>
+                            <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#32107C10" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="U" Foreground="#64D264" FontWeight="Bold" FontSize="11"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Sample Game" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                <TextBlock Text="0100AAAA00000800" FontSize="10" Foreground="Gray"/>
+                                                <Border Background="#3C0096FF" CornerRadius="2" Padding="3,0" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="nsp" Foreground="#64C8FF" FontSize="9" FontWeight="Bold"/>
+                                                </Border>
+                                                <TextBlock Text="1.1.0" FontSize="10" Foreground="Gray" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Width="32" Height="32" CornerRadius="4" Background="#3A3A40" BorderBrush="#5A5A62" BorderThickness="1" HorizontalAlignment="Center">
+                                        <Image Source="/Assets/Images/Patch.png" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="0.4 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <CheckBox Grid.Column="4" Style="{StaticResource SplitCheckBoxStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="False" IsThreeState="False"/>
+                                </Grid>
+                            </Border>
+                            <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#32C88200" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="D" Foreground="#FFBE50" FontWeight="Bold" FontSize="11"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Sample Game (DLC 1001)" FontWeight="Bold" FontSize="12" Foreground="#DCDCDC"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                <TextBlock Text="0100AAAA00001001" FontSize="10" Foreground="Gray"/>
+                                                <Border Background="#3C0096FF" CornerRadius="2" Padding="3,0" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="nsp" Foreground="#64C8FF" FontSize="9" FontWeight="Bold"/>
+                                                </Border>
+                                                <TextBlock Text="1.0.0" FontSize="10" Foreground="Gray" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Width="32" Height="32" CornerRadius="4" Background="#3A3A40" BorderBrush="#5A5A62" BorderThickness="1" HorizontalAlignment="Center">
+                                        <Image Source="/Assets/Images/Patch.png" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="3" Text="0.1 GB" FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    <CheckBox Grid.Column="4" Style="{StaticResource SplitCheckBoxStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" IsChecked="False" IsThreeState="False"/>
+                                </Grid>
+                            </Border>
+                    </StackPanel>
+                    </Grid>
                 </TabItem>
                 <TabItem IsEnabled="{Binding IsIdle}">
                     <TabItem.Header>
@@ -43,8 +155,8 @@
                 </TabItem>
             </TabControl>
             <StackPanel Grid.Row="1" Margin="5,0,5,5">
-                <local:SwitchOutputFormatSelector Margin="5,0,0,5" Format="{Binding OutputFormat, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"/>
-                <Grid Height="36">
+                <local:SwitchOutputFormatSelector guide:GuideTarget.Key="Switch.Repack.Format" Margin="5,0,0,5" Format="{Binding OutputFormat, Mode=TwoWay}" IsEnabled="{Binding IsIdle}"/>
+                <Grid guide:GuideTarget.Key="Switch.Repack.Output" Height="36">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
@@ -67,9 +179,9 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="2*"/>
                 </Grid.ColumnDefinitions>
-                <core:IconButton Grid.Column="0" DefaultText="{Binding Path=Current.ButtonUnpack, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Unpack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsUnpackRunning}" IsEnabled="{Binding UnpackEnabled}" Click="BtnUnpack_Click"/>
-                <core:IconButton Grid.Column="1" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonRepackFolderBased, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Repack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsRebuildRunning}" IsEnabled="{Binding RebuildEnabled}" Click="BtnRebuild_Click"/>
-                <core:IconButton Grid.Column="2" Margin="5,0,5,0" DefaultText="{Binding Path=Current.ButtonUnpackAndRepackStreaming, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/UnRepack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsFullRunning}" IsEnabled="{Binding StartEnabled}" Click="BtnStart_Click"/>
+                <core:IconButton guide:GuideTarget.Key="Switch.Repack.Unpack" Grid.Column="0" DefaultText="{Binding Path=Current.ButtonUnpack, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Unpack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsUnpackRunning}" IsEnabled="{Binding UnpackEnabled}" Click="BtnUnpack_Click"/>
+                <core:IconButton guide:GuideTarget.Key="Switch.Repack.Rebuild" Grid.Column="1" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonRepackFolderBased, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Repack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsRebuildRunning}" IsEnabled="{Binding RebuildEnabled}" Click="BtnRebuild_Click"/>
+                <core:IconButton guide:GuideTarget.Key="Switch.Repack.Start" Grid.Column="2" Margin="5,0,5,0" DefaultText="{Binding Path=Current.ButtonUnpackAndRepackStreaming, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/UnRepack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsFullRunning}" IsEnabled="{Binding StartEnabled}" Click="BtnStart_Click"/>
             </Grid>
 
             <Border Grid.Row="3" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Margin="5,0,5,5" Padding="8,0">

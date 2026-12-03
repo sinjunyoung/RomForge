@@ -680,6 +680,7 @@ public sealed class German : LocalizedStrings
     public override string GuideButtonClose => "Schließen";
     public override string GuideButtonDone => "Fertig";
     public override string GuideButtonNext => "Weiter";
+    public override string GuideButtonPrevious => "Zurück";
     public override string GuideCompressButtons => "Dateien lassen sich auch über die Schaltflächen zum Hinzufügen von Dateien und Ordnern aufnehmen. Mit „Auswahl entfernen“ und „Leeren“ räumen Sie die Liste auf.";
     public override string GuideCompressList => "Ziehen Sie die zu komprimierenden Dateien oder Ordner hierher. Unten sehen Sie ein Beispiel der Liste nach dem Hinzufügen. Das Etikett in der Konvertierungsspalte zeigt das Zielformat, das automatisch nach Regeln bestimmt wird (ISO→CHD, NSP→NSZ, CHD→ISO usw.).";
     public override string GuideCompressOutput => "Hier werden die Ergebnisdateien erstellt. Aktivieren Sie den Schalter und wählen Sie einen Ordner, um dort zu speichern; ausgeschaltet wird der Standardort verwendet.";
@@ -700,6 +701,19 @@ public sealed class German : LocalizedStrings
     public override string GuidePc98Source => "Wählen Sie das Quell-Abbild aus. Ziehen Sie eine HDI-, NHD- oder THD-Datei hierher oder klicken Sie zum Durchsuchen.";
     public override string GuidePc98Start => "Mit dem Start-Button wird das gepatchte Abbild in einem Ordner output neben der Quelldatei erstellt; der Ordner öffnet sich danach.";
     public override string GuideSample => "Beispielansicht (keine echten Dateien)";
+    public override string GuideSwitchRepackCover => "Das ist das Titelbild der ausgewählten Sprache. Ziehen Sie eine Bilddatei (PNG, JPG, GIF, BMP, WEBP) hierher, um es zu ersetzen, oder ziehen Sie das Bild heraus, um es als Datei zu speichern.";
+    public override string GuideSwitchRepackFields => "Spielname und Herausgeber lassen sich pro ausgewählter Sprache ändern. Geben Sie bei ID 16 Hexadezimalziffern ein, um die Title ID zu ändern; leer lassen behält die ursprüngliche. Bei Auswahl eines Multi-ROM-Index wird nur der Titel mit diesem Index erstellt.";
+    public override string GuideSwitchRepackForceLanguage => "Sprache erzwingen lässt beim Repack nur die in der Liste gewählte Sprache aktiviert und schaltet alle anderen aus. Zum Rückgängigmachen auf Erzwungene Sprache aufheben klicken.";
+    public override string GuideSwitchRepackFormat => "Wählen Sie das Ausgabeformat. NSZ erzeugt eine komprimierte Datei. Kompressionsstufe und -modus stammen aus den gespeicherten Einstellungen.";
+    public override string GuideSwitchRepackLanguages => "Sobald Dateien in der Liste sind, erscheinen hier deren unterstützte Sprachen. Wählen Sie eine Sprache, um rechts ihre Angaben zu sehen. Abgewählte Sprachen werden bei „Entpacken + Repack“ ausgeschaltet.";
+    public override string GuideSwitchRepackList => "Ziehen Sie Spieldateien (NSP, NSZ, XCI, XCZ) oder Ordner hierher. Unten sehen Sie ein Beispiel der Liste nach dem Hinzufügen. Hauptspiel (B) und Update (U) werden durch die später hinzugefügte Datei ersetzt (Versionen werden nicht verglichen), DLC (D) wird weiter hinzugefügt, solange sich die Title ID unterscheidet.";
+    public override string GuideSwitchRepackListButtons => "Dateien lassen sich auch über die Schaltflächen Datei hinzufügen und Ordner hinzufügen einfügen. Die Patch-Schaltfläche weist koreanische Patches gesammelt per Title ID zu; ein Klick öffnet das Menü In Ordner suchen / In Archiv suchen (zip/7z). Mit Auswahl entfernen und Leeren räumen Sie die Liste auf.";
+    public override string GuideSwitchRepackLz4 => "Aktivieren, um das romfs des Titels mit Lz4 zu komprimieren. Hauptspiel und Update werden zusammengeführt, daher genügt es, eines von beiden anzuhaken. Das obere Kontrollkästchen wählt alles aus oder ab.";
+    public override string GuideSwitchRepackOutput => "Das ist der Arbeitsordner. Ziehen Sie einen Ordner hierher oder wählen Sie ihn mit der Schaltfläche rechts. Enthält er einen Ordner unpacked, wird dieser automatisch in die Liste geladen. Nach Abschluss einer Aufgabe wird der Ordner geöffnet, und der zuletzt benutzte wird gemerkt.";
+    public override string GuideSwitchRepackPatch => "Weisen Sie in der Patch-Zelle jeder Zeile einen koreanischen Patch zu. Ein Klick auf die Zelle öffnet Ordner auswählen / Archiv auswählen (zip/7z) / Auswahl aufheben; Ordner oder Archive können auch auf die Zelle gezogen werden. Bei Hauptspiel und Update wird die Zuweisung an eines auch dem anderen zugewiesen.";
+    public override string GuideSwitchRepackRebuild => "Erstellt die NSP/NSZ aus dem Inhalt eines bereits entpackten Ordners unpacked. Es funktioniert auch ohne Quelldateien in der Liste, aber nicht, wenn der Ordner unpacked fehlt. In der Liste zugewiesene Patches werden von dieser Schaltfläche nicht angewendet.";
+    public override string GuideSwitchRepackStart => "Entpackt und repackt in einem Durchgang per Streaming. In der Liste zugewiesene Patches werden von dieser Schaltfläche angewendet. Während des Laufs wird die Schaltfläche zur Abbrechen-Schaltfläche, der Fortschritt steht im Balken darunter.";
+    public override string GuideSwitchRepackUnpack => "Entpackt die Quelldateien in den Ordner unpacked im Arbeitsordner. Ein Hauptspiel muss in der Liste sein, und existiert bereits ein Ordner unpacked, wird vor dem Löschen und Neuanlegen nachgefragt.";
 
     // Header
     public override string HeaderBundleEntryCount => "Dateien";
