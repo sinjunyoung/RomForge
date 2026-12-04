@@ -757,6 +757,22 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideSwitchSplitOutput => "分割したファイルが作成される出力フォルダーです。フォルダーをドラッグするか、右のボタンで選んでください。左のボタンは出力フォルダーを開きます。最後に使ったフォルダーは記憶されます。";
     public override string GuideSwitchSplitSelect => "チェックした項目だけが分割されます。一番上のチェックボックスで全選択・全解除ができ、展開した項目は1つずつチェックできます。何もチェックしていないと実行されません。";
     public override string GuideSwitchSplitStart => "準備ができたら開始を押して、チェックした項目を分割してください。リストが空の場合やキーがない場合は実行されません。実行中はボタンがキャンセルボタンに変わり、終わると出力フォルダーが開きます。";
+    public override string GuideWiiBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、WiiのISO、WBFS、RVZ、WIAファイルを1つ選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
+    public override string GuideWiiBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
+    public override string GuideWiiBrowserContent => "WiiのISO、WBFS、RVZ、WIAファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
+    public override string GuideWiiBrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
+    public override string GuideWiiBrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
+    public override string GuideWiiBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
+    public override string GuideWiiBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
+    public override string GuideWiiBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
+    public override string GuideWiiUBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、WUA、WUD、WUXファイルを複数まとめて選べます。フォルダーはドラッグでのみ開けます。新しく開くと、開いていたファイルは閉じられます。";
+    public override string GuideWiiUBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
+    public override string GuideWiiUBrowserContent => "WUA、WUD、WUXファイルまたはWUP/Loadiineフォルダーをここにドラッグするか、下のファイル追加ボタンでファイルを開いてください。本編、アップデート、DLCをまとめて開けます。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示され、タイトルごとに別のフォルダーに分かれます。";
+    public override string GuideWiiUBrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
+    public override string GuideWiiUBrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
+    public override string GuideWiiUBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
+    public override string GuideWiiUBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
+    public override string GuideWiiUBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
 
     // Header
     public override string HeaderBundleEntryCount => "ファイル数";

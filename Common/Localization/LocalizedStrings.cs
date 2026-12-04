@@ -757,6 +757,22 @@ public abstract class LocalizedStrings
     public abstract string GuideSwitchSplitOutput { get; }
     public abstract string GuideSwitchSplitSelect { get; }
     public abstract string GuideSwitchSplitStart { get; }
+    public abstract string GuideWiiBrowserAdd { get; }
+    public abstract string GuideWiiBrowserClear { get; }
+    public abstract string GuideWiiBrowserContent { get; }
+    public abstract string GuideWiiBrowserList { get; }
+    public abstract string GuideWiiBrowserNav { get; }
+    public abstract string GuideWiiBrowserSaveAll { get; }
+    public abstract string GuideWiiBrowserSaveChecked { get; }
+    public abstract string GuideWiiBrowserUncheck { get; }
+    public abstract string GuideWiiUBrowserAdd { get; }
+    public abstract string GuideWiiUBrowserClear { get; }
+    public abstract string GuideWiiUBrowserContent { get; }
+    public abstract string GuideWiiUBrowserList { get; }
+    public abstract string GuideWiiUBrowserNav { get; }
+    public abstract string GuideWiiUBrowserSaveAll { get; }
+    public abstract string GuideWiiUBrowserSaveChecked { get; }
+    public abstract string GuideWiiUBrowserUncheck { get; }
 
     // Header
     public abstract string HeaderBundleEntryCount { get; }

@@ -757,6 +757,22 @@ public sealed class Korean : LocalizedStrings
     public override string GuideSwitchSplitOutput => "분리한 파일이 만들어질 출력 폴더예요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. 왼쪽 버튼은 출력 폴더를 열어요. 마지막에 쓴 폴더는 기억돼요.";
     public override string GuideSwitchSplitSelect => "체크된 항목만 분리해요. 맨 위 체크박스로 전체를 선택하거나 해제할 수 있고, 펼친 항목은 하나씩 체크할 수 있어요. 아무것도 체크하지 않으면 실행되지 않아요.";
     public override string GuideSwitchSplitStart => "준비가 끝나면 시작을 눌러 체크한 항목을 분리하세요. 목록이 비어 있거나 키가 없으면 실행되지 않아요. 진행 중에는 버튼이 취소 버튼으로 바뀌고, 끝나면 출력 폴더가 열려요.";
+    public override string GuideWiiBrowserAdd => "파일 추가를 누르면 파일 선택 창이 열리고, Wii ISO, WBFS, RVZ, WIA 파일 하나를 고를 수 있어요. 새 파일을 열면 열려 있던 파일은 닫혀요.";
+    public override string GuideWiiBrowserClear => "비우기를 누르면 열어 둔 파일을 닫고 폴더 트리와 목록을 비워요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiBrowserContent => "Wii ISO, WBFS, RVZ, WIA 파일을 여기로 드래그하거나 아래 파일 추가 버튼으로 열어보세요. 한 번에 파일 하나만 열 수 있어요. 열면 왼쪽에 폴더 트리, 오른쪽에 선택한 폴더의 파일 목록이 나와요.";
+    public override string GuideWiiBrowserList => "폴더는 더블클릭하거나 Enter로 열어요. 맨 앞 체크박스로 저장할 항목을 고르고, 맨 위 체크박스는 현재 폴더의 항목을 모두 선택·해제해요. 항목을 오른쪽 클릭하면 다른 이름으로 저장할 수 있어요.";
+    public override string GuideWiiBrowserNav => "뒤로·앞으로·위로 버튼으로 폴더를 오가고, 가운데에는 현재 경로가 표시돼요. 오른쪽 검색 칸에 입력하면 목록을 검색할 수 있고, 체크한 항목이 있으면 개수가 맨 오른쪽에 나와요. 목록에서는 Alt+←/→/↑나 Backspace로도 이동할 수 있어요.";
+    public override string GuideWiiBrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiBrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiBrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiUBrowserAdd => "파일 추가를 누르면 파일 선택 창이 열리고, WUA, WUD, WUX 파일을 여러 개 한 번에 고를 수 있어요. 폴더는 드래그해서만 열 수 있어요. 새로 열면 열려 있던 파일은 닫혀요.";
+    public override string GuideWiiUBrowserClear => "비우기를 누르면 열어 둔 파일을 닫고 폴더 트리와 목록을 비워요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiUBrowserContent => "WUA, WUD, WUX 파일이나 WUP/Loadiine 폴더를 여기로 드래그하거나 아래 파일 추가 버튼으로 파일을 열어보세요. 본편, 업데이트, DLC를 함께 열 수 있어요. 열면 왼쪽에 폴더 트리, 오른쪽에 선택한 폴더의 파일 목록이 나오고, 타이틀마다 별도 폴더로 나뉘어요.";
+    public override string GuideWiiUBrowserList => "폴더는 더블클릭하거나 Enter로 열어요. 맨 앞 체크박스로 저장할 항목을 고르고, 맨 위 체크박스는 현재 폴더의 항목을 모두 선택·해제해요. 항목을 오른쪽 클릭하면 다른 이름으로 저장할 수 있어요.";
+    public override string GuideWiiUBrowserNav => "뒤로·앞으로·위로 버튼으로 폴더를 오가고, 가운데에는 현재 경로가 표시돼요. 오른쪽 검색 칸에 입력하면 목록을 검색할 수 있고, 체크한 항목이 있으면 개수가 맨 오른쪽에 나와요. 목록에서는 Alt+←/→/↑나 Backspace로도 이동할 수 있어요.";
+    public override string GuideWiiUBrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiUBrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiUBrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
 
     // Header
     public override string HeaderBundleEntryCount => "파일 수";

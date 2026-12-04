@@ -757,6 +757,22 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideSwitchSplitOutput => "这是拆分后文件的输出文件夹。可拖入文件夹，或用右侧按钮选择。左侧按钮用于打开输出文件夹。会记住最后使用的文件夹。";
     public override string GuideSwitchSplitSelect => "只会拆分已勾选的项目。最上方的复选框可全选或全部取消，展开后的项目可以逐个勾选。如果什么都没勾选则不会运行。";
     public override string GuideSwitchSplitStart => "准备好后点击开始，拆分已勾选的项目。列表为空或缺少密钥时不会运行。运行时按钮会变为取消按钮，完成后会打开输出文件夹。";
+    public override string GuideWiiBrowserAdd => "点击添加文件会打开文件选择窗口，可以选择一个 Wii ISO、WBFS、RVZ 或 WIA 文件。打开新文件时，原来打开的文件会被关闭。";
+    public override string GuideWiiBrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
+    public override string GuideWiiBrowserContent => "请把 Wii 的 ISO、WBFS、RVZ、WIA 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
+    public override string GuideWiiBrowserList => "双击文件夹或按 Enter 打开。用最前面的复选框选择要保存的项目，最上方的复选框会全选或取消当前文件夹中的所有项目。右键点击项目可以另存为。";
+    public override string GuideWiiBrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
+    public override string GuideWiiBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
+    public override string GuideWiiBrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
+    public override string GuideWiiBrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
+    public override string GuideWiiUBrowserAdd => "点击添加文件会打开文件选择窗口，可以一次选择多个 WUA、WUD、WUX 文件。文件夹只能通过拖入的方式打开。打开新文件时，原来打开的文件会被关闭。";
+    public override string GuideWiiUBrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
+    public override string GuideWiiUBrowserContent => "请把 WUA、WUD、WUX 文件或 WUP/Loadiine 文件夹拖到这里，或用下方的添加文件按钮打开文件。可以同时打开本体、更新和 DLC。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件，每个标题会分成各自的文件夹。";
+    public override string GuideWiiUBrowserList => "双击文件夹或按 Enter 打开。用最前面的复选框选择要保存的项目，最上方的复选框会全选或取消当前文件夹中的所有项目。右键点击项目可以另存为。";
+    public override string GuideWiiUBrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
+    public override string GuideWiiUBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
+    public override string GuideWiiUBrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
+    public override string GuideWiiUBrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
 
     // Header
     public override string HeaderBundleEntryCount => "文件数";

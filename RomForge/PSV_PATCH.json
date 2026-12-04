@@ -1439,17 +1439,17 @@
       "titleId": "PCSG00167",
       "region": "JP",
       "name": "데드 오어 얼라이브 5 플러스",
-      "version": "1.1",
+      "version": "1.2.4",
       "requiredUpdateVersion": "1.01",
       "user": "부끄지",
       "releaseLink": "https://github.com/snake759494/doa5-plus-vita-korean-patch",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "patchType": "Patch",
       "installType": "All",
       "enabled": true,
       "linkMode": "Individual",
       "links": [
-        { "url": "https://github.com/snake759494/doa5-plus-vita-korean-patch/releases/download/v1.2/DOA5Plus_Vita_KO_v1.2.zip" }
+        { "url": "https://github.com/snake759494/doa5-plus-vita-korean-patch/releases/download/v1.2.4/DOA5Plus_Vita_KO_v1.2.4.zip" }
       ],
       "patchTargets": [
         {

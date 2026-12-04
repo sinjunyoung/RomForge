@@ -757,6 +757,22 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuideSwitchSplitOutput => "這是拆分後檔案的輸出資料夾。可拖入資料夾，或用右側按鈕選擇。左側按鈕用於開啟輸出資料夾。會記住最後使用的資料夾。";
     public override string GuideSwitchSplitSelect => "只會拆分已勾選的項目。最上方的核取方塊可全選或全部取消，展開後的項目可以逐一勾選。如果什麼都沒勾選則不會執行。";
     public override string GuideSwitchSplitStart => "準備好後按下開始，拆分已勾選的項目。清單為空或缺少金鑰時不會執行。執行時按鈕會變為取消按鈕，完成後會開啟輸出資料夾。";
+    public override string GuideWiiBrowserAdd => "按下新增檔案會開啟檔案選擇視窗，可以選擇一個 Wii ISO、WBFS、RVZ 或 WIA 檔案。開啟新檔案時，原本開啟的檔案會被關閉。";
+    public override string GuideWiiBrowserClear => "按下清空會關閉已開啟的檔案，並清空資料夾樹和清單。只有在開啟了檔案時才能使用。";
+    public override string GuideWiiBrowserContent => "請把 Wii 的 ISO、WBFS、RVZ、WIA 檔案拖到這裡，或用下方的新增檔案按鈕開啟。一次只能開啟一個檔案。開啟後，左側顯示資料夾樹，右側顯示所選資料夾中的檔案。";
+    public override string GuideWiiBrowserList => "雙擊資料夾或按 Enter 開啟。用最前面的核取方塊選擇要儲存的項目，最上方的核取方塊會全選或取消目前資料夾中的所有項目。在項目上按右鍵可以另存新檔。";
+    public override string GuideWiiBrowserNav => "用上一頁、下一頁、往上按鈕在資料夾之間移動，中間顯示目前路徑。在右側搜尋框中輸入可搜尋清單，有勾選項目時數量會顯示在最右側。在清單中也可以用 Alt+←/→/↑ 或 Backspace 移動。";
+    public override string GuideWiiBrowserSaveAll => "全部儲存會儲存開啟的檔案中的所有檔案。選擇目的資料夾後，進度會顯示在下方的進度列中。只有在開啟了檔案時才能使用。";
+    public override string GuideWiiBrowserSaveChecked => "儲存所選檔案只會儲存已勾選的項目。只勾選了一個檔案時會詢問名稱和位置，勾選了多個項目或資料夾時則選擇目的資料夾。只有在有勾選項目時才能使用。";
+    public override string GuideWiiBrowserUncheck => "取消選取會取消所有已勾選的項目。只有在有勾選項目時才能使用。";
+    public override string GuideWiiUBrowserAdd => "按下新增檔案會開啟檔案選擇視窗，可以一次選擇多個 WUA、WUD、WUX 檔案。資料夾只能用拖曳的方式開啟。開啟新檔案時，原本開啟的檔案會被關閉。";
+    public override string GuideWiiUBrowserClear => "按下清空會關閉已開啟的檔案，並清空資料夾樹和清單。只有在開啟了檔案時才能使用。";
+    public override string GuideWiiUBrowserContent => "請把 WUA、WUD、WUX 檔案或 WUP/Loadiine 資料夾拖到這裡，或用下方的新增檔案按鈕開啟檔案。可以同時開啟本體、更新和 DLC。開啟後，左側顯示資料夾樹，右側顯示所選資料夾中的檔案，每個標題會分成各自的資料夾。";
+    public override string GuideWiiUBrowserList => "雙擊資料夾或按 Enter 開啟。用最前面的核取方塊選擇要儲存的項目，最上方的核取方塊會全選或取消目前資料夾中的所有項目。在項目上按右鍵可以另存新檔。";
+    public override string GuideWiiUBrowserNav => "用上一頁、下一頁、往上按鈕在資料夾之間移動，中間顯示目前路徑。在右側搜尋框中輸入可搜尋清單，有勾選項目時數量會顯示在最右側。在清單中也可以用 Alt+←/→/↑ 或 Backspace 移動。";
+    public override string GuideWiiUBrowserSaveAll => "全部儲存會儲存開啟的檔案中的所有檔案。選擇目的資料夾後，進度會顯示在下方的進度列中。只有在開啟了檔案時才能使用。";
+    public override string GuideWiiUBrowserSaveChecked => "儲存所選檔案只會儲存已勾選的項目。只勾選了一個檔案時會詢問名稱和位置，勾選了多個項目或資料夾時則選擇目的資料夾。只有在有勾選項目時才能使用。";
+    public override string GuideWiiUBrowserUncheck => "取消選取會取消所有已勾選的項目。只有在有勾選項目時才能使用。";
 
     // Header
     public override string HeaderBundleEntryCount => "檔案數";
