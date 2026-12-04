@@ -781,6 +781,10 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideWiiUBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
     public override string GuideWiiUBrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
     public override string GuideWiiUBrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
+    public override string GuideWiiUConverterButtons => "也可以用添加文件、添加文件夹按钮来添加。删除选中只删除选中的行，清空会清空整个列表。";
+    public override string GuideWiiUConverterList => "请把要转换的 WUP/Loadiine 文件夹或 WUD、WUX、WUA 文件拖到这里。添加后，列表会像下面的示例一样显示。在输出列的下拉框中为每一行选择目标格式。WUP 文件夹和 Loadiine 文件夹可以互相转换或转为 WUA，WUD/WUX 可以转为 WUA、WUP、Loadiine，WUA 可以转为 WUP、Loadiine。包含多个标题的文件，每个标题会生成一个结果。不是游戏文件夹的文件夹，会在其中查找游戏文件夹和文件并添加。在示例里试着选一个吧！";
+    public override string GuideWiiUConverterOutput => "这是输出文件夹。请把文件夹拖到这里，或用右侧按钮选择。结果会创建在这个文件夹中，并记住上次使用的文件夹。";
+    public override string GuideWiiUConverterStart => "点击开始后，会从上到下依次转换列表中的文件。已完成或不支持的项目会被跳过，失败或已取消的项目会重试。进度显示在每一行的进度列中，可以用取消按钮停止。";
     public override string GuideWiiURepackFormat => "选择输出文件格式。WUA (模拟器)生成单个 .wua 文件，WUP (实机)则是实机使用的格式。";
     public override string GuideWiiURepackList => "请把 WUD、WUX、WUA 文件或 WUP/Loadiine 文件夹拖到这里。下方是添加后的列表示例。本体、更新和 DLC 会自动区分，并按这个顺序排列。后添加的本体或更新会替换列表中已有的，DLC 则会持续添加。";
     public override string GuideWiiURepackListButtons => "删除选中会把选中的行从列表中移除，清空会清空整个列表。也可以在选中的行上按 Delete 键，或右键点击行使用打开文件夹、删除选中和清空。";

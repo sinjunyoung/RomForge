@@ -781,6 +781,10 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideWiiUBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
     public override string GuideWiiUBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
     public override string GuideWiiUBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
+    public override string GuideWiiUConverterButtons => "ファイルを追加、フォルダーを追加ボタンでも追加できます。選択削除は選んだ行だけを削除し、クリアはリスト全体を空にします。";
+    public override string GuideWiiUConverterList => "変換したいWUP/Loadiineフォルダー、またはWUD、WUX、WUAファイルをここにドラッグしてください。追加すると下の例のようなリストになります。出力列のコンボボックスで、行ごとに変換先の形式を選びます。WUPフォルダーとLoadiineフォルダーは互いに、またはWUAに、WUD/WUXはWUA、WUP、Loadiineに、WUAはWUP、Loadiineに変換できます。複数のタイトルを含むファイルは、タイトルごとに1つずつ出力されます。ゲームフォルダーではないフォルダーは、中にあるゲームフォルダーとファイルを探して追加します。例で実際に選んでみてください!";
+    public override string GuideWiiUConverterOutput => "出力先のフォルダーです。フォルダーをここにドラッグするか、右のボタンで選んでください。結果はこのフォルダーの中に作られ、最後に使ったフォルダーは記憶されます。";
+    public override string GuideWiiUConverterStart => "開始を押すと、リストのファイルを上から順に変換します。完了済みや未対応の項目はスキップされ、失敗またはキャンセルされた項目は再試行されます。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。";
     public override string GuideWiiURepackFormat => "出力ファイルの形式を選びます。WUA (エミュレーター)は.wuaファイル1つに、WUP (実機)は実機向けの形式にします。";
     public override string GuideWiiURepackList => "WUD、WUX、WUAファイルまたはWUP/Loadiineフォルダーをここにドラッグしてください。下は追加後のリストの例です。本編、アップデート、DLCは自動的に区別され、その順に並びます。本編とアップデートは後から追加したものがリスト内のものと置き換わり、DLCは追加され続けます。";
     public override string GuideWiiURepackListButtons => "選択削除は選択した行をリストから外し、クリアはリストを空にします。選択した行でDeleteキーを押すか、行を右クリックしてフォルダーを開く、選択削除、クリアを使うこともできます。";

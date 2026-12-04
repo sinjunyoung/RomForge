@@ -781,6 +781,10 @@ public sealed class Korean : LocalizedStrings
     public override string GuideWiiUBrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
     public override string GuideWiiUBrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
     public override string GuideWiiUBrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiUConverterButtons => "파일 추가, 폴더 추가 버튼으로도 추가할 수 있어요. 선택 삭제는 고른 줄만 지우고, 비우기는 목록 전체를 비워요.";
+    public override string GuideWiiUConverterList => "변환할 WUP/Loadiine 폴더나 WUD, WUX, WUA 파일을 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 출력 칸의 콤보박스에서 줄마다 변환할 형식을 고르세요. WUP 폴더와 Loadiine 폴더는 서로 또는 WUA로, WUD/WUX는 WUA, WUP, Loadiine로, WUA는 WUP, Loadiine로 바꿀 수 있어요. 타이틀이 여러 개 든 파일은 타이틀마다 결과물이 하나씩 나와요. 게임 폴더가 아닌 폴더는 안에서 게임 폴더와 파일을 찾아 추가해요. 예시에서 직접 골라보세요!";
+    public override string GuideWiiUConverterOutput => "결과물을 만들 폴더예요. 폴더를 여기로 드래그하거나 오른쪽 버튼으로 고르세요. 결과물은 이 폴더 안에 만들어지고, 마지막으로 쓴 폴더는 기억돼요.";
+    public override string GuideWiiUConverterStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 변환해요. 이미 완료됐거나 지원하지 않는 항목은 건너뛰고, 실패했거나 취소된 항목은 다시 시도해요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요.";
     public override string GuideWiiURepackFormat => "출력 파일 형식을 고르세요. WUA (에뮬레이터)는 .wua 파일 하나로, WUP (실기)는 실기용 형식으로 만들어요.";
     public override string GuideWiiURepackList => "WUD, WUX, WUA 파일이나 WUP/Loadiine 폴더를 여기로 드래그하세요. 아래는 추가한 뒤의 목록 예시예요. 본편, 업데이트, DLC는 자동으로 구분되어 그 순서로 정렬돼요. 본편이나 업데이트는 나중에 추가한 것이 목록에 있던 것을 대체하고, DLC는 계속 추가돼요.";
     public override string GuideWiiURepackListButtons => "선택 삭제는 선택한 줄을 목록에서 빼고, 비우기는 목록을 모두 비워요. 선택한 줄에서 Delete 키를 누르거나, 줄을 우클릭해서 폴더 열기, 선택 삭제, 비우기를 쓸 수도 있어요.";

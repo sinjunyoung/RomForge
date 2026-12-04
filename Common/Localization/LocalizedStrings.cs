@@ -781,6 +781,10 @@ public abstract class LocalizedStrings
     public abstract string GuideWiiUBrowserSaveAll { get; }
     public abstract string GuideWiiUBrowserSaveChecked { get; }
     public abstract string GuideWiiUBrowserUncheck { get; }
+    public abstract string GuideWiiUConverterButtons { get; }
+    public abstract string GuideWiiUConverterList { get; }
+    public abstract string GuideWiiUConverterOutput { get; }
+    public abstract string GuideWiiUConverterStart { get; }
     public abstract string GuideWiiURepackFormat { get; }
     public abstract string GuideWiiURepackList { get; }
     public abstract string GuideWiiURepackListButtons { get; }

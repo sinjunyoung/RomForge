@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:RomForge.ViewModels.WiiU"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d"
              d:DesignHeight="650" d:DesignWidth="1016"
              Background="#1E1E1E">
@@ -21,7 +22,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <ListView x:Name="lvFiles" Grid.Row="0" Margin="5,0,5,0" ItemsSource="{Binding FileItems}" IsEnabled="{Binding IsConverting, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
+            <ListView x:Name="lvFiles" guide:GuideTarget.Key="WiiU.Converter.List" Grid.Row="0" Margin="5,0,5,0" ItemsSource="{Binding FileItems}" IsEnabled="{Binding IsConverting, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
                       KeyUp="LvFiles_KeyUp" Drop="LvFiles_Drop" DragOver="LvFiles_DragOver" ContextMenuOpening="LvFiles_ContextMenuOpening">
                 <ListView.ItemContainerStyle>
                     <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
@@ -158,6 +159,64 @@
                 </ListView.View>
             </ListView>
 
+            <StackPanel x:Name="GuideDemo" Margin="15,36,15,0" VerticalAlignment="Top" IsVisibleChanged="GuideDemo_IsVisibleChanged">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="90"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="1" Foreground="#888888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game" Foreground="#E8E8F0" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="0005000010AAAA00 v0" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="2" Background="#94C8FF" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="WUP" Foreground="#111111" FontWeight="Bold" FontSize="11"/></Border>
+                        <ComboBox x:Name="GuideDemoCombo1" Grid.Column="3" Margin="4,0" SelectedIndex="0"><ComboBoxItem Content="Loadiine" Foreground="White"/><ComboBoxItem Content="WUA" Foreground="White"/></ComboBox>
+                        <TextBlock Grid.Column="4" Text="9.2 GB" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="90"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="2" Foreground="#888888" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game 2" Foreground="#E8E8F0" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="0005000010BBBB00 v0" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="2" Background="#9E5B24" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="WUD" Foreground="#111111" FontWeight="Bold" FontSize="11"/></Border>
+                        <ComboBox x:Name="GuideDemoCombo2" Grid.Column="3" Margin="4,0" SelectedIndex="0"><ComboBoxItem Content="WUA" Foreground="White"/><ComboBoxItem Content="WUP" Foreground="White"/><ComboBoxItem Content="Loadiine" Foreground="White"/></ComboBox>
+                        <TextBlock Grid.Column="4" Text="6.4 GB" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
             <Border Grid.Row="0" IsHitTestVisible="False" Visibility="{Binding HintVisibility}" BorderBrush="#333337" BorderThickness="1" Margin="15,55,15,15" CornerRadius="6">
                 <Border.Background>
                     <SolidColorBrush Color="#181818" Opacity="0.95"/>
@@ -218,7 +277,7 @@
             </Border>
         </Grid>
 
-        <StackPanel Grid.Row="1" Margin="5,5,5,5">
+        <StackPanel Grid.Row="1" Margin="5,5,5,5" guide:GuideTarget.Key="WiiU.Converter.Output">
             <Grid Height="36">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -240,7 +299,7 @@
         <Border Grid.Row="2" Margin="5,0,5,5" Background="#252526" Padding="8,6" BorderBrush="#2D2D30" BorderThickness="0,1,0,0">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Style="{StaticResource RunButton}" IsEnabled="{Binding IsConverting, Converter={StaticResource InverseBool}}" Command="{Binding RunCommand}" Margin="0,0,6,0">
+                    <Button guide:GuideTarget.Key="WiiU.Converter.Start" Style="{StaticResource RunButton}" IsEnabled="{Binding IsConverting, Converter={StaticResource InverseBool}}" Command="{Binding RunCommand}" Margin="0,0,6,0">
                         <Button.Content>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Image Source="/Assets/Images/Run.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -259,7 +318,7 @@
                     </Button>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal">
+                <StackPanel guide:GuideTarget.Key="WiiU.Converter.Buttons" Orientation="Horizontal">
                     <Button Style="{StaticResource CancelButton}" IsEnabled="{Binding IsConverting, Converter={StaticResource InverseBool}}" Click="BtnAddFiles_Click" Margin="0,0,6,0">
                         <Button.Content>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

@@ -6,6 +6,7 @@ using RomForge.Core.Models.WiiU;
 using RomForge.Core.Services;
 using RomForge.Core.Services.WiiU;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -41,7 +42,25 @@ public class ConverterMainViewModel : ToolTabViewModel
 
     public override string? HelpPageKey => "wiiu-format";
 
-    public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("WiiU.Converter.List", () => Loc.S.GuideWiiUConverterList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("WiiU.Converter.Output", () => Loc.S.GuideWiiUConverterOutput),
+        new GuideStep("WiiU.Converter.Buttons", () => Loc.S.GuideWiiUConverterButtons),
+        new GuideStep("WiiU.Converter.Start", () => Loc.S.GuideWiiUConverterStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility OutputHintVisibility => string.IsNullOrEmpty(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
 
