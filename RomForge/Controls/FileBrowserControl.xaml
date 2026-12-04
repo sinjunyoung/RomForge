@@ -2,6 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              x:Name="Root"
              PreviewMouseDown="Root_PreviewMouseDown">
     <UserControl.Resources>
@@ -67,7 +68,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Row="0" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
+        <Border guide:GuideTarget.Key="Browser.Nav" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Row="0" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
             <Grid Height="36">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -98,7 +99,7 @@
             </Grid>
         </Border>
 
-        <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Grid.Row="1" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
+        <Border guide:GuideTarget.Key="Browser.Content" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Grid.Row="1" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="230"/>
@@ -138,7 +139,7 @@
                 <GridSplitter Background="#30FFFFFF" Grid.Column="1" HorizontalAlignment="Stretch" Width="1"/>
 
                 <Grid Grid.Column="2">
-                    <ListView x:Name="LvItems" AllowDrop="True" Background="Transparent" BorderThickness="0" ItemsSource="{Binding Items}" Margin="5" SelectionMode="Extended"
+                    <ListView x:Name="LvItems" guide:GuideTarget.Key="Browser.List" AllowDrop="True" Background="Transparent" BorderThickness="0" ItemsSource="{Binding Items}" Margin="5" SelectionMode="Extended"
                               DragEnter="Root_DragEnter" Drop="Root_Drop" KeyUp="LvItems_KeyUp" MouseDoubleClick="LvItems_MouseDoubleClick">
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
@@ -225,31 +226,31 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Button BorderThickness="1" Command="{Binding AddCommand}" Grid.Column="0" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
+            <Button guide:GuideTarget.Key="Browser.Add" BorderThickness="1" Command="{Binding AddCommand}" Grid.Column="0" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
                 <StackPanel Orientation="Horizontal">
                     <Image Height="20" Margin="0,0,6,0" Source="/RomForge.Core;component/Assets/Images/AddFile.png" Width="20"/>
                     <TextBlock Text="{Binding Path=Current.ButtonAddFile, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
-            <Button BorderThickness="1" Command="{Binding ClearCommand}" Grid.Column="1" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
+            <Button guide:GuideTarget.Key="Browser.Clear" BorderThickness="1" Command="{Binding ClearCommand}" Grid.Column="1" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
                 <StackPanel Orientation="Horizontal">
                     <Image Height="20" Margin="0,0,6,0" Source="/Assets/Images/Clear.png" Width="20"/>
                     <TextBlock Text="{Binding Path=Current.ButtonClear, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
-            <Button BorderThickness="1" Command="{Binding UncheckAllCommand}" Grid.Column="2" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
+            <Button guide:GuideTarget.Key="Browser.Uncheck" BorderThickness="1" Command="{Binding UncheckAllCommand}" Grid.Column="2" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
                 <StackPanel Orientation="Horizontal">
                     <Image Height="20" Margin="0,0,6,0" Source="/Assets/Images/Unchecked.png" Style="{StaticResource BtnIconStyle}" Width="20"/>
                     <TextBlock Text="{Binding Path=Current.ButtonUncheckAll, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
-            <Button BorderThickness="1" Command="{Binding SaveCheckedCommand}" Grid.Column="3" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
+            <Button guide:GuideTarget.Key="Browser.SaveChecked" BorderThickness="1" Command="{Binding SaveCheckedCommand}" Grid.Column="3" Height="36" Margin="0,0,5,0" Style="{StaticResource GrayButton}">
                 <StackPanel Orientation="Horizontal">
                     <Image Height="20" Margin="0,0,6,0" Source="/Assets/Images/CheckedSaveFile.png" Style="{StaticResource BtnIconStyle}" Width="20"/>
                     <TextBlock Text="{Binding Path=Current.ButtonSaveChecked, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
-            <Button BorderThickness="1" Command="{Binding SaveAllCommand}" Grid.Column="4" Height="36" Style="{StaticResource GrayButton}">
+            <Button guide:GuideTarget.Key="Browser.SaveAll" BorderThickness="1" Command="{Binding SaveAllCommand}" Grid.Column="4" Height="36" Style="{StaticResource GrayButton}">
                 <StackPanel Orientation="Horizontal">
                     <Image Height="20" Margin="0,0,6,0" Source="/Assets/Images/SaveAll.png" Width="20"/>
                     <TextBlock Text="{Binding Path=Current.ButtonSaveAll, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>

@@ -701,6 +701,14 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuidePc98Source => "請指定原始磁碟映像。可拖入 HDI、NHD、THD 檔案，或點擊選擇。";
     public override string GuidePc98Start => "按下開始後，會在原始檔案所在資料夾的 output 資料夾中產生已修補的映像，完成後會自動開啟該資料夾。";
     public override string GuideSample => "範例畫面（並非真實檔案）";
+    public override string GuideSwitchBrowserAdd => "按下新增檔案會開啟檔案選擇視窗，可以一次選擇多個檔案。開啟新檔案時，原本開啟的檔案會被關閉。";
+    public override string GuideSwitchBrowserClear => "按下清空會關閉已開啟的檔案，並清空資料夾樹和清單。只有在開啟了檔案時才能使用。";
+    public override string GuideSwitchBrowserContent => "請把 NSP、NSZ、XCI、XCZ 檔案拖到這裡，或用下方的新增檔案按鈕開啟。可以一次開啟多個檔案。開啟後，左側顯示資料夾樹，右側顯示所選資料夾中的檔案。缺少金鑰時無法開啟。";
+    public override string GuideSwitchBrowserList => "雙擊資料夾或按 Enter 開啟。用最前面的核取方塊選擇要儲存的項目，最上方的核取方塊會全選或取消目前資料夾中的所有項目。在項目上按右鍵可以另存新檔。";
+    public override string GuideSwitchBrowserNav => "用上一頁、下一頁、往上按鈕在資料夾之間移動，中間顯示目前路徑。在右側搜尋框中輸入可搜尋清單，有勾選項目時數量會顯示在最右側。在清單中也可以用 Alt+←/→/↑ 或 Backspace 移動。";
+    public override string GuideSwitchBrowserSaveAll => "全部儲存會儲存開啟的檔案中的所有檔案。選擇目的資料夾後，進度會顯示在下方的進度列中。只有在開啟了檔案時才能使用。";
+    public override string GuideSwitchBrowserSaveChecked => "儲存所選檔案只會儲存已勾選的項目。只勾選了一個檔案時會詢問名稱和位置，勾選了多個項目或資料夾時則選擇目的資料夾。只有在有勾選項目時才能使用。";
+    public override string GuideSwitchBrowserUncheck => "取消選取會取消所有已勾選的項目。只有在有勾選項目時才能使用。";
     public override string GuideSwitchConverterButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
     public override string GuideSwitchConverterList => "請把要轉換的檔案(NSP、NSZ、XCI、XCZ)或資料夾拖到這裡。加入後會出現如下方範例的清單。可在輸出欄的下拉選單中為每個檔案選擇要轉換的格式。結果檔案會產生在與原檔案相同的資料夾中。請在範例中親自選選看!";
     public override string GuideSwitchConverterStart => "按下開始後，會由上而下依序轉換清單中的檔案。已完成或不支援的項目會被略過，只會重試失敗或已取消的項目。轉換為 NSZ、XCZ 時，會使用設定中儲存的壓縮等級、方式和驗證值。進度可在每列的進度欄中查看，也可以用取消按鈕中斷。";
@@ -719,6 +727,10 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuideSwitchMergeMode => "選擇合併方式。「依標題 ID 分組」會把每個群組分別合併為獨立的檔案，「全部」則把整個清單合併為一個檔案。";
     public override string GuideSwitchMergeOutput => "這是產生結果檔案的輸出資料夾。可拖入資料夾，或用右側按鈕選擇。左側按鈕用於開啟輸出資料夾，資料夾不存在時會在執行時建立。會記住最後使用的資料夾。";
     public override string GuideSwitchMergeStart => "準備好後按下開始進行合併。清單為空或缺少金鑰時不會執行。執行時按鈕會變為取消按鈕，完成後會開啟輸出資料夾。";
+    public override string GuideSwitchRenameButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。在清單上按右鍵還有開啟資料夾選單。";
+    public override string GuideSwitchRenameFormat => "這裡用來製作檔名格式。把上方的標籤拖到下方輸入框，或雙擊標籤，就會插入到游標位置，也可以直接輸入文字。在輸入框中的標籤上按右鍵可以變更選項或刪除。變更格式後，清單中的新名稱會立即更新，下方綠色一行會顯示將變更的數量。";
+    public override string GuideSwitchRenameList => "請把要重新命名的遊戲檔案(NSP、NSZ、XCI、XCZ)或資料夾拖到這裡。下方是加入後的清單範例。每一列會上下顯示目前檔名(灰色)和新名稱(白色)，第一欄顯示「將變更」「無變更」「無資訊」等狀態。";
+    public override string GuideSwitchRenameStart => "按下開始後，只會在同一資料夾內重新命名「將變更」的檔案，檔案內容維持不變。名稱衝突、已存在同名檔案、無法讀取資訊或名稱過長(超過 255 個字元)的檔案會被略過，並把略過的數量寫入記錄。沒有任何可變更的檔案時不會執行，執行中可以取消。";
     public override string GuideSwitchRepackCover => "這是所選語言的封面圖片。將圖片檔(PNG、JPG、GIF、BMP、WEBP)拖入即可更換，也可以把圖片拖出來儲存為檔案。";
     public override string GuideSwitchRepackFields => "遊戲名稱和發行商可依所選語言分別修改。在 ID 中輸入 16 位十六進位數可變更 Title ID，留空則使用原始 ID。選擇多 ROM 索引後，只會產生該索引對應的標題。";
     public override string GuideSwitchRepackForceLanguage => "按下強制設定語言後，重新打包時只開啟清單中選取的語言，其餘全部關閉。要還原請按取消強制語言。";

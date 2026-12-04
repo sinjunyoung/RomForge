@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:namin="clr-namespace:RomForge.Controls.Naming"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d"
              d:DesignHeight="650" d:DesignWidth="1016"
              Background="#1E1E1E">
@@ -16,7 +17,7 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
-            <ListView x:Name="lvFiles" Margin="5,0,5,0" ItemsSource="{Binding Items}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
+            <ListView x:Name="lvFiles" guide:GuideTarget.Key="Switch.Rename.List" Margin="5,0,5,0" ItemsSource="{Binding Items}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
                      KeyUp="LvFiles_KeyUp" Drop="LvFiles_Drop" DragOver="LvFiles_DragOver" GridViewColumnHeader.Click="GridViewColumnHeader_Click" ContextMenuOpening="LvFiles_ContextMenuOpening">
                 <ListView.ItemContainerStyle>
                     <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
@@ -99,6 +100,68 @@
                 </ListView.View>
             </ListView>
 
+            <StackPanel x:Name="GuideDemo" Margin="15,36,15,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding Path=Current.RenameStatusReady, Source={x:Static l:Loc.Instance}}" Foreground="#4CAF50" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="sample_game_v1.nsp" Foreground="#A0A0A5" FontSize="11"/>
+                                <TextBlock Text="Sample Game [0100AAAA00000000] B [v1.0.0] [v0].nsp" Foreground="#E8E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding Path=Current.RenameStatusUnchanged, Source={x:Static l:Loc.Instance}}" Foreground="#888888" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game 2 [0100BBBB00000000] B [v1.0.0] [v0].nsp" Foreground="#A0A0A5" FontSize="11"/>
+                                <TextBlock Text="Sample Game 2 [0100BBBB00000000] B [v1.0.0] [v0].nsp" Foreground="#E8E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding Path=Current.RenameStatusMissingInfo, Source={x:Static l:Loc.Instance}}" Foreground="#FFD250" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="unknown_file.nsp" Foreground="#A0A0A5" FontSize="11"/>
+                                <TextBlock Text="-" Foreground="#E8E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
             <Border IsHitTestVisible="False" Visibility="{Binding HintVisibility}" BorderBrush="#333337" BorderThickness="1" Margin="15,55,15,15" CornerRadius="6">
                 <Border.Background>
                     <SolidColorBrush Color="#181818" Opacity="0.95"/>
@@ -148,7 +211,7 @@
             </Border>
         </Grid>
 
-        <Border Grid.Row="1" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Margin="5,5,5,0" Padding="10,8" IsEnabled="{Binding IsIdle}">
+        <Border guide:GuideTarget.Key="Switch.Rename.Format" Grid.Row="1" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Margin="5,5,5,0" Padding="10,8" IsEnabled="{Binding IsIdle}">
             <StackPanel>
                 <namin:NamingFormatEditor Tokens="{Binding NamingTokens}" Format="{Binding FormatText, Mode=TwoWay}"/>
                 <TextBlock Text="{Binding Summary}" Foreground="#54FFB5" Margin="0,6,0,0"/>
@@ -158,7 +221,7 @@
         <Border Grid.Row="2" Margin="5,5,5,5" Background="#252526" Padding="8,6" BorderBrush="#2D2D30" BorderThickness="0,1,0,0">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Style="{StaticResource RunButton}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Command="{Binding RunCommand}" Margin="0,0,6,0">
+                    <Button guide:GuideTarget.Key="Switch.Rename.Start" Style="{StaticResource RunButton}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Command="{Binding RunCommand}" Margin="0,0,6,0">
                         <Button.Content>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Image Source="/Assets/Images/Run.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -176,7 +239,7 @@
                     </Button>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal">
+                <StackPanel guide:GuideTarget.Key="Switch.Rename.Buttons" Orientation="Horizontal">
                     <Button Style="{StaticResource CancelButton}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Click="BtnAddFiles_Click" Margin="0,0,6,0">
                         <Button.Content>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

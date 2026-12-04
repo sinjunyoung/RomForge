@@ -701,6 +701,14 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePc98Source => "원본 디스크 이미지를 지정하세요. HDI, NHD, THD 파일을 드래그하거나 클릭해서 선택할 수 있어요.";
     public override string GuidePc98Start => "시작을 누르면 원본이 있는 폴더의 output 폴더에 패치된 이미지가 만들어지고, 끝나면 그 폴더가 열려요.";
     public override string GuideSample => "예시 화면 (실제 파일이 아니에요)";
+    public override string GuideSwitchBrowserAdd => "파일 추가를 누르면 파일 선택 창이 열리고, 여러 파일을 한 번에 고를 수 있어요. 새 파일을 열면 열려 있던 파일은 닫혀요.";
+    public override string GuideSwitchBrowserClear => "비우기를 누르면 열어 둔 파일을 닫고 폴더 트리와 목록을 비워요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string GuideSwitchBrowserContent => "NSP, NSZ, XCI, XCZ 파일을 여기로 드래그하거나 아래 파일 추가 버튼으로 열어보세요. 여러 파일을 한 번에 열 수도 있어요. 열면 왼쪽에 폴더 트리, 오른쪽에 선택한 폴더의 파일 목록이 나와요. 키가 없으면 열 수 없어요.";
+    public override string GuideSwitchBrowserList => "폴더는 더블클릭하거나 Enter로 열어요. 맨 앞 체크박스로 저장할 항목을 고르고, 맨 위 체크박스는 현재 폴더의 항목을 모두 선택·해제해요. 항목을 오른쪽 클릭하면 다른 이름으로 저장할 수 있어요.";
+    public override string GuideSwitchBrowserNav => "뒤로·앞으로·위로 버튼으로 폴더를 오가고, 가운데에는 현재 경로가 표시돼요. 오른쪽 검색 칸에 입력하면 목록을 검색할 수 있고, 체크한 항목이 있으면 개수가 맨 오른쪽에 나와요. 목록에서는 Alt+←/→/↑나 Backspace로도 이동할 수 있어요.";
+    public override string GuideSwitchBrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string GuideSwitchBrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuideSwitchBrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
     public override string GuideSwitchConverterButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
     public override string GuideSwitchConverterList => "변환할 파일(NSP, NSZ, XCI, XCZ)이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 출력 열의 콤보박스에서 파일마다 변환할 형식을 고를 수 있어요. 결과 파일은 원본과 같은 폴더에 만들어져요. 예시에서 직접 골라보세요!";
     public override string GuideSwitchConverterStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 변환해요. 이미 완료됐거나 미지원인 항목은 건너뛰고, 실패하거나 취소된 항목만 다시 시도해요. NSZ·XCZ로 바꿀 때는 설정에 저장된 압축 레벨, 방식, 검증 값을 사용해요. 진행률은 각 행의 진행도 열에서 볼 수 있고, 취소 버튼으로 중단할 수 있어요.";
@@ -719,6 +727,10 @@ public sealed class Korean : LocalizedStrings
     public override string GuideSwitchMergeMode => "병합 방식을 고르세요. '타이틀 ID별 그룹핑'은 그룹마다 각각 별도의 파일로 병합하고, '전체'는 목록 전체를 하나의 파일로 병합해요.";
     public override string GuideSwitchMergeOutput => "결과 파일이 만들어질 출력 폴더예요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. 왼쪽 버튼은 출력 폴더를 열고, 폴더가 없으면 작업할 때 새로 만들어요. 마지막에 쓴 폴더는 기억돼요.";
     public override string GuideSwitchMergeStart => "준비가 끝나면 시작을 눌러 병합하세요. 목록이 비어 있거나 키가 없으면 실행되지 않아요. 진행 중에는 버튼이 취소 버튼으로 바뀌고, 끝나면 출력 폴더가 열려요.";
+    public override string GuideSwitchRenameButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요. 목록에서 오른쪽 클릭하면 폴더 열기 메뉴도 나와요.";
+    public override string GuideSwitchRenameFormat => "파일명 포맷을 만드는 곳이에요. 위쪽 배지를 아래 입력 칸으로 드래그하거나 더블클릭하면 커서 위치에 들어가고, 글자도 직접 입력할 수 있어요. 입력 칸의 배지를 오른쪽 클릭하면 옵션 변경이나 삭제가 나와요. 포맷을 바꾸면 목록의 바뀔 이름이 바로 갱신되고, 아래 초록색 줄에 변경 예정 개수가 표시돼요.";
+    public override string GuideSwitchRenameList => "파일명을 바꿀 게임 파일(NSP, NSZ, XCI, XCZ)이나 폴더를 여기로 드래그하세요. 아래는 추가했을 때 나오는 목록 예시예요. 각 줄에는 현재 파일명(회색)과 바뀔 이름(흰색)이 위아래로 보이고, 맨 앞 칸에는 변경 예정, 변경 없음, 정보 없음 같은 상태가 표시돼요.";
+    public override string GuideSwitchRenameStart => "시작을 누르면 '변경 예정'인 파일만 같은 폴더 안에서 이름이 바뀌고, 파일 내용은 그대로예요. 이름이 겹치거나, 같은 이름의 파일이 이미 있거나, 정보를 읽지 못했거나, 이름이 너무 길면(255자 초과) 건너뛰고 건너뛴 개수를 로그에 남겨요. 변경 예정인 파일이 하나도 없으면 실행되지 않고, 진행 중에는 취소할 수 있어요.";
     public override string GuideSwitchRepackCover => "선택한 언어의 커버 이미지예요. 이미지 파일(PNG, JPG, GIF, BMP, WEBP)을 끌어다 놓으면 바꿀 수 있고, 반대로 이미지를 밖으로 끌어내면 파일로 저장할 수 있어요.";
     public override string GuideSwitchRepackFields => "게임명과 배급사는 선택한 언어별로 바꿀 수 있어요. ID에 16자리 16진수를 넣으면 Title ID가 바뀌고, 비워두면 원본 ID를 써요. 멀티롬 인덱스를 고르면 해당 인덱스의 타이틀만 만들어져요.";
     public override string GuideSwitchRepackForceLanguage => "강제 언어 설정을 누르면 목록에서 고른 언어만 켜고 나머지는 전부 끄고 리팩해요. 되돌리려면 강제 언어 취소를 누르세요.";

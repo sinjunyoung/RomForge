@@ -701,6 +701,14 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePc98Source => "元のディスクイメージを指定してください。HDI、NHD、THDファイルをドラッグするか、クリックして選択します。";
     public override string GuidePc98Start => "開始を押すと、元ファイルのあるフォルダ内のoutputフォルダにパッチ済みイメージが作成され、完了するとそのフォルダが開きます。";
     public override string GuideSample => "サンプル画面（実際のファイルではありません）";
+    public override string GuideSwitchBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、複数のファイルを一度に選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
+    public override string GuideSwitchBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
+    public override string GuideSwitchBrowserContent => "NSP、NSZ、XCI、XCZファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。複数のファイルを一度に開くこともできます。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。キーがないと開けません。";
+    public override string GuideSwitchBrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
+    public override string GuideSwitchBrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
+    public override string GuideSwitchBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
+    public override string GuideSwitchBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
+    public override string GuideSwitchBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
     public override string GuideSwitchConverterButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
     public override string GuideSwitchConverterList => "変換するファイル(NSP、NSZ、XCI、XCZ)やフォルダーをここにドラッグしてください。追加すると下の例のようなリストが表示されます。出力列のコンボボックスで、ファイルごとに変換する形式を選べます。結果ファイルは元のファイルと同じフォルダーに作成されます。例の中で実際に選んでみてください!";
     public override string GuideSwitchConverterStart => "開始を押すと、リストのファイルを上から順番に変換します。すでに完了した項目や未対応の項目はスキップされ、失敗またはキャンセルされた項目だけが再試行されます。NSZ・XCZに変換するときは、設定に保存された圧縮レベル、方式、検証の値を使います。進行状況は各行の進行度列で確認でき、キャンセルボタンで中断できます。";
@@ -719,6 +727,10 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideSwitchMergeMode => "結合方式を選びます。「タイトルIDごとにグループ化」はグループごとに別々のファイルへ結合し、「すべて」はリスト全体を1つのファイルに結合します。";
     public override string GuideSwitchMergeOutput => "結果ファイルが作成される出力フォルダーです。フォルダーをドラッグするか、右のボタンで選んでください。左のボタンは出力フォルダーを開きます。フォルダーがなければ実行時に作成されます。最後に使ったフォルダーは記憶されます。";
     public override string GuideSwitchMergeStart => "準備ができたら開始を押して結合してください。リストが空の場合やキーがない場合は実行されません。実行中はボタンがキャンセルボタンに変わり、終わると出力フォルダーが開きます。";
+    public override string GuideSwitchRenameButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。リストを右クリックするとフォルダーを開くメニューも表示されます。";
+    public override string GuideSwitchRenameFormat => "ファイル名のフォーマットを作る場所です。上のバッジを下の入力欄にドラッグするかダブルクリックするとカーソル位置に入り、文字も直接入力できます。入力欄のバッジを右クリックすると、オプションの変更や削除ができます。フォーマットを変えるとリストの変更後の名前がすぐに更新され、下の緑色の行に変更予定の件数が表示されます。";
+    public override string GuideSwitchRenameList => "ファイル名を変更するゲームファイル(NSP、NSZ、XCI、XCZ)やフォルダーをここにドラッグしてください。下は追加後のリスト例です。各行には現在のファイル名(グレー)と変更後の名前(白)が上下に表示され、先頭の列には変更予定・変更なし・情報なしなどの状態が表示されます。";
+    public override string GuideSwitchRenameStart => "開始を押すと、「変更予定」のファイルだけが同じフォルダー内で名前が変わり、ファイルの中身はそのままです。名前が重複する場合、同じ名前のファイルがすでにある場合、情報を読み取れなかった場合、名前が長すぎる場合(255文字超)はスキップされ、スキップ件数がログに残ります。変更予定のファイルが1つもないと実行されず、実行中はキャンセルできます。";
     public override string GuideSwitchRepackCover => "選択した言語のカバー画像です。画像ファイル(PNG、JPG、GIF、BMP、WEBP)をドロップすると変更でき、画像を外へドラッグするとファイルとして保存できます。";
     public override string GuideSwitchRepackFields => "ゲーム名と販売元は選択した言語ごとに変更できます。IDに16桁の16進数を入力するとTitle IDが変わり、空欄なら元のIDを使います。マルチROMインデックスを選ぶと、そのインデックスのタイトルだけが作成されます。";
     public override string GuideSwitchRepackForceLanguage => "言語を強制設定を押すと、リストで選んだ言語だけをオンにし、残りはすべてオフにしてリパックします。元に戻すには強制言語を解除を押してください。";

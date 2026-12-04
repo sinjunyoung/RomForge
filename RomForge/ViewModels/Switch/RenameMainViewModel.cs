@@ -10,6 +10,7 @@ using RomForge.Core.Services;
 using RomForge.Core.Services.Naming;
 using RomForge.Core.Services.Switch;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using RomForge.Core.ViewModels.Switch;
 using System.Collections.ObjectModel;
@@ -33,7 +34,27 @@ public class RenameMainViewModel : ToolTabViewModel
 
     public IReadOnlyList<NamingTokenDefinition> NamingTokens => NamingTokenCatalog.Rename;
 
-    public Visibility HintVisibility => Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Switch.Rename.List", () => Loc.S.GuideSwitchRenameList, this, () => Items.Count > 0, () => IsGuideDemoVisible = Items.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("Switch.Rename.Format", () => Loc.S.GuideSwitchRenameFormat),
+        new GuideStep("Switch.Rename.Buttons", () => Loc.S.GuideSwitchRenameButtons),
+        new GuideStep("Switch.Rename.Start", () => Loc.S.GuideSwitchRenameStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => Items.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public ICommand RunCommand { get; }
 

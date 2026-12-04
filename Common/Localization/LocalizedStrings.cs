@@ -701,6 +701,14 @@ public abstract class LocalizedStrings
     public abstract string GuidePc98Source { get; }
     public abstract string GuidePc98Start { get; }
     public abstract string GuideSample { get; }
+    public abstract string GuideSwitchBrowserAdd { get; }
+    public abstract string GuideSwitchBrowserClear { get; }
+    public abstract string GuideSwitchBrowserContent { get; }
+    public abstract string GuideSwitchBrowserList { get; }
+    public abstract string GuideSwitchBrowserNav { get; }
+    public abstract string GuideSwitchBrowserSaveAll { get; }
+    public abstract string GuideSwitchBrowserSaveChecked { get; }
+    public abstract string GuideSwitchBrowserUncheck { get; }
     public abstract string GuideSwitchConverterButtons { get; }
     public abstract string GuideSwitchConverterList { get; }
     public abstract string GuideSwitchConverterStart { get; }
@@ -719,6 +727,10 @@ public abstract class LocalizedStrings
     public abstract string GuideSwitchMergeMode { get; }
     public abstract string GuideSwitchMergeOutput { get; }
     public abstract string GuideSwitchMergeStart { get; }
+    public abstract string GuideSwitchRenameButtons { get; }
+    public abstract string GuideSwitchRenameFormat { get; }
+    public abstract string GuideSwitchRenameList { get; }
+    public abstract string GuideSwitchRenameStart { get; }
     public abstract string GuideSwitchRepackCover { get; }
     public abstract string GuideSwitchRepackFields { get; }
     public abstract string GuideSwitchRepackForceLanguage { get; }
