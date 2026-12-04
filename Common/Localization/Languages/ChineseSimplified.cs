@@ -765,6 +765,14 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideWiiBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
     public override string GuideWiiBrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
     public override string GuideWiiBrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
+    public override string GuideWiiRepackFormat => "选择输出格式：ISO、WBFS (USB 加载器)或 RVZ (Dolphin 专用压缩)。结果文件会以“标题 [游戏 ID]_Repack”为名，并带上对应的扩展名保存。";
+    public override string GuideWiiRepackInfo => "指定光盘后，左侧会显示标题、发行商、ID 和地区。指定补丁后，右侧会显示类型、文件名、目标游戏 ID、替换文件数、警告以及是否与光盘匹配。现在看到的是示例。即使没有指定光盘，只要工作文件夹中有 unpacked 文件夹，就会改为显示它的游戏信息。";
+    public override string GuideWiiRepackOutput => "这是工作文件夹。请把文件夹拖到这里，或用右侧按钮选择。unpacked 文件夹会创建在其中，结果文件也保存在这里。任务完成后会打开该文件夹，并记住上次使用的文件夹。";
+    public override string GuideWiiRepackPatch => "请把 Riivolution 补丁 (文件夹、ZIP、7Z、XML) 拖到这里，或点击后使用选择文件夹 / 选择文件 (*.zip, *.7z, *.xml)菜单。补丁的目标游戏 ID 必须与光盘一致，否则重新打包 (基于文件夹)和解包 + 重新打包 (基于流式处理)会报错。解包时不会应用补丁。";
+    public override string GuideWiiRepackRebuild => "根据工作文件夹内 unpacked 文件夹的内容生成成品。即使没有指定光盘也可以执行，但 unpacked 文件夹不存在或无法读取时无法执行。指定的补丁会在这里应用。";
+    public override string GuideWiiRepackSource => "请把 Wii 光盘文件 (ISO、WBFS、RVZ、WIA) 拖到这里，或点击选择。如果一次拖入多个文件，只会使用第一个受支持的文件。指定后，下方会显示游戏信息。";
+    public override string GuideWiiRepackStart => "直接从指定的光盘以流式方式重新打包，不会先解包到磁盘。指定的补丁也由这个按钮应用。必须先指定光盘，运行时按钮会变成取消按钮，进度显示在下方的进度条上。";
+    public override string GuideWiiRepackUnpack => "把光盘解包到工作文件夹内的 unpacked 文件夹。必须先指定光盘，如果 unpacked 文件夹已存在，会在删除并重新创建前先询问。这里不会应用补丁。";
     public override string GuideWiiUBrowserAdd => "点击添加文件会打开文件选择窗口，可以一次选择多个 WUA、WUD、WUX 文件。文件夹只能通过拖入的方式打开。打开新文件时，原来打开的文件会被关闭。";
     public override string GuideWiiUBrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
     public override string GuideWiiUBrowserContent => "请把 WUA、WUD、WUX 文件或 WUP/Loadiine 文件夹拖到这里，或用下方的添加文件按钮打开文件。可以同时打开本体、更新和 DLC。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件，每个标题会分成各自的文件夹。";
@@ -773,6 +781,14 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideWiiUBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
     public override string GuideWiiUBrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
     public override string GuideWiiUBrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
+    public override string GuideWiiURepackFormat => "选择输出文件格式。WUA (模拟器)生成单个 .wua 文件，WUP (实机)则是实机使用的格式。";
+    public override string GuideWiiURepackList => "请把 WUD、WUX、WUA 文件或 WUP/Loadiine 文件夹拖到这里。下方是添加后的列表示例。本体、更新和 DLC 会自动区分，并按这个顺序排列。后添加的本体或更新会替换列表中已有的，DLC 则会持续添加。";
+    public override string GuideWiiURepackListButtons => "删除选中会把选中的行从列表中移除，清空会清空整个列表。也可以在选中的行上按 Delete 键，或右键点击行使用打开文件夹、删除选中和清空。";
+    public override string GuideWiiURepackOutput => "这是工作文件夹。请把文件夹拖到这里，或用右侧按钮选择。如果其中有 unpacked 文件夹且列表中没有手动添加的文件，其中的标题会自动载入列表。任务完成后会打开该文件夹，并记住上次使用的文件夹。";
+    public override string GuideWiiURepackPatch => "在每一行的补丁栏里指定韩化补丁。点击该栏会出现选择文件夹 / 选择压缩文件 (zip/7z) / 取消选择菜单，也可以把文件夹或压缩文件拖到该栏上。补丁会在重新打包 (基于文件夹)和解包 + 重新打包 (基于流式处理)时应用，解包时不会应用。";
+    public override string GuideWiiURepackRebuild => "根据工作文件夹内 unpacked 文件夹的内容生成成品。即使列表为空也可以执行，但 unpacked 文件夹不存在时无法执行。列表中指定的补丁会应用到标题 ID 和版本相同的标题上。";
+    public override string GuideWiiURepackStart => "直接从列表中的文件以流式方式重新打包，不会先解包到磁盘。列表中指定的补丁也由这个按钮应用。运行时按钮会变成取消按钮，进度显示在下方的进度条上。";
+    public override string GuideWiiURepackUnpack => "把列表中的所有标题解包到工作文件夹内的 unpacked 文件夹里，每个标题一个文件夹。这里不会应用补丁。列表中至少要有一个手动添加的文件，如果只有从 unpacked 文件夹载入的标题则无法执行。如果 unpacked 文件夹已存在，会在删除并重新创建前先询问。";
 
     // Header
     public override string HeaderBundleEntryCount => "文件数";

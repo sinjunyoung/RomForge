@@ -765,6 +765,14 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideWiiBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
     public override string GuideWiiBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
     public override string GuideWiiBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
+    public override string GuideWiiRepackFormat => "出力形式を選びます。ISO、WBFS (USBローダー)、RVZ (Dolphin専用圧縮)から選べます。結果ファイルは「タイトル [ゲームID]_Repack」という名前に対応する拡張子で保存されます。";
+    public override string GuideWiiRepackInfo => "ディスクを指定すると、左にタイトル、パブリッシャー、ID、地域が表示されます。パッチを指定すると、右に種類、ファイル名、対象ゲームID、置換ファイル数、警告、ディスクとの一致状況が表示されます。今見えているのは例です。ディスクを指定していなくても、作業フォルダーにunpackedフォルダーがあればそのゲーム情報が代わりに表示されます。";
+    public override string GuideWiiRepackOutput => "作業フォルダーです。フォルダーをここにドラッグするか、右のボタンで選んでください。unpackedフォルダーはこの中に作られ、結果ファイルもここに保存されます。作業が終わるとフォルダーが開き、最後に使ったフォルダーは記憶されます。";
+    public override string GuideWiiRepackPatch => "Riivolutionパッチ(フォルダー、ZIP、7Z、XML)をここにドラッグするか、クリックしてフォルダーを選択 / ファイルを選択 (*.zip, *.7z, *.xml)のメニューを使ってください。パッチの対象ゲームIDがディスクと一致している必要があり、一致しない場合はリパック (フォルダー基準)とアンパック + リパック (ストリーミング基準)でエラーになります。アンパックではパッチは適用されません。";
+    public override string GuideWiiRepackRebuild => "作業フォルダー内のunpackedフォルダーの内容から成果物を作ります。ディスクを指定しなくても実行できますが、unpackedフォルダーがない場合や読み取れない場合は実行できません。指定したパッチはここで適用されます。";
+    public override string GuideWiiRepackSource => "Wiiのディスクファイル(ISO、WBFS、RVZ、WIA)をここにドラッグするか、クリックして選んでください。複数のファイルをドロップすると、対応している最初のファイルだけが使われます。指定すると下にゲーム情報が表示されます。";
+    public override string GuideWiiRepackStart => "指定したディスクからストリーミングで直接リパックし、先にディスクへ展開することはしません。指定したパッチもここで適用されます。ディスクの指定が必要で、実行中はボタンがキャンセルボタンに変わり、進行状況は下のバーに表示されます。";
+    public override string GuideWiiRepackUnpack => "ディスクを作業フォルダー内のunpackedフォルダーに展開します。ディスクの指定が必要で、unpackedフォルダーが既にある場合は、削除して作り直す前に確認します。パッチはここでは適用されません。";
     public override string GuideWiiUBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、WUA、WUD、WUXファイルを複数まとめて選べます。フォルダーはドラッグでのみ開けます。新しく開くと、開いていたファイルは閉じられます。";
     public override string GuideWiiUBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
     public override string GuideWiiUBrowserContent => "WUA、WUD、WUXファイルまたはWUP/Loadiineフォルダーをここにドラッグするか、下のファイル追加ボタンでファイルを開いてください。本編、アップデート、DLCをまとめて開けます。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示され、タイトルごとに別のフォルダーに分かれます。";
@@ -773,6 +781,14 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideWiiUBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
     public override string GuideWiiUBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
     public override string GuideWiiUBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
+    public override string GuideWiiURepackFormat => "出力ファイルの形式を選びます。WUA (エミュレーター)は.wuaファイル1つに、WUP (実機)は実機向けの形式にします。";
+    public override string GuideWiiURepackList => "WUD、WUX、WUAファイルまたはWUP/Loadiineフォルダーをここにドラッグしてください。下は追加後のリストの例です。本編、アップデート、DLCは自動的に区別され、その順に並びます。本編とアップデートは後から追加したものがリスト内のものと置き換わり、DLCは追加され続けます。";
+    public override string GuideWiiURepackListButtons => "選択削除は選択した行をリストから外し、クリアはリストを空にします。選択した行でDeleteキーを押すか、行を右クリックしてフォルダーを開く、選択削除、クリアを使うこともできます。";
+    public override string GuideWiiURepackOutput => "作業フォルダーです。フォルダーをここにドラッグするか、右のボタンで選んでください。このフォルダーにunpackedフォルダーがあり、リストに追加したファイルがない場合、そのタイトルが自動的にリストへ読み込まれます。作業が終わるとフォルダーが開き、最後に使ったフォルダーは記憶されます。";
+    public override string GuideWiiURepackPatch => "各行のパッチ欄で韓国語パッチを指定します。欄をクリックするとフォルダーを選択 / 圧縮ファイルを選択 (zip/7z) / 選択解除のメニューが出ます。フォルダーや圧縮ファイルを欄にドラッグしても指定できます。パッチはリパック (フォルダー基準)とアンパック + リパック (ストリーミング基準)で適用され、アンパックでは適用されません。";
+    public override string GuideWiiURepackRebuild => "作業フォルダー内のunpackedフォルダーの内容から成果物を作ります。リストが空でも実行できますが、unpackedフォルダーがない場合は実行できません。リストで指定したパッチは、タイトルIDとバージョンが同じタイトルに適用されます。";
+    public override string GuideWiiURepackStart => "リストのファイルからストリーミングで直接リパックし、先にディスクへ展開することはしません。リストで指定したパッチもこのボタンで適用されます。実行中はボタンがキャンセルボタンに変わり、進行状況は下のバーに表示されます。";
+    public override string GuideWiiURepackUnpack => "リストの全タイトルを、作業フォルダー内のunpackedフォルダーにタイトルごとのフォルダーとして展開します。パッチはここでは適用されません。追加したファイルがリストに1つ以上必要で、unpackedフォルダーから読み込んだタイトルだけの場合は実行できません。unpackedフォルダーが既にある場合は、削除して作り直す前に確認します。";
 
     // Header
     public override string HeaderBundleEntryCount => "ファイル数";

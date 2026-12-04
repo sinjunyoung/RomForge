@@ -6,7 +6,9 @@ using RomForge.Core.Models.WiiU;
 using RomForge.Core.Services;
 using RomForge.Core.Services.WiiU;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
@@ -48,7 +50,17 @@ public class RepackMainViewModel : ProgressToolTabViewModel
 
     public string OutputPath { get; set { SetProperty(ref field, value); OnPropertyChanged(nameof(OutputHintVisibility)); AppConfig.Instance.OutputFolders.WiiURepackOutputPath = value; } } = string.Empty;
 
-    public Visibility EntriesHintVisibility => Entries.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility EntriesHintVisibility => Entries.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(EntriesHintVisibility));
+        }
+    }
 
     public Visibility OutputHintVisibility => string.IsNullOrEmpty(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
 
@@ -208,6 +220,24 @@ public class RepackMainViewModel : ProgressToolTabViewModel
     }
 
     public override string? HelpPageKey => "wiiu-repack";
+
+    public override IReadOnlyList<GuideStep>? BuildGuide()
+    {
+        GuideStep ListStep(string key, Func<string> text, INotifyPropertyChanged? source = null, Func<bool>? isCompleted = null) =>
+            new(key, text, source, isCompleted, () => IsGuideDemoVisible = Entries.Count == 0, () => IsGuideDemoVisible = false);
+
+        return
+        [
+            ListStep("WiiU.Repack.List", () => Loc.S.GuideWiiURepackList, Entries, () => Entries.Count > 0),
+            ListStep("WiiU.Repack.ListButtons", () => Loc.S.GuideWiiURepackListButtons),
+            ListStep("WiiU.Repack.Patch", () => Loc.S.GuideWiiURepackPatch),
+            new GuideStep("WiiU.Repack.Format", () => Loc.S.GuideWiiURepackFormat),
+            new GuideStep("WiiU.Repack.Output", () => Loc.S.GuideWiiURepackOutput),
+            new GuideStep("WiiU.Repack.Unpack", () => Loc.S.GuideWiiURepackUnpack),
+            new GuideStep("WiiU.Repack.Rebuild", () => Loc.S.GuideWiiURepackRebuild),
+            new GuideStep("WiiU.Repack.Start", () => Loc.S.GuideWiiURepackStart)
+        ];
+    }
 
     private static bool LooksLikeSupportedFolder(string path) => WupTitleSource.LooksLikeWupFolder(path) || (Directory.Exists(Path.Combine(path, "code")) && Directory.Exists(Path.Combine(path, "content")) && Directory.Exists(Path.Combine(path, "meta")));
 

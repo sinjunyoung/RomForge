@@ -765,6 +765,14 @@ public sealed class Korean : LocalizedStrings
     public override string GuideWiiBrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
     public override string GuideWiiBrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
     public override string GuideWiiBrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiRepackFormat => "출력 형식을 고르세요. ISO, WBFS (USB 로더), RVZ (Dolphin 전용 압축) 중에서 선택해요. 결과 파일은 '제목 [게임 ID]_Repack'이라는 이름에 맞는 확장자로 저장돼요.";
+    public override string GuideWiiRepackInfo => "디스크를 지정하면 왼쪽에 제목, 배급사, ID, 지역이 나와요. 패치를 지정하면 오른쪽에 종류, 파일 이름, 대상 게임 ID, 교체 파일 수, 경고, 디스크와의 일치 여부가 나와요. 지금 보이는 건 예시예요. 디스크를 지정하지 않아도 작업 폴더에 unpacked 폴더가 있으면 그 게임 정보가 대신 표시돼요.";
+    public override string GuideWiiRepackOutput => "작업 폴더예요. 폴더를 여기로 드래그하거나 오른쪽 버튼으로 고르세요. unpacked 폴더가 이 안에 만들어지고 결과 파일도 여기에 저장돼요. 작업이 끝나면 폴더가 열리고, 마지막으로 쓴 폴더는 기억돼요.";
+    public override string GuideWiiRepackPatch => "Riivolution 패치(폴더, ZIP, 7Z, XML)를 여기로 드래그하거나, 클릭해서 폴더 선택 / 파일 선택 (*.zip, *.7z, *.xml) 메뉴를 쓰세요. 패치의 대상 게임 ID가 디스크와 맞아야 하며, 맞지 않으면 리팩 (폴더 기반)과 언팩 + 리팩 (스트리밍 기반)에서 오류가 나요. 언팩에서는 패치가 적용되지 않아요.";
+    public override string GuideWiiRepackRebuild => "작업 폴더의 unpacked 폴더 내용으로 결과물을 만들어요. 디스크를 지정하지 않아도 실행할 수 있지만, unpacked 폴더가 없거나 읽을 수 없으면 실행할 수 없어요. 지정한 패치는 여기서 적용돼요.";
+    public override string GuideWiiRepackSource => "Wii 디스크 파일(ISO, WBFS, RVZ, WIA)을 여기로 드래그하거나 클릭해서 고르세요. 여러 파일을 놓으면 지원하는 첫 번째 파일만 사용돼요. 지정하면 아래에 게임 정보가 나와요.";
+    public override string GuideWiiRepackStart => "지정한 디스크에서 바로 스트리밍으로 리팩하며, 먼저 디스크에 풀지 않아요. 지정한 패치도 여기서 적용돼요. 디스크를 지정해야 하고, 실행 중에는 버튼이 취소 버튼으로 바뀌며 진행 상황은 아래 막대에 표시돼요.";
+    public override string GuideWiiRepackUnpack => "디스크를 작업 폴더의 unpacked 폴더로 풀어요. 디스크를 지정해야 하고, 이미 unpacked 폴더가 있으면 지우고 다시 만들기 전에 물어봐요. 패치는 여기서 적용되지 않아요.";
     public override string GuideWiiUBrowserAdd => "파일 추가를 누르면 파일 선택 창이 열리고, WUA, WUD, WUX 파일을 여러 개 한 번에 고를 수 있어요. 폴더는 드래그해서만 열 수 있어요. 새로 열면 열려 있던 파일은 닫혀요.";
     public override string GuideWiiUBrowserClear => "비우기를 누르면 열어 둔 파일을 닫고 폴더 트리와 목록을 비워요. 파일이 열려 있을 때만 쓸 수 있어요.";
     public override string GuideWiiUBrowserContent => "WUA, WUD, WUX 파일이나 WUP/Loadiine 폴더를 여기로 드래그하거나 아래 파일 추가 버튼으로 파일을 열어보세요. 본편, 업데이트, DLC를 함께 열 수 있어요. 열면 왼쪽에 폴더 트리, 오른쪽에 선택한 폴더의 파일 목록이 나오고, 타이틀마다 별도 폴더로 나뉘어요.";
@@ -773,6 +781,14 @@ public sealed class Korean : LocalizedStrings
     public override string GuideWiiUBrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
     public override string GuideWiiUBrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
     public override string GuideWiiUBrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuideWiiURepackFormat => "출력 파일 형식을 고르세요. WUA (에뮬레이터)는 .wua 파일 하나로, WUP (실기)는 실기용 형식으로 만들어요.";
+    public override string GuideWiiURepackList => "WUD, WUX, WUA 파일이나 WUP/Loadiine 폴더를 여기로 드래그하세요. 아래는 추가한 뒤의 목록 예시예요. 본편, 업데이트, DLC는 자동으로 구분되어 그 순서로 정렬돼요. 본편이나 업데이트는 나중에 추가한 것이 목록에 있던 것을 대체하고, DLC는 계속 추가돼요.";
+    public override string GuideWiiURepackListButtons => "선택 삭제는 선택한 줄을 목록에서 빼고, 비우기는 목록을 모두 비워요. 선택한 줄에서 Delete 키를 누르거나, 줄을 우클릭해서 폴더 열기, 선택 삭제, 비우기를 쓸 수도 있어요.";
+    public override string GuideWiiURepackOutput => "작업 폴더예요. 폴더를 여기로 드래그하거나 오른쪽 버튼으로 고르세요. 이 폴더에 unpacked 폴더가 있고 목록에 직접 추가한 파일이 없으면 그 타이틀이 목록에 자동으로 불러와져요. 작업이 끝나면 폴더가 열리고, 마지막으로 쓴 폴더는 기억돼요.";
+    public override string GuideWiiURepackPatch => "각 줄의 패치 칸에서 한글패치를 지정해요. 칸을 클릭하면 폴더 선택 / 압축파일 선택 (zip/7z) / 선택 취소 메뉴가 나오고, 폴더나 압축파일을 칸에 드래그해도 돼요. 패치는 리팩 (폴더 기반)과 언팩 + 리팩 (스트리밍 기반)에서 적용되고, 언팩에서는 적용되지 않아요.";
+    public override string GuideWiiURepackRebuild => "작업 폴더의 unpacked 폴더 내용으로 결과물을 만들어요. 목록이 비어 있어도 실행할 수 있지만, unpacked 폴더가 없으면 실행할 수 없어요. 목록에 지정한 패치는 타이틀 ID와 버전이 같은 타이틀에 적용돼요.";
+    public override string GuideWiiURepackStart => "목록의 파일에서 바로 스트리밍으로 리팩하며, 먼저 디스크에 풀지 않아요. 목록에 지정한 패치도 이 버튼에서 적용돼요. 실행 중에는 버튼이 취소 버튼으로 바뀌고, 진행 상황은 아래 막대에 표시돼요.";
+    public override string GuideWiiURepackUnpack => "목록의 모든 타이틀을 작업 폴더의 unpacked 폴더 안에 타이틀별 폴더로 풀어요. 패치는 여기서 적용되지 않아요. 직접 추가한 파일이 목록에 하나 이상 있어야 하고, unpacked 폴더에서 불러온 타이틀만 있으면 실행할 수 없어요. 이미 unpacked 폴더가 있으면 지우고 다시 만들기 전에 물어봐요.";
 
     // Header
     public override string HeaderBundleEntryCount => "파일 수";

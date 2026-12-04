@@ -765,6 +765,14 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuideWiiBrowserSaveAll => "全部儲存會儲存開啟的檔案中的所有檔案。選擇目的資料夾後，進度會顯示在下方的進度列中。只有在開啟了檔案時才能使用。";
     public override string GuideWiiBrowserSaveChecked => "儲存所選檔案只會儲存已勾選的項目。只勾選了一個檔案時會詢問名稱和位置，勾選了多個項目或資料夾時則選擇目的資料夾。只有在有勾選項目時才能使用。";
     public override string GuideWiiBrowserUncheck => "取消選取會取消所有已勾選的項目。只有在有勾選項目時才能使用。";
+    public override string GuideWiiRepackFormat => "選擇輸出格式：ISO、WBFS (USB 載入器)或 RVZ (Dolphin 專用壓縮)。結果檔案會以「標題 [遊戲 ID]_Repack」為名，並帶上對應的副檔名儲存。";
+    public override string GuideWiiRepackInfo => "指定光碟後，左側會顯示標題、發行商、ID 和地區。指定修補檔後，右側會顯示類型、檔案名稱、目標遊戲 ID、替換檔案數、警告以及是否與光碟相符。現在看到的是範例。即使沒有指定光碟，只要工作資料夾中有 unpacked 資料夾，就會改為顯示它的遊戲資訊。";
+    public override string GuideWiiRepackOutput => "這是工作資料夾。請把資料夾拖到這裡，或用右側按鈕選擇。unpacked 資料夾會建立在其中，結果檔案也儲存在這裡。工作完成後會開啟該資料夾，並記住上次使用的資料夾。";
+    public override string GuideWiiRepackPatch => "請把 Riivolution 修補檔 (資料夾、ZIP、7Z、XML) 拖到這裡，或點擊後使用選擇資料夾 / 選擇檔案 (*.zip, *.7z, *.xml)選單。修補檔的目標遊戲 ID 必須與光碟一致，否則重新打包 (以資料夾為基礎)和解包 + 重新打包 (以串流為基礎)會出現錯誤。解包時不會套用修補檔。";
+    public override string GuideWiiRepackRebuild => "根據工作資料夾內 unpacked 資料夾的內容產生成品。即使沒有指定光碟也可以執行，但 unpacked 資料夾不存在或無法讀取時無法執行。指定的修補檔會在這裡套用。";
+    public override string GuideWiiRepackSource => "請把 Wii 光碟檔案 (ISO、WBFS、RVZ、WIA) 拖到這裡，或點擊選擇。如果一次拖入多個檔案，只會使用第一個支援的檔案。指定後，下方會顯示遊戲資訊。";
+    public override string GuideWiiRepackStart => "直接從指定的光碟以串流方式重新打包，不會先解包到磁碟。指定的修補檔也由這個按鈕套用。必須先指定光碟，執行時按鈕會變成取消按鈕，進度顯示在下方的進度條上。";
+    public override string GuideWiiRepackUnpack => "把光碟解包到工作資料夾內的 unpacked 資料夾。必須先指定光碟，如果 unpacked 資料夾已存在，會在刪除並重新建立前先詢問。這裡不會套用修補檔。";
     public override string GuideWiiUBrowserAdd => "按下新增檔案會開啟檔案選擇視窗，可以一次選擇多個 WUA、WUD、WUX 檔案。資料夾只能用拖曳的方式開啟。開啟新檔案時，原本開啟的檔案會被關閉。";
     public override string GuideWiiUBrowserClear => "按下清空會關閉已開啟的檔案，並清空資料夾樹和清單。只有在開啟了檔案時才能使用。";
     public override string GuideWiiUBrowserContent => "請把 WUA、WUD、WUX 檔案或 WUP/Loadiine 資料夾拖到這裡，或用下方的新增檔案按鈕開啟檔案。可以同時開啟本體、更新和 DLC。開啟後，左側顯示資料夾樹，右側顯示所選資料夾中的檔案，每個標題會分成各自的資料夾。";
@@ -773,6 +781,14 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuideWiiUBrowserSaveAll => "全部儲存會儲存開啟的檔案中的所有檔案。選擇目的資料夾後，進度會顯示在下方的進度列中。只有在開啟了檔案時才能使用。";
     public override string GuideWiiUBrowserSaveChecked => "儲存所選檔案只會儲存已勾選的項目。只勾選了一個檔案時會詢問名稱和位置，勾選了多個項目或資料夾時則選擇目的資料夾。只有在有勾選項目時才能使用。";
     public override string GuideWiiUBrowserUncheck => "取消選取會取消所有已勾選的項目。只有在有勾選項目時才能使用。";
+    public override string GuideWiiURepackFormat => "選擇輸出檔案格式。WUA (模擬器)會產生單一 .wua 檔案，WUP (實機)則是實機使用的格式。";
+    public override string GuideWiiURepackList => "請把 WUD、WUX、WUA 檔案或 WUP/Loadiine 資料夾拖到這裡。下方是新增後的清單範例。本體、更新和 DLC 會自動區分，並依此順序排列。後新增的本體或更新會取代清單中已有的，DLC 則會持續新增。";
+    public override string GuideWiiURepackListButtons => "刪除選取會把選取的列從清單中移除，清空會清空整個清單。也可以在選取的列上按 Delete 鍵，或在列上按右鍵使用開啟資料夾、刪除選取和清空。";
+    public override string GuideWiiURepackOutput => "這是工作資料夾。請把資料夾拖到這裡，或用右側按鈕選擇。如果其中有 unpacked 資料夾且清單中沒有手動新增的檔案，其中的標題會自動載入清單。工作完成後會開啟該資料夾，並記住上次使用的資料夾。";
+    public override string GuideWiiURepackPatch => "在每一列的修補檔欄位指定韓化修補檔。點擊該欄位會出現選擇資料夾 / 選擇壓縮檔 (zip/7z) / 取消選取選單，也可以把資料夾或壓縮檔拖到該欄位上。修補檔會在重新打包 (以資料夾為基礎)和解包 + 重新打包 (以串流為基礎)時套用，解包時不會套用。";
+    public override string GuideWiiURepackRebuild => "根據工作資料夾內 unpacked 資料夾的內容產生成品。即使清單為空也可以執行，但 unpacked 資料夾不存在時無法執行。清單中指定的修補檔會套用到標題 ID 和版本相同的標題上。";
+    public override string GuideWiiURepackStart => "直接從清單中的檔案以串流方式重新打包，不會先解包到磁碟。清單中指定的修補檔也由這個按鈕套用。執行時按鈕會變成取消按鈕，進度顯示在下方的進度條上。";
+    public override string GuideWiiURepackUnpack => "把清單中的所有標題解包到工作資料夾內的 unpacked 資料夾裡，每個標題一個資料夾。這裡不會套用修補檔。清單中至少要有一個手動新增的檔案，如果只有從 unpacked 資料夾載入的標題則無法執行。如果 unpacked 資料夾已存在，會在刪除並重新建立前先詢問。";
 
     // Header
     public override string HeaderBundleEntryCount => "檔案數";

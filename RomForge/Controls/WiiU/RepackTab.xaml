@@ -6,6 +6,7 @@
              xmlns:vm="clr-namespace:RomForge.ViewModels.WiiU"
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="800">
     <Grid>
@@ -24,7 +25,7 @@
                     <ColumnDefinition Width="40"/>
                 </Grid.ColumnDefinitions>
 
-                <Grid Grid.Column="0">
+                <Grid Grid.Column="0" guide:GuideTarget.Key="WiiU.Repack.List">
                     <ListView ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}" Background="#1E1E1E" BorderThickness="0" Margin="5" AllowDrop="True" 
                               KeyUp="LvFiles_KeyUp" ContextMenuOpening="LvFiles_ContextMenuOpening" DragEnter="Root_DragEnter" DragOver="Root_DragEnter" Drop="Root_Drop">
                         <ListView.ContextMenu>
@@ -84,7 +85,7 @@
                                 </GridViewColumn>
                                 <GridViewColumn Width="Auto">
                                     <GridViewColumn.Header>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <StackPanel guide:GuideTarget.Key="WiiU.Repack.Patch" Orientation="Horizontal" VerticalAlignment="Center">
                                             <Image Source="/Assets/Images/Patch.png" Width="24" Height="24" Margin="0,0,4,0"/>
                                             <TextBlock Text="{Binding Path=Current.HeaderPatch, Source={x:Static l:Loc.Instance}}" Foreground="#BBBBBB" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
                                         </StackPanel>
@@ -143,6 +144,86 @@
                         </ListView.View>
                     </ListView>
 
+                    <StackPanel x:Name="GuideDemo" Margin="15,46,15,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#4F8EF7" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{Binding Path=Current.ButtonFilterGame, Source={x:Static l:Loc.Instance}}" Foreground="White" FontSize="11" FontWeight="SemiBold"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,10,0" Background="#3A3A40"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Sample Game" Foreground="#E8E8F0" FontSize="12" FontWeight="SemiBold"/>
+                                        <TextBlock Text="0005000010AAAA00_v0" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border Grid.Column="2" Width="32" Height="32" CornerRadius="4" Background="#3A3A40" BorderBrush="#5A5A62" BorderThickness="1"><Image Source="/Assets/Images/Patch.png" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+                                <TextBlock Grid.Column="3" Text="9.2 GB" Foreground="#DCDCDC" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="Sample Game.wua" Foreground="#DCDCDC" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#3DD68C" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{Binding Path=Current.ButtonFilterUpdate, Source={x:Static l:Loc.Instance}}" Foreground="White" FontSize="11" FontWeight="SemiBold"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,10,0" Background="#3A3A40"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Sample Game" Foreground="#E8E8F0" FontSize="12" FontWeight="SemiBold"/>
+                                        <TextBlock Text="0005000E10AAAA00_v32" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border Grid.Column="2" Width="32" Height="32" CornerRadius="4" Background="#3A3A40" BorderBrush="#5A5A62" BorderThickness="1"><Image Source="/Assets/Images/NoPatch.png" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+                                <TextBlock Grid.Column="3" Text="1.1 GB" Foreground="#DCDCDC" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="Sample Game.wua" Foreground="#DCDCDC" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="#C97BF7" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="DLC" Foreground="White" FontSize="11" FontWeight="SemiBold"/></Border>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,10,0" Background="#3A3A40"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Sample Game" Foreground="#E8E8F0" FontSize="12" FontWeight="SemiBold"/>
+                                        <TextBlock Text="0005000C10AAAA00_v1" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Border Grid.Column="2" Width="32" Height="32" CornerRadius="4" Background="#3A3A40" BorderBrush="#5A5A62" BorderThickness="1"><Image Source="/Assets/Images/NoPatch.png" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+                                <TextBlock Grid.Column="3" Text="0.5 GB" Foreground="#DCDCDC" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="Sample Game.wua" Foreground="#DCDCDC" FontSize="12" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
                     <Border IsHitTestVisible="False" Visibility="{Binding EntriesHintVisibility}" BorderBrush="#333337" BorderThickness="1" Margin="15,55,15,15" CornerRadius="6" IsEnabled="{Binding IsIdle}">
                         <Border.Background>
                             <SolidColorBrush Color="#181818" Opacity="0.95"/>
@@ -199,7 +280,7 @@
                     </Border>
                 </Grid>
 
-                <StackPanel Grid.Column="1" Margin="5" VerticalAlignment="Top">
+                <StackPanel Grid.Column="1" Margin="5" VerticalAlignment="Top" guide:GuideTarget.Key="WiiU.Repack.ListButtons">
                     <Button Width="30" Height="30" Margin="0,0,0,8" Padding="0" BorderThickness="1" Style="{StaticResource GrayButton}" Command="{Binding RemoveSelectedCommand}">
                         <Image Source="/Assets/Images/Delete.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality" ToolTip="{Binding Path=Current.ToolTipRemoveSelected, Source={x:Static l:Loc.Instance}}"/>
                     </Button>
@@ -215,7 +296,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5,0,0,5">
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5,0,0,5" guide:GuideTarget.Key="WiiU.Repack.Format">
                 <TextBlock Text="{Binding Path=Current.LabelOutputFormat, Source={x:Static l:Loc.Instance}}" Foreground="White" FontWeight="SemiBold" FontSize="12" VerticalAlignment="Center" Margin="0,5,10,0"/>
                 <RadioButton Content="{Binding Path=Current.RadioWuaEmulator, Source={x:Static l:Loc.Instance}}" GroupName="OutputFormat" IsChecked="{Binding IsWuaFormat}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,5,15,0" IsEnabled="{Binding IsIdle}"/>
                 <RadioButton Content="{Binding Path=Current.RadioWupConsole, Source={x:Static l:Loc.Instance}}" GroupName="OutputFormat" IsChecked="{Binding IsWupFormat}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,5,15,0" IsEnabled="{Binding IsIdle}"/>
@@ -223,7 +304,7 @@
 
         </Grid>
 
-        <StackPanel Grid.Row="2" Margin="5,0,5,5">
+        <StackPanel Grid.Row="2" Margin="5,0,5,5" guide:GuideTarget.Key="WiiU.Repack.Output">
             <Grid Height="36">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -249,9 +330,9 @@
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
 
-            <core:IconButton Grid.Column="0" DefaultText="{Binding Path=Current.ButtonUnpack, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Unpack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsUnpackRunning}" IsEnabled="{Binding UnpackEnabled}" Click="BtnUnpack_Click"/>
-            <core:IconButton Grid.Column="1" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonRepackFolderBased, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Repack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsRebuildRunning}" IsEnabled="{Binding RebuildEnabled}" Click="BtnRebuild_Click"/>
-            <core:IconButton Grid.Column="2" Margin="5,0,5,0" DefaultText="{Binding Path=Current.ButtonUnpackAndRepackStreaming, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/UnRepack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsFullRunning}" IsEnabled="{Binding StartEnabled}" Click="BtnStart_Click"/>
+            <core:IconButton guide:GuideTarget.Key="WiiU.Repack.Unpack" Grid.Column="0" DefaultText="{Binding Path=Current.ButtonUnpack, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Unpack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsUnpackRunning}" IsEnabled="{Binding UnpackEnabled}" Click="BtnUnpack_Click"/>
+            <core:IconButton guide:GuideTarget.Key="WiiU.Repack.Rebuild" Grid.Column="1" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonRepackFolderBased, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Repack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsRebuildRunning}" IsEnabled="{Binding RebuildEnabled}" Click="BtnRebuild_Click"/>
+            <core:IconButton guide:GuideTarget.Key="WiiU.Repack.Start" Grid.Column="2" Margin="5,0,5,0" DefaultText="{Binding Path=Current.ButtonUnpackAndRepackStreaming, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/UnRepack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsFullRunning}" IsEnabled="{Binding StartEnabled}" Click="BtnStart_Click"/>
         </Grid>
 
         <Border Grid.Row="4" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Margin="5,0,5,5" Padding="8,0">

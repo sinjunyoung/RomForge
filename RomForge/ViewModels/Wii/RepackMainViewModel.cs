@@ -6,6 +6,7 @@ using RomForge.Core.Models.Wii;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Wii;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Views;
 using System.Diagnostics;
 using System.IO;
@@ -154,6 +155,40 @@ public class RepackMainViewModel : ProgressToolTabViewModel
     public ICommand BrowsePatchFileCommand { get; }
 
     public ICommand BrowseOutputCommand { get; }
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Wii.Repack.Source", () => Loc.S.GuideWiiRepackSource),
+        new GuideStep("Wii.Repack.Patch", () => Loc.S.GuideWiiRepackPatch),
+        new GuideStep("Wii.Repack.Info", () => Loc.S.GuideWiiRepackInfo, null, null, ShowGuideDemo, HideGuideDemo),
+        new GuideStep("Wii.Repack.Format", () => Loc.S.GuideWiiRepackFormat),
+        new GuideStep("Wii.Repack.Output", () => Loc.S.GuideWiiRepackOutput),
+        new GuideStep("Wii.Repack.Unpack", () => Loc.S.GuideWiiRepackUnpack),
+        new GuideStep("Wii.Repack.Rebuild", () => Loc.S.GuideWiiRepackRebuild),
+        new GuideStep("Wii.Repack.Start", () => Loc.S.GuideWiiRepackStart)
+    ];
+
+    public GameDisplay? GuideDemoGame { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(GuideDemoGameVisibility)); } }
+
+    public PatchDisplay? GuideDemoPatch { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(GuideDemoPatchVisibility)); } }
+
+    public Visibility GuideDemoGameVisibility => GuideDemoGame != null ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility GuideDemoPatchVisibility => GuideDemoPatch != null ? Visibility.Visible : Visibility.Collapsed;
+
+    private void ShowGuideDemo()
+    {
+        GuideDemoGame = GameInfo == null ? new GameDisplay("Sample Game", "Sample Publisher", "SMPE01", "00010000534D5045", string.Empty, string.Empty) : null;
+        GuideDemoPatch = PatchInfo == null ? new PatchDisplay("ZIP", "sample_patch.xml", Loc.S.LabelTargetGameId("SMPE01"), Loc.S.LabelReplacementFiles("12"), Loc.S.LabelWarningValue(Loc.S.LabelNone), Loc.S.MsgPatchDiscMatches, false) : null;
+    }
+
+    private void HideGuideDemo()
+    {
+        GuideDemoGame = null;
+        GuideDemoPatch = null;
+    }
 
     public RepackMainViewModel()
     {

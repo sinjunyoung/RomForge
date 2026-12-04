@@ -765,6 +765,14 @@ public abstract class LocalizedStrings
     public abstract string GuideWiiBrowserSaveAll { get; }
     public abstract string GuideWiiBrowserSaveChecked { get; }
     public abstract string GuideWiiBrowserUncheck { get; }
+    public abstract string GuideWiiRepackFormat { get; }
+    public abstract string GuideWiiRepackInfo { get; }
+    public abstract string GuideWiiRepackOutput { get; }
+    public abstract string GuideWiiRepackPatch { get; }
+    public abstract string GuideWiiRepackRebuild { get; }
+    public abstract string GuideWiiRepackSource { get; }
+    public abstract string GuideWiiRepackStart { get; }
+    public abstract string GuideWiiRepackUnpack { get; }
     public abstract string GuideWiiUBrowserAdd { get; }
     public abstract string GuideWiiUBrowserClear { get; }
     public abstract string GuideWiiUBrowserContent { get; }
@@ -773,6 +781,14 @@ public abstract class LocalizedStrings
     public abstract string GuideWiiUBrowserSaveAll { get; }
     public abstract string GuideWiiUBrowserSaveChecked { get; }
     public abstract string GuideWiiUBrowserUncheck { get; }
+    public abstract string GuideWiiURepackFormat { get; }
+    public abstract string GuideWiiURepackList { get; }
+    public abstract string GuideWiiURepackListButtons { get; }
+    public abstract string GuideWiiURepackOutput { get; }
+    public abstract string GuideWiiURepackPatch { get; }
+    public abstract string GuideWiiURepackRebuild { get; }
+    public abstract string GuideWiiURepackStart { get; }
+    public abstract string GuideWiiURepackUnpack { get; }
 
     // Header
     public abstract string HeaderBundleEntryCount { get; }
