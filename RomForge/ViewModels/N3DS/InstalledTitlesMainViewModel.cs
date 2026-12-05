@@ -11,6 +11,7 @@ using N3DS.Core.Crypto;
 using N3DS.Core.Services;
 using N3DS.Core.IO;
 using RomForge.Core.Models.N3DS;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 
 namespace RomForge.ViewModels.N3DS;
@@ -27,9 +28,28 @@ public class InstalledTitlesMainViewModel(Action<string> setStatus) : ToolTabVie
 
     public override string? HelpPageKey => "3ds-extract";
 
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("N3DS.Installed.Search", () => Loc.S.Guide3dsInstalledSearch),
+        new GuideStep("N3DS.Installed.Filter", () => Loc.S.Guide3dsInstalledFilter),
+        new GuideStep("N3DS.Installed.Recover", () => Loc.S.Guide3dsInstalledRecover),
+        new GuideStep("N3DS.Installed.Load", () => Loc.S.Guide3dsInstalledLoad),
+        new GuideStep("N3DS.Installed.List", () => Loc.S.Guide3dsInstalledList, this, () => AllTitles.Count > 0, () => IsGuideDemoVisible = AllTitles.Count == 0 && !_isLoading, () => IsGuideDemoVisible = false)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(EmptyVisibility));
+        }
+    }
+
     public Visibility LoadingVisibility => _isLoading ? Visibility.Visible : Visibility.Collapsed;
 
-    public Visibility EmptyVisibility => !_isLoading && AllTitles.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility EmptyVisibility => !_isLoading && AllTitles.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility ListVisibility => !_isLoading && AllTitles.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 

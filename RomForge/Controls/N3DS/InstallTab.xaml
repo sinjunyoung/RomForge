@@ -1,7 +1,8 @@
 ﻿<UserControl x:Class="RomForge.Controls.N3DS.InstallTab"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:l="clr-namespace:Common.Localization;assembly=Common">
+             xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core">
 
     <Grid Background="#0F0F13">
         <Grid.ColumnDefinitions>
@@ -12,7 +13,7 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <ListView x:Name="InstallListView" Grid.Row="0" Margin="5,5,5,0" Grid.ColumnSpan="2" SelectionMode="Extended" AllowDrop="True" HorizontalContentAlignment="Stretch" IsEnabled="{Binding Install.IsNotInstalling}"
+        <ListView x:Name="InstallListView" guide:GuideTarget.Key="N3DS.Install.List" Grid.Row="0" Margin="5,5,5,0" Grid.ColumnSpan="2" SelectionMode="Extended" AllowDrop="True" HorizontalContentAlignment="Stretch" IsEnabled="{Binding Install.IsNotInstalling}"
                   Drop="InstallList_Drop" DragOver="InstallList_DragOver" KeyUp="InstallList_KeyUp" ContextMenuOpening="LvFiles_ContextMenuOpening">
             <ListView.ContextMenu>
                 <ContextMenu>
@@ -245,11 +246,64 @@
                 </GridView>
             </ListView.View>
         </ListView>
+                    <StackPanel x:Name="GuideDemo" Grid.Row="0" Grid.ColumnSpan="2" Margin="15,40,15,0" VerticalAlignment="Top" IsHitTestVisible="True" IsVisibleChanged="GuideDemo_IsVisibleChanged">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Install.IsGuideDemoVisible}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="130"/><ColumnDefinition Width="120"/><ColumnDefinition Width="60"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game" Foreground="#E8E8F0" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="Sample Publisher" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#4F8EF7" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{Binding Path=Current.ButtonFilterGame, Source={x:Static l:Loc.Instance}}" Foreground="White" FontSize="11" FontWeight="SemiBold"/></Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="CTR-P-SMPL" Foreground="#8888A8" FontSize="12" HorizontalAlignment="Center"/>
+                            <TextBlock Text="000400000012A000" Foreground="#555570" FontSize="10" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <ComboBox x:Name="GuideDemoCombo1" Grid.Column="3" Margin="4,0" SelectedIndex="0"><ComboBoxItem Content="—" Foreground="White"/><ComboBoxItem Content="English" Foreground="White"/><ComboBoxItem Content="Español" Foreground="White"/></ComboBox>
+                        <Image Grid.Column="4" Source="/RomForge.Core;component/Assets/Images/Lock.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="3.4 GB" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="80"/><ColumnDefinition Width="130"/><ColumnDefinition Width="120"/><ColumnDefinition Width="60"/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="36" Height="36" CornerRadius="6" Margin="0,0,12,0" Background="#3A3A40"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game" Foreground="#E8E8F0" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock Text="Sample Publisher" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#3DD68C" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{Binding Path=Current.ButtonFilterUpdate, Source={x:Static l:Loc.Instance}}" Foreground="White" FontSize="11" FontWeight="SemiBold"/></Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="CTR-U-SMPL" Foreground="#8888A8" FontSize="12" HorizontalAlignment="Center"/>
+                            <TextBlock Text="0004000E0012A000" Foreground="#555570" FontSize="10" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <ComboBox x:Name="GuideDemoCombo2" Grid.Column="3" Margin="4,0" SelectedIndex="0"><ComboBoxItem Content="—" Foreground="White"/><ComboBoxItem Content="English" Foreground="White"/><ComboBoxItem Content="Español" Foreground="White"/></ComboBox>
+                        <Image Grid.Column="4" Source="/RomForge.Core;component/Assets/Images/Unlock.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="0.1 GB" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+                    </StackPanel>
 
         <Border Grid.Row="1" Margin="5,5,5,5" Grid.ColumnSpan="2" Background="#252526" Padding="8,6" BorderBrush="#2A2A3A" BorderThickness="0,1,0,0">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button x:Name="InstallButton" Style="{StaticResource PrimaryButton}" Click="Install_Click" IsEnabled="{Binding CanInstall}" Margin="0,0,6,0">
+                    <Button x:Name="InstallButton" guide:GuideTarget.Key="N3DS.Install.Start" Style="{StaticResource PrimaryButton}" Click="Install_Click" IsEnabled="{Binding CanInstall}" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Image Source="/Assets/Images/Run.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>
                             <TextBlock Text="{Binding Path=Current.ButtonInstall, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
@@ -263,7 +317,7 @@
                     </Button>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal" IsEnabled="{Binding CanInstall}">
+                <StackPanel Orientation="Horizontal" IsEnabled="{Binding CanInstall}" guide:GuideTarget.Key="N3DS.Install.Buttons">
                     <Button Style="{StaticResource SecondaryButton}" Click="InstallAddFiles_Click" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Image Source="/RomForge.Core;component/Assets/Images/AddFile.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>

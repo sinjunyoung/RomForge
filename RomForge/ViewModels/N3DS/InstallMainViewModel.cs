@@ -2,6 +2,7 @@
 using Common.Localization;
 using Common.Models;
 using N3DS.Core.Services;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -21,7 +22,24 @@ public class InstallMainViewModel : ToolTabViewModel
 
     public override string? HelpPageKey => "3ds-pc-install";
 
-    public Visibility HintVisibility => Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("N3DS.Install.List", () => Loc.S.Guide3dsInstallList, this, () => Items.Count > 0, () => IsGuideDemoVisible = Items.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("N3DS.Install.Buttons", () => Loc.S.Guide3dsInstallButtons),
+        new GuideStep("N3DS.Install.Start", () => Loc.S.Guide3dsInstallStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => Items.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public bool IsNotInstalling => !IsInstalling;
 

@@ -27,6 +27,15 @@ public partial class InstallTab : UserControl
         };
     }
 
+    private void GuideDemo_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (GuideDemo.IsVisible)
+            return;
+
+        GuideDemoCombo1.SelectedIndex = 0;
+        GuideDemoCombo2.SelectedIndex = 0;
+    }
+
     private async void InstallList_Drop(object sender, DragEventArgs e)
     {
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] files) 

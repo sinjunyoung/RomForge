@@ -692,6 +692,16 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string Guide3dsDecryptorButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
     public override string Guide3dsDecryptorList => "請把要解密的 3DS、CCI、CIA 檔案或資料夾拖到這裡。新增後，清單會像下方範例一樣顯示。鎖頭圖示表示檔案是否仍處於加密狀態。解密後的檔案會建立在與原檔案相同的資料夾中，檔名後面會加上 _dec。";
     public override string Guide3dsDecryptorStart => "按下開始後，會從上到下依序解密清單中的檔案。已經解密的檔案會記錄到日誌並被跳過，已完成的項目也會被跳過。進度顯示在每一列的進度欄中，可以用取消按鈕停止。取消時，未完成的輸出檔案會被刪除。";
+    public override string Guide3dsInstallButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
+    public override string Guide3dsInstallList => "請把要安裝的 3DS、CCI、ZCCI、CIA 檔案，或 BCCI/BCIA 套件包、資料夾拖到這裡。新增後，清單會像下方範例一樣顯示。套件包會顯示為標題列，其下列出裡面的檔案，資料夾則會尋找其中的檔案並新增。在強制語言欄中可以為每個檔案選擇語言，安裝完成後會產生 locale.txt，讓遊戲以該語言執行。只會提供遊戲資料中包含的語言，留空則不做任何變更。如果無法根據產品代碼判斷地區，就會略過語言固定。";
+    public override string Guide3dsInstallStart => "按下安裝後，會從上到下依序安裝清單中的檔案。套件包的標題列和已經是 100% 的項目會被跳過。如果遊戲已在 SD 卡上，會在刪除並重新安裝前先詢問。進度顯示在每一列中，按下取消按鈕會停止，並刪除未完成的標題資料夾。完成後，請在 3DS 上透過 Homebrew Launcher 執行「custom-install-finalize」，之後才會建立遊戲圖示。需要先指定 SD 卡和 movable.sed。";
+    public override string Guide3dsInstalledFilter => "可以用全部、遊戲、更新、DLC 按鈕依類型縮小範圍。";
+    public override string Guide3dsInstalledList => "載入後，已安裝的標題會依名稱排序顯示在這裡。下面是範例。在標題上按右鍵可以擷取為 CIA，基礎遊戲還可以擷取為 CCI。會跳出視窗詢問儲存位置，進度會連同取消按鈕顯示在狀態列中。";
+    public override string Guide3dsInstalledLoad => "掃描 SD 卡，把已安裝的標題載入清單，並讀取每個標題的名稱、發行商和圖示。需要先指定 SD 卡和 movable.sed。載入期間會顯示進度。";
+    public override string Guide3dsInstalledRecover => "當安裝在主機上的遊戲沒有出現在 HOME 選單，或因 title.db 錯誤無法辨識時使用。它會根據 SD 卡上已安裝的標題重新產生 title.db 和 import.db。現有檔案會在你確認後刪除，遊戲檔案不會被修改。如果一切都能正常辨識，就不需要點擊。需要先指定 SD 卡和 movable.sed。";
+    public override string Guide3dsInstalledSearch => "輸入遊戲名稱、發行商或標題 ID，即可篩選下方的清單。";
+    public override string Guide3dsInstallerMovable => "讀取 SD 卡中的標題需要 movable.sed。選擇磁碟機後，會自動在磁碟機根目錄和 gm9\\out 資料夾中尋找並填入。如果找不到，請用右側的按鈕手動選擇。把滑鼠放在圖示或名稱上，可以看到用 GodMode9 取得它的方法。";
+    public override string Guide3dsInstallerSd => "請在這裡選擇 3DS 的 SD 卡。已就緒的卸除式磁碟機和固定磁碟機會列出來，並自動選取最後一個。插入或拔除磁碟機時，清單會重新整理。";
     public override string Guide3dsRepackFormat => "選擇輸出格式：CCI (模擬器)、CIA (實機)或ZCCI (Azahar 專用壓縮)。結果檔案會以對應的副檔名儲存在工作資料夾中。";
     public override string Guide3dsRepackInfo => "指定遊戲後，左側會顯示圖示、名稱、發行商、產品代碼、標題 ID、地區和加密狀態。名稱和發行商可以直接修改 (各最多 63 個字元)，修改內容會寫入結果。指定修補檔後，右側會顯示類型、名稱、目標、檔案數和狀態。現在看到的是範例。即使沒有指定遊戲，只要工作資料夾中有 unpacked 資料夾，就會改為顯示它的遊戲資訊。";
     public override string Guide3dsRepackOutput => "這是工作資料夾。請把資料夾拖到這裡，或用右側按鈕選擇。unpacked 資料夾會建立在其中，結果檔案也儲存在這裡。工作完成後會開啟該資料夾，並記住上次使用的資料夾。";

@@ -11,6 +11,7 @@ using RomForge.Core.Models;
 using RomForge.Core.Models.N3DS;
 using RomForge.Core.Services;
 using RomForge.Core.Services.N3DS;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -74,6 +75,21 @@ public class InstallerMainViewModel : ProgressToolTabViewModel
     public ToolTabViewModel? SelectedTool => (SubTabIndex >= 0 && SubTabIndex < Tools.Count) ? Tools[SubTabIndex] : null;
 
     public override string? HelpPageKey => SelectedViewModel?.HelpPageKey;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide()
+    {
+        var steps = SelectedViewModel?.BuildGuide();
+
+        if (steps == null)
+            return null;
+
+        return
+        [
+            new GuideStep("N3DS.Installer.Sd", () => Loc.S.Guide3dsInstallerSd),
+            new GuideStep("N3DS.Installer.Movable", () => Loc.S.Guide3dsInstallerMovable),
+            .. steps
+        ];
+    }
 
     public string SdPath
     {

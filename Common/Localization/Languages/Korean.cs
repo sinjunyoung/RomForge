@@ -692,6 +692,16 @@ public sealed class Korean : LocalizedStrings
     public override string Guide3dsDecryptorButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
     public override string Guide3dsDecryptorList => "복호화할 3DS, CCI, CIA 파일이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 자물쇠 아이콘은 파일이 아직 암호화되어 있는지 보여줘요. 복호화한 파일은 원본과 같은 폴더에 이름 뒤에 _dec가 붙어서 만들어져요.";
     public override string Guide3dsDecryptorStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 복호화해요. 이미 복호화된 파일은 로그에 남기고 건너뛰고, 이미 완료된 항목도 건너뛰어요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요. 취소하면 만들던 출력 파일은 삭제돼요.";
+    public override string Guide3dsInstallButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
+    public override string Guide3dsInstallList => "설치할 3DS, CCI, ZCCI, CIA 파일이나 BCCI/BCIA 번들, 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 번들은 머리글 줄 아래에 안의 파일들이 나오고, 폴더는 안의 파일을 찾아 추가해요. 강제 언어 칸에서 파일마다 언어를 고를 수 있고, 설치가 끝나면 locale.txt가 만들어져 그 언어로 실행돼요. 게임 데이터에 들어 있는 언어만 나오고, 비워 두면 아무것도 바꾸지 않아요. 제품 코드로 지역을 알 수 없으면 언어 고정은 건너뛰어요.";
+    public override string Guide3dsInstallStart => "설치를 누르면 목록의 파일을 위에서부터 차례로 설치해요. 번들 머리글 줄과 이미 100%인 항목은 건너뛰어요. 이미 SD 카드에 있는 게임이면 지우고 다시 설치하기 전에 물어봐요. 진행 상황은 각 줄에 표시되고, 취소 버튼을 누르면 멈추고 만들던 타이틀 폴더는 삭제돼요. 끝나면 3DS에서 Homebrew Launcher로 'custom-install-finalize'를 실행해야 게임 아이콘이 만들어져요. SD 카드와 movable.sed가 지정되어 있어야 해요.";
+    public override string Guide3dsInstalledFilter => "전체, 게임, 업데이트, DLC 버튼으로 종류별로 좁혀 볼 수 있어요.";
+    public override string Guide3dsInstalledList => "불러오면 설치된 타이틀이 이름순으로 여기에 나와요. 아래는 예시예요. 타이틀을 우클릭하면 CIA로 추출할 수 있고, 본편 게임은 CCI로도 추출할 수 있어요. 저장 위치를 묻는 창이 뜨고, 진행 상황은 상태 표시줄에 취소 버튼과 함께 나와요.";
+    public override string Guide3dsInstalledLoad => "SD 카드를 스캔해서 설치된 타이틀을 목록에 불러오고, 타이틀마다 이름, 배급사, 아이콘을 읽어요. SD 카드와 movable.sed가 지정되어 있어야 해요. 불러오는 동안 진행 상황이 표시돼요.";
+    public override string Guide3dsInstalledRecover => "콘솔에 설치한 게임이 HOME 메뉴에 안 나오거나 title.db 오류로 인식되지 않을 때 써요. SD 카드에 설치된 타이틀을 기준으로 title.db와 import.db를 새로 만들어요. 기존 파일은 확인을 거친 뒤 삭제되고, 게임 파일은 건드리지 않아요. 모두 정상적으로 인식되면 누를 필요 없어요. SD 카드와 movable.sed가 지정되어 있어야 해요.";
+    public override string Guide3dsInstalledSearch => "게임 이름, 배급사, 타이틀 ID를 입력하면 아래 목록을 걸러줘요.";
+    public override string Guide3dsInstallerMovable => "SD 카드의 타이틀을 읽으려면 movable.sed가 필요해요. 드라이브를 고르면 드라이브 루트와 gm9\\out 폴더에서 자동으로 찾아 채워줘요. 못 찾으면 오른쪽 버튼으로 직접 고르세요. 아이콘이나 이름에 마우스를 올리면 GodMode9으로 얻는 방법이 나와요.";
+    public override string Guide3dsInstallerSd => "3DS의 SD 카드를 여기서 고르세요. 준비된 이동식·고정 드라이브가 목록에 나오고, 마지막 드라이브가 자동으로 선택돼요. 드라이브를 꽂거나 뽑으면 목록이 새로 고쳐져요.";
     public override string Guide3dsRepackFormat => "출력 형식을 고르세요. CCI (에뮬레이터), CIA (실기), ZCCI (Azahar 전용 압축) 중에서 선택해요. 결과 파일은 작업 폴더에 맞는 확장자로 저장돼요.";
     public override string Guide3dsRepackInfo => "게임을 지정하면 왼쪽에 아이콘, 이름, 배급사, 제품 코드, 타이틀 ID, 지역, 암호화 상태가 나와요. 이름과 배급사는 직접 고칠 수 있고(각각 63자까지), 고친 내용은 결과물에 반영돼요. 패치를 지정하면 오른쪽에 종류, 이름, 대상, 파일 수, 상태가 나와요. 지금 보이는 건 예시예요. 게임을 지정하지 않아도 작업 폴더에 unpacked 폴더가 있으면 그 게임 정보가 대신 표시돼요.";
     public override string Guide3dsRepackOutput => "작업 폴더예요. 폴더를 여기로 드래그하거나 오른쪽 버튼으로 고르세요. unpacked 폴더가 이 안에 만들어지고 결과 파일도 여기에 저장돼요. 작업이 끝나면 폴더가 열리고, 마지막으로 쓴 폴더는 기억돼요.";

@@ -692,6 +692,16 @@ public sealed class Japanese : LocalizedStrings
     public override string Guide3dsDecryptorButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
     public override string Guide3dsDecryptorList => "復号したい3DS、CCI、CIAファイルまたはフォルダーをここにドラッグしてください。追加すると下の例のようなリストになります。鍵アイコンは、ファイルがまだ暗号化されているかどうかを示します。復号したファイルは、元のファイルと同じフォルダーに名前の末尾に_decが付いて作られます。";
     public override string Guide3dsDecryptorStart => "開始を押すと、リストのファイルを上から順に復号します。すでに復号済みのファイルはログに記録してスキップし、完了済みの項目もスキップします。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。キャンセルすると、作成途中の出力ファイルは削除されます。";
+    public override string Guide3dsInstallButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
+    public override string Guide3dsInstallList => "インストールしたい3DS、CCI、ZCCI、CIAファイル、またはBCCI/BCIAバンドル、フォルダーをここにドラッグしてください。追加すると下の例のようなリストになります。バンドルは見出し行の下に中のファイルが表示され、フォルダーは中のファイルを探して追加します。強制言語列でファイルごとに言語を選べ、インストール後にlocale.txtが作られてその言語で動作します。ゲームデータに含まれる言語だけが表示され、空欄のままなら何も変更しません。製品コードから地域を判別できない場合、言語の固定はスキップされます。";
+    public override string Guide3dsInstallStart => "インストールを押すと、リストのファイルを上から順にインストールします。バンドルの見出し行と、すでに100%の項目はスキップされます。すでにSDカードにあるゲームの場合は、削除して再インストールする前に確認します。進行状況は各行に表示され、キャンセルボタンで停止すると作成途中のタイトルフォルダーは削除されます。完了したら、3DSでHomebrew Launcherから「custom-install-finalize」を実行してください。ゲームアイコンはそのあとで作られます。SDカードとmovable.sedが指定されている必要があります。";
+    public override string Guide3dsInstalledFilter => "すべて、ゲーム、アップデート、DLCのボタンで種類ごとに絞り込めます。";
+    public override string Guide3dsInstalledList => "読み込むと、インストール済みのタイトルが名前順にここに表示されます。下は例です。タイトルを右クリックするとCIAとして抽出でき、本編ゲームはCCIとしても抽出できます。保存先を尋ねるウィンドウが開き、進行状況はキャンセルボタンとともにステータスバーに表示されます。";
+    public override string Guide3dsInstalledLoad => "SDカードをスキャンして、インストール済みのタイトルをリストに読み込み、タイトルごとに名前、パブリッシャー、アイコンを読み取ります。SDカードとmovable.sedが指定されている必要があります。読み込み中は進行状況が表示されます。";
+    public override string Guide3dsInstalledRecover => "本体にインストールしたゲームがHOMEメニューに表示されない、またはtitle.dbのエラーで認識されないときに使います。SDカードにインストールされているタイトルを基に、title.dbとimport.dbを作り直します。既存のファイルは確認のあとで削除され、ゲームファイルは変更されません。すべて正常に認識されているなら押す必要はありません。SDカードとmovable.sedが指定されている必要があります。";
+    public override string Guide3dsInstalledSearch => "ゲーム名、パブリッシャー、タイトルIDを入力すると、下のリストが絞り込まれます。";
+    public override string Guide3dsInstallerMovable => "SDカード内のタイトルを読み取るにはmovable.sedが必要です。ドライブを選ぶと、ドライブのルートとgm9\\outフォルダーから自動で探して入力します。見つからない場合は右のボタンで選んでください。アイコンや名前にマウスを重ねると、GodMode9での入手方法が表示されます。";
+    public override string Guide3dsInstallerSd => "3DSのSDカードをここで選びます。準備ができているリムーバブルドライブと固定ドライブが一覧に表示され、最後のドライブが自動で選ばれます。ドライブを挿したり抜いたりすると一覧が更新されます。";
     public override string Guide3dsRepackFormat => "出力形式を選びます。CCI (エミュレーター)、CIA (実機)、ZCCI (Azahar専用圧縮)から選べます。結果ファイルは作業フォルダーに対応する拡張子で保存されます。";
     public override string Guide3dsRepackInfo => "ゲームを指定すると、左にアイコン、名前、パブリッシャー、製品コード、タイトルID、地域、暗号化状態が表示されます。名前とパブリッシャーは直接編集でき(それぞれ63文字まで)、編集内容は結果に反映されます。パッチを指定すると、右に種類、名前、対象、ファイル数、状態が表示されます。今見えているのは例です。ゲームを指定していなくても、作業フォルダーにunpackedフォルダーがあればそのゲーム情報が代わりに表示されます。";
     public override string Guide3dsRepackOutput => "作業フォルダーです。フォルダーをここにドラッグするか、右のボタンで選んでください。unpackedフォルダーはこの中に作られ、結果ファイルもここに保存されます。作業が終わるとフォルダーが開き、最後に使ったフォルダーは記憶されます。";

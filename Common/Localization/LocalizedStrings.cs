@@ -692,6 +692,16 @@ public abstract class LocalizedStrings
     public abstract string Guide3dsDecryptorButtons { get; }
     public abstract string Guide3dsDecryptorList { get; }
     public abstract string Guide3dsDecryptorStart { get; }
+    public abstract string Guide3dsInstallButtons { get; }
+    public abstract string Guide3dsInstallList { get; }
+    public abstract string Guide3dsInstallStart { get; }
+    public abstract string Guide3dsInstalledFilter { get; }
+    public abstract string Guide3dsInstalledList { get; }
+    public abstract string Guide3dsInstalledLoad { get; }
+    public abstract string Guide3dsInstalledRecover { get; }
+    public abstract string Guide3dsInstalledSearch { get; }
+    public abstract string Guide3dsInstallerMovable { get; }
+    public abstract string Guide3dsInstallerSd { get; }
     public abstract string Guide3dsRepackFormat { get; }
     public abstract string Guide3dsRepackInfo { get; }
     public abstract string Guide3dsRepackOutput { get; }
