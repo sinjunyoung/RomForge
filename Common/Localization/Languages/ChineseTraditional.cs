@@ -672,6 +672,34 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 光碟檔案";
 
     // Guide
+    public override string Guide3dsBrowserAdd => "按下新增檔案會開啟檔案選擇視窗，可以選擇一個 3DS、CCI、ZCCI 或 CIA 檔案。開啟新檔案時，原本開啟的檔案會被關閉。";
+    public override string Guide3dsBrowserClear => "按下清空會關閉已開啟的檔案，並清空資料夾樹和清單。只有在開啟了檔案時才能使用。";
+    public override string Guide3dsBrowserContent => "請把 3DS、CCI、ZCCI、CIA 檔案拖到這裡，或用下方的新增檔案按鈕開啟。一次只能開啟一個檔案。開啟後，左側顯示資料夾樹，右側顯示所選資料夾中的檔案。";
+    public override string Guide3dsBrowserList => "雙擊資料夾或按 Enter 開啟。用最前面的核取方塊選擇要儲存的項目，最上方的核取方塊會全選或取消目前資料夾中的所有項目。在項目上按右鍵可以另存新檔。";
+    public override string Guide3dsBrowserNav => "用上一頁、下一頁、往上按鈕在資料夾之間移動，中間顯示目前路徑。在右側搜尋框中輸入可搜尋清單，有勾選項目時數量會顯示在最右側。在清單中也可以用 Alt+←/→/↑ 或 Backspace 移動。";
+    public override string Guide3dsBrowserSaveAll => "全部儲存會儲存開啟的檔案中的所有檔案。選擇目的資料夾後，進度會顯示在下方的進度列中。只有在開啟了檔案時才能使用。";
+    public override string Guide3dsBrowserSaveChecked => "儲存所選檔案只會儲存已勾選的項目。只勾選了一個檔案時會詢問名稱和位置，勾選了多個項目或資料夾時則選擇目的資料夾。只有在有勾選項目時才能使用。";
+    public override string Guide3dsBrowserUncheck => "取消選取會取消所有已勾選的項目。只有在有勾選項目時才能使用。";
+    public override string Guide3dsBundlePackButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
+    public override string Guide3dsBundlePackList => "請把要打包的 3DS、CCI、ZCCI、CIA 檔案或資料夾拖到這裡。新增後，清單會像下方範例一樣顯示。一個套件包最多可放 49 個檔案，並且只能有一個主檔案 (3DS、CCI、ZCCI)，其餘必須是 CIA。第一列會成為主檔案，其後的列顯示為更新、DLC 等相依檔案。各列會自動排序，主檔案排在最前面。";
+    public override string Guide3dsBundlePackStart => "按下開始後，會把清單中的所有列打包成一個套件包檔案。套件包會建立在主檔案所在的資料夾中，使用主檔案的名稱，副檔名為 .bcci (主檔案是 CIA 時為 .bcia)。所有列的進度會一起顯示，可以用取消按鈕停止。";
+    public override string Guide3dsBundleUnpackButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
+    public override string Guide3dsBundleUnpackList => "請把要解包的 3DS 套件包檔案 (BCCI、BCIA、BCXI) 或資料夾拖到這裡。新增後，清單會像下方範例一樣顯示，並同時顯示每個套件包內的檔案數。不是有效套件包的檔案不會被新增，並會在日誌中記錄錯誤。";
+    public override string Guide3dsBundleUnpackStart => "按下開始後，會從上到下依序解包清單中的套件包。每個套件包會解包到套件包檔案旁邊、以套件包名稱命名的新資料夾中。已完成的項目會被跳過，失敗或已取消的項目會重試。進度顯示在每一列的進度欄中，可以用取消按鈕停止。";
+    public override string Guide3dsConverterButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
+    public override string Guide3dsConverterList => "請把要轉換的 3DS、CCI、CIA、ZCCI 檔案或資料夾拖到這裡。新增後，清單會像下方範例一樣顯示。在輸出欄的下拉選單中為每個檔案選擇目標格式。3DS 和 CCI 可以轉為 CIA 或 ZCCI，CIA 可以轉為 CCI 或 ZCCI，ZCCI 可以轉為 CCI 或 CIA。結果會建立在與原檔案相同的資料夾中。在範例裡試著選一個吧！";
+    public override string Guide3dsConverterStart => "按下開始後，會從上到下依序轉換清單中的檔案。已完成或不支援的項目會被跳過，失敗或已取消的項目會重試。轉換為 ZCCI 時，會使用設定中儲存的壓縮等級。進度顯示在每一列的進度欄中，可以用取消按鈕停止。";
+    public override string Guide3dsDecryptorButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
+    public override string Guide3dsDecryptorList => "請把要解密的 3DS、CCI、CIA 檔案或資料夾拖到這裡。新增後，清單會像下方範例一樣顯示。鎖頭圖示表示檔案是否仍處於加密狀態。解密後的檔案會建立在與原檔案相同的資料夾中，檔名後面會加上 _dec。";
+    public override string Guide3dsDecryptorStart => "按下開始後，會從上到下依序解密清單中的檔案。已經解密的檔案會記錄到日誌並被跳過，已完成的項目也會被跳過。進度顯示在每一列的進度欄中，可以用取消按鈕停止。取消時，未完成的輸出檔案會被刪除。";
+    public override string Guide3dsRepackFormat => "選擇輸出格式：CCI (模擬器)、CIA (實機)或ZCCI (Azahar 專用壓縮)。結果檔案會以對應的副檔名儲存在工作資料夾中。";
+    public override string Guide3dsRepackInfo => "指定遊戲後，左側會顯示圖示、名稱、發行商、產品代碼、標題 ID、地區和加密狀態。名稱和發行商可以直接修改 (各最多 63 個字元)，修改內容會寫入結果。指定修補檔後，右側會顯示類型、名稱、目標、檔案數和狀態。現在看到的是範例。即使沒有指定遊戲，只要工作資料夾中有 unpacked 資料夾，就會改為顯示它的遊戲資訊。";
+    public override string Guide3dsRepackOutput => "這是工作資料夾。請把資料夾拖到這裡，或用右側按鈕選擇。unpacked 資料夾會建立在其中，結果檔案也儲存在這裡。工作完成後會開啟該資料夾，並記住上次使用的資料夾。";
+    public override string Guide3dsRepackPatch => "請把韓化修補檔 (資料夾、ZIP、7Z) 拖到這裡，或點擊後使用選擇資料夾... / 選擇檔案 (*.zip, *.7z)...選單。修補檔的目標與遊戲不相符時，開始時會出現錯誤。修補檔會在重新打包 (以資料夾為基礎)和解包 + 重新打包 (以串流為基礎)時套用，解包時不會套用。";
+    public override string Guide3dsRepackRebuild => "根據工作資料夾內 unpacked 資料夾的內容產生成品。即使沒有指定遊戲也可以執行，但 unpacked 資料夾不存在時無法執行。指定的修補檔以及修改後的名稱和發行商會在這裡套用。";
+    public override string Guide3dsRepackSource => "請把 3DS 檔案 (3DS、CCI、ZCCI、CIA、BCCI、BCIA) 拖到這裡，或點擊選擇。如果一次拖入多個檔案，只會使用第一個。套件包 (BCCI/BCIA) 會使用其中的主檔案。指定後，下方會顯示遊戲資訊。";
+    public override string Guide3dsRepackStart => "直接從指定的遊戲以串流方式重新打包，不會先解包到磁碟。指定的修補檔以及修改後的名稱和發行商也會套用。必須先指定遊戲，執行時按鈕會變成取消按鈕，進度顯示在下方的進度條上。取消或失敗時，未完成的結果檔案會被刪除。";
+    public override string Guide3dsRepackUnpack => "把遊戲解包到工作資料夾內的 unpacked 資料夾。必須先指定遊戲，如果 unpacked 資料夾已存在，會在刪除並重新建立前先詢問。這裡不會套用修補檔。取消或失敗時，未完成的 unpacked 資料夾會被刪除。";
     public override string GuideArcadeMatchList => "指定原始檔案與修補檔後，會像這樣依檔案顯示比對結果。綠色標籤表示自動比對成功，紅色表示未比對。未比對時請拖入修補檔或從清單中手動選擇。可以在下方範例中試著選選看！";
     public override string GuideArcadePackage => "若修補檔中包含多個修補套件，可在此選擇要使用的套件。變更後下方的比對清單會重新計算。";
     public override string GuideArcadePatch => "請指定修補檔。可拖入資料夾或 IPS/ZIP 檔案，也可點擊後從彈出的選單中選擇。";

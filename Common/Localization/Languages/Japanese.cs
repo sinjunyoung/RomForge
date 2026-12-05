@@ -672,6 +672,34 @@ public sealed class Japanese : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wiiディスクファイル";
 
     // Guide
+    public override string Guide3dsBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、3DS、CCI、ZCCI、CIAファイルを1つ選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
+    public override string Guide3dsBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
+    public override string Guide3dsBrowserContent => "3DS、CCI、ZCCI、CIAファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
+    public override string Guide3dsBrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
+    public override string Guide3dsBrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
+    public override string Guide3dsBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
+    public override string Guide3dsBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
+    public override string Guide3dsBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
+    public override string Guide3dsBundlePackButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
+    public override string Guide3dsBundlePackList => "まとめたい3DS、CCI、ZCCI、CIAファイルまたはフォルダーをここにドラッグしてください。追加すると下の例のようなリストになります。バンドルには最大49個のファイルを入れられ、メインファイル(3DS、CCI、ZCCI)は1つだけなので、残りはCIAである必要があります。一番上の行がメインファイルになり、その下はアップデートやDLCなどの依存ファイルとして表示されます。行はメインファイルが先頭になるよう自動で並べ替えられます。";
+    public override string Guide3dsBundlePackStart => "開始を押すと、リストのすべての行を1つのバンドルファイルにまとめます。バンドルはメインファイルと同じフォルダーに、メインファイルの名前で作られ、拡張子は.bcciです(メインがCIAなら.bcia)。すべての行の進行状況が一緒に表示され、キャンセルボタンで停止できます。";
+    public override string Guide3dsBundleUnpackButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
+    public override string Guide3dsBundleUnpackList => "展開したい3DSバンドルファイル(BCCI、BCIA、BCXI)またはフォルダーをここにドラッグしてください。追加すると下の例のようなリストになり、バンドルに含まれるファイル数も表示されます。正しいバンドルではないファイルは追加されず、エラーがログに記録されます。";
+    public override string Guide3dsBundleUnpackStart => "開始を押すと、リストのバンドルを上から順に展開します。各バンドルは、バンドルファイルの隣にバンドル名の新しいフォルダーとして展開されます。完了済みの項目はスキップされ、失敗またはキャンセルされた項目は再試行されます。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。";
+    public override string Guide3dsConverterButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
+    public override string Guide3dsConverterList => "変換したい3DS、CCI、CIA、ZCCIファイルまたはフォルダーをここにドラッグしてください。追加すると下の例のようなリストになります。出力列のコンボボックスで、ファイルごとに変換先の形式を選びます。3DSとCCIはCIAまたはZCCIに、CIAはCCIまたはZCCIに、ZCCIはCCIまたはCIAに変換できます。結果は元のファイルと同じフォルダーに作られます。例で実際に選んでみてください!";
+    public override string Guide3dsConverterStart => "開始を押すと、リストのファイルを上から順に変換します。完了済みや未対応の項目はスキップされ、失敗またはキャンセルされた項目は再試行されます。ZCCIに変換するときは、設定に保存された圧縮レベルが使われます。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。";
+    public override string Guide3dsDecryptorButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
+    public override string Guide3dsDecryptorList => "復号したい3DS、CCI、CIAファイルまたはフォルダーをここにドラッグしてください。追加すると下の例のようなリストになります。鍵アイコンは、ファイルがまだ暗号化されているかどうかを示します。復号したファイルは、元のファイルと同じフォルダーに名前の末尾に_decが付いて作られます。";
+    public override string Guide3dsDecryptorStart => "開始を押すと、リストのファイルを上から順に復号します。すでに復号済みのファイルはログに記録してスキップし、完了済みの項目もスキップします。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。キャンセルすると、作成途中の出力ファイルは削除されます。";
+    public override string Guide3dsRepackFormat => "出力形式を選びます。CCI (エミュレーター)、CIA (実機)、ZCCI (Azahar専用圧縮)から選べます。結果ファイルは作業フォルダーに対応する拡張子で保存されます。";
+    public override string Guide3dsRepackInfo => "ゲームを指定すると、左にアイコン、名前、パブリッシャー、製品コード、タイトルID、地域、暗号化状態が表示されます。名前とパブリッシャーは直接編集でき(それぞれ63文字まで)、編集内容は結果に反映されます。パッチを指定すると、右に種類、名前、対象、ファイル数、状態が表示されます。今見えているのは例です。ゲームを指定していなくても、作業フォルダーにunpackedフォルダーがあればそのゲーム情報が代わりに表示されます。";
+    public override string Guide3dsRepackOutput => "作業フォルダーです。フォルダーをここにドラッグするか、右のボタンで選んでください。unpackedフォルダーはこの中に作られ、結果ファイルもここに保存されます。作業が終わるとフォルダーが開き、最後に使ったフォルダーは記憶されます。";
+    public override string Guide3dsRepackPatch => "韓国語パッチ(フォルダー、ZIP、7Z)をここにドラッグするか、クリックしてフォルダーを選択... / ファイルを選択 (*.zip, *.7z)...のメニューを使ってください。パッチの対象がゲームと一致しない場合は、開始時にエラーになります。パッチはリパック (フォルダー基準)とアンパック + リパック (ストリーミング基準)で適用され、アンパックでは適用されません。";
+    public override string Guide3dsRepackRebuild => "作業フォルダー内のunpackedフォルダーの内容から成果物を作ります。ゲームを指定しなくても実行できますが、unpackedフォルダーがない場合は実行できません。指定したパッチと、編集した名前、パブリッシャーはここで適用されます。";
+    public override string Guide3dsRepackSource => "3DSファイル(3DS、CCI、ZCCI、CIA、BCCI、BCIA)をここにドラッグするか、クリックして選んでください。複数のファイルをドロップすると、最初の1つだけが使われます。バンドル(BCCI/BCIA)は中のメインファイルが使われます。指定すると下にゲーム情報が表示されます。";
+    public override string Guide3dsRepackStart => "指定したゲームからストリーミングで直接リパックし、先にディスクへ展開することはしません。指定したパッチと、編集した名前、パブリッシャーも適用されます。ゲームの指定が必要で、実行中はボタンがキャンセルボタンに変わり、進行状況は下のバーに表示されます。キャンセルまたは失敗すると、作成途中の結果ファイルは削除されます。";
+    public override string Guide3dsRepackUnpack => "ゲームを作業フォルダー内のunpackedフォルダーに展開します。ゲームの指定が必要で、unpackedフォルダーが既にある場合は、削除して作り直す前に確認します。パッチはここでは適用されません。キャンセルまたは失敗すると、作成途中のunpackedフォルダーは削除されます。";
     public override string GuideArcadeMatchList => "元ファイルとパッチを指定すると、このようにファイルごとのマッチング結果が表示されます。緑のバッジは自動マッチ成功、赤は未マッチです。未マッチの場合はパッチファイルをドロップするか、リストから選んでください。下の例で選んでみましょう！";
     public override string GuideArcadePackage => "パッチに複数のパッチパッケージが含まれている場合は、ここで使用するパッケージを選べます。変更すると下のマッチ一覧が再計算されます。";
     public override string GuideArcadePatch => "パッチを指定してください。フォルダまたはIPS/ZIPファイルをドラッグするか、クリックして表示されるメニューから選択できます。";

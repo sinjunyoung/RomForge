@@ -6,6 +6,7 @@
              xmlns:vm="clr-namespace:RomForge.ViewModels.N3DS"
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d" 
              d:DesignHeight="580" d:DesignWidth="800">
     <Grid>
@@ -24,7 +25,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Border IsEnabled="{Binding IsIdle}" Grid.Column="0" Style="{StaticResource DropZone}" Height="65" Margin="5,0,0,0" AllowDrop="True" Cursor="Hand" PreviewDragEnter="TxtPatch_DragEnter" PreviewDragOver="TxtPatch_DragOver" PreviewDrop="TxtRom_Drop" PreviewMouseLeftButtonDown="TxtRom_Click">
+            <Border guide:GuideTarget.Key="N3DS.Repack.Source" IsEnabled="{Binding IsIdle}" Grid.Column="0" Style="{StaticResource DropZone}" Height="65" Margin="5,0,0,0" AllowDrop="True" Cursor="Hand" PreviewDragEnter="TxtPatch_DragEnter" PreviewDragOver="TxtPatch_DragOver" PreviewDrop="TxtRom_Drop" PreviewMouseLeftButtonDown="TxtRom_Click">
                 <Grid Margin="14,0">
                     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Grid.ColumnDefinitions>
@@ -41,7 +42,7 @@
                 </Grid>
             </Border>
 
-            <Border IsEnabled="{Binding IsIdle}" Grid.Column="1" Style="{StaticResource DropZone}" Height="65" Margin="5,0,5,0" AllowDrop="True" Cursor="Hand"
+            <Border guide:GuideTarget.Key="N3DS.Repack.Patch" IsEnabled="{Binding IsIdle}" Grid.Column="1" Style="{StaticResource DropZone}" Height="65" Margin="5,0,5,0" AllowDrop="True" Cursor="Hand"
                     PreviewDragEnter="TxtPatch_DragEnter" PreviewDragOver="TxtPatch_DragOver" PreviewDrop="TxtPatch_Drop" MouseLeftButtonDown="TxtPatch_MouseLeftButtonDown">
                 <Border.ContextMenu>
                     <ContextMenu>
@@ -80,13 +81,13 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
-            <core:IconButton Grid.Column="0" DefaultText="{Binding Path=Current.ButtonUnpack, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Unpack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsUnpackRunning}" IsEnabled="{Binding UnpackEnabled}" Click="BtnUnpack_Click"/>
-            <core:IconButton Grid.Column="1" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonRepackFolderBased, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Repack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsRebuildRunning}" IsEnabled="{Binding RebuildEnabled}" Click="BtnRebuild_Click"/>
-            <core:IconButton Grid.Column="2" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonUnpackAndRepackStreaming, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/UnRepack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsFullRunning}" IsEnabled="{Binding StartEnabled}" Click="BtnStart_Click"/>
+            <core:IconButton guide:GuideTarget.Key="N3DS.Repack.Unpack" Grid.Column="0" DefaultText="{Binding Path=Current.ButtonUnpack, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Unpack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsUnpackRunning}" IsEnabled="{Binding UnpackEnabled}" Click="BtnUnpack_Click"/>
+            <core:IconButton guide:GuideTarget.Key="N3DS.Repack.Rebuild" Grid.Column="1" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonRepackFolderBased, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Repack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsRebuildRunning}" IsEnabled="{Binding RebuildEnabled}" Click="BtnRebuild_Click"/>
+            <core:IconButton guide:GuideTarget.Key="N3DS.Repack.Start" Grid.Column="2" Margin="5,0,0,0" DefaultText="{Binding Path=Current.ButtonUnpackAndRepackStreaming, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/UnRepack.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsFullRunning}" IsEnabled="{Binding StartEnabled}" Click="BtnStart_Click"/>
             <Border Grid.Column="0" Grid.ColumnSpan="3" Height="1" Background="#30FFFFFF" VerticalAlignment="Bottom" Margin="0,0,0,-5"/>
         </Grid>
 
-        <Grid Grid.Row="2" Margin="0,0,0,5">
+        <Grid Grid.Row="2" Margin="0,0,0,5" guide:GuideTarget.Key="N3DS.Repack.Info">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
@@ -145,6 +146,46 @@
                     </TextBlock>
                 </StackPanel>
             </Border>
+
+            <Border Grid.Column="0" Margin="5,0,0,0" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="{Binding GuideDemoGameVisibility}">
+                <StackPanel Margin="12,10">
+                    <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="48" Height="48" CornerRadius="8" Margin="0,0,12,0" Background="#3A3A40"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="Sample Game" Foreground="#E8E8F0" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock Text="Sample Publisher" Foreground="#8888A8" FontSize="11" Margin="0,2,0,0"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                <TextBlock Text="CTR-P-SMPL" Foreground="#8888A8" FontSize="11"/>
+                                <TextBlock Text=" · " Foreground="#555570" FontSize="11"/>
+                                <TextBlock Text="000400000012A000" Foreground="#555570" FontSize="11"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Image Grid.Column="2" Width="24" Height="24" Margin="12,0,0,0" Source="/RomForge.Core;component/Assets/Images/Lock.png"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Margin="5,0,5,0" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" VerticalAlignment="Top" IsHitTestVisible="False" Visibility="{Binding GuideDemoPatchVisibility}">
+                <StackPanel Margin="12,10">
+                    <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding Path=Current.LabelPatchInfo, Source={x:Static l:Loc.Instance}}" Foreground="#8888A8" FontSize="11" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="#1A4D56B2" BorderBrush="#4D4D56B2" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding GuideDemoPatch.KindText}" Foreground="#8FA3FF" FontSize="11" FontWeight="Bold"/>
+                        </Border>
+                        <TextBlock Text="{Binding GuideDemoPatch.Name}" Foreground="#E8E8F0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding GuideDemoPatch.TargetText}" Foreground="#8888A8" FontSize="11" Margin="0,6,0,0"/>
+                    <TextBlock Text="{Binding GuideDemoPatch.FileCountText}" Foreground="#8888A8" FontSize="11" Margin="0,3,0,0"/>
+                    <TextBlock Text="{Binding GuideDemoPatch.StatusText}" Foreground="#4CAF50" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
         </Grid>
 
         <Grid Grid.Row="3" Margin="0,0,5,5">
@@ -152,7 +193,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="10,0,5,5">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="10,0,5,5" guide:GuideTarget.Key="N3DS.Repack.Format">
                 <TextBlock Text="{Binding Path=Current.LabelOutputFormat, Source={x:Static l:Loc.Instance}}" Foreground="White" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,5,10,0"/>
                 <RadioButton Content="{Binding Path=Current.RadioCciEmulator, Source={x:Static l:Loc.Instance}}" GroupName="OutputFormat" IsChecked="{Binding IsCciFormat}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,5,15,0" IsEnabled="{Binding IsIdle}"/>
                 <RadioButton Content="{Binding Path=Current.RadioCiaConsole, Source={x:Static l:Loc.Instance}}" GroupName="OutputFormat" IsChecked="{Binding IsCiaFormat}" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,5,15,0" IsEnabled="{Binding IsIdle}"/>
@@ -160,7 +201,7 @@
             </StackPanel>
         </Grid>
 
-        <StackPanel Grid.Row="4" Margin="5,0,5,5">
+        <StackPanel Grid.Row="4" Margin="5,0,5,5" guide:GuideTarget.Key="N3DS.Repack.Output">
             <Grid Height="36">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>

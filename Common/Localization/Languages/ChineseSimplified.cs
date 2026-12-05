@@ -672,6 +672,34 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 光盘文件";
 
     // Guide
+    public override string Guide3dsBrowserAdd => "点击添加文件会打开文件选择窗口，可以选择一个 3DS、CCI、ZCCI 或 CIA 文件。打开新文件时，原来打开的文件会被关闭。";
+    public override string Guide3dsBrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
+    public override string Guide3dsBrowserContent => "请把 3DS、CCI、ZCCI、CIA 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
+    public override string Guide3dsBrowserList => "双击文件夹或按 Enter 打开。用最前面的复选框选择要保存的项目，最上方的复选框会全选或取消当前文件夹中的所有项目。右键点击项目可以另存为。";
+    public override string Guide3dsBrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
+    public override string Guide3dsBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
+    public override string Guide3dsBrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
+    public override string Guide3dsBrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
+    public override string Guide3dsBundlePackButtons => "也可以用添加文件、添加文件夹按钮来添加。删除所选只删除选中的行，清空则清除整个列表。";
+    public override string Guide3dsBundlePackList => "请把要打包的 3DS、CCI、ZCCI、CIA 文件或文件夹拖到这里。添加后，列表会像下面的示例一样显示。一个捆绑包最多可放 49 个文件，并且只能有一个主文件 (3DS、CCI、ZCCI)，其余必须是 CIA。第一行会成为主文件，其后的行显示为更新、DLC 等依赖文件。各行会自动排序，主文件排在最前面。";
+    public override string Guide3dsBundlePackStart => "点击开始后，会把列表中的所有行打包成一个捆绑包文件。捆绑包会创建在主文件所在的文件夹中，使用主文件的名称，扩展名为 .bcci (主文件是 CIA 时为 .bcia)。所有行的进度会一起显示，可以用取消按钮停止。";
+    public override string Guide3dsBundleUnpackButtons => "也可以用添加文件、添加文件夹按钮来添加。删除所选只删除选中的行，清空则清除整个列表。";
+    public override string Guide3dsBundleUnpackList => "请把要解包的 3DS 捆绑包文件 (BCCI、BCIA、BCXI) 或文件夹拖到这里。添加后，列表会像下面的示例一样显示，并同时显示每个捆绑包内的文件数。不是有效捆绑包的文件不会被添加，并会在日志中记录错误。";
+    public override string Guide3dsBundleUnpackStart => "点击开始后，会从上到下依次解包列表中的捆绑包。每个捆绑包会解包到捆绑包文件旁边、以捆绑包名称命名的新文件夹中。已完成的项目会被跳过，失败或已取消的项目会重试。进度显示在每一行的进度列中，可以用取消按钮停止。";
+    public override string Guide3dsConverterButtons => "也可以用添加文件、添加文件夹按钮来添加。删除所选只删除选中的行，清空则清除整个列表。";
+    public override string Guide3dsConverterList => "请把要转换的 3DS、CCI、CIA、ZCCI 文件或文件夹拖到这里。添加后，列表会像下面的示例一样显示。在输出列的下拉框中为每个文件选择目标格式。3DS 和 CCI 可以转为 CIA 或 ZCCI，CIA 可以转为 CCI 或 ZCCI，ZCCI 可以转为 CCI 或 CIA。结果会创建在与原文件相同的文件夹中。在示例里试着选一个吧！";
+    public override string Guide3dsConverterStart => "点击开始后，会从上到下依次转换列表中的文件。已完成或不支持的项目会被跳过，失败或已取消的项目会重试。转换为 ZCCI 时，会使用设置中保存的压缩等级。进度显示在每一行的进度列中，可以用取消按钮停止。";
+    public override string Guide3dsDecryptorButtons => "也可以用添加文件、添加文件夹按钮来添加。删除所选只删除选中的行，清空则清除整个列表。";
+    public override string Guide3dsDecryptorList => "请把要解密的 3DS、CCI、CIA 文件或文件夹拖到这里。添加后，列表会像下面的示例一样显示。锁形图标表示文件是否仍处于加密状态。解密后的文件会创建在与原文件相同的文件夹中，文件名后面会加上 _dec。";
+    public override string Guide3dsDecryptorStart => "点击开始后，会从上到下依次解密列表中的文件。已经解密的文件会记录到日志并被跳过，已完成的项目也会被跳过。进度显示在每一行的进度列中，可以用取消按钮停止。取消时，未完成的输出文件会被删除。";
+    public override string Guide3dsRepackFormat => "选择输出格式：CCI (模拟器)、CIA (实机)或ZCCI (Azahar 专用压缩)。结果文件会以对应的扩展名保存在工作文件夹中。";
+    public override string Guide3dsRepackInfo => "指定游戏后，左侧会显示图标、名称、发行商、产品代码、标题 ID、地区和加密状态。名称和发行商可以直接修改 (各最多 63 个字符)，修改内容会写入结果。指定补丁后，右侧会显示类型、名称、目标、文件数和状态。现在看到的是示例。即使没有指定游戏，只要工作文件夹中有 unpacked 文件夹，就会改为显示它的游戏信息。";
+    public override string Guide3dsRepackOutput => "这是工作文件夹。请把文件夹拖到这里，或用右侧按钮选择。unpacked 文件夹会创建在其中，结果文件也保存在这里。任务完成后会打开该文件夹，并记住上次使用的文件夹。";
+    public override string Guide3dsRepackPatch => "请把韩化补丁 (文件夹、ZIP、7Z) 拖到这里，或点击后使用选择文件夹... / 选择文件 (*.zip, *.7z)...菜单。补丁的目标与游戏不匹配时，开始时会报错。补丁会在重新打包 (基于文件夹)和解包 + 重新打包 (基于流式处理)时应用，解包时不会应用。";
+    public override string Guide3dsRepackRebuild => "根据工作文件夹内 unpacked 文件夹的内容生成成品。即使没有指定游戏也可以执行，但 unpacked 文件夹不存在时无法执行。指定的补丁以及修改后的名称和发行商会在这里应用。";
+    public override string Guide3dsRepackSource => "请把 3DS 文件 (3DS、CCI、ZCCI、CIA、BCCI、BCIA) 拖到这里，或点击选择。如果一次拖入多个文件，只会使用第一个。捆绑包 (BCCI/BCIA) 会使用其中的主文件。指定后，下方会显示游戏信息。";
+    public override string Guide3dsRepackStart => "直接从指定的游戏以流式方式重新打包，不会先解包到磁盘。指定的补丁以及修改后的名称和发行商也会应用。必须先指定游戏，运行时按钮会变成取消按钮，进度显示在下方的进度条上。取消或失败时，未完成的结果文件会被删除。";
+    public override string Guide3dsRepackUnpack => "把游戏解包到工作文件夹内的 unpacked 文件夹。必须先指定游戏，如果 unpacked 文件夹已存在，会在删除并重新创建前先询问。这里不会应用补丁。取消或失败时，未完成的 unpacked 文件夹会被删除。";
     public override string GuideArcadeMatchList => "指定原始文件和补丁后，会像这样按文件显示匹配结果。绿色标记表示自动匹配成功，红色表示未匹配。未匹配时请拖入补丁文件或从列表中手动选择。可以在下面的示例中试着选一选！";
     public override string GuideArcadePackage => "如果补丁中包含多个补丁包，可在此选择要使用的补丁包。更改后下方的匹配列表会重新计算。";
     public override string GuideArcadePatch => "请指定补丁。可拖入文件夹或 IPS/ZIP 文件，也可点击后在弹出的菜单中选择。";

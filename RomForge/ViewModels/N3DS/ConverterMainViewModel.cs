@@ -8,6 +8,7 @@ using RomForge.Core;
 using RomForge.Core.Models.N3DS;
 using RomForge.Core.Services;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -28,7 +29,24 @@ public class ConverterMainViewModel : ToolTabViewModel
 
     public override string? HelpPageKey => "3ds-format";
 
-    public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("N3DS.Converter.List", () => Loc.S.Guide3dsConverterList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("N3DS.Converter.Buttons", () => Loc.S.Guide3dsConverterButtons),
+        new GuideStep("N3DS.Converter.Start", () => Loc.S.Guide3dsConverterStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public ICommand RunCommand { get; }
 

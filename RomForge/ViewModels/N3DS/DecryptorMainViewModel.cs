@@ -1,4 +1,5 @@
 ﻿using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using Common.Localization;
 using System.Buffers.Binary;
 using System.Collections.ObjectModel;
@@ -28,7 +29,24 @@ public class DecryptorMainViewModel : ToolTabViewModel
 
     public override string? HelpPageKey => "3ds-decrypt";
 
-    public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("N3DS.Decryptor.List", () => Loc.S.Guide3dsDecryptorList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("N3DS.Decryptor.Buttons", () => Loc.S.Guide3dsDecryptorButtons),
+        new GuideStep("N3DS.Decryptor.Start", () => Loc.S.Guide3dsDecryptorStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
+
+    public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public ICommand RunCommand { get; }
 

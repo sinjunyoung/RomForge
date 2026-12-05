@@ -6,6 +6,7 @@ using N3DS.Core.Services;
 using RomForge.Core.Models.N3DS;
 using RomForge.Core.Services;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -24,7 +25,26 @@ public class BundlePackViewModel : ToolTabViewModel
 
     public bool IsPacking { get; set { SetPropertyAndRequery(ref field, value); } }
 
-    public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("N3DS.BundlePack.List", () => Loc.S.Guide3dsBundlePackList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("N3DS.BundlePack.Buttons", () => Loc.S.Guide3dsBundlePackButtons),
+        new GuideStep("N3DS.BundlePack.Start", () => Loc.S.Guide3dsBundlePackStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(HintVisibility));
+        }
+    }
 
     public ICommand RunCommand { get; }
 

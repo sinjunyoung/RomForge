@@ -672,6 +672,34 @@ public sealed class Korean : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 디스크 파일";
 
     // Guide
+    public override string Guide3dsBrowserAdd => "파일 추가를 누르면 파일 선택 창이 열리고, 3DS, CCI, ZCCI, CIA 파일 하나를 고를 수 있어요. 새 파일을 열면 열려 있던 파일은 닫혀요.";
+    public override string Guide3dsBrowserClear => "비우기를 누르면 열어 둔 파일을 닫고 폴더 트리와 목록을 비워요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string Guide3dsBrowserContent => "3DS, CCI, ZCCI, CIA 파일을 여기로 드래그하거나 아래 파일 추가 버튼으로 열어보세요. 한 번에 파일 하나만 열 수 있어요. 열면 왼쪽에 폴더 트리, 오른쪽에 선택한 폴더의 파일 목록이 나와요.";
+    public override string Guide3dsBrowserList => "폴더는 더블클릭하거나 Enter로 열어요. 맨 앞 체크박스로 저장할 항목을 고르고, 맨 위 체크박스는 현재 폴더의 항목을 모두 선택·해제해요. 항목을 오른쪽 클릭하면 다른 이름으로 저장할 수 있어요.";
+    public override string Guide3dsBrowserNav => "뒤로·앞으로·위로 버튼으로 폴더를 오가고, 가운데에는 현재 경로가 표시돼요. 오른쪽 검색 칸에 입력하면 목록을 검색할 수 있고, 체크한 항목이 있으면 개수가 맨 오른쪽에 나와요. 목록에서는 Alt+←/→/↑나 Backspace로도 이동할 수 있어요.";
+    public override string Guide3dsBrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
+    public override string Guide3dsBrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string Guide3dsBrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string Guide3dsBundlePackButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
+    public override string Guide3dsBundlePackList => "묶을 3DS, CCI, ZCCI, CIA 파일이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 번들은 최대 49개 파일을 담을 수 있고, 메인 파일(3DS, CCI, ZCCI)은 하나만 넣을 수 있어서 나머지는 CIA여야 해요. 맨 위 줄이 메인 파일이 되고 그 아래는 업데이트, DLC 같은 의존 파일로 표시돼요. 줄은 메인 파일이 먼저 오도록 자동으로 정렬돼요.";
+    public override string Guide3dsBundlePackStart => "시작을 누르면 목록의 모든 줄을 번들 파일 하나로 묶어요. 번들은 메인 파일과 같은 폴더에 메인 파일 이름으로 만들어지고, 확장자는 .bcci예요 (메인이 CIA면 .bcia). 모든 줄의 진행 상황이 함께 표시되고, 취소 버튼으로 멈출 수 있어요.";
+    public override string Guide3dsBundleUnpackButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
+    public override string Guide3dsBundleUnpackList => "풀 3DS 번들 파일(BCCI, BCIA, BCXI)이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나오고, 번들에 든 파일 수도 함께 보여줘요. 올바른 번들이 아닌 파일은 추가되지 않고 오류가 로그에 남아요.";
+    public override string Guide3dsBundleUnpackStart => "시작을 누르면 목록의 번들을 위에서부터 차례로 풀어요. 각 번들은 번들 파일 옆에 번들 이름의 새 폴더로 풀려요. 이미 완료된 항목은 건너뛰고, 실패했거나 취소된 항목은 다시 시도해요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요.";
+    public override string Guide3dsConverterButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
+    public override string Guide3dsConverterList => "변환할 3DS, CCI, CIA, ZCCI 파일이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 출력 칸의 콤보박스에서 파일마다 변환할 형식을 고르세요. 3DS와 CCI는 CIA나 ZCCI로, CIA는 CCI나 ZCCI로, ZCCI는 CCI나 CIA로 바꿀 수 있어요. 결과물은 원본과 같은 폴더에 만들어져요. 예시에서 직접 골라보세요!";
+    public override string Guide3dsConverterStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 변환해요. 이미 완료됐거나 지원하지 않는 항목은 건너뛰고, 실패했거나 취소된 항목은 다시 시도해요. ZCCI로 변환할 때는 설정에 저장된 압축 레벨을 사용해요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요.";
+    public override string Guide3dsDecryptorButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
+    public override string Guide3dsDecryptorList => "복호화할 3DS, CCI, CIA 파일이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 자물쇠 아이콘은 파일이 아직 암호화되어 있는지 보여줘요. 복호화한 파일은 원본과 같은 폴더에 이름 뒤에 _dec가 붙어서 만들어져요.";
+    public override string Guide3dsDecryptorStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 복호화해요. 이미 복호화된 파일은 로그에 남기고 건너뛰고, 이미 완료된 항목도 건너뛰어요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요. 취소하면 만들던 출력 파일은 삭제돼요.";
+    public override string Guide3dsRepackFormat => "출력 형식을 고르세요. CCI (에뮬레이터), CIA (실기), ZCCI (Azahar 전용 압축) 중에서 선택해요. 결과 파일은 작업 폴더에 맞는 확장자로 저장돼요.";
+    public override string Guide3dsRepackInfo => "게임을 지정하면 왼쪽에 아이콘, 이름, 배급사, 제품 코드, 타이틀 ID, 지역, 암호화 상태가 나와요. 이름과 배급사는 직접 고칠 수 있고(각각 63자까지), 고친 내용은 결과물에 반영돼요. 패치를 지정하면 오른쪽에 종류, 이름, 대상, 파일 수, 상태가 나와요. 지금 보이는 건 예시예요. 게임을 지정하지 않아도 작업 폴더에 unpacked 폴더가 있으면 그 게임 정보가 대신 표시돼요.";
+    public override string Guide3dsRepackOutput => "작업 폴더예요. 폴더를 여기로 드래그하거나 오른쪽 버튼으로 고르세요. unpacked 폴더가 이 안에 만들어지고 결과 파일도 여기에 저장돼요. 작업이 끝나면 폴더가 열리고, 마지막으로 쓴 폴더는 기억돼요.";
+    public override string Guide3dsRepackPatch => "한글패치(폴더, ZIP, 7Z)를 여기로 드래그하거나, 클릭해서 폴더 선택... / 파일 선택 (*.zip, *.7z)... 메뉴를 쓰세요. 패치 대상이 게임과 맞지 않으면 시작할 때 오류가 나요. 패치는 리팩 (폴더 기반)과 언팩 + 리팩 (스트리밍 기반)에서 적용되고, 언팩에서는 적용되지 않아요.";
+    public override string Guide3dsRepackRebuild => "작업 폴더의 unpacked 폴더 내용으로 결과물을 만들어요. 게임을 지정하지 않아도 실행할 수 있지만, unpacked 폴더가 없으면 실행할 수 없어요. 지정한 패치와 고친 이름, 배급사는 여기서 적용돼요.";
+    public override string Guide3dsRepackSource => "3DS 파일(3DS, CCI, ZCCI, CIA, BCCI, BCIA)을 여기로 드래그하거나 클릭해서 고르세요. 여러 파일을 놓으면 첫 번째 파일만 사용돼요. 번들(BCCI/BCIA)은 안에 든 메인 파일을 사용해요. 지정하면 아래에 게임 정보가 나와요.";
+    public override string Guide3dsRepackStart => "지정한 게임에서 바로 스트리밍으로 리팩하며, 먼저 디스크에 풀지 않아요. 지정한 패치와 고친 이름, 배급사도 적용돼요. 게임을 지정해야 하고, 실행 중에는 버튼이 취소 버튼으로 바뀌며 진행 상황은 아래 막대에 표시돼요. 취소하거나 실패하면 만들던 결과 파일은 삭제돼요.";
+    public override string Guide3dsRepackUnpack => "게임을 작업 폴더의 unpacked 폴더로 풀어요. 게임을 지정해야 하고, 이미 unpacked 폴더가 있으면 지우고 다시 만들기 전에 물어봐요. 패치는 여기서 적용되지 않아요. 취소하거나 실패하면 만들던 unpacked 폴더는 삭제돼요.";
     public override string GuideArcadeMatchList => "원본과 패치를 지정하면 이렇게 파일별로 매칭 결과가 나와요. 초록 배지는 자동 매칭 성공, 빨간 배지는 미매칭이에요. 미매칭이면 패치 파일을 드롭하거나 목록에서 직접 골라주세요. 아래 예시에서 한번 골라보세요!";
     public override string GuideArcadePackage => "패치 안에 패치 패키지가 여러 개 들어 있으면 여기서 사용할 패키지를 고를 수 있어요. 바꾸면 아래 매칭 목록이 다시 계산돼요.";
     public override string GuideArcadePatch => "패치를 지정하세요. 폴더나 IPS/ZIP 파일을 드래그하거나, 클릭해서 나오는 메뉴에서 선택할 수 있어요.";

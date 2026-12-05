@@ -672,6 +672,34 @@ public abstract class LocalizedStrings
     public abstract string FilterWiiDiscFiles { get; }
 
     // Guide
+    public abstract string Guide3dsBrowserAdd { get; }
+    public abstract string Guide3dsBrowserClear { get; }
+    public abstract string Guide3dsBrowserContent { get; }
+    public abstract string Guide3dsBrowserList { get; }
+    public abstract string Guide3dsBrowserNav { get; }
+    public abstract string Guide3dsBrowserSaveAll { get; }
+    public abstract string Guide3dsBrowserSaveChecked { get; }
+    public abstract string Guide3dsBrowserUncheck { get; }
+    public abstract string Guide3dsBundlePackButtons { get; }
+    public abstract string Guide3dsBundlePackList { get; }
+    public abstract string Guide3dsBundlePackStart { get; }
+    public abstract string Guide3dsBundleUnpackButtons { get; }
+    public abstract string Guide3dsBundleUnpackList { get; }
+    public abstract string Guide3dsBundleUnpackStart { get; }
+    public abstract string Guide3dsConverterButtons { get; }
+    public abstract string Guide3dsConverterList { get; }
+    public abstract string Guide3dsConverterStart { get; }
+    public abstract string Guide3dsDecryptorButtons { get; }
+    public abstract string Guide3dsDecryptorList { get; }
+    public abstract string Guide3dsDecryptorStart { get; }
+    public abstract string Guide3dsRepackFormat { get; }
+    public abstract string Guide3dsRepackInfo { get; }
+    public abstract string Guide3dsRepackOutput { get; }
+    public abstract string Guide3dsRepackPatch { get; }
+    public abstract string Guide3dsRepackRebuild { get; }
+    public abstract string Guide3dsRepackSource { get; }
+    public abstract string Guide3dsRepackStart { get; }
+    public abstract string Guide3dsRepackUnpack { get; }
     public abstract string GuideArcadeMatchList { get; }
     public abstract string GuideArcadePackage { get; }
     public abstract string GuideArcadePatch { get; }

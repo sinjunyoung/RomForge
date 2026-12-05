@@ -7,6 +7,7 @@ using RomForge.Core.Models.N3DS;
 using RomForge.Core.Services;
 using RomForge.Core.Services.N3DS;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
@@ -163,6 +164,38 @@ public class RepackMainViewModel : ProgressToolTabViewModel
     }
 
     public override string? HelpPageKey => "3ds-merge";
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("N3DS.Repack.Source", () => Loc.S.Guide3dsRepackSource),
+        new GuideStep("N3DS.Repack.Patch", () => Loc.S.Guide3dsRepackPatch),
+        new GuideStep("N3DS.Repack.Info", () => Loc.S.Guide3dsRepackInfo, null, null, ShowGuideDemo, HideGuideDemo),
+        new GuideStep("N3DS.Repack.Format", () => Loc.S.Guide3dsRepackFormat),
+        new GuideStep("N3DS.Repack.Output", () => Loc.S.Guide3dsRepackOutput),
+        new GuideStep("N3DS.Repack.Unpack", () => Loc.S.Guide3dsRepackUnpack),
+        new GuideStep("N3DS.Repack.Rebuild", () => Loc.S.Guide3dsRepackRebuild),
+        new GuideStep("N3DS.Repack.Start", () => Loc.S.Guide3dsRepackStart)
+    ];
+
+    public bool IsGuideDemoGameVisible { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(GuideDemoGameVisibility)); } }
+
+    public PatchDisplay? GuideDemoPatch { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(GuideDemoPatchVisibility)); } }
+
+    public Visibility GuideDemoGameVisibility => IsGuideDemoGameVisible ? Visibility.Visible : Visibility.Collapsed;
+
+    public Visibility GuideDemoPatchVisibility => GuideDemoPatch != null ? Visibility.Visible : Visibility.Collapsed;
+
+    private void ShowGuideDemo()
+    {
+        IsGuideDemoGameVisible = RomInfo == null;
+        GuideDemoPatch = PatchInfo == null ? new PatchDisplay("ZIP", "sample_patch.zip", Loc.S.LabelTargetTitleId("000400000012A000"), Loc.S.LabelFileCountN("12"), Loc.S.MsgPatchRomMatches, false) : null;
+    }
+
+    private void HideGuideDemo()
+    {
+        IsGuideDemoGameVisible = false;
+        GuideDemoPatch = null;
+    }
 
     private async Task ExecuteAsync(BuildMode mode, CancellationToken ct)
     {
