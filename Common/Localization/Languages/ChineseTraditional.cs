@@ -672,9 +672,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 光碟檔案";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "按下新增檔案會開啟檔案選擇視窗，可以選擇一個 3DS、CCI、ZCCI 或 CIA 檔案。開啟新檔案時，原本開啟的檔案會被關閉。";
+    public override string Guide3dsBrowserAdd => "按下新增檔案會開啟檔案選擇視窗，可以選擇一個 3DS、CCI、ZCCI、CIA、BCCI 或 BCIA 檔案。開啟新檔案時，原本開啟的檔案會被關閉。";
     public override string Guide3dsBrowserClear => "按下清空會關閉已開啟的檔案，並清空資料夾樹和清單。只有在開啟了檔案時才能使用。";
-    public override string Guide3dsBrowserContent => "請把 3DS、CCI、ZCCI、CIA 檔案拖到這裡，或用下方的新增檔案按鈕開啟。一次只能開啟一個檔案。開啟後，左側顯示資料夾樹，右側顯示所選資料夾中的檔案。";
+    public override string Guide3dsBrowserContent => "請把 3DS、CCI、ZCCI、CIA、BCCI、BCIA 檔案拖到這裡，或用下方的新增檔案按鈕開啟。一次只能開啟一個檔案。如果 BCCI/BCIA 套件包中有多個檔案，根目錄會以標題 ID 加上本體、更新或 DLC 命名的資料夾一起顯示。開啟後，左側顯示資料夾樹，右側顯示所選資料夾中的檔案。";
     public override string Guide3dsBrowserList => "雙擊資料夾或按 Enter 開啟。用最前面的核取方塊選擇要儲存的項目，最上方的核取方塊會全選或取消目前資料夾中的所有項目。在項目上按右鍵可以另存新檔。";
     public override string Guide3dsBrowserNav => "用上一頁、下一頁、往上按鈕在資料夾之間移動，中間顯示目前路徑。在右側搜尋框中輸入可搜尋清單，有勾選項目時數量會顯示在最右側。在清單中也可以用 Alt+←/→/↑ 或 Backspace 移動。";
     public override string Guide3dsBrowserSaveAll => "全部儲存會儲存開啟的檔案中的所有檔案。選擇目的資料夾後，進度會顯示在下方的進度列中。只有在開啟了檔案時才能使用。";
@@ -945,7 +945,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HintDropFileOrFolder => "請將檔案或資料夾拖放到此處";
     public override string HintDropGameFileOrFolder => "請將遊戲檔案/資料夾拖放到此處";
     public override string HintDropImageFile => "請拖放圖片檔案";
-    public override string HintDropN3dsBrowserFile => "請將 3DS、CCI、ZCCI 或 CIA 檔案拖放到此處";
+    public override string HintDropN3dsBrowserFile => "請將 3DS、CCI、ZCCI、CIA、BCCI 或 BCIA 檔案拖放到此處";
     public override string HintDropOrClickAudio => "請拖放或點擊選擇音訊檔案";
     public override string HintDropPatchFile => "請拖放修補檔";
     public override string HintDropPkgFile => "請將 PKG 檔案拖放到此處";

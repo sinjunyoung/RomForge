@@ -672,9 +672,9 @@ public sealed class Spanish : LocalizedStrings
     public override string FilterWiiDiscFiles => "Archivos de disco Wii";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "Añadir archivo abre un selector donde puedes elegir un archivo 3DS, CCI, ZCCI o CIA. Al abrir un archivo nuevo, se cierra el que estaba abierto.";
+    public override string Guide3dsBrowserAdd => "Añadir archivo abre un selector donde puedes elegir un archivo 3DS, CCI, ZCCI, CIA, BCCI o BCIA. Al abrir un archivo nuevo, se cierra el que estaba abierto.";
     public override string Guide3dsBrowserClear => "Vaciar cierra el archivo abierto y vacía el árbol de carpetas y la lista. Solo se puede usar con un archivo abierto.";
-    public override string Guide3dsBrowserContent => "Arrastra aquí un archivo 3DS, CCI, ZCCI o CIA, o ábrelo con el botón Añadir archivo de abajo. Solo se puede abrir un archivo a la vez. Al abrirlo, a la izquierda aparece el árbol de carpetas y a la derecha los archivos de la carpeta seleccionada.";
+    public override string Guide3dsBrowserContent => "Arrastra aquí un archivo 3DS, CCI, ZCCI, CIA, BCCI o BCIA, o ábrelo con el botón Añadir archivo de abajo. Solo se puede abrir un archivo a la vez. Si un paquete BCCI/BCIA contiene varios archivos, cada uno aparece en la raíz como una carpeta con su ID de título seguido de Juego base, Actualización o DLC. Al abrirlo, a la izquierda aparece el árbol de carpetas y a la derecha los archivos de la carpeta seleccionada.";
     public override string Guide3dsBrowserList => "Abre una carpeta con doble clic o con Enter. La casilla del principio elige los elementos que guardar, y la de arriba marca o desmarca todos los elementos de la carpeta actual. Con clic derecho sobre un elemento puedes guardarlo con otro nombre.";
     public override string Guide3dsBrowserNav => "Usa los botones Atrás, Adelante y Subir para moverte entre carpetas; en el centro se muestra la ruta actual. Escribe en el cuadro de búsqueda de la derecha para buscar en la lista, y el número de elementos marcados aparece en el extremo derecho. En la lista también puedes moverte con Alt+←/→/↑ o Retroceso.";
     public override string Guide3dsBrowserSaveAll => "Guardar todo guarda todos los archivos del archivo abierto. Elige una carpeta de destino y el progreso aparece en la barra de abajo. Solo se puede usar con un archivo abierto.";
@@ -945,7 +945,7 @@ public sealed class Spanish : LocalizedStrings
     public override string HintDropFileOrFolder => "Arrastra y suelta archivos o carpetas aquí";
     public override string HintDropGameFileOrFolder => "Arrastra y suelta archivos/carpetas de juego aquí";
     public override string HintDropImageFile => "Arrastra y suelta un archivo de imagen";
-    public override string HintDropN3dsBrowserFile => "Arrastra y suelta un archivo 3DS, CCI, ZCCI o CIA aquí";
+    public override string HintDropN3dsBrowserFile => "Arrastra y suelta un archivo 3DS, CCI, ZCCI, CIA, BCCI o BCIA aquí";
     public override string HintDropOrClickAudio => "Arrastra y suelta o haz clic para elegir un archivo de audio";
     public override string HintDropPatchFile => "Arrastra y suelta un archivo de parche";
     public override string HintDropPkgFile => "Arrastra y suelta un archivo PKG aquí";

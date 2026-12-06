@@ -672,9 +672,9 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii 光盘文件";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "点击添加文件会打开文件选择窗口，可以选择一个 3DS、CCI、ZCCI 或 CIA 文件。打开新文件时，原来打开的文件会被关闭。";
+    public override string Guide3dsBrowserAdd => "点击添加文件会打开文件选择窗口，可以选择一个 3DS、CCI、ZCCI、CIA、BCCI 或 BCIA 文件。打开新文件时，原来打开的文件会被关闭。";
     public override string Guide3dsBrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
-    public override string Guide3dsBrowserContent => "请把 3DS、CCI、ZCCI、CIA 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
+    public override string Guide3dsBrowserContent => "请把 3DS、CCI、ZCCI、CIA、BCCI、BCIA 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。如果 BCCI/BCIA 捆绑包中有多个文件，根目录会以标题 ID 加上本体、更新或 DLC 命名的文件夹一起显示。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
     public override string Guide3dsBrowserList => "双击文件夹或按 Enter 打开。用最前面的复选框选择要保存的项目，最上方的复选框会全选或取消当前文件夹中的所有项目。右键点击项目可以另存为。";
     public override string Guide3dsBrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
     public override string Guide3dsBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
@@ -945,7 +945,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDropFileOrFolder => "请将文件或文件夹拖放到此处";
     public override string HintDropGameFileOrFolder => "请将游戏文件/文件夹拖放到此处";
     public override string HintDropImageFile => "请拖放图片文件";
-    public override string HintDropN3dsBrowserFile => "请将 3DS、CCI、ZCCI 或 CIA 文件拖放到此处";
+    public override string HintDropN3dsBrowserFile => "请将 3DS、CCI、ZCCI、CIA、BCCI 或 BCIA 文件拖放到此处";
     public override string HintDropOrClickAudio => "请拖放或点击选择音频文件";
     public override string HintDropPatchFile => "请拖放补丁文件";
     public override string HintDropPkgFile => "请将 PKG 文件拖放到此处";

@@ -672,9 +672,9 @@ public sealed class English : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii disc files";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "Add file opens a file picker where you choose one 3DS, CCI, ZCCI or CIA file. Opening a new file closes the one that was open.";
+    public override string Guide3dsBrowserAdd => "Add file opens a file picker where you choose one 3DS, CCI, ZCCI, CIA, BCCI or BCIA file. Opening a new file closes the one that was open.";
     public override string Guide3dsBrowserClear => "Clear closes the open file and empties the folder tree and the list. It can only be used while a file is open.";
-    public override string Guide3dsBrowserContent => "Drag a 3DS, CCI, ZCCI or CIA file here, or open it with the Add file button below. Only one file can be opened at a time. Once opened, the folder tree appears on the left and the files of the selected folder on the right.";
+    public override string Guide3dsBrowserContent => "Drag a 3DS, CCI, ZCCI, CIA, BCCI or BCIA file here, or open it with the Add file button below. Only one file can be opened at a time. If a BCCI/BCIA bundle holds several files, each one appears together at the root as a folder named after its title ID plus Base game, Update or DLC. Once opened, the folder tree appears on the left and the files of the selected folder on the right.";
     public override string Guide3dsBrowserList => "Open a folder by double-clicking it or pressing Enter. Use the checkbox at the front to pick items to save, and the top checkbox selects or clears every item in the current folder. Right-click an item to save it under another name.";
     public override string Guide3dsBrowserNav => "Use the back, forward and up buttons to move between folders; the current path is shown in the middle. Type in the search box on the right to search the list, and the number of checked items appears at the far right. In the list you can also move with Alt+←/→/↑ or Backspace.";
     public override string Guide3dsBrowserSaveAll => "Save all saves every file inside the opened file. Pick a destination folder and the progress appears on the bar below. It can only be used while a file is open.";
@@ -945,7 +945,7 @@ public sealed class English : LocalizedStrings
     public override string HintDropFileOrFolder => "Drag and drop files or folders here";
     public override string HintDropGameFileOrFolder => "Drag and drop game files/folders here";
     public override string HintDropImageFile => "Drag and drop an image file";
-    public override string HintDropN3dsBrowserFile => "Drag & drop a 3DS, CCI, ZCCI or CIA file here";
+    public override string HintDropN3dsBrowserFile => "Drag & drop a 3DS, CCI, ZCCI, CIA, BCCI or BCIA file here";
     public override string HintDropOrClickAudio => "Drag and drop or click to select an audio file";
     public override string HintDropPatchFile => "Drag and drop a patch file";
     public override string HintDropPkgFile => "Drag & drop a PKG file here";

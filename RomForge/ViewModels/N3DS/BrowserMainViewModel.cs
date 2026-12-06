@@ -24,7 +24,7 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
 
     protected override string FormatName => "3DS";
 
-    protected override string OpenFileFilter => "3DS (*.3ds;*.cci;*.zcci;*.cia)|*.3ds;*.cci;*.zcci;*.cia";
+    protected override string OpenFileFilter => "3DS (*.3ds;*.cci;*.zcci;*.cia;*.bcci;*.bcia)|*.3ds;*.cci;*.zcci;*.cia;*.bcci;*.bcia";
 
     protected override bool IsSupported(string path) => NcsdSourceOpener.IsSupported(path);
 

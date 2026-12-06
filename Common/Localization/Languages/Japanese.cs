@@ -672,9 +672,9 @@ public sealed class Japanese : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wiiディスクファイル";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、3DS、CCI、ZCCI、CIAファイルを1つ選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
+    public override string Guide3dsBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、3DS、CCI、ZCCI、CIA、BCCI、BCIAファイルを1つ選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
     public override string Guide3dsBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
-    public override string Guide3dsBrowserContent => "3DS、CCI、ZCCI、CIAファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
+    public override string Guide3dsBrowserContent => "3DS、CCI、ZCCI、CIA、BCCI、BCIAファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。BCCI/BCIAバンドルに複数のファイルが入っている場合は、ルートにタイトルIDの後ろに本編、アップデート、DLCが付いたフォルダーとして一緒に表示されます。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
     public override string Guide3dsBrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
     public override string Guide3dsBrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
     public override string Guide3dsBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
@@ -945,7 +945,7 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropFileOrFolder => "ファイルまたはフォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropGameFileOrFolder => "ゲームファイル/フォルダーをここにドラッグ&ドロップしてください";
     public override string HintDropImageFile => "画像ファイルをドラッグ&ドロップしてください";
-    public override string HintDropN3dsBrowserFile => "3DS、CCI、ZCCI、CIAファイルをここにドラッグ&ドロップしてください";
+    public override string HintDropN3dsBrowserFile => "3DS、CCI、ZCCI、CIA、BCCI、BCIAファイルをここにドラッグ&ドロップしてください";
     public override string HintDropOrClickAudio => "音声ファイルをドラッグ&ドロップするかクリックしてください";
     public override string HintDropPatchFile => "パッチファイルをドラッグ&ドロップしてください";
     public override string HintDropPkgFile => "PKGファイルをここにドラッグ&ドロップしてください";

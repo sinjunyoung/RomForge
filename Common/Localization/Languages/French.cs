@@ -672,9 +672,9 @@ public sealed class French : LocalizedStrings
     public override string FilterWiiDiscFiles => "Fichiers de disque Wii";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "Ajouter un fichier ouvre une fenêtre de sélection où vous pouvez choisir un fichier 3DS, CCI, ZCCI ou CIA. Ouvrir un nouveau fichier ferme celui qui était ouvert.";
+    public override string Guide3dsBrowserAdd => "Ajouter un fichier ouvre une fenêtre de sélection où vous pouvez choisir un fichier 3DS, CCI, ZCCI, CIA, BCCI ou BCIA. Ouvrir un nouveau fichier ferme celui qui était ouvert.";
     public override string Guide3dsBrowserClear => "Vider ferme le fichier ouvert et vide l'arborescence et la liste. Utilisable uniquement lorsqu'un fichier est ouvert.";
-    public override string Guide3dsBrowserContent => "Faites glisser ici un fichier 3DS, CCI, ZCCI ou CIA, ou ouvrez-le avec le bouton Ajouter un fichier ci-dessous. Un seul fichier peut être ouvert à la fois. Une fois ouvert, l'arborescence des dossiers apparaît à gauche et les fichiers du dossier sélectionné à droite.";
+    public override string Guide3dsBrowserContent => "Faites glisser ici un fichier 3DS, CCI, ZCCI, CIA, BCCI ou BCIA, ou ouvrez-le avec le bouton Ajouter un fichier ci-dessous. Un seul fichier peut être ouvert à la fois. Si un bundle BCCI/BCIA contient plusieurs fichiers, chacun apparaît à la racine dans un dossier nommé d'après son ID de titre suivi de Jeu de base, Mise à jour ou DLC. Une fois ouvert, l'arborescence des dossiers apparaît à gauche et les fichiers du dossier sélectionné à droite.";
     public override string Guide3dsBrowserList => "Ouvrez un dossier par double-clic ou avec Entrée. La case au début de la ligne sélectionne les éléments à enregistrer, et celle du haut coche ou décoche tous les éléments du dossier actuel. Un clic droit sur un élément permet de l'enregistrer sous un autre nom.";
     public override string Guide3dsBrowserNav => "Les boutons Précédent, Suivant et Dossier parent permettent de naviguer entre les dossiers ; le chemin actuel s'affiche au milieu. Saisissez du texte dans la zone de recherche à droite pour chercher dans la liste ; le nombre d'éléments cochés s'affiche tout à droite. Dans la liste, vous pouvez aussi naviguer avec Alt+←/→/↑ ou Retour arrière.";
     public override string Guide3dsBrowserSaveAll => "Tout enregistrer enregistre tous les fichiers du fichier ouvert. Choisissez un dossier de destination et la progression s'affiche sur la barre ci-dessous. Utilisable uniquement lorsqu'un fichier est ouvert.";
@@ -945,7 +945,7 @@ public sealed class French : LocalizedStrings
     public override string HintDropFileOrFolder => "Glissez-déposez des fichiers ou des dossiers ici";
     public override string HintDropGameFileOrFolder => "Glissez-déposez des fichiers/dossiers de jeu ici";
     public override string HintDropImageFile => "Glissez-déposez un fichier image";
-    public override string HintDropN3dsBrowserFile => "Glissez-déposez un fichier 3DS, CCI, ZCCI ou CIA ici";
+    public override string HintDropN3dsBrowserFile => "Glissez-déposez un fichier 3DS, CCI, ZCCI, CIA, BCCI ou BCIA ici";
     public override string HintDropOrClickAudio => "Glissez-déposez ou cliquez pour choisir un fichier audio";
     public override string HintDropPatchFile => "Glissez-déposez un fichier de patch";
     public override string HintDropPkgFile => "Glissez-déposez un fichier PKG ici";

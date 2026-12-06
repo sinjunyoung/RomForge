@@ -672,9 +672,9 @@ public sealed class Russian : LocalizedStrings
     public override string FilterWiiDiscFiles => "Файлы дисков Wii";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "«Добавить файл» открывает окно выбора, где можно выбрать один файл 3DS, CCI, ZCCI или CIA. При открытии нового файла ранее открытый закрывается.";
+    public override string Guide3dsBrowserAdd => "«Добавить файл» открывает окно выбора, где можно выбрать один файл 3DS, CCI, ZCCI, CIA, BCCI или BCIA. При открытии нового файла ранее открытый закрывается.";
     public override string Guide3dsBrowserClear => "«Очистить» закрывает открытый файл и очищает дерево папок и список. Доступно только при открытом файле.";
-    public override string Guide3dsBrowserContent => "Перетащите сюда файл 3DS, CCI, ZCCI или CIA либо откройте его кнопкой «Добавить файл» ниже. Одновременно можно открыть только один файл. После открытия слева появляется дерево папок, а справа — файлы выбранной папки.";
+    public override string Guide3dsBrowserContent => "Перетащите сюда файл 3DS, CCI, ZCCI, CIA, BCCI или BCIA либо откройте его кнопкой «Добавить файл» ниже. Одновременно можно открыть только один файл. Если в пакете BCCI/BCIA несколько файлов, каждый из них отображается в корне как папка, названная по ID титула с добавлением «Игра», «Обновление» или DLC. После открытия слева появляется дерево папок, а справа — файлы выбранной папки.";
     public override string Guide3dsBrowserList => "Папку открывают двойным щелчком или клавишей Enter. Флажок в начале строки выбирает элементы для сохранения, а верхний флажок выбирает или снимает все элементы текущей папки. Щелчок правой кнопкой по элементу позволяет сохранить его под другим именем.";
     public override string Guide3dsBrowserNav => "Кнопками «Назад», «Вперёд» и «Вверх» переходите между папками; посередине показан текущий путь. Ввод в поле поиска справа ищет по списку, а число отмеченных элементов отображается в самом правом углу. В списке можно перемещаться и с помощью Alt+←/→/↑ или Backspace.";
     public override string Guide3dsBrowserSaveAll => "«Сохранить всё» сохраняет все файлы внутри открытого файла. После выбора папки назначения ход выполнения виден на полосе ниже. Доступно только при открытом файле.";
@@ -945,7 +945,7 @@ public sealed class Russian : LocalizedStrings
     public override string HintDropFileOrFolder => "Перетащите файлы или папки сюда";
     public override string HintDropGameFileOrFolder => "Перетащите файлы/папки игры сюда";
     public override string HintDropImageFile => "Перетащите файл изображения";
-    public override string HintDropN3dsBrowserFile => "Перетащите сюда файл 3DS, CCI, ZCCI или CIA";
+    public override string HintDropN3dsBrowserFile => "Перетащите сюда файл 3DS, CCI, ZCCI, CIA, BCCI или BCIA";
     public override string HintDropOrClickAudio => "Перетащите или щёлкните, чтобы выбрать аудиофайл";
     public override string HintDropPatchFile => "Перетащите файл патча";
     public override string HintDropPkgFile => "Перетащите PKG-файл сюда";

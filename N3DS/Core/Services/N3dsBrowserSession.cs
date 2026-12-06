@@ -1,3 +1,4 @@
+using Common.Localization;
 using Common.Models;
 using Common.Services;
 using N3DS.Core.Crypto;
@@ -11,20 +12,22 @@ public sealed class N3dsBrowserSession : IBrowserSession
 {
     private const int MediaUnit = 0x200;
     private const int ExHeaderSize = 0x800;
+    private const uint UpdateTitleType = 0x0004000E;
+    private const uint DlcTitleType = 0x0004008C;
 
-    private readonly INcsdSource _source;
-    private readonly Dictionary<int, Stream> _streams;
+    private readonly List<INcsdSource> _sources;
+    private readonly Dictionary<(int Source, int Content), Stream> _streams;
     private readonly Dictionary<string, FileRange> _ranges;
 
-    private readonly record struct FileRange(int ContentIndex, long Offset, long Size);
+    private readonly record struct FileRange(int SourceIndex, int ContentIndex, long Offset, long Size);
 
     public string? RootName { get; }
 
     public IReadOnlyList<BrowserFile> Files { get; }
 
-    private N3dsBrowserSession(INcsdSource source, string? rootName, List<BrowserFile> files, Dictionary<string, FileRange> ranges, Dictionary<int, Stream> streams)
+    private N3dsBrowserSession(List<INcsdSource> sources, string? rootName, List<BrowserFile> files, Dictionary<string, FileRange> ranges, Dictionary<(int Source, int Content), Stream> streams)
     {
-        _source = source;
+        _sources = sources;
         _streams = streams;
         _ranges = ranges;
 
@@ -34,51 +37,63 @@ public sealed class N3dsBrowserSession : IBrowserSession
 
     public static async Task<N3dsBrowserSession> OpenAsync(string path, KeyStore keyStore, CancellationToken ct = default)
     {
-        var source = await NcsdSourceOpener.OpenAsync(path, keyStore, null, ct);
-        var streams = new Dictionary<int, Stream>();
+        var sources = await OpenSourcesAsync(path, keyStore, ct);
+        var streams = new Dictionary<(int Source, int Content), Stream>();
 
         try
         {
             var files = new List<BrowserFile>();
             var ranges = new Dictionary<string, FileRange>(StringComparer.OrdinalIgnoreCase);
+            var usedRoots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            bool multiple = sources.Count > 1;
             string? rootName = null;
 
-            foreach (var content in source.Contents)
+            for (int s = 0; s < sources.Count; s++)
             {
-                ct.ThrowIfCancellationRequested();
+                var source = sources[s];
+                string? prefix = null;
 
-                int index = content.ContentIndex;
+                foreach (var content in source.Contents)
+                {
+                    ct.ThrowIfCancellationRequested();
 
-                if (!source.IsContentPresent(index))
-                    continue;
+                    int index = content.ContentIndex;
 
-                var (stream, _) = await source.OpenContentDecrypted(index);
+                    if (!source.IsContentPresent(index))
+                        continue;
 
-                streams[index] = stream;
+                    var (stream, _) = await source.OpenContentDecrypted(index);
 
-                byte[] headerBuf = new byte[NcchHeader.Size];
+                    streams[(s, index)] = stream;
 
-                stream.Position = 0;
+                    byte[] headerBuf = new byte[NcchHeader.Size];
 
-                await stream.ReadExactlyAsync(headerBuf, ct);
+                    stream.Position = 0;
 
-                var header = NcchHeader.Parse(headerBuf);
+                    await stream.ReadExactlyAsync(headerBuf, ct);
 
-                rootName ??= header.ProgramId.ToString("X16");
+                    var header = NcchHeader.Parse(headerBuf);
 
-                await AddContentEntriesAsync(stream, header, index, files, ranges, ct);
+                    if (multiple)
+                        prefix ??= UniqueRoot(BuildRootLabel(header.ProgramId), usedRoots);
+                    else
+                        rootName ??= header.ProgramId.ToString("X16");
+
+                    await AddContentEntriesAsync(stream, header, s, index, prefix, files, ranges, ct);
+                }
             }
 
             files.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.Path, b.Path));
 
-            return new N3dsBrowserSession(source, rootName, files, ranges, streams);
+            return new N3dsBrowserSession(sources, rootName, files, ranges, streams);
         }
         catch
         {
             foreach (var stream in streams.Values)
                 await stream.DisposeAsync();
 
-            await source.DisposeAsync();
+            foreach (var source in sources)
+                await source.DisposeAsync();
 
             throw;
         }
@@ -87,7 +102,7 @@ public sealed class N3dsBrowserSession : IBrowserSession
     public void Save(BrowserFile file, Stream destination, bool decrypted, Action<long>? onProgress)
     {
         var range = _ranges[file.Path];
-        var stream = _streams[range.ContentIndex];
+        var stream = _streams[(range.SourceIndex, range.ContentIndex)];
         var pool = ArrayPool<byte>.Shared;
         byte[] buffer = pool.Rent(1024 * 1024);
 
@@ -124,18 +139,76 @@ public sealed class N3dsBrowserSession : IBrowserSession
 
         _streams.Clear();
 
-        _source.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        foreach (var source in _sources)
+            source.DisposeAsync().AsTask().GetAwaiter().GetResult();
+
+        _sources.Clear();
     }
 
-    private static async Task AddContentEntriesAsync(Stream stream, NcchHeader header, int index, List<BrowserFile> files, Dictionary<string, FileRange> ranges, CancellationToken ct)
+    private static async Task<List<INcsdSource>> OpenSourcesAsync(string path, KeyStore keyStore, CancellationToken ct)
     {
-        string root = $"partition{index}";
+        var sources = new List<INcsdSource>();
+
+        try
+        {
+            if (!BundleFormat.IsBundleExtension(path))
+            {
+                sources.Add(await NcsdSourceOpener.OpenAsync(path, keyStore, null, ct));
+
+                return sources;
+            }
+
+            var entries = (await BundleExtractor.ReadEntriesAsync(path, ct)).Where(e => BundleFormat.IsSourceExtension(e.Name)).ToList();
+
+            if (entries.Count == 0)
+                throw new InvalidDataException(path);
+
+            foreach (var entry in entries)
+                sources.Add(await NcsdSourceOpener.OpenBundleEntryAsync(path, entry, keyStore, null, ct));
+
+            return sources;
+        }
+        catch
+        {
+            foreach (var source in sources)
+                await source.DisposeAsync();
+
+            throw;
+        }
+    }
+
+    private static string BuildRootLabel(ulong programId)
+    {
+        string type = (uint)(programId >> 32) switch
+        {
+            UpdateTitleType => "(U)",
+            DlcTitleType => "(D)",
+            _ => "(B)"
+        };
+
+        return $"{programId:X16} {type}";
+    }
+
+    private static string UniqueRoot(string root, HashSet<string> usedRoots)
+    {
+        string candidate = root;
+        int suffix = 2;
+
+        while (!usedRoots.Add(candidate))
+            candidate = $"{root} ({suffix++})";
+
+        return candidate;
+    }
+
+    private static async Task AddContentEntriesAsync(Stream stream, NcchHeader header, int sourceIndex, int index, string? prefix, List<BrowserFile> files, Dictionary<string, FileRange> ranges, CancellationToken ct)
+    {
+        string root = prefix is null ? $"partition{index}" : $"{prefix}/partition{index}";
 
         void Add(string relativePath, long offset, long size)
         {
             string path = $"{root}/{relativePath}";
 
-            ranges[path] = new FileRange(index, offset, size);
+            ranges[path] = new FileRange(sourceIndex, index, offset, size);
             files.Add(new BrowserFile(path, size, size, false));
         }
 

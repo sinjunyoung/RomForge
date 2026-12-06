@@ -672,9 +672,9 @@ public sealed class German : LocalizedStrings
     public override string FilterWiiDiscFiles => "Wii-Disc-Dateien";
 
     // Guide
-    public override string Guide3dsBrowserAdd => "Datei hinzufügen öffnet einen Auswahldialog, in dem sich eine 3DS-, CCI-, ZCCI- oder CIA-Datei wählen lässt. Beim Öffnen einer neuen Datei wird die bisherige geschlossen.";
+    public override string Guide3dsBrowserAdd => "Datei hinzufügen öffnet einen Auswahldialog, in dem sich eine 3DS-, CCI-, ZCCI-, CIA-, BCCI- oder BCIA-Datei wählen lässt. Beim Öffnen einer neuen Datei wird die bisherige geschlossen.";
     public override string Guide3dsBrowserClear => "Leeren schließt die geöffnete Datei und leert Ordnerbaum und Liste. Nur nutzbar, solange eine Datei geöffnet ist.";
-    public override string Guide3dsBrowserContent => "Ziehen Sie eine 3DS-, CCI-, ZCCI- oder CIA-Datei hierher oder öffnen Sie sie mit der Schaltfläche Datei hinzufügen unten. Es kann immer nur eine Datei geöffnet sein. Nach dem Öffnen erscheint links der Ordnerbaum und rechts die Dateien des gewählten Ordners.";
+    public override string Guide3dsBrowserContent => "Ziehen Sie eine 3DS-, CCI-, ZCCI-, CIA-, BCCI- oder BCIA-Datei hierher oder öffnen Sie sie mit der Schaltfläche Datei hinzufügen unten. Es kann immer nur eine Datei geöffnet sein. Enthält ein BCCI-/BCIA-Bundle mehrere Dateien, erscheint jede davon im Stammverzeichnis als Ordner, benannt nach der Titel-ID plus Hauptspiel, Update oder DLC. Nach dem Öffnen erscheint links der Ordnerbaum und rechts die Dateien des gewählten Ordners.";
     public override string Guide3dsBrowserList => "Ordner öffnen Sie per Doppelklick oder Enter. Das Kontrollkästchen am Zeilenanfang wählt Elemente zum Speichern aus, das obere wählt alle Elemente des aktuellen Ordners aus oder ab. Ein Rechtsklick auf ein Element ermöglicht Speichern unter einem anderen Namen.";
     public override string Guide3dsBrowserNav => "Mit den Schaltflächen Zurück, Vor und Nach oben wechseln Sie zwischen Ordnern; in der Mitte steht der aktuelle Pfad. Eine Eingabe im Suchfeld rechts durchsucht die Liste, und die Anzahl der markierten Elemente erscheint ganz rechts. In der Liste geht es auch mit Alt+←/→/↑ oder Rücktaste.";
     public override string Guide3dsBrowserSaveAll => "Alle speichern sichert alle Dateien in der geöffneten Datei. Wählen Sie einen Zielordner, der Fortschritt erscheint im Balken darunter. Nur nutzbar, solange eine Datei geöffnet ist.";
@@ -945,7 +945,7 @@ public sealed class German : LocalizedStrings
     public override string HintDropFileOrFolder => "Dateien oder Ordner hierher ziehen und ablegen";
     public override string HintDropGameFileOrFolder => "Spieldateien/-ordner hierher ziehen und ablegen";
     public override string HintDropImageFile => "Bilddatei hierher ziehen und ablegen";
-    public override string HintDropN3dsBrowserFile => "3DS-, CCI-, ZCCI- oder CIA-Datei hierher ziehen und ablegen";
+    public override string HintDropN3dsBrowserFile => "3DS-, CCI-, ZCCI-, CIA-, BCCI- oder BCIA-Datei hierher ziehen und ablegen";
     public override string HintDropOrClickAudio => "Audiodatei ziehen und ablegen oder anklicken";
     public override string HintDropPatchFile => "Patch-Datei hierher ziehen und ablegen";
     public override string HintDropPkgFile => "PKG-Datei hierher ziehen und ablegen";

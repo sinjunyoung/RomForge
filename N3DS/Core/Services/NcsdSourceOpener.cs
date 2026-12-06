@@ -7,7 +7,7 @@ namespace N3DS.Core.Services;
 
 public static class NcsdSourceOpener
 {
-    public static bool IsSupported(string path) => Path.GetExtension(path).ToLowerInvariant() is ".cia" or ".cci" or ".zcci" or ".3ds";
+    public static bool IsSupported(string path) => Path.GetExtension(path).ToLowerInvariant() is ".cia" or ".cci" or ".zcci" or ".3ds" or ".bcci" or ".bcia";
 
     public static async Task<INcsdSource> OpenAsync(string path, KeyStore keyStore, Action<string, LogLevel>? log = null, CancellationToken ct = default)
     {
