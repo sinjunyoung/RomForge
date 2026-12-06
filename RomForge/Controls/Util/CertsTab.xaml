@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d"
              d:DesignHeight="600" d:DesignWidth="1000">
     <Grid>
@@ -15,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Margin="5,0,5,0" Height="150" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Style="{StaticResource DropZone}" AllowDrop="True" Drop="CiaDrop_Drop" MouseLeftButtonDown="CiaDrop_Click">
+        <Border Grid.Row="0" Margin="5,0,5,0" Height="150" guide:GuideTarget.Key="Util.Certs.Drop" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Style="{StaticResource DropZone}" AllowDrop="True" Drop="CiaDrop_Drop" MouseLeftButtonDown="CiaDrop_Click">
             <Grid Margin="14,0" Cursor="">
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding HintVisibility}" Opacity="0.9">
                     <Image Source="/Assets/Images/Info.png" Width="24" Height="24" Margin="0,0,0,6" HorizontalAlignment="Center"/>
@@ -101,7 +102,7 @@
 
         <Border Grid.Row="4" Margin="5,0,5,5" Background="#252526" Padding="8,6" BorderBrush="#2D2D30" BorderThickness="0,1,0,0" CornerRadius="5">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <StackPanel DockPanel.Dock="Right" guide:GuideTarget.Key="Util.Certs.Start" Orientation="Horizontal">
                     <Button Style="{StaticResource RunButton}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Command="{Binding RunCommand}" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/Run.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>

@@ -1,5 +1,6 @@
 ﻿using Common.Models;
 using Common.Localization;
+using RomForge.Core.UI.Guide;
 using Common.Services;
 using RomForge.Core.Models.Util;
 using RomForge.Core.Services;
@@ -27,6 +28,15 @@ public class CueMainViewModel : BatchToolTabViewModel
     public ICommand RunCommand { get; }
 
     public event Action<CueFileItem>? ScrollToItemRequested;
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Util.Cue.List", () => Loc.S.GuideUtilCueList),
+        new GuideStep("Util.Cue.Buttons", () => Loc.S.GuideUtilButtons),
+        new GuideStep("Util.Cue.Start", () => Loc.S.GuideUtilCueStart)
+    ];
 
     public CueMainViewModel()
     {

@@ -1,5 +1,6 @@
 ﻿using PSP.Core.Models;
 using Common.Localization;
+using RomForge.Core.UI.Guide;
 using PSP.Core.Services;
 using RomForge.Core;
 using RomForge.Core.UI.Command;
@@ -27,6 +28,13 @@ public class ConverterViewModel : ToolTabViewModel
     public bool IsConverting { get; set { SetPropertyAndRequery(ref field, value); } }
 
     public override string? HelpPageKey => "psp-format";
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Psp.Converter.List", () => Loc.S.GuidePspConverterList),
+        new GuideStep("Psp.Converter.Buttons", () => Loc.S.GuidePspButtons),
+        new GuideStep("Psp.Converter.Start", () => Loc.S.GuidePspConverterStart)
+    ];
 
     public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 

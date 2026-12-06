@@ -1,5 +1,6 @@
 ﻿using RomForge.Core.UI.Command;
 using Common.Localization;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.Models.Util;
 using System.IO;
 using System.Windows;
@@ -57,6 +58,14 @@ public class CertsMainViewModel : BatchToolTabViewModel
     public ICommand RunCommand { get; }
 
     public ICommand ClearFileCommand { get; }
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Util.Certs.Drop", () => Loc.S.GuideUtilCertsDrop),
+        new GuideStep("Util.Certs.Start", () => Loc.S.GuideUtilCertsStart)
+    ];
 
     public CertsMainViewModel()
     {

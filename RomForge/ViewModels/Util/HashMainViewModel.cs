@@ -1,5 +1,6 @@
 ﻿using Common.Models;
 using Common.Localization;
+using RomForge.Core.UI.Guide;
 using Common.Services;
 using RomForge.Core.Models;
 using RomForge.Core.Models.Util;
@@ -49,6 +50,16 @@ public class HashMainViewModel : BatchToolTabViewModel
     public ICommand RunCommand { get; }
 
     public event Action<HashFileItem>? ScrollToItemRequested;
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Util.Hash.Options", () => Loc.S.GuideUtilHashOptions),
+        new GuideStep("Util.Hash.List", () => Loc.S.GuideUtilHashList),
+        new GuideStep("Util.Hash.Buttons", () => Loc.S.GuideUtilButtons),
+        new GuideStep("Util.Hash.Start", () => Loc.S.GuideUtilHashStart)
+    ];
 
     public HashMainViewModel()
     {

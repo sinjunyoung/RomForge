@@ -1,5 +1,6 @@
 ﻿using RomForge.Core;
 using Common.Localization;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.UI.Command;
 using System.IO;
 using System.Windows;
@@ -33,6 +34,19 @@ public class PackingMainViewModel : ProgressToolTabViewModel
     public bool CanRun => !IsLocked && Files.FileItems.Count > 0 && !Images.IsDownloading;
 
     public override string? HelpPageKey => "psp-pbp-convert";
+
+    public int MediaTabIndex { get; set { SetProperty(ref field, value); } }
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Psp.Pack.List", () => Loc.S.GuidePspPackList),
+        new GuideStep("Psp.Pack.Media", () => Loc.S.GuidePspPackImages, null, null, () => MediaTabIndex = 0),
+        new GuideStep("Psp.Pack.Media", () => Loc.S.GuidePspPackBoot, null, null, () => MediaTabIndex = 1),
+        new GuideStep("Psp.Pack.Media", () => Loc.S.GuidePspPackBgm, null, null, () => MediaTabIndex = 2),
+        new GuideStep("Psp.Pack.Pops", () => Loc.S.GuidePspPackPops),
+        new GuideStep("Psp.Pack.Buttons", () => Loc.S.GuidePspPackButtons),
+        new GuideStep("Psp.Pack.Start", () => Loc.S.GuidePspPackStart)
+    ];
 
     public ICommand RunCommand { get; }
 

@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:RomForge.Controls.Util"
              xmlns:util="clr-namespace:RomForge.ViewModels.Util"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:models="clr-namespace:RomForge.Core.Models;assembly=RomForge.Core"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
@@ -17,7 +18,7 @@
         </Grid.RowDefinitions>
 
         <Border Grid.Row="0" Margin="5,0,5,5" Background="#252526" Padding="15,10" BorderBrush="#2D2D30" BorderThickness="0,0,0,1">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" guide:GuideTarget.Key="Util.Hash.Options" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}">
                 <Image Source="/Assets/Images/Neural.png" Width="16" Height="16" Margin="0,0,5,0"/>
                 <TextBlock Text="{Binding Path=Current.LabelAlgorithm, Source={x:Static l:Loc.Instance}}" Foreground="#BBBBBB" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <RadioButton GroupName="HashAlgorithmGroup" IsChecked="{Binding SelectedAlgorithm, Mode=TwoWay, Converter={StaticResource EnumRadioButtonConverter}, ConverterParameter={x:Static models:HashAlgorithmType.CRC32}}" Margin="0,0,10,0">
@@ -53,7 +54,7 @@
             </StackPanel>
         </Border>
 
-        <ListView x:Name="lvFiles" Grid.Row="1" Margin="5,0,5,5" ItemsSource="{Binding FileItems}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
+        <ListView x:Name="lvFiles" guide:GuideTarget.Key="Util.Hash.List" Grid.Row="1" Margin="5,0,5,5" ItemsSource="{Binding FileItems}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" SelectionMode="Extended" AllowDrop="True"
                   KeyUp="LvFiles_KeyUp" Drop="LvFiles_Drop" DragOver="LvFiles_DragOver" ContextMenuOpening="LvFiles_ContextMenuOpening">
             <ListView.ContextMenu>
                 <ContextMenu>
@@ -210,7 +211,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" guide:GuideTarget.Key="Util.Hash.Buttons">
                     <Button Style="{StaticResource GrayButton}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Click="BtnAddFiles_Click" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/RomForge.Core;component/Assets/Images/AddFile.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>
@@ -239,7 +240,7 @@
                     <Border BorderBrush="#3F3F46" BorderThickness="1,0,0,0" Margin="0,4,15,4"/>
                 </StackPanel>
 
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" guide:GuideTarget.Key="Util.Hash.Start">
                     <Button Style="{StaticResource RunButton}" IsEnabled="{Binding IsLocked, Converter={StaticResource InverseBool}}" Command="{Binding RunCommand}" Margin="0,0,6,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="/Assets/Images/Run.png" Width="24" Height="24" Margin="0,0,6,0" VerticalAlignment="Center"/>

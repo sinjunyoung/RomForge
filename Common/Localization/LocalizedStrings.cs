@@ -738,6 +738,18 @@ public abstract class LocalizedStrings
     public abstract string GuidePc98Patch { get; }
     public abstract string GuidePc98Source { get; }
     public abstract string GuidePc98Start { get; }
+    public abstract string GuidePspButtons { get; }
+    public abstract string GuidePspConverterList { get; }
+    public abstract string GuidePspConverterStart { get; }
+    public abstract string GuidePspPackBgm { get; }
+    public abstract string GuidePspPackBoot { get; }
+    public abstract string GuidePspPackButtons { get; }
+    public abstract string GuidePspPackImages { get; }
+    public abstract string GuidePspPackList { get; }
+    public abstract string GuidePspPackPops { get; }
+    public abstract string GuidePspPackStart { get; }
+    public abstract string GuidePspUnpackList { get; }
+    public abstract string GuidePspUnpackStart { get; }
     public abstract string GuideSample { get; }
     public abstract string GuideSwitchBrowserAdd { get; }
     public abstract string GuideSwitchBrowserClear { get; }
@@ -795,6 +807,19 @@ public abstract class LocalizedStrings
     public abstract string GuideSwitchSplitOutput { get; }
     public abstract string GuideSwitchSplitSelect { get; }
     public abstract string GuideSwitchSplitStart { get; }
+    public abstract string GuideUtilButtons { get; }
+    public abstract string GuideUtilCertsDrop { get; }
+    public abstract string GuideUtilCertsStart { get; }
+    public abstract string GuideUtilCueList { get; }
+    public abstract string GuideUtilCueStart { get; }
+    public abstract string GuideUtilHashList { get; }
+    public abstract string GuideUtilHashOptions { get; }
+    public abstract string GuideUtilHashStart { get; }
+    public abstract string GuideUtilTistoryAuto { get; }
+    public abstract string GuideUtilTistoryFolder { get; }
+    public abstract string GuideUtilTistoryList { get; }
+    public abstract string GuideUtilTistoryStart { get; }
+    public abstract string GuideUtilTistoryUrl { get; }
     public abstract string GuideVitaBrowserAdd { get; }
     public abstract string GuideVitaBrowserClear { get; }
     public abstract string GuideVitaBrowserContent { get; }

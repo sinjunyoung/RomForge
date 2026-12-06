@@ -1,5 +1,6 @@
 ﻿using RomForge.Core.UI.Command;
 using Common.Localization;
+using RomForge.Core.UI.Guide;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
@@ -25,6 +26,13 @@ public class UnpackingMainViewModel : ToolTabViewModel
     public bool IsConverting { get; set { SetProperty(ref field, value); CommandManager.InvalidateRequerySuggested(); } }
 
     public override string? HelpPageKey => "psp-pbp-restore";
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Psp.Unpack.List", () => Loc.S.GuidePspUnpackList),
+        new GuideStep("Psp.Unpack.Buttons", () => Loc.S.GuidePspButtons),
+        new GuideStep("Psp.Unpack.Start", () => Loc.S.GuidePspUnpackStart)
+    ];
 
     public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 

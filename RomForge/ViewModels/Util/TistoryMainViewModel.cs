@@ -1,4 +1,5 @@
 using Common.Localization;
+using RomForge.Core.UI.Guide;
 using Common.Models;
 using Common.Services;
 using RomForge.Core;
@@ -49,6 +50,15 @@ public class TistoryMainViewModel : BatchToolTabViewModel
     } = AppConfig.Instance.Tistory.AutoExtractAfterDownload;
 
     public override string? HelpPageKey => "util-tistory";
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Util.Tistory.Url", () => Loc.S.GuideUtilTistoryUrl),
+        new GuideStep("Util.Tistory.Folder", () => Loc.S.GuideUtilTistoryFolder),
+        new GuideStep("Util.Tistory.List", () => Loc.S.GuideUtilTistoryList),
+        new GuideStep("Util.Tistory.Auto", () => Loc.S.GuideUtilTistoryAuto),
+        new GuideStep("Util.Tistory.Start", () => Loc.S.GuideUtilTistoryStart)
+    ];
 
     public Visibility HintVisibility => FileItems.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 

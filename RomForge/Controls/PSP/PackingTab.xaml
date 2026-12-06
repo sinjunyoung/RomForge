@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:RomForge.Controls.PSP"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d" d:DesignWidth="900" Height="465">
     <Grid>
         <Grid.RowDefinitions>
@@ -22,7 +23,7 @@
                 <ColumnDefinition Width="400"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0">
-                <ListView x:Name="lvFiles" Margin="5,0,0,0" ItemsSource="{Binding Files.FileItems}" AllowDrop="True" Drop="LvFiles_Drop" KeyUp="LvFiles_KeyUp" IsEnabled="{Binding IsUnlocked}" ContextMenuOpening="LvFiles_ContextMenuOpening">
+                <ListView x:Name="lvFiles" guide:GuideTarget.Key="Psp.Pack.List" Margin="5,0,0,0" ItemsSource="{Binding Files.FileItems}" AllowDrop="True" Drop="LvFiles_Drop" KeyUp="LvFiles_KeyUp" IsEnabled="{Binding IsUnlocked}" ContextMenuOpening="LvFiles_ContextMenuOpening">
                     <ListView.ContextMenu>
                         <ContextMenu>
                             <MenuItem Header="{Binding Path=Current.MenuOpenFolder, Source={x:Static l:Loc.Instance}}" Click="MenuItem_OpenFolder_Click">
@@ -153,7 +154,7 @@
                 </Border>
             </Grid>
 
-            <TabControl Grid.Column="1" Margin="5,0,5,5" IsEnabled="{Binding IsUnlocked}" Background="Transparent" BorderThickness="0">
+            <TabControl guide:GuideTarget.Key="Psp.Pack.Media" SelectedIndex="{Binding MediaTabIndex, Mode=TwoWay}" Grid.Column="1" Margin="5,0,5,5" IsEnabled="{Binding IsUnlocked}" Background="Transparent" BorderThickness="0">
 
                 <TabItem>
                     <TabItem.Header>
@@ -422,7 +423,7 @@
             </TabControl>
         </Grid>
 
-        <Border Grid.Row="2" Margin="5,0,5,0" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Padding="12,8" IsEnabled="{Binding CanEditPopsConfig}">
+        <Border Grid.Row="2" guide:GuideTarget.Key="Psp.Pack.Pops" Margin="5,0,5,0" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="8" Padding="12,8" IsEnabled="{Binding CanEditPopsConfig}">
             <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                     <TextBlock Text="{Binding Path=Current.LabelPopsEmulatorSettings, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="12" FontWeight="Bold"/>
@@ -477,7 +478,7 @@
 
         <Border Grid.Row="6" Margin="5,0,5,0" Background="#252526" Padding="8,6" BorderBrush="#2D2D30" BorderThickness="0,1,0,0">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <StackPanel DockPanel.Dock="Right" guide:GuideTarget.Key="Psp.Pack.Start" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button Style="{StaticResource RunButton}" IsEnabled="{Binding CanRun}" Command="{Binding RunCommand}" Margin="0,0,6,0">
                         <Button.Content>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -496,7 +497,7 @@
                     </Button>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal">
+                <StackPanel guide:GuideTarget.Key="Psp.Pack.Buttons" Orientation="Horizontal">
                     <Button Style="{StaticResource CancelButton}" IsEnabled="{Binding CanAdd}" Click="BtnAddFiles_Click" Margin="0,0,6,0">
                         <Button.Content>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
