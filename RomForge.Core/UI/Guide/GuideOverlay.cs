@@ -33,13 +33,14 @@ public sealed class GuideOverlay : Grid
         BorderThickness = new Thickness(1),
         CornerRadius = new CornerRadius(10),
         Padding = new Thickness(14),
-        MaxWidth = 420,
+        MaxWidth = 320,
         HorizontalAlignment = HorizontalAlignment.Left,
         VerticalAlignment = VerticalAlignment.Top,
         Effect = new DropShadowEffect { BlurRadius = 14, Opacity = 0.5, ShadowDepth = 2 }
     };
 
     private readonly TextBlock _text = new() { TextWrapping = TextWrapping.Wrap, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xDC, 0xDC, 0xDC)) };
+    private readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
     private readonly TextBlock _counter = new() { FontSize = 11, Foreground = new SolidColorBrush(Color.FromRgb(0x88, 0x88, 0x88)), Margin = new Thickness(0, 0, 0, 6) };
     private readonly Button _prev = new() { Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0), Visibility = Visibility.Collapsed };
     private readonly Button _next = new() { Padding = new Thickness(12, 5, 12, 5), Margin = new Thickness(0, 0, 6, 0) };
@@ -79,11 +80,22 @@ public sealed class GuideOverlay : Grid
         buttons.Children.Add(_next);
         buttons.Children.Add(_close);
 
-        var panel = new StackPanel();
+        _scroll.Content = _text;
+
+        var panel = new Grid();
+
+        panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        panel.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+
+        SetRow(_counter, 0);
+        SetRow(_scroll, 1);
+        SetRow(buttons, 2);
 
         panel.Children.Add(_counter);
-        panel.Children.Add(_text);
+        panel.Children.Add(_scroll);
         panel.Children.Add(buttons);
+
         _bubble.Child = panel;
 
         Children.Add(_dim);
@@ -286,27 +298,50 @@ public sealed class GuideOverlay : Grid
         _ring.Width = rect.Width;
         _ring.Height = rect.Height;
 
+        const double gap = 12;
+
         var isLarge = rect.Height > size.Height * 0.4;
+
+        _bubble.Margin = new Thickness(0);
+        _bubble.MaxHeight = double.PositiveInfinity;
+        _bubble.Measure(new Size(size.Width, double.PositiveInfinity));
+
+        var natural = _bubble.DesiredSize;
+        var full = Math.Max(120, size.Height - gap * 2);
 
         if (isLarge)
         {
             _bubble.HorizontalAlignment = HorizontalAlignment.Right;
             _bubble.VerticalAlignment = VerticalAlignment.Bottom;
-            _bubble.Margin = new Thickness(0, 0, 12, 12);
+            _bubble.MaxHeight = full;
+            _bubble.Margin = new Thickness(0, 0, gap, gap);
 
             return;
         }
 
+        var spaceBelow = size.Height - rect.Bottom - gap * 2;
+        var spaceAbove = rect.Top - gap * 2;
+        var left = Math.Clamp(rect.Left, gap, Math.Max(gap, size.Width - natural.Width - gap));
+
         _bubble.HorizontalAlignment = HorizontalAlignment.Left;
-        _bubble.VerticalAlignment = VerticalAlignment.Top;
-        _bubble.Measure(size);
 
-        var bubbleSize = _bubble.DesiredSize;
-        var below = rect.Bottom + 12;
-        var above = rect.Top - bubbleSize.Height - 12;
-        var top = below + bubbleSize.Height <= size.Height ? below : Math.Max(8, above);
-        var left = Math.Clamp(rect.Left, 8, Math.Max(8, size.Width - bubbleSize.Width - 8));
-
-        _bubble.Margin = new Thickness(left, top, 0, 0);
+        if (natural.Height <= spaceBelow || (natural.Height > spaceAbove && spaceBelow >= spaceAbove && spaceBelow >= 120))
+        {
+            _bubble.VerticalAlignment = VerticalAlignment.Top;
+            _bubble.MaxHeight = spaceBelow;
+            _bubble.Margin = new Thickness(left, rect.Bottom + gap, 0, 0);
+        }
+        else if (natural.Height <= spaceAbove || spaceAbove >= 120)
+        {
+            _bubble.VerticalAlignment = VerticalAlignment.Bottom;
+            _bubble.MaxHeight = spaceAbove;
+            _bubble.Margin = new Thickness(left, 0, 0, size.Height - rect.Top + gap);
+        }
+        else
+        {
+            _bubble.VerticalAlignment = VerticalAlignment.Bottom;
+            _bubble.MaxHeight = full;
+            _bubble.Margin = new Thickness(left, 0, 0, gap);
+        }
     }
 }
