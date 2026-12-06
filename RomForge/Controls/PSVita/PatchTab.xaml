@@ -6,6 +6,7 @@
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:local="clr-namespace:RomForge.Controls.PSVita"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d"
              d:DesignHeight="640" d:DesignWidth="800">
     <Grid>
@@ -20,7 +21,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
+        <Grid guide:GuideTarget.Key="Vita.Patch.Search" Grid.Row="0" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="150"/>
                 <ColumnDefinition Width="*"/>
@@ -88,7 +89,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="40"/>
                 </Grid.ColumnDefinitions>
-                <ListView Background="Transparent" BorderThickness="0" GridViewColumnHeader.Click="LvPatches_HeaderClick" ItemsSource="{Binding Rows}" Margin="5" ScrollViewer.CanContentScroll="True" SelectionMode="Single" VirtualizingPanel.IsVirtualizing="True">
+                <ListView guide:GuideTarget.Key="Vita.Patch.List" Background="Transparent" BorderThickness="0" GridViewColumnHeader.Click="LvPatches_HeaderClick" ItemsSource="{Binding Rows}" Margin="5" ScrollViewer.CanContentScroll="True" SelectionMode="Single" VirtualizingPanel.IsVirtualizing="True">
                     <ListView.View>
                         <GridView>
                             <GridViewColumn Width="48">
@@ -219,7 +220,7 @@
                     </ListView.View>
                 </ListView>
 
-                <StackPanel Grid.Column="1" Margin="5" VerticalAlignment="Top">
+                <StackPanel guide:GuideTarget.Key="Vita.Patch.Buttons" Grid.Column="1" Margin="5" VerticalAlignment="Top">
                     <Button BorderThickness="1" Command="{Binding ClearCheckedCommand}" Height="30" Margin="0,0,0,8" Padding="0" Style="{StaticResource GrayButton}" Width="30">
                         <Image Height="30" RenderOptions.BitmapScalingMode="HighQuality" Source="/Assets/Images/Clear.png" ToolTip="{Binding Path=Current.ToolTipClear, Source={x:Static l:Loc.Instance}}" Width="30"/>
                     </Button>
@@ -227,7 +228,7 @@
             </Grid>
         </Border>
 
-        <Grid Grid.Row="2" Margin="5,0,5,5">
+        <Grid guide:GuideTarget.Key="Vita.Patch.Mode" Grid.Row="2" Margin="5,0,5,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -241,7 +242,7 @@
             <TextBlock Grid.Column="4" FontSize="11" Foreground="#A0A0A0" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding ResultText}"/>
         </Grid>
 
-        <StackPanel Grid.Row="3" Margin="5,0,5,5" Orientation="Horizontal">
+        <StackPanel guide:GuideTarget.Key="Vita.Patch.Target" Grid.Row="3" Margin="5,0,5,5" Orientation="Horizontal">
             <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,10,0" Text="{Binding Path=Current.LabelInstallTarget, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
             <RadioButton Content="{Binding Path=Current.RadioInstallVita3k, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaPatchInstallGroup" IsChecked="{Binding InstallEmu}" IsEnabled="{Binding IsIdle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
             <RadioButton Content="{Binding Path=Current.RadioInstallDevice, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaPatchInstallGroup" IsChecked="{Binding InstallDevice}" IsEnabled="{Binding IsIdle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
@@ -249,11 +250,11 @@
             <CheckBox Content="{Binding Path=Current.CheckIncludeDlc, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" IsChecked="{Binding IncludeDlc}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center"/>
         </StackPanel>
 
-        <Grid Grid.Row="4" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5" Visibility="{Binding EmulatorPathsVisibility}">
+        <Grid guide:GuideTarget.Key="Vita.Patch.Emulator" Grid.Row="4" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5" Visibility="{Binding EmulatorPathsVisibility}">
             <local:EmulatorPathsControl DataContext="{Binding Emulator}"/>
         </Grid>
 
-        <Grid Grid.Row="4" Margin="5,0,5,5" Visibility="{Binding SinglePathVisibility}">
+        <Grid guide:GuideTarget.Key="Vita.Patch.Path" Grid.Row="4" Margin="5,0,5,5" Visibility="{Binding SinglePathVisibility}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -281,7 +282,7 @@
             </Button>
         </Grid>
 
-        <core:IconButton Grid.Row="5" Margin="5,0,5,5" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsLocked}" Click="BtnStart_Click"/>
+        <core:IconButton guide:GuideTarget.Key="Vita.Patch.Start" Grid.Row="5" Margin="5,0,5,5" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsLocked}" Click="BtnStart_Click"/>
 
         <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Grid.Row="6" Margin="5,0,5,5" Padding="8,0">
             <Grid Height="28">

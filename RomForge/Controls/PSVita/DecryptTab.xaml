@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"             
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d" 
              d:DesignHeight="640" d:DesignWidth="800">
     <Grid>
@@ -22,7 +23,7 @@
                     <ColumnDefinition Width="40"/>
                 </Grid.ColumnDefinitions>
                 <Grid Grid.Column="0">
-                    <ListView AllowDrop="True" Background="Transparent" BorderThickness="0" ContextMenuOpening="LvPkg_ContextMenuOpening" ItemsSource="{Binding SourceRows}" Margin="5" SelectedItem="{Binding SelectedRow}"
+                    <ListView guide:GuideTarget.Key="Vita.Decrypt.List" AllowDrop="True" Background="Transparent" BorderThickness="0" ContextMenuOpening="LvPkg_ContextMenuOpening" ItemsSource="{Binding SourceRows}" Margin="5" SelectedItem="{Binding SelectedRow}"
                               KeyUp="LvPkg_KeyUp" DragEnter="Root_DragEnter" Drop="Root_Drop">
                         <ListView.ContextMenu>
                             <ContextMenu>
@@ -83,7 +84,7 @@
 
                                 <GridViewColumn Width="150">
                                     <GridViewColumn.Header>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <StackPanel guide:GuideTarget.Key="Vita.Decrypt.Key" Orientation="Horizontal" VerticalAlignment="Center">
                                             <Image Height="24" Margin="0,0,4,0" Source="/Assets/Images/zRIF.png" Width="24" ToolTip="{Binding Path=Current.ToolTipLicenseKey, Source={x:Static l:Loc.Instance}}"/>
                                             <TextBlock FontSize="13" FontWeight="Bold" Foreground="#BBBBBB" Text="{Binding Path=Current.HeaderKey, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center" ToolTip="{Binding Path=Current.ToolTipLicenseKey, Source={x:Static l:Loc.Instance}}"/>
                                         </StackPanel>
@@ -124,6 +125,68 @@
                         </ListView.View>
                     </ListView>
 
+            <StackPanel x:Name="GuideDemo" Margin="15,40,15,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                <StackPanel.Style>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsGuideDemoVisible}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <TextBlock Text="{Binding Path=Current.GuideSample, Source={x:Static l:Loc.Instance}}" Foreground="#D4AF37" FontSize="11" FontWeight="Bold" Margin="4,2,0,2"/>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition Width="268"/><ColumnDefinition Width="158"/><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#3B82F6" CornerRadius="4" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="10,3"><TextBlock Text="App" FontSize="11" FontWeight="SemiBold" Foreground="White"/></Border>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="32" Height="32" CornerRadius="4" Background="#3A3A40" Margin="0,0,8,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game" FontSize="12" FontWeight="SemiBold" Foreground="#E8E8F0"/>
+                                <TextBlock Text="PCSE00000" FontSize="11" Foreground="#8888A8" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="2" BorderBrush="#555555" BorderThickness="1" CornerRadius="2" Margin="0,0,8,0" Padding="4,2" Height="22" VerticalAlignment="Center"><TextBlock Text="KO5ifuV..." FontSize="11" Foreground="#CCCCCC" VerticalAlignment="Center"/></Border>
+                        <TextBlock Grid.Column="3" Text="1.2 GB" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" Text="D:\Vita\Sample Game.pkg" Foreground="#AAAAAA" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </Grid>
+                </Border>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition Width="268"/><ColumnDefinition Width="158"/><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#10B981" CornerRadius="4" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="10,3"><TextBlock Text="Patch" FontSize="11" FontWeight="SemiBold" Foreground="White"/></Border>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="32" Height="32" CornerRadius="4" Background="#3A3A40" Margin="0,0,8,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game" FontSize="12" FontWeight="SemiBold" Foreground="#E8E8F0"/>
+                                <TextBlock Text="PCSE00000" FontSize="11" Foreground="#8888A8" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="2" BorderBrush="#555555" BorderThickness="1" CornerRadius="2" Margin="0,0,8,0" Padding="4,2" Height="22" VerticalAlignment="Center"><TextBlock Text="KO5ifuV..." FontSize="11" Foreground="#CCCCCC" VerticalAlignment="Center"/></Border>
+                        <TextBlock Grid.Column="3" Text="340 MB" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" Text="D:\Vita\Sample Game Patch.pkg" Foreground="#AAAAAA" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </Grid>
+                </Border>
+                <Border Margin="0,1" Padding="4,5" CornerRadius="3" Background="#252526">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition Width="268"/><ColumnDefinition Width="158"/><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Background="#8B5CF6" CornerRadius="4" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="10,3"><TextBlock Text="Addcont" FontSize="11" FontWeight="SemiBold" Foreground="White"/></Border>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="32" Height="32" CornerRadius="4" Background="#3A3A40" Margin="0,0,8,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Sample Game DLC" FontSize="12" FontWeight="SemiBold" Foreground="#E8E8F0"/>
+                                <TextBlock Text="PCSE00000" FontSize="11" Foreground="#8888A8" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Border Grid.Column="2" BorderBrush="#555555" BorderThickness="1" CornerRadius="2" Margin="0,0,8,0" Padding="4,2" Height="22" VerticalAlignment="Center"><TextBlock Text="Qm3xTzR..." FontSize="11" Foreground="#CCCCCC" VerticalAlignment="Center"/></Border>
+                        <TextBlock Grid.Column="3" Text="120 MB" Foreground="#AAAAAA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" Text="D:\Vita\Sample Game DLC.pkg" Foreground="#AAAAAA" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+
                     <Border BorderBrush="#333337" BorderThickness="1" CornerRadius="6" IsEnabled="{Binding IsIdle}" IsHitTestVisible="False" Margin="15,55,15,15" Visibility="{Binding EntriesHintVisibility}">
                         <Border.Background>
                             <SolidColorBrush Color="#181818" Opacity="0.95"/>
@@ -137,7 +200,7 @@
                     </Border>
                 </Grid>
 
-                <StackPanel Grid.Column="1" Margin="5" VerticalAlignment="Top">
+                <StackPanel guide:GuideTarget.Key="Vita.Decrypt.Buttons" Grid.Column="1" Margin="5" VerticalAlignment="Top">
                     <Button BorderThickness="1" Command="{Binding RemoveSelectedCommand}" Height="30" Margin="0,0,0,8" Padding="0" Style="{StaticResource GrayButton}" Width="30">
                         <Image Height="30" RenderOptions.BitmapScalingMode="HighQuality" Source="/Assets/Images/Delete.png" ToolTip="{Binding Path=Current.ToolTipRemoveSelected, Source={x:Static l:Loc.Instance}}" Width="30"/>
                     </Button>
@@ -148,13 +211,13 @@
             </Grid>
         </Border>
 
-        <StackPanel Grid.Row="1" Margin="5,0,5,5" Orientation="Horizontal">
+        <StackPanel guide:GuideTarget.Key="Vita.Decrypt.Format" Grid.Row="1" Margin="5,0,5,5" Orientation="Horizontal">
             <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,10,0" Text="{Binding Path=Current.LabelOutputFormat, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
             <RadioButton Content="{Binding Path=Current.RadioZipPerTitleId, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaDecryptOutputGroup" IsChecked="{Binding OutputZip}" IsEnabled="{Binding IsIdle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
             <RadioButton Content="{Binding Path=Current.RadioFolderPerTitleId, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaDecryptOutputGroup" IsChecked="{Binding OutputFolder}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center"/>
         </StackPanel>
 
-        <Grid Grid.Row="2" Margin="5,0,5,5">
+        <Grid guide:GuideTarget.Key="Vita.Decrypt.Output" Grid.Row="2" Margin="5,0,5,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -171,7 +234,7 @@
             </Button>
         </Grid>
 
-        <core:IconButton Grid.Row="3" Margin="5,0,5,5" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsLocked}" Click="BtnStart_Click"/>
+        <core:IconButton guide:GuideTarget.Key="Vita.Decrypt.Start" Grid.Row="3" Margin="5,0,5,5" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsLocked}" Click="BtnStart_Click"/>
 
         <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Grid.Row="4" Margin="5,0,5,5" Padding="8,0">
             <Grid Height="28">

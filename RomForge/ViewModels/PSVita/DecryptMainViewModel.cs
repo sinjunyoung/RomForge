@@ -5,6 +5,7 @@ using Common.Services;
 using RomForge.Core;
 using RomForge.Core.Services;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.PSVita;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -37,7 +38,29 @@ public class DecryptMainViewModel : ProgressToolTabViewModel
 
     public Visibility OutputHintVisibility => string.IsNullOrWhiteSpace(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
 
-    public Visibility EntriesHintVisibility => SourceRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Vita.Decrypt.List", () => Loc.S.GuideVitaDecryptList, this, () => SourceRows.Count > 0, () => IsGuideDemoVisible = SourceRows.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("Vita.Decrypt.Key", () => Loc.S.GuideVitaDecryptKey),
+        new GuideStep("Vita.Decrypt.Buttons", () => Loc.S.GuideVitaButtons),
+        new GuideStep("Vita.Decrypt.Format", () => Loc.S.GuideVitaFormat),
+        new GuideStep("Vita.Decrypt.Output", () => Loc.S.GuideVitaOutput),
+        new GuideStep("Vita.Decrypt.Start", () => Loc.S.GuideVitaDecryptStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(EntriesHintVisibility));
+        }
+    }
+
+    public Visibility EntriesHintVisibility => SourceRows.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public bool OutputZip { get; set { SetProperty(ref field, value); } } = true;
 

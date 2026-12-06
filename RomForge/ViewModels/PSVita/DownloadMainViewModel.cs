@@ -12,6 +12,7 @@ using RomForge.Core.Models.PSVita;
 using RomForge.Core.Services;
 using RomForge.Core.Services.PSVita;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.PSVita;
 using static System.Windows.Forms.Design.AxImporter;
 
@@ -148,6 +149,21 @@ public class DownloadMainViewModel : ProgressToolTabViewModel
     }
 
     public bool CanShowCheckedOnly => ShowCheckedOnly || _checkedItems.Count > 0;
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Vita.Download.Search", () => Loc.S.GuideVitaDownloadSearch),
+        new GuideStep("Vita.Download.List", () => Loc.S.GuideVitaDownloadList),
+        new GuideStep("Vita.Download.Buttons", () => Loc.S.GuideVitaDownloadButtons),
+        new GuideStep("Vita.Download.Mode", () => Loc.S.GuideVitaDownloadMode),
+        new GuideStep("Vita.Download.Format", () => Loc.S.GuideVitaDownloadFormat),
+        new GuideStep("Vita.Download.Target", () => Loc.S.GuideVitaDownloadTarget),
+        new GuideStep("Vita.Download.Emulator", () => Loc.S.GuideVitaDownloadEmulator),
+        new GuideStep("Vita.Download.Path", () => Loc.S.GuideVitaDownloadPath),
+        new GuideStep("Vita.Download.Start", () => Loc.S.GuideVitaDownloadStart)
+    ];
 
     public ICommand SearchCommand { get; }
 

@@ -6,6 +6,7 @@
              xmlns:core="clr-namespace:NSW.Core.UI;assembly=NSW"
              xmlns:local="clr-namespace:RomForge.Controls.PSVita"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d"
              d:DesignHeight="640" d:DesignWidth="800">
     <Grid>
@@ -19,7 +20,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
+        <Grid guide:GuideTarget.Key="Vita.Download.Search" Grid.Row="0" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="150"/>
                 <ColumnDefinition Width="110"/>
@@ -89,7 +90,7 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="40"/>
                 </Grid.ColumnDefinitions>
-                <ListView x:Name="LvCatalog" Background="Transparent" BorderThickness="0" GridViewColumnHeader.Click="LvCatalog_HeaderClick" ItemsSource="{Binding Rows}" Margin="5" MouseDoubleClick="LvCatalog_MouseDoubleClick" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" SelectionMode="Single">
+                <ListView guide:GuideTarget.Key="Vita.Download.List" x:Name="LvCatalog" Background="Transparent" BorderThickness="0" GridViewColumnHeader.Click="LvCatalog_HeaderClick" ItemsSource="{Binding Rows}" Margin="5" MouseDoubleClick="LvCatalog_MouseDoubleClick" ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True" SelectionMode="Single">
                     <ListView.ItemContainerStyle>
                         <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
                             <Style.Triggers>
@@ -269,7 +270,7 @@
                     </ListView.View>
                 </ListView>
 
-                <StackPanel Grid.Column="1" Margin="5" VerticalAlignment="Top">
+                <StackPanel guide:GuideTarget.Key="Vita.Download.Buttons" Grid.Column="1" Margin="5" VerticalAlignment="Top">
                     <ToggleButton Style="{StaticResource ToggleStyle}" Height="30" Width="30" Padding="0" Margin="0,0,0,8" HorizontalAlignment="Center" HorizontalContentAlignment="Center" IsChecked="{Binding ShowCheckedOnly, Mode=TwoWay}" IsEnabled="{Binding CanShowCheckedOnly}" ToolTip="{Binding Path=Current.ToolTipShowCheckedOnly, Source={x:Static l:Loc.Instance}}" ToolTipService.ShowOnDisabled="True">
                         <Image Height="24" Width="24" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding ShowCheckedOnly, Converter={StaticResource BoolToImageConverter}}"/>
                     </ToggleButton>
@@ -281,7 +282,7 @@
         </Border>
 
         <StackPanel Grid.Row="2" Margin="5,0,5,5">
-            <Grid Margin="0,0,0,5">
+            <Grid guide:GuideTarget.Key="Vita.Download.Mode" Margin="0,0,0,5">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
@@ -293,25 +294,25 @@
                 </StackPanel>
                 <TextBlock Grid.Column="1" FontSize="11" Foreground="#A0A0A0" HorizontalAlignment="Right" VerticalAlignment="Center" Text="{Binding ResultText}"/>
             </Grid>
-            <StackPanel Orientation="Horizontal" Visibility="{Binding ArchiveOptionsVisibility}">
+            <StackPanel guide:GuideTarget.Key="Vita.Download.Format" Orientation="Horizontal" Visibility="{Binding ArchiveOptionsVisibility}">
                 <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,10,0" Text="{Binding Path=Current.LabelOutputFormat, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                 <RadioButton Content="{Binding Path=Current.RadioNoNpDrmZipPerTitleId, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaDownloadOutputGroup" IsChecked="{Binding OutputZip}" IsEnabled="{Binding IsIdle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
                 <RadioButton Content="{Binding Path=Current.RadioNoNpDrmFolderPerTitleId, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaDownloadOutputGroup" IsChecked="{Binding OutputFolder}" IsEnabled="{Binding IsIdle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
                 <Border Background="#555555" Height="16" Margin="0,0,15,0" VerticalAlignment="Center" Width="1"/>
                 <RadioButton Content="{Binding Path=Current.RadioOriginalPkg, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaDownloadOutputGroup" IsChecked="{Binding OutputPkg}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Visibility="{Binding InstallOptionsVisibility}">
+            <StackPanel guide:GuideTarget.Key="Vita.Download.Target" Orientation="Horizontal" Visibility="{Binding InstallOptionsVisibility}">
                 <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,10,0" Text="{Binding Path=Current.LabelInstallTarget, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                 <RadioButton Content="{Binding Path=Current.RadioInstallVita3k, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaDownloadInstallGroup" IsChecked="{Binding InstallEmu}" IsEnabled="{Binding IsIdle}" Margin="0,0,15,0" VerticalAlignment="Center"/>
                 <RadioButton Content="{Binding Path=Current.RadioInstallDevice, Source={x:Static l:Loc.Instance}}" FontSize="12" Foreground="White" GroupName="VitaDownloadInstallGroup" IsChecked="{Binding InstallDevice}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center"/>
             </StackPanel>
         </StackPanel>
 
-        <Grid Grid.Row="3" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5" Visibility="{Binding EmulatorPathsVisibility}">
+        <Grid guide:GuideTarget.Key="Vita.Download.Emulator" Grid.Row="3" IsEnabled="{Binding IsIdle}" Margin="5,0,5,5" Visibility="{Binding EmulatorPathsVisibility}">
             <local:EmulatorPathsControl DataContext="{Binding Emulator}"/>
         </Grid>
 
-        <Grid Grid.Row="3" Margin="5,0,5,5" Visibility="{Binding SinglePathVisibility}">
+        <Grid guide:GuideTarget.Key="Vita.Download.Path" Grid.Row="3" Margin="5,0,5,5" Visibility="{Binding SinglePathVisibility}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -339,7 +340,7 @@
             </Button>
         </Grid>
 
-        <core:IconButton Grid.Row="4" Margin="5,0,5,5" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsLocked}" Click="BtnStart_Click"/>
+        <core:IconButton guide:GuideTarget.Key="Vita.Download.Start" Grid.Row="4" Margin="5,0,5,5" DefaultText="{Binding Path=Current.ButtonStart, Source={x:Static l:Loc.Instance}}" DefaultIcon="/Assets/Images/Run.png" CancelText="{Binding Path=Current.ButtonCancel, Source={x:Static l:Loc.Instance}}" CancelIcon="/Assets/Images/Cancel.png" IsRunning="{Binding IsLocked}" Click="BtnStart_Click"/>
 
         <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="0,1,0,0" CornerRadius="8" Grid.Row="5" Margin="5,0,5,5" Padding="8,0">
             <Grid Height="28">

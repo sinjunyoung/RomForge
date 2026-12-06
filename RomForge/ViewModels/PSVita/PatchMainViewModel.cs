@@ -6,6 +6,7 @@ using RomForge.Core.Models.PSVita;
 using RomForge.Core.Services;
 using RomForge.Core.Services.PSVita;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -120,6 +121,20 @@ public class PatchMainViewModel : ProgressToolTabViewModel
     public ICommand ToggleAllCheckedCommand { get; }
 
     public ICommand BrowseTargetCommand { get; }
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Vita.Patch.Search", () => Loc.S.GuideVitaPatchSearch),
+        new GuideStep("Vita.Patch.List", () => Loc.S.GuideVitaPatchList),
+        new GuideStep("Vita.Patch.Buttons", () => Loc.S.GuideVitaPatchButtons),
+        new GuideStep("Vita.Patch.Mode", () => Loc.S.GuideVitaPatchMode),
+        new GuideStep("Vita.Patch.Target", () => Loc.S.GuideVitaPatchTarget),
+        new GuideStep("Vita.Patch.Emulator", () => Loc.S.GuideVitaPatchEmulator),
+        new GuideStep("Vita.Patch.Path", () => Loc.S.GuideVitaPatchPath),
+        new GuideStep("Vita.Patch.Start", () => Loc.S.GuideVitaPatchStart)
+    ];
 
     private IEnumerable<PatchRowViewModel> VisibleSelectableRows => Rows.Where(r => r.IsSelectable && Matches(r));
 

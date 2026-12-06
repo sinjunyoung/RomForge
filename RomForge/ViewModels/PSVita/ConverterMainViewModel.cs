@@ -5,6 +5,7 @@ using RomForge.Core;
 using RomForge.Core.Services;
 using RomForge.Core.Services.PSVita;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.PSVita;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -38,7 +39,29 @@ public class ConverterMainViewModel : ProgressToolTabViewModel
 
     public Visibility OutputHintVisibility => string.IsNullOrWhiteSpace(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
 
-    public Visibility EntriesHintVisibility => SourceRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Vita.Converter.List", () => Loc.S.GuideVitaConverterList, this, () => SourceRows.Count > 0, () => IsGuideDemoVisible = SourceRows.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("Vita.Converter.Key", () => Loc.S.GuideVitaConverterKey),
+        new GuideStep("Vita.Converter.Buttons", () => Loc.S.GuideVitaButtons),
+        new GuideStep("Vita.Converter.Format", () => Loc.S.GuideVitaFormat),
+        new GuideStep("Vita.Converter.Output", () => Loc.S.GuideVitaOutput),
+        new GuideStep("Vita.Converter.Start", () => Loc.S.GuideVitaConverterStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(EntriesHintVisibility));
+        }
+    }
+
+    public Visibility EntriesHintVisibility => SourceRows.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public bool OutputZip { get; set { SetProperty(ref field, value); } } = true;
 

@@ -2,6 +2,7 @@ using Common.Localization;
 using Common.Models;
 using Common.Services;
 using RomForge.Core.Services.PSVita;
+using RomForge.Core.UI.Guide;
 using System.IO;
 using System.Windows;
 using Vita.Core.Models;
@@ -12,6 +13,22 @@ namespace RomForge.ViewModels.PSVita;
 public class PkgBrowserMainViewModel : FileBrowserViewModelBase
 {
     private string? _autoLicense;
+
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Browser.Content", () => Loc.S.GuideVitaBrowserContent, this, () => SourcePath != null),
+        new GuideStep("Browser.Nav", () => Loc.S.GuideVitaBrowserNav),
+        new GuideStep("Browser.List", () => Loc.S.GuideVitaBrowserList),
+        new GuideStep("Vita.Browser.License", () => Loc.S.GuideVitaBrowserLicense),
+        new GuideStep("Vita.Browser.SaveMode", () => Loc.S.GuideVitaBrowserSaveMode),
+        new GuideStep("Browser.Add", () => Loc.S.GuideVitaBrowserAdd),
+        new GuideStep("Browser.Clear", () => Loc.S.GuideVitaBrowserClear),
+        new GuideStep("Browser.Uncheck", () => Loc.S.GuideVitaBrowserUncheck),
+        new GuideStep("Browser.SaveChecked", () => Loc.S.GuideVitaBrowserSaveChecked),
+        new GuideStep("Browser.SaveAll", () => Loc.S.GuideVitaBrowserSaveAll)
+    ];
 
     public bool SaveDecrypted
     {

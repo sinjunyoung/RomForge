@@ -795,6 +795,49 @@ public abstract class LocalizedStrings
     public abstract string GuideSwitchSplitOutput { get; }
     public abstract string GuideSwitchSplitSelect { get; }
     public abstract string GuideSwitchSplitStart { get; }
+    public abstract string GuideVitaBrowserAdd { get; }
+    public abstract string GuideVitaBrowserClear { get; }
+    public abstract string GuideVitaBrowserContent { get; }
+    public abstract string GuideVitaBrowserLicense { get; }
+    public abstract string GuideVitaBrowserList { get; }
+    public abstract string GuideVitaBrowserNav { get; }
+    public abstract string GuideVitaBrowserSaveAll { get; }
+    public abstract string GuideVitaBrowserSaveChecked { get; }
+    public abstract string GuideVitaBrowserSaveMode { get; }
+    public abstract string GuideVitaBrowserUncheck { get; }
+    public abstract string GuideVitaButtons { get; }
+    public abstract string GuideVitaConverterKey { get; }
+    public abstract string GuideVitaConverterList { get; }
+    public abstract string GuideVitaConverterStart { get; }
+    public abstract string GuideVitaDecryptKey { get; }
+    public abstract string GuideVitaDecryptList { get; }
+    public abstract string GuideVitaDecryptStart { get; }
+    public abstract string GuideVitaDownloadButtons { get; }
+    public abstract string GuideVitaDownloadEmulator { get; }
+    public abstract string GuideVitaDownloadFormat { get; }
+    public abstract string GuideVitaDownloadList { get; }
+    public abstract string GuideVitaDownloadMode { get; }
+    public abstract string GuideVitaDownloadPath { get; }
+    public abstract string GuideVitaDownloadSearch { get; }
+    public abstract string GuideVitaDownloadStart { get; }
+    public abstract string GuideVitaDownloadTarget { get; }
+    public abstract string GuideVitaFormat { get; }
+    public abstract string GuideVitaOutput { get; }
+    public abstract string GuideVitaPatchButtons { get; }
+    public abstract string GuideVitaPatchEmulator { get; }
+    public abstract string GuideVitaPatchList { get; }
+    public abstract string GuideVitaPatchMode { get; }
+    public abstract string GuideVitaPatchPath { get; }
+    public abstract string GuideVitaPatchSearch { get; }
+    public abstract string GuideVitaPatchStart { get; }
+    public abstract string GuideVitaPatchTarget { get; }
+    public abstract string GuideVitaRepackFormat { get; }
+    public abstract string GuideVitaRepackKey { get; }
+    public abstract string GuideVitaRepackList { get; }
+    public abstract string GuideVitaRepackMerge { get; }
+    public abstract string GuideVitaRepackOutput { get; }
+    public abstract string GuideVitaRepackPatch { get; }
+    public abstract string GuideVitaRepackStart { get; }
     public abstract string GuideWiiBrowserAdd { get; }
     public abstract string GuideWiiBrowserClear { get; }
     public abstract string GuideWiiBrowserContent { get; }

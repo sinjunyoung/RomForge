@@ -2,6 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:controls="clr-namespace:RomForge.Controls">
     <controls:FileBrowserControl DropHint="{Binding Path=Current.HintDropPkgFile, Source={x:Static l:Loc.Instance}}">
         <controls:FileBrowserControl.OptionsContent>
@@ -10,14 +11,14 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Column="0" Height="36" Margin="0,0,5,0">
+                <Border guide:GuideTarget.Key="Vita.Browser.License" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Column="0" Height="36" Margin="0,0,5,0">
                     <Grid>
                         <TextBox AllowDrop="True" Background="Transparent" BorderThickness="0" FontSize="11" Foreground="#DCDCDC" IsEnabled="{Binding IsIdle}" Padding="10,0" Text="{Binding License, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"
                                  Drop="License_Drop" PreviewDragOver="License_PreviewDragOver"/>
                         <TextBlock FontSize="11" Foreground="#50FFFFFF" IsHitTestVisible="False" Margin="10,0,0,0" Text="{Binding Path=Current.ToolTipLicenseKey, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center" Visibility="{Binding LicenseHintVisibility}"/>
                     </Grid>
                 </Border>
-                <Border Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Column="1" Height="36" IsEnabled="{Binding IsIdle}" Padding="10,0">
+                <Border guide:GuideTarget.Key="Vita.Browser.SaveMode" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Grid.Column="1" Height="36" IsEnabled="{Binding IsIdle}" Padding="10,0">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,10,0" Text="{Binding Path=Current.LabelPkgBrowserSaveMode, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                         <RadioButton GroupName="PkgBrowserSaveModeGroup" IsChecked="{Binding SaveDecrypted}" Margin="0,0,15,0" VerticalAlignment="Center" ToolTip="{Binding Path=Current.RadioPkgBrowserSaveDecrypted, Source={x:Static l:Loc.Instance}}">

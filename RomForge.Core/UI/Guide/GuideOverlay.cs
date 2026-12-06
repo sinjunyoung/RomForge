@@ -33,7 +33,7 @@ public sealed class GuideOverlay : Grid
         BorderThickness = new Thickness(1),
         CornerRadius = new CornerRadius(10),
         Padding = new Thickness(14),
-        MaxWidth = 320,
+        MaxWidth = 420,
         HorizontalAlignment = HorizontalAlignment.Left,
         VerticalAlignment = VerticalAlignment.Top,
         Effect = new DropShadowEffect { BlurRadius = 14, Opacity = 0.5, ShadowDepth = 2 }

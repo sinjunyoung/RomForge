@@ -6,6 +6,7 @@ using RomForge.Core.Services;
 using RomForge.Core.Services.Patch;
 using RomForge.Core.Services.PSVita;
 using RomForge.Core.UI.Command;
+using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.PSVita;
 using RomForge.Views;
 using System.Collections.ObjectModel;
@@ -42,7 +43,31 @@ public class RepackMainViewModel : ProgressToolTabViewModel
 
     public Visibility OutputHintVisibility => string.IsNullOrWhiteSpace(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
 
-    public Visibility EntriesHintVisibility => SourceRows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+    public override bool HasHelpKey => true;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Vita.Repack.List", () => Loc.S.GuideVitaRepackList, this, () => SourceRows.Count > 0, () => IsGuideDemoVisible = SourceRows.Count == 0, () => IsGuideDemoVisible = false),
+        new GuideStep("Vita.Repack.Key", () => Loc.S.GuideVitaRepackKey),
+        new GuideStep("Vita.Repack.Patch", () => Loc.S.GuideVitaRepackPatch),
+        new GuideStep("Vita.Repack.Buttons", () => Loc.S.GuideVitaButtons),
+        new GuideStep("Vita.Repack.Format", () => Loc.S.GuideVitaRepackFormat),
+        new GuideStep("Vita.Repack.Merge", () => Loc.S.GuideVitaRepackMerge),
+        new GuideStep("Vita.Repack.Output", () => Loc.S.GuideVitaRepackOutput),
+        new GuideStep("Vita.Repack.Start", () => Loc.S.GuideVitaRepackStart)
+    ];
+
+    public bool IsGuideDemoVisible
+    {
+        get;
+        private set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(EntriesHintVisibility));
+        }
+    }
+
+    public Visibility EntriesHintVisibility => SourceRows.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
     public bool BuildEmu { get; set { SetProperty(ref field, value); } } = true;
 
