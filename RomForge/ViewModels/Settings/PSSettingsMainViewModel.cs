@@ -50,16 +50,7 @@ public class PSSettingsMainViewModel() : ToolTabViewModel
         }
     }
 
-    public bool UseUpperCase
-    {
-        get => AppConfig.Instance.PS1.UseUpperCase;
-        set
-        {
-            AppConfig.Instance.PS1.UseUpperCase = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(ExtensionText));
-        }
-    }
+    public bool UseUpperCase { get => AppConfig.Instance.PS1.UseUpperCase; set { AppConfig.Instance.PS1.UseUpperCase = value; OnPropertyChanged(); OnPropertyChanged(nameof(ExtensionText)); } }
 
     public string ExtensionText => UseUpperCase ? "PBP" : "pbp";
 }

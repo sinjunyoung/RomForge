@@ -1,10 +1,9 @@
 ﻿using Common.Models;
 using N3DS.Core.IO;
+using N3DS.Core.Models;
 using System.Text;
 
 namespace N3DS.Core.Services;
-
-public sealed record BundleEntry(string Name, long Offset, long Size);
 
 public static class BundleExtractor
 {
@@ -57,7 +56,6 @@ public static class BundleExtractor
     public static async Task<BundleEntry> FindMainEntryAsync(string path, CancellationToken ct = default)
     {
         var entries = await ReadEntriesAsync(path, ct);
-
         return entries.FirstOrDefault(e => BundleFormat.IsSourceExtension(e.Name)) ?? throw new InvalidDataException(path);
     }
 
@@ -150,7 +148,6 @@ public static class BundleExtractor
     private static long ReadOctal(byte[] header, int offset, int length)
     {
         string text = Encoding.ASCII.GetString(header, offset, length).Trim('\0', ' ');
-
         return text.Length == 0 ? 0 : Convert.ToInt64(text, 8);
     }
 

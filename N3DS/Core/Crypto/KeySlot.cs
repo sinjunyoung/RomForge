@@ -29,13 +29,13 @@ public class KeySlot
         var step1 = Lrot128(keyX, 2);
         var step2 = Xor128(step1, keyY);
         var step3 = Add128(step2, GeneratorConstant);
-
         return Lrot128(step3, 87);
     }
 
     public static byte[] Lrot128(byte[] input, int rot)
     {
         rot %= 128;
+
         byte[] result = new byte[16];
         int byteShift = rot / 8;
         int bitShift = rot % 8;
@@ -69,6 +69,7 @@ public class KeySlot
         for (int i = 15; i >= 0; i--)
         {
             int sum = a[i] + b[i] + carry;
+
             result[i] = (byte)(sum & 0xFF);
             carry = sum >> 8;
         }

@@ -122,10 +122,8 @@ public class CiaSource : IInstallSource
 
         await using (stream)
         {
-            byte[] buf = new byte[0x200];
-
+            byte[] buf = new byte[0x200];            
             await stream.ReadExactlyAsync(buf, ct);
-
             return NcchHeader.Parse(buf, 0);
         }
     }

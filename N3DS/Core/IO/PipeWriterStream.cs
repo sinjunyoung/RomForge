@@ -45,10 +45,7 @@ public sealed class PipeWriterStream(PipeWriter writer) : Stream
             ct.ThrowIfCancellationRequested();
     }
 
-    public override void Flush()
-    {
-        throw new NotSupportedException(Loc.S.ErrUseFlushAsync);
-    }
+    public override void Flush() => throw new NotSupportedException(Loc.S.ErrUseFlushAsync);
 
     public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
 

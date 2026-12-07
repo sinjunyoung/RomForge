@@ -202,6 +202,7 @@ public static class Z3dsCompressor
             tasks[i] = Task.Run(async () =>
             {
                 await semaphore.WaitAsync(ct);
+
                 try
                 {
                     using var compressor = new Compressor(level);
@@ -218,7 +219,10 @@ public static class Z3dsCompressor
 
                     return (result, size, i);
                 }
-                finally { semaphore.Release(); }
+                finally 
+                { 
+                    semaphore.Release(); 
+                }
             }, ct);
         }
 

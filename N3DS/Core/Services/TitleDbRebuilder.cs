@@ -245,7 +245,6 @@ public class TitleDbRebuilder(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScann
         {
             byte[] key = header.FixedKey ? new byte[16] : keyStore.DeriveNormalKey(0x2C, header.Signature[..16]);
             byte[] decrypted = AesCtr(raw, key, BuildExHeaderCtr(header));
-
             return Matches(decrypted) ? decrypted : null;
         }
         catch (InvalidOperationException)

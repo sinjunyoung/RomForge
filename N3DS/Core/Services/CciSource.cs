@@ -156,7 +156,6 @@ public class CciSource : IInstallSource
         var (partOffset, partSize) = PartitionMap[contentIndex];
         long byteOffset = (long)partOffset * MediaUnit;
         long byteSize = (long)partSize * MediaUnit;
-
         return ValueTask.FromResult(((Stream)new NcchDecryptionStream(new SubStream(Stream, byteOffset, byteSize), 0, KeyStore), byteSize));
     }
 
@@ -177,9 +176,7 @@ public class CciSource : IInstallSource
         await using (stream)
         {
             byte[] buf = new byte[0x200];
-
             await stream.ReadExactlyAsync(buf, ct);
-
             return NcchHeader.Parse(buf, 0);
         }
     }

@@ -226,7 +226,8 @@ public class TitleExtractor(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
                 try 
                 { 
                     File.Delete(outputPath);
-                } catch { }
+                } 
+                catch { }
         }
     }
 
@@ -443,6 +444,7 @@ public class TitleExtractor(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
         int hdr = 0x140;
 
         Encoding.ASCII.GetBytes("Root-CA00000004-CP0000000a").CopyTo(buf, hdr + 0x00);
+
         buf[hdr + 0x40] = 0x01;
 
         BinaryPrimitives.WriteUInt64BigEndian(buf.AsSpan(hdr + 0x4C), tmd.TitleId);

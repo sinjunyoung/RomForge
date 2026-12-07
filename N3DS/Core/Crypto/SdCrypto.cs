@@ -32,19 +32,14 @@ public class SdCrypto
     {
         byte[] key = _keyStore.GetSdKey();
         byte[] iv = PathToIv(sdPath);
-
         return AesCtr(encrypted, key, iv);
     }
 
-    public byte[] Encrypt(string sdPath, byte[] plaintext)
-    {
-        return Decrypt(sdPath, plaintext);
-    }
+    public byte[] Encrypt(string sdPath, byte[] plaintext) => Decrypt(sdPath, plaintext);
 
     public byte[] DecryptFile(string filePath, string sdPath)
     {
         byte[] encrypted = File.ReadAllBytes(filePath);
-
         return Decrypt(sdPath, encrypted);
     }
 
@@ -70,12 +65,10 @@ public class SdCrypto
     public byte[] ComputeCmac(int keySlot, byte[] data)
     {
         byte[] key = _keyStore.GetNormalKey(keySlot);
-
         return AesCmac(key, data);
     }
 
     public byte[] GetKey() => _keyStore.GetSdKey();
-
 
     private static byte[] AesCtr(byte[] data, byte[] key, byte[] iv)
     {
@@ -95,7 +88,6 @@ public class SdCrypto
         while (offset < data.Length)
         {
             Buffer.BlockCopy(ctr, 0, ctrBuffer, 0, 16);
-
             encryptor.TransformBlock(ctrBuffer, 0, 16, keystream, 0);
 
             int chunk = Math.Min(16, data.Length - offset);

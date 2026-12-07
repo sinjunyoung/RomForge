@@ -52,9 +52,7 @@ public class SdNcsdSource(IReadOnlyList<Contents> contents, KeyStore keyStore, S
         await using (stream)
         {
             byte[] buf = new byte[0x200];
-
             await stream.ReadExactlyAsync(buf, ct);
-
             return NcchHeader.Parse(buf, 0);
         }
     }

@@ -8,10 +8,10 @@ public class KeyStore
 {
     private readonly KeySlot[] _slots = new KeySlot[0x40];
     private readonly byte[]?[] _commonKeys = new byte[]?[6];
-
     private readonly byte[]?[] _commonKeyYs = new byte[]?[6];
-    private byte[]? _sdKeyY;
     private readonly Dictionary<ulong, byte[]> _seeds = [];
+
+    private byte[]? _sdKeyY;    
 
     public KeyStore()
     {
@@ -41,9 +41,12 @@ public class KeyStore
 
             if (key.StartsWith("slot0x") && int.TryParse(key[6..8], System.Globalization.NumberStyles.HexNumber, null, out int slot))
             {
-                if (key.EndsWith("keyx")) _slots[slot].SetKeyX(Convert.FromHexString(value));
-                else if (key.EndsWith("keyy")) _slots[slot].SetKeyY(Convert.FromHexString(value));
-                else if (key.EndsWith("keyn")) _slots[slot].SetNormalKey(Convert.FromHexString(value));
+                if (key.EndsWith("keyx")) 
+                    _slots[slot].SetKeyX(Convert.FromHexString(value));
+                else if (key.EndsWith("keyy"))
+                    _slots[slot].SetKeyY(Convert.FromHexString(value));
+                else if (key.EndsWith("keyn")) 
+                    _slots[slot].SetNormalKey(Convert.FromHexString(value));
             }
             else if (key.StartsWith("commonkey") && int.TryParse(key["commonkey".Length..], out int cidx) && (uint)cidx < 6)
                 _commonKeys[cidx] = Convert.FromHexString(value);
@@ -110,6 +113,7 @@ public class KeyStore
             throw new InvalidDataException(Loc.S.ErrMovableMagicMismatch);
 
         _sdKeyY = movable[0x110..0x120];
+
         _slots[0x34].SetKeyY(_sdKeyY);
         _slots[0x30].SetKeyY(_sdKeyY);
     }
@@ -121,7 +125,6 @@ public class KeyStore
         uint w1 = BinaryPrimitives.ReadUInt32LittleEndian(hash.AsSpan(0x04));
         uint w2 = BinaryPrimitives.ReadUInt32LittleEndian(hash.AsSpan(0x08));
         uint w3 = BinaryPrimitives.ReadUInt32LittleEndian(hash.AsSpan(0x0C));
-
         return $"{w0:x8}{w1:x8}{w2:x8}{w3:x8}";
     }
 
@@ -140,7 +143,6 @@ public class KeyStore
     public byte[] DeriveNormalKey(int slotId, byte[] keyY)
     {
         byte[] keyX = _slots[slotId].KeyX ?? throw new InvalidOperationException(Loc.S.ErrSlotKeyXMissing(slotId.ToString("X2")));
-
         return KeySlot.ComputeNormalKey(keyX, keyY);
     }
 

@@ -10,7 +10,6 @@ public class TmdParser
     {
         using var ms = new MemoryStream(data);
         using var br = new BinaryReader(ms);
-
         return Parse(br);
     }
 
@@ -51,9 +50,11 @@ public class TmdParser
         br.ReadByte();
 
         _ = ReadBigEndianUInt64(br);
+
         ulong titleId = ReadBigEndianUInt64(br);
         uint titleTypeRaw = (uint)(titleId >> 32);
         TitleType titleType = (TitleType)titleTypeRaw;
+
         _ = ReadBigEndianUInt32(br);
         _ = ReadBigEndianUInt16(br);
 
@@ -65,8 +66,10 @@ public class TmdParser
         br.ReadBytes(0x31);
 
         _ = ReadBigEndianUInt32(br);
+
         ushort titleVersion = ReadBigEndianUInt16(br);
         ushort contentCount = ReadBigEndianUInt16(br);
+
         _ = ReadBigEndianUInt16(br);
 
         br.ReadBytes(2);
@@ -114,7 +117,6 @@ public class TmdParser
     private static uint ReadBigEndianUInt32(BinaryReader br)
     {
         byte[] b = br.ReadBytes(4);
-
         return (uint)((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]);
     }
 
@@ -132,7 +134,6 @@ public class TmdParser
     private static ushort ReadBigEndianUInt16(BinaryReader br)
     {
         byte[] b = br.ReadBytes(2);
-
         return (ushort)((b[0] << 8) | b[1]);
     }
 }

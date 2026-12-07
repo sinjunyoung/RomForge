@@ -10,20 +10,20 @@ namespace N3DS.Core.IO;
 public class NcchDecryptionStream : Stream
 {
     private const int BlockSize = 0x200;
+
     private readonly Stream _baseStream;
     private readonly long _ncchOffset;
     private readonly NcchHeader _header;
-
     private readonly byte[] _primaryKey;
     private readonly byte[] _secondaryKey;
     private readonly byte[] _exheaderCtr;
     private readonly byte[] _exefsCtr;
     private readonly byte[] _romfsCtr;
-
-    private readonly ExeFsSection[] _exeFsSections = new ExeFsSection[8];
-    private int _exeFsSectionCount;
+    private readonly ExeFsSection[] _exeFsSections = new ExeFsSection[8];    
     private readonly bool _isActuallyEncrypted;
     private readonly bool _leaveOpen;
+
+    private int _exeFsSectionCount;
 
     public NcchDecryptionStream(Stream baseStream, long ncchOffset, KeyStore keyStore, bool leaveOpen = false)
     {

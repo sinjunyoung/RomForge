@@ -1,5 +1,4 @@
-﻿using Common;
-using Common.Localization;
+﻿using Common.Localization;
 using System.Buffers;
 using System.Buffers.Binary;
 using System.Security.Cryptography;
@@ -137,7 +136,6 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
         byte[] cmdData = await BuildCmdAsync(source, cmdId, ct);
 
         await WriteEncryptedAsync(cmdOutputPath, cmdSdPath, cmdData, ct);
-
         Log(Loc.S.LogUpdatingTitleDb);
         await UpdateTitleDbAsync(source, titleId, cmdId, isDlc, hasSave, ct);
 
@@ -217,12 +215,14 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
             if (contentIds.TryGetValue(x, out var info))
             {
                 idsByIndex[x] = info.idBytes;
+
                 installedIds.Add(info.idBytes);
                 cmacs.Add(info.cmac);
             }
             else
             {
                 idsByIndex[x] = [0xFF, 0xFF, 0xFF, 0xFF];
+
                 cmacs.Add(missingCmac);
             }
         }
@@ -274,7 +274,11 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
 
             while (existingBackups.Count >= 20)
             {
-                try { File.Delete(existingBackups[0]); } catch { }
+                try 
+                { 
+                    File.Delete(existingBackups[0]); 
+                } 
+                catch { }
 
                 existingBackups.RemoveAt(0);
             }
@@ -332,29 +336,53 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
         int pos = 0;
 
         BinaryPrimitives.WriteUInt64LittleEndian(buf.AsSpan(pos), (ulong)titleSize);
+
         pos += 8;
+
         BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(pos), 0x40);
+
         pos += 4;
+
         BinaryPrimitives.WriteUInt16LittleEndian(buf.AsSpan(pos), tmd.TitleVersion);
+
         pos += 2;
+
         BinaryPrimitives.WriteUInt16LittleEndian(buf.AsSpan(pos), ncchVersion);
+
         pos += 2;
+
         BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(pos), hasManual ? 1u : 0u);
+
         pos += 4;
+
         BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(pos), 0);
+
         pos += 4;
+
         BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(pos), (uint)cmdId);
+
         pos += 4;
+
         BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(pos), hasSave ? 1u : 0u);
+
         pos += 4;
-        extdataId.AsSpan(0, 4).CopyTo(buf.AsSpan(pos)); pos += 4;
+
+        extdataId.AsSpan(0, 4).CopyTo(buf.AsSpan(pos)); 
+
         pos += 4;
+        pos += 4;
+
         BinaryPrimitives.WriteUInt64LittleEndian(buf.AsSpan(pos), 0x100000000UL);
+
         pos += 8;
+
         Encoding.ASCII.GetBytes(productCode.PadRight(0x10, '\0')[..Math.Min(0x10, productCode.Length)]).CopyTo(buf, pos);
+
         pos += 0x10;
         pos += 0x10;
+
         BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(pos), (uint)Random.Shared.Next());
+
         pos += 4;
 
         return buf;
@@ -385,7 +413,6 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
         byte[] encrypted = sdCrypto.Encrypt(sdPath, data);
 
         Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
-
         await File.WriteAllBytesAsync(outputPath, encrypted, ct);
     }
 

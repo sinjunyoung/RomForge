@@ -49,7 +49,6 @@ public class IvfcHeader
     {
         long masterHashOffset = AlignUp(Size, HeaderAlign);
         long dataBlockSize = 1L << (int)Levels[2].BlockSizeLog2;
-
         return AlignUp(masterHashOffset + MasterHashSize, dataBlockSize);
     }
 

@@ -28,15 +28,7 @@ public class GeneralSettingsMainViewModel : ToolTabViewModel
         }
     }
 
-    public bool Topmost
-    {
-        get => AppConfig.Instance.Common.Topmost;
-        set
-        {
-            AppConfig.Instance.Common.Topmost = value;
-            OnPropertyChanged();
-        }
-    }
+    public bool Topmost { get => AppConfig.Instance.Common.Topmost; set { AppConfig.Instance.Common.Topmost = value; OnPropertyChanged(); } }
 
     public bool AutoCheckUpdate { get => AppConfig.Instance.Common.AutoCheckUpdate; set { AppConfig.Instance.Common.AutoCheckUpdate = value; OnPropertyChanged(); } }
 
@@ -54,56 +46,13 @@ public class GeneralSettingsMainViewModel : ToolTabViewModel
         }
     }
 
-    public double SoundVolume
-    {
-        get => AppConfig.Instance.Common.SoundVolume;
-        set
-        {
-            AppConfig.Instance.Common.SoundVolume = value;
+    public double SoundVolume { get => AppConfig.Instance.Common.SoundVolume; set { AppConfig.Instance.Common.SoundVolume = value; _ = SoundPlayer.PlayCompleteAsync(); OnPropertyChanged(); } }
 
-            _ = SoundPlayer.PlayCompleteAsync();
-            OnPropertyChanged();
-        }
-    }
+    public string CompleteSoundPath { get => AppConfig.Instance.Common.CompleteSoundPath; set { AppConfig.Instance.Common.CompleteSoundPath = value; _ = SoundPlayer.PlayAsync(value, "complete.mp3"); OnPropertyChanged(); OnPropertyChanged(nameof(CompleteSoundHintVisibility)); } }
 
-    public string CompleteSoundPath
-    {
-        get => AppConfig.Instance.Common.CompleteSoundPath;
-        set
-        {
-            AppConfig.Instance.Common.CompleteSoundPath = value;
+    public string CancelSoundPath { get => AppConfig.Instance.Common.CancelSoundPath; set { AppConfig.Instance.Common.CancelSoundPath = value; _ = SoundPlayer.PlayAsync(value, "cancel.mp3"); OnPropertyChanged(); OnPropertyChanged(nameof(CancelSoundHintVisibility)); } }
 
-            _ = SoundPlayer.PlayAsync(value, "complete.mp3");
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(CompleteSoundHintVisibility));
-        }
-    }
-
-    public string CancelSoundPath
-    {
-        get => AppConfig.Instance.Common.CancelSoundPath;
-        set
-        {
-            AppConfig.Instance.Common.CancelSoundPath = value;
-
-            _ = SoundPlayer.PlayAsync(value, "cancel.mp3");
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(CancelSoundHintVisibility));
-        }
-    }
-
-    public string ErrorSoundPath
-    {
-        get => AppConfig.Instance.Common.ErrorSoundPath;
-        set
-        {
-            AppConfig.Instance.Common.ErrorSoundPath = value;
-
-            _ = SoundPlayer.PlayAsync(value, "error.mp3");
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(ErrorSoundHintVisibility));
-        }
-    }
+    public string ErrorSoundPath { get => AppConfig.Instance.Common.ErrorSoundPath; set { AppConfig.Instance.Common.ErrorSoundPath = value; _ = SoundPlayer.PlayAsync(value, "error.mp3"); OnPropertyChanged(); OnPropertyChanged(nameof(ErrorSoundHintVisibility)); } }
 
     public Visibility CompleteSoundHintVisibility => string.IsNullOrEmpty(CompleteSoundPath) ? Visibility.Visible : Visibility.Collapsed;
 

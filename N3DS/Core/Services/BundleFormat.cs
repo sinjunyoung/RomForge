@@ -66,11 +66,9 @@ public static class BundleFormat
         using var ms = new MemoryStream();
 
         ms.WriteByte(1);
-
         WriteItem(ms, "mainfile", mainEntryName);
         WriteItem(ms, "bundler", "RomForge");
         WriteItem(ms, "date", utcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture));
-
         ms.Write(new byte[4]);
 
         return ms.ToArray();
@@ -108,6 +106,7 @@ public static class BundleFormat
                 break;
 
             sb.Append(rune.ToString());
+
             bytes += length;
         }
 

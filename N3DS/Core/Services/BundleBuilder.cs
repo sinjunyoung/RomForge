@@ -1,9 +1,8 @@
 using Common.Models;
+using N3DS.Core.Models;
 using System.Text;
 
 namespace N3DS.Core.Services;
-
-public sealed record BundleSource(string Path, string TitleId, string? Title);
 
 public static class BundleBuilder
 {
@@ -58,11 +57,9 @@ public static class BundleBuilder
                 for (int i = 0; i < sources.Count; i++)
                 {
                     ct.ThrowIfCancellationRequested();
-
                     log?.Invoke(names[i], LogLevel.Info);
 
                     await using var input = new FileStream(sources[i].Path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16, FileOptions.Asynchronous | FileOptions.SequentialScan);
-
                     string label = names[i];
                     string titleId = sources[i].TitleId;
 
