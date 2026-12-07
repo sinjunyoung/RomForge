@@ -82,6 +82,7 @@ public sealed class Korean : LocalizedStrings
     public override string DescSelectSdLoadList => "SD 카드를 선택하고 설치 목록을 불러오세요";
     public override string DescTistoryEnterUrl => "티스토리 URL을 입력하고 분석 버튼을 누르세요";
     public override string DescTistoryFindAttachments => "첨부파일 링크를 찾아 목록에 추가합니다";
+    public override string DescTrimFiles => "파일의 남는 빈 공간을 잘라냅니다";
     public override string DescVitaAutoClassify => "App/Patch/AddCont는 자동으로 분류됩니다";
     public override string DescVitaDecryptAll => "모든 파일을 복호화해 에뮬레이터용 구조(app/addcont/license)로 출력합니다 (본편+업데이트 병합)";
     public override string DescVitaGroupToNoNpDrm => "같은 타이틀 ID의 App/Patch/AddCont는 하나로 묶여 NoNpDrm 포맷으로 변환됩니다";
@@ -106,6 +107,7 @@ public sealed class Korean : LocalizedStrings
     public override string DialogSelectFileToDecrypt => "복호화할 파일 선택";
     public override string DialogSelectFileToInstall => "설치할 파일 선택";
     public override string DialogSelectFileToRename => "이름을 변경할 파일 선택";
+    public override string DialogSelectFileToTrim => "트림할 파일 선택";
     public override string DialogSelectFolderToAdd => "추가할 폴더를 선택하세요";
     public override string DialogSelectFolderToAddWupOrLoadiine => "추가할 폴더를 선택하세요 (WUP 또는 Loadiine 폴더)";
     public override string DialogSelectGameFile => "게임 파일 선택";
@@ -712,6 +714,9 @@ public sealed class Korean : LocalizedStrings
     public override string Guide3dsRepackSource => "3DS 파일(3DS, CCI, ZCCI, CIA, BCCI, BCIA)을 여기로 드래그하거나 클릭해서 고르세요. 여러 파일을 놓으면 첫 번째 파일만 사용돼요. 번들(BCCI/BCIA)은 안에 든 메인 파일을 사용해요. 지정하면 아래에 게임 정보가 나와요.";
     public override string Guide3dsRepackStart => "지정한 게임에서 바로 스트리밍으로 리팩하며, 먼저 디스크에 풀지 않아요. 지정한 패치와 고친 이름, 배급사도 적용돼요. 게임을 지정해야 하고, 실행 중에는 버튼이 취소 버튼으로 바뀌며 진행 상황은 아래 막대에 표시돼요. 취소하거나 실패하면 만들던 결과 파일은 삭제돼요.";
     public override string Guide3dsRepackUnpack => "게임을 작업 폴더의 unpacked 폴더로 풀어요. 게임을 지정해야 하고, 이미 unpacked 폴더가 있으면 지우고 다시 만들기 전에 물어봐요. 패치는 여기서 적용되지 않아요. 취소하거나 실패하면 만들던 unpacked 폴더는 삭제돼요.";
+    public override string Guide3dsTrimButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
+    public override string Guide3dsTrimList => "트림할 3DS, CCI 파일이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 현재 용량, 트림 후 용량, 줄어드는 용량이 목록에 나와요. 트림은 마지막 파티션 뒤에 남아 있는 빈 공간을 잘라내는 작업이에요. 트림한 파일은 원본과 같은 폴더에 이름 뒤에 _trim이 붙어서 만들어져요.";
+    public override string Guide3dsTrimStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 트림해요. 줄일 빈 공간이 없는 파일은 로그에 남기고 건너뛰고, 이미 완료된 항목도 건너뛰어요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요. 취소하면 만들던 출력 파일은 삭제돼요.";
     public override string GuideArcadeMatchList => "원본과 패치를 지정하면 이렇게 파일별로 매칭 결과가 나와요. 초록 배지는 자동 매칭 성공, 빨간 배지는 미매칭이에요. 미매칭이면 패치 파일을 드롭하거나 목록에서 직접 골라주세요. 아래 예시에서 한번 골라보세요!";
     public override string GuideArcadePackage => "패치 안에 패치 패키지가 여러 개 들어 있으면 여기서 사용할 패키지를 고를 수 있어요. 바꾸면 아래 매칭 목록이 다시 계산돼요.";
     public override string GuideArcadePatch => "패치를 지정하세요. 폴더나 IPS/ZIP 파일을 드래그하거나, 클릭해서 나오는 메뉴에서 선택할 수 있어요.";
@@ -921,9 +926,11 @@ public sealed class Korean : LocalizedStrings
     public override string HeaderRegion => "지역";
     public override string HeaderRequiredUpdate => "필요 버전";
     public override string HeaderResult => "결과";
+    public override string HeaderSavedSize => "절약";
     public override string HeaderSize => "용량";
     public override string HeaderTitle => "타이틀";
     public override string HeaderTitleId => "타이틀 ID";
+    public override string HeaderTrimmedSize => "트림 후";
     public override string HeaderVersion => "버전";
 
     // Hint
@@ -1092,6 +1099,7 @@ public sealed class Korean : LocalizedStrings
     public override string LogAddFilesError(object? arg0) => $"파일 추가 중 오류: {arg0}";
     public override string LogAllDoneElapsed(object? arg0) => $"전체 완료 ({arg0})";
     public override string LogAlreadyDecrypted(object? arg0) => $"[{arg0}] 이미 복호화된 파일입니다.";
+    public override string LogAlreadyTrimmed(object? arg0) => $"[{arg0}] 줄일 빈 공간이 없는 파일입니다.";
     public override string LogAnalyzeMetadata => "━━ 메타데이터 통합 분석 중... ━━";
     public override string LogArcadeCrcMismatchBlocked => "CRC 불일치 항목이 있어 패치를 진행할 수 없습니다.";
     public override string LogArchiveCannotOpenPasswordOrCorrupt(object? arg0, object? arg1) => $"압축파일을 열 수 없음(암호 걸림/손상 등): {arg0} — {arg1}";
@@ -1242,6 +1250,7 @@ public sealed class Korean : LocalizedStrings
     public override string LogJobsStartingConvert(object? arg0) => $"총 {arg0}개의 변환 작업을 시작합니다.";
     public override string LogJobsStartingDecrypt(object? arg0) => $"총 {arg0}개의 복호화 작업을 시작합니다.";
     public override string LogJobsStartingIntegratedConvert(object? arg0) => $"총 {arg0}개의 통합 변환 작업을 시작합니다.";
+    public override string LogJobsStartingTrim(object? arg0) => $"총 {arg0}개의 트림 작업을 시작합니다.";
     public override string LogJobsStartingUnpack(object? arg0) => $"총 {arg0}개의 언팩 작업을 시작합니다.";
     public override string LogKoreanPatchPathNotFound(object? arg0) => $"한글패치 경로를 찾을 수 없습니다: {arg0}";
     public override string LogLabelExtractDone(object? arg0, object? arg1) => $"{arg0} 추출 완료 ({arg1}개 트랙 파일)";
@@ -1412,6 +1421,9 @@ public sealed class Korean : LocalizedStrings
     public override string LogTmdReadFailed(object? arg0, object? arg1) => $"TMD 읽기 실패 ({arg0}): {arg1}";
     public override string LogTmdSaved(object? arg0) => $"TMD 저장: {arg0}";
     public override string LogTrackFileNotFound(object? arg0) => $"트랙 파일을 찾을 수 없습니다: {arg0}";
+    public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] 트림 실패: {arg1}";
+    public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 트림 완료: {arg1} -> {arg2}";
+    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Card2 게임입니다. 트림하면 세이브 영역이 잘려서 건너뜁니다.";
     public override string LogTryingPatchOnArchive => "압축된 원본에 바로 패치를 시도합니다...";
     public override string LogUnpackDone => "언팩 완료";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"언팩 완료: {arg0}개 파일 -> {arg1}";
@@ -1740,6 +1752,7 @@ public sealed class Korean : LocalizedStrings
     public override string StatusSelectSdAndMovable => "SD 카드와 movable.sed를 선택하세요";
     public override string StatusSkipped => "건너뜀";
     public override string StatusTitlesLoaded(object? arg0) => $"{arg0}개 타이틀 로드 완료";
+    public override string StatusTrimming => "트림 중";
     public override string StatusUnmatched => "미매칭";
     public override string StatusUnpacking => "언팩 중";
     public override string StatusUnpackingPatchedArchive => "패치된 아카이브 해제 중";
@@ -1802,6 +1815,7 @@ public sealed class Korean : LocalizedStrings
     public override string TabSettings => "설정";
     public override string TabSplit => "분리";
     public override string TabTistoryDownloader => "티스토리 다운로더";
+    public override string TabTrim => "트림";
     public override string TabUtil => "유틸";
 
     // Title

@@ -82,6 +82,7 @@ public sealed class Japanese : LocalizedStrings
     public override string DescSelectSdLoadList => "SDカードを選択してインストール一覧を読み込んでください";
     public override string DescTistoryEnterUrl => "Tistory URLを入力して解析ボタンを押してください";
     public override string DescTistoryFindAttachments => "添付ファイルのリンクを探して一覧に追加します";
+    public override string DescTrimFiles => "ファイルの未使用領域を切り詰めます";
     public override string DescVitaAutoClassify => "App/Patch/AddContは自動的に分類されます";
     public override string DescVitaDecryptAll => "すべてのファイルを復号化し、エミュレータ向け構造(app/addcont/license)で出力します (本編+アップデート統合)";
     public override string DescVitaGroupToNoNpDrm => "同じタイトルIDのApp/Patch/AddContは1つにまとめられ、NoNpDrmフォーマットに変換されます";
@@ -106,6 +107,7 @@ public sealed class Japanese : LocalizedStrings
     public override string DialogSelectFileToDecrypt => "復号するファイルを選択";
     public override string DialogSelectFileToInstall => "インストールするファイルを選択";
     public override string DialogSelectFileToRename => "名前を変更するファイルを選択";
+    public override string DialogSelectFileToTrim => "トリミングするファイルを選択";
     public override string DialogSelectFolderToAdd => "追加するフォルダーを選択してください";
     public override string DialogSelectFolderToAddWupOrLoadiine => "追加するフォルダーを選択してください (WUPまたはLoadiineフォルダー)";
     public override string DialogSelectGameFile => "ゲームファイルを選択";
@@ -712,6 +714,9 @@ public sealed class Japanese : LocalizedStrings
     public override string Guide3dsRepackSource => "3DSファイル(3DS、CCI、ZCCI、CIA、BCCI、BCIA)をここにドラッグするか、クリックして選んでください。複数のファイルをドロップすると、最初の1つだけが使われます。バンドル(BCCI/BCIA)は中のメインファイルが使われます。指定すると下にゲーム情報が表示されます。";
     public override string Guide3dsRepackStart => "指定したゲームからストリーミングで直接リパックし、先にディスクへ展開することはしません。指定したパッチと、編集した名前、パブリッシャーも適用されます。ゲームの指定が必要で、実行中はボタンがキャンセルボタンに変わり、進行状況は下のバーに表示されます。キャンセルまたは失敗すると、作成途中の結果ファイルは削除されます。";
     public override string Guide3dsRepackUnpack => "ゲームを作業フォルダー内のunpackedフォルダーに展開します。ゲームの指定が必要で、unpackedフォルダーが既にある場合は、削除して作り直す前に確認します。パッチはここでは適用されません。キャンセルまたは失敗すると、作成途中のunpackedフォルダーは削除されます。";
+    public override string Guide3dsTrimButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
+    public override string Guide3dsTrimList => "トリミングする3DS・CCIファイルやフォルダをここにドラッグしてください。追加すると、下の例のように現在のサイズ、トリミング後のサイズ、削減されるサイズが一覧に表示されます。トリミングは最後のパーティションの後ろに残っている空き領域を切り落とす処理です。トリミングしたファイルは元のファイルと同じフォルダに、名前の末尾に_trimが付いて作成されます。";
+    public override string Guide3dsTrimStart => "開始を押すと、リストのファイルを上から順にトリミングします。切り詰める空き領域がないファイルはログに記録してスキップし、完了済みの項目もスキップします。進行状況は各行の進行欄に表示され、キャンセルボタンで中断できます。キャンセルすると作成途中の出力ファイルは削除されます。";
     public override string GuideArcadeMatchList => "元ファイルとパッチを指定すると、このようにファイルごとのマッチング結果が表示されます。緑のバッジは自動マッチ成功、赤は未マッチです。未マッチの場合はパッチファイルをドロップするか、リストから選んでください。下の例で選んでみましょう！";
     public override string GuideArcadePackage => "パッチに複数のパッチパッケージが含まれている場合は、ここで使用するパッケージを選べます。変更すると下のマッチ一覧が再計算されます。";
     public override string GuideArcadePatch => "パッチを指定してください。フォルダまたはIPS/ZIPファイルをドラッグするか、クリックして表示されるメニューから選択できます。";
@@ -921,9 +926,11 @@ public sealed class Japanese : LocalizedStrings
     public override string HeaderRegion => "地域";
     public override string HeaderRequiredUpdate => "必要バージョン";
     public override string HeaderResult => "結果";
+    public override string HeaderSavedSize => "削減";
     public override string HeaderSize => "サイズ";
     public override string HeaderTitle => "タイトル";
     public override string HeaderTitleId => "タイトルID";
+    public override string HeaderTrimmedSize => "トリミング後";
     public override string HeaderVersion => "バージョン";
 
     // Hint
@@ -1092,6 +1099,7 @@ public sealed class Japanese : LocalizedStrings
     public override string LogAddFilesError(object? arg0) => $"ファイル追加中にエラー: {arg0}";
     public override string LogAllDoneElapsed(object? arg0) => $"すべて完了 ({arg0})";
     public override string LogAlreadyDecrypted(object? arg0) => $"[{arg0}] すでに復号済みのファイルです。";
+    public override string LogAlreadyTrimmed(object? arg0) => $"[{arg0}] 切り詰める空き領域がないファイルです。";
     public override string LogAnalyzeMetadata => "━━ メタデータ解析中... ━━";
     public override string LogArcadeCrcMismatchBlocked => "CRC不一致の項目があるため、パッチを実行できません。";
     public override string LogArchiveCannotOpenPasswordOrCorrupt(object? arg0, object? arg1) => $"アーカイブを開けません (パスワード保護・破損など): {arg0} — {arg1}";
@@ -1242,6 +1250,7 @@ public sealed class Japanese : LocalizedStrings
     public override string LogJobsStartingConvert(object? arg0) => $"合計{arg0}件の変換作業を開始します。";
     public override string LogJobsStartingDecrypt(object? arg0) => $"合計{arg0}件の復号作業を開始します。";
     public override string LogJobsStartingIntegratedConvert(object? arg0) => $"合計{arg0}件の統合変換作業を開始します。";
+    public override string LogJobsStartingTrim(object? arg0) => $"合計{arg0}件のトリミング作業を開始します。";
     public override string LogJobsStartingUnpack(object? arg0) => $"合計{arg0}件のアンパック作業を開始します。";
     public override string LogKoreanPatchPathNotFound(object? arg0) => $"韓国語パッチのパスが見つかりません: {arg0}";
     public override string LogLabelExtractDone(object? arg0, object? arg1) => $"{arg0}の抽出完了 ({arg1}個のトラックファイル)";
@@ -1412,6 +1421,9 @@ public sealed class Japanese : LocalizedStrings
     public override string LogTmdReadFailed(object? arg0, object? arg1) => $"TMDの読み込み失敗 ({arg0}): {arg1}";
     public override string LogTmdSaved(object? arg0) => $"TMDを保存: {arg0}";
     public override string LogTrackFileNotFound(object? arg0) => $"トラックファイルが見つかりません: {arg0}";
+    public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] トリミング失敗: {arg1}";
+    public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] トリミング完了: {arg1} -> {arg2}";
+    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Card2のゲームです。トリミングするとセーブ領域が切り落とされるためスキップしました。";
     public override string LogTryingPatchOnArchive => "圧縮された元ファイルに直接パッチを試みます...";
     public override string LogUnpackDone => "アンパック完了";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"アンパック完了: {arg0}ファイル -> {arg1}";
@@ -1740,6 +1752,7 @@ public sealed class Japanese : LocalizedStrings
     public override string StatusSelectSdAndMovable => "SDカードとmovable.sedを選択してください";
     public override string StatusSkipped => "スキップ";
     public override string StatusTitlesLoaded(object? arg0) => $"{arg0}タイトルの読み込み完了";
+    public override string StatusTrimming => "トリミング中";
     public override string StatusUnmatched => "未マッチ";
     public override string StatusUnpacking => "アンパック中";
     public override string StatusUnpackingPatchedArchive => "パッチ適用済みアーカイブを展開中";
@@ -1802,6 +1815,7 @@ public sealed class Japanese : LocalizedStrings
     public override string TabSettings => "設定";
     public override string TabSplit => "分割";
     public override string TabTistoryDownloader => "Tistoryダウンローダー";
+    public override string TabTrim => "トリミング";
     public override string TabUtil => "ユーティリティ";
 
     // Title

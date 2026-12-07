@@ -82,6 +82,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string DescSelectSdLoadList => "请选择 SD 卡并加载安装列表";
     public override string DescTistoryEnterUrl => "请输入 Tistory 网址并点击分析按钮";
     public override string DescTistoryFindAttachments => "查找附件链接并添加到列表";
+    public override string DescTrimFiles => "裁剪文件中多余的空白空间";
     public override string DescVitaAutoClassify => "App/Patch/AddCont 会自动分类";
     public override string DescVitaDecryptAll => "解密所有文件并以模拟器结构(app/addcont/license)输出 (合并本体与更新)";
     public override string DescVitaGroupToNoNpDrm => "相同标题 ID 的 App/Patch/AddCont 会合并并转换为 NoNpDrm 格式";
@@ -106,6 +107,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string DialogSelectFileToDecrypt => "选择要解密的文件";
     public override string DialogSelectFileToInstall => "选择要安装的文件";
     public override string DialogSelectFileToRename => "选择要更改文件名的文件";
+    public override string DialogSelectFileToTrim => "选择要裁剪的文件";
     public override string DialogSelectFolderToAdd => "请选择要添加的文件夹";
     public override string DialogSelectFolderToAddWupOrLoadiine => "请选择要添加的文件夹 (WUP 或 Loadiine 文件夹)";
     public override string DialogSelectGameFile => "选择游戏文件";
@@ -712,6 +714,9 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string Guide3dsRepackSource => "请把 3DS 文件 (3DS、CCI、ZCCI、CIA、BCCI、BCIA) 拖到这里，或点击选择。如果一次拖入多个文件，只会使用第一个。捆绑包 (BCCI/BCIA) 会使用其中的主文件。指定后，下方会显示游戏信息。";
     public override string Guide3dsRepackStart => "直接从指定的游戏以流式方式重新打包，不会先解包到磁盘。指定的补丁以及修改后的名称和发行商也会应用。必须先指定游戏，运行时按钮会变成取消按钮，进度显示在下方的进度条上。取消或失败时，未完成的结果文件会被删除。";
     public override string Guide3dsRepackUnpack => "把游戏解包到工作文件夹内的 unpacked 文件夹。必须先指定游戏，如果 unpacked 文件夹已存在，会在删除并重新创建前先询问。这里不会应用补丁。取消或失败时，未完成的 unpacked 文件夹会被删除。";
+    public override string Guide3dsTrimButtons => "也可以用添加文件、添加文件夹按钮来添加。删除所选只删除选中的行，清空则清除整个列表。";
+    public override string Guide3dsTrimList => "将要裁剪的 3DS、CCI 文件或文件夹拖到这里。添加后会像下面的示例一样，显示当前大小、裁剪后大小和节省的空间。裁剪会去掉最后一个分区之后残留的空白空间。裁剪后的文件会生成在原文件所在文件夹，文件名后加上 _trim。";
+    public override string Guide3dsTrimStart => "点击开始后，会从上到下依次裁剪列表中的文件。没有多余空间的文件会记录到日志并跳过，已完成的项目也会跳过。进度显示在每一行的进度列中，可以用取消按钮停止。取消后，未完成的输出文件会被删除。";
     public override string GuideArcadeMatchList => "指定原始文件和补丁后，会像这样按文件显示匹配结果。绿色标记表示自动匹配成功，红色表示未匹配。未匹配时请拖入补丁文件或从列表中手动选择。可以在下面的示例中试着选一选！";
     public override string GuideArcadePackage => "如果补丁中包含多个补丁包，可在此选择要使用的补丁包。更改后下方的匹配列表会重新计算。";
     public override string GuideArcadePatch => "请指定补丁。可拖入文件夹或 IPS/ZIP 文件，也可点击后在弹出的菜单中选择。";
@@ -921,9 +926,11 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HeaderRegion => "地区";
     public override string HeaderRequiredUpdate => "所需版本";
     public override string HeaderResult => "结果";
+    public override string HeaderSavedSize => "节省";
     public override string HeaderSize => "大小";
     public override string HeaderTitle => "标题";
     public override string HeaderTitleId => "标题 ID";
+    public override string HeaderTrimmedSize => "裁剪后";
     public override string HeaderVersion => "版本";
 
     // Hint
@@ -1092,6 +1099,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogAddFilesError(object? arg0) => $"添加文件时出错: {arg0}";
     public override string LogAllDoneElapsed(object? arg0) => $"全部完成 ({arg0})";
     public override string LogAlreadyDecrypted(object? arg0) => $"[{arg0}] 该文件已解密。";
+    public override string LogAlreadyTrimmed(object? arg0) => $"[{arg0}] 该文件没有可裁剪的多余空间。";
     public override string LogAnalyzeMetadata => "━━ 正在解析元数据... ━━";
     public override string LogArcadeCrcMismatchBlocked => "存在 CRC 不一致的项目，无法进行补丁。";
     public override string LogArchiveCannotOpenPasswordOrCorrupt(object? arg0, object? arg1) => $"无法打开压缩文件 (有密码/已损坏等): {arg0} — {arg1}";
@@ -1242,6 +1250,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogJobsStartingConvert(object? arg0) => $"开始共 {arg0} 个转换任务。";
     public override string LogJobsStartingDecrypt(object? arg0) => $"开始共 {arg0} 个解密任务。";
     public override string LogJobsStartingIntegratedConvert(object? arg0) => $"开始执行共 {arg0} 个统一转换任务。";
+    public override string LogJobsStartingTrim(object? arg0) => $"开始 {arg0} 个裁剪任务。";
     public override string LogJobsStartingUnpack(object? arg0) => $"开始共 {arg0} 个解包任务。";
     public override string LogKoreanPatchPathNotFound(object? arg0) => $"找不到韩文补丁路径: {arg0}";
     public override string LogLabelExtractDone(object? arg0, object? arg1) => $"{arg0} 提取完成 ({arg1} 个轨道文件)";
@@ -1412,6 +1421,9 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogTmdReadFailed(object? arg0, object? arg1) => $"读取 TMD 失败 ({arg0}): {arg1}";
     public override string LogTmdSaved(object? arg0) => $"已保存 TMD: {arg0}";
     public override string LogTrackFileNotFound(object? arg0) => $"找不到音轨文件: {arg0}";
+    public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] 裁剪失败: {arg1}";
+    public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 裁剪完成: {arg1} -> {arg2}";
+    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] 这是 Card2 游戏。裁剪会截掉存档区域，因此已跳过。";
     public override string LogTryingPatchOnArchive => "正在尝试直接对压缩的原始文件打补丁...";
     public override string LogUnpackDone => "解包完成";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"解包完成: {arg0} 个文件 -> {arg1}";
@@ -1740,6 +1752,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string StatusSelectSdAndMovable => "请选择 SD 卡和 movable.sed";
     public override string StatusSkipped => "已跳过";
     public override string StatusTitlesLoaded(object? arg0) => $"已加载 {arg0} 个标题";
+    public override string StatusTrimming => "裁剪中";
     public override string StatusUnmatched => "未匹配";
     public override string StatusUnpacking => "正在解包";
     public override string StatusUnpackingPatchedArchive => "正在解压已打补丁的归档";
@@ -1802,6 +1815,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string TabSettings => "设置";
     public override string TabSplit => "拆分";
     public override string TabTistoryDownloader => "Tistory 下载器";
+    public override string TabTrim => "裁剪";
     public override string TabUtil => "工具";
 
     // Title

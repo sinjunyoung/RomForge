@@ -82,6 +82,7 @@ public sealed class Russian : LocalizedStrings
     public override string DescSelectSdLoadList => "Выберите SD-карту и загрузите список установленных игр";
     public override string DescTistoryEnterUrl => "Введите ссылку Tistory и нажмите «Анализ»";
     public override string DescTistoryFindAttachments => "Находит ссылки на вложения и добавляет их в список";
+    public override string DescTrimFiles => "Обрезает неиспользуемое пространство в файлах";
     public override string DescVitaAutoClassify => "App/Patch/AddCont классифицируются автоматически";
     public override string DescVitaDecryptAll => "Расшифровывает все файлы и выводит структуру для эмулятора (app/addcont/license), объединяя игру и обновление";
     public override string DescVitaGroupToNoNpDrm => "App/Patch/AddCont с одинаковым Title ID объединяются и преобразуются в формат NoNpDrm";
@@ -106,6 +107,7 @@ public sealed class Russian : LocalizedStrings
     public override string DialogSelectFileToDecrypt => "Выберите файлы для расшифровки";
     public override string DialogSelectFileToInstall => "Выберите файлы для установки";
     public override string DialogSelectFileToRename => "Выберите файлы для переименования";
+    public override string DialogSelectFileToTrim => "Выберите файлы для обрезки";
     public override string DialogSelectFolderToAdd => "Выберите папку для добавления";
     public override string DialogSelectFolderToAddWupOrLoadiine => "Выберите папку для добавления (папка WUP или Loadiine)";
     public override string DialogSelectGameFile => "Выберите файл игры";
@@ -712,6 +714,9 @@ public sealed class Russian : LocalizedStrings
     public override string Guide3dsRepackSource => "Перетащите сюда файл 3DS (3DS, CCI, ZCCI, CIA, BCCI, BCIA) или щёлкните, чтобы выбрать его. Если бросить несколько файлов, используется только первый. Для бандла (BCCI/BCIA) используется его основной файл. После выбора ниже появится информация об игре.";
     public override string Guide3dsRepackStart => "Перепаковывает потоком прямо из выбранной игры, не распаковывая её сначала на диск. Выбранный патч и изменённые название и издатель тоже применяются. Игра должна быть выбрана; во время работы кнопка превращается в кнопку отмены, а ход выполнения виден на полосе ниже. При отмене или ошибке недоделанный файл результата удаляется.";
     public override string Guide3dsRepackUnpack => "Распаковывает игру в папку unpacked внутри рабочей папки. Игра должна быть выбрана, а если папка unpacked уже существует, перед её удалением и повторным созданием вас спросят. Патч здесь не применяется. При отмене или ошибке недоделанная папка unpacked удаляется.";
+    public override string Guide3dsTrimButtons => "Добавлять файлы можно и кнопками «Добавить файл» и «Добавить папку». «Удалить выбранные» удаляет только отмеченные строки, а «Очистить» очищает весь список.";
+    public override string Guide3dsTrimList => "Перетащите сюда файлы 3DS, CCI или папки, которые нужно обрезать. После добавления список будет выглядеть как в примере ниже: текущий размер, размер после обрезки и сколько места вы сэкономите. Обрезка удаляет пустое место, оставшееся после последнего раздела. Обрезанный файл создаётся в той же папке, что и оригинал, с добавлением _trim к имени.";
+    public override string Guide3dsTrimStart => "Нажмите «Старт», чтобы обрезать файлы из списка по очереди сверху вниз. Файлы без неиспользуемого пространства пропускаются с записью в журнал, уже завершённые элементы тоже пропускаются. Ход выполнения показан в столбце прогресса каждой строки, остановить можно кнопкой отмены. При отмене недописанный выходной файл удаляется.";
     public override string GuideArcadeMatchList => "После выбора исходника и патча здесь появятся результаты сопоставления по файлам. Зелёный значок — автоматическое совпадение, красный — не совпало. Для несовпавших перетащите файл патча или выберите его из списка. Попробуйте выбрать в примере ниже!";
     public override string GuideArcadePackage => "Если в патче несколько пакетов патча, здесь можно выбрать нужный. После смены список сопоставления ниже пересчитывается.";
     public override string GuideArcadePatch => "Укажите патч. Перетащите папку или файл IPS/ZIP либо нажмите и выберите в меню.";
@@ -921,9 +926,11 @@ public sealed class Russian : LocalizedStrings
     public override string HeaderRegion => "Регион";
     public override string HeaderRequiredUpdate => "Нужная версия";
     public override string HeaderResult => "Результат";
+    public override string HeaderSavedSize => "Экономия";
     public override string HeaderSize => "Размер";
     public override string HeaderTitle => "Название";
     public override string HeaderTitleId => "ID тайтла";
+    public override string HeaderTrimmedSize => "После обрезки";
     public override string HeaderVersion => "Версия";
 
     // Hint
@@ -1092,6 +1099,7 @@ public sealed class Russian : LocalizedStrings
     public override string LogAddFilesError(object? arg0) => $"Ошибка при добавлении файлов: {arg0}";
     public override string LogAllDoneElapsed(object? arg0) => $"Всё готово ({arg0})";
     public override string LogAlreadyDecrypted(object? arg0) => $"[{arg0}] Файл уже расшифрован.";
+    public override string LogAlreadyTrimmed(object? arg0) => $"[{arg0}] В файле нет неиспользуемого пространства для обрезки.";
     public override string LogAnalyzeMetadata => "━━ Анализ метаданных... ━━";
     public override string LogArcadeCrcMismatchBlocked => "Невозможно продолжить патчинг: есть элементы с несовпадающим CRC.";
     public override string LogArchiveCannotOpenPasswordOrCorrupt(object? arg0, object? arg1) => $"Не удалось открыть архив (пароль, повреждение и т. п.): {arg0} — {arg1}";
@@ -1242,6 +1250,7 @@ public sealed class Russian : LocalizedStrings
     public override string LogJobsStartingConvert(object? arg0) => $"Запуск задач конвертации: {arg0}.";
     public override string LogJobsStartingDecrypt(object? arg0) => $"Запуск задач расшифровки: {arg0}.";
     public override string LogJobsStartingIntegratedConvert(object? arg0) => $"Запуск заданий интегрированной конвертации: {arg0}.";
+    public override string LogJobsStartingTrim(object? arg0) => $"Запуск задач обрезки: {arg0}.";
     public override string LogJobsStartingUnpack(object? arg0) => $"Запуск задач распаковки: {arg0}.";
     public override string LogKoreanPatchPathNotFound(object? arg0) => $"Путь к корейскому патчу не найден: {arg0}";
     public override string LogLabelExtractDone(object? arg0, object? arg1) => $"Извлечение {arg0} завершено (файлов треков: {arg1})";
@@ -1412,6 +1421,9 @@ public sealed class Russian : LocalizedStrings
     public override string LogTmdReadFailed(object? arg0, object? arg1) => $"Не удалось прочитать TMD ({arg0}): {arg1}";
     public override string LogTmdSaved(object? arg0) => $"TMD сохранён: {arg0}";
     public override string LogTrackFileNotFound(object? arg0) => $"Файл дорожки не найден: {arg0}";
+    public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] Не удалось обрезать: {arg1}";
+    public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Обрезано: {arg1} -> {arg2}";
+    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Это игра Card2. Обрезка удалила бы область сохранений, поэтому файл пропущен.";
     public override string LogTryingPatchOnArchive => "Попытка применить патч непосредственно к сжатому источнику...";
     public override string LogUnpackDone => "Распаковка завершена";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Распаковка завершена: файлов — {arg0} -> {arg1}";
@@ -1740,6 +1752,7 @@ public sealed class Russian : LocalizedStrings
     public override string StatusSelectSdAndMovable => "Выберите SD-карту и movable.sed";
     public override string StatusSkipped => "Пропущено";
     public override string StatusTitlesLoaded(object? arg0) => $"Загружено названий: {arg0}";
+    public override string StatusTrimming => "Обрезка";
     public override string StatusUnmatched => "Не сопоставлено";
     public override string StatusUnpacking => "Распаковка";
     public override string StatusUnpackingPatchedArchive => "Распаковка пропатченного архива";
@@ -1802,6 +1815,7 @@ public sealed class Russian : LocalizedStrings
     public override string TabSettings => "Настройки";
     public override string TabSplit => "Разделение";
     public override string TabTistoryDownloader => "Загрузчик Tistory";
+    public override string TabTrim => "Обрезка";
     public override string TabUtil => "Утилиты";
 
     // Title

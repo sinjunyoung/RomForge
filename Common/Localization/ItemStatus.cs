@@ -10,6 +10,8 @@ public enum ItemStatus
 
     Decrypting,
 
+    Trimming,
+
     Extracting,
 
     Downloading,

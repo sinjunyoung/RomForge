@@ -82,6 +82,7 @@ public abstract class LocalizedStrings
     public abstract string DescSelectSdLoadList { get; }
     public abstract string DescTistoryEnterUrl { get; }
     public abstract string DescTistoryFindAttachments { get; }
+    public abstract string DescTrimFiles { get; }
     public abstract string DescVitaAutoClassify { get; }
     public abstract string DescVitaDecryptAll { get; }
     public abstract string DescVitaGroupToNoNpDrm { get; }
@@ -106,6 +107,7 @@ public abstract class LocalizedStrings
     public abstract string DialogSelectFileToDecrypt { get; }
     public abstract string DialogSelectFileToInstall { get; }
     public abstract string DialogSelectFileToRename { get; }
+    public abstract string DialogSelectFileToTrim { get; }
     public abstract string DialogSelectFolderToAdd { get; }
     public abstract string DialogSelectFolderToAddWupOrLoadiine { get; }
     public abstract string DialogSelectGameFile { get; }
@@ -712,6 +714,9 @@ public abstract class LocalizedStrings
     public abstract string Guide3dsRepackSource { get; }
     public abstract string Guide3dsRepackStart { get; }
     public abstract string Guide3dsRepackUnpack { get; }
+    public abstract string Guide3dsTrimButtons { get; }
+    public abstract string Guide3dsTrimList { get; }
+    public abstract string Guide3dsTrimStart { get; }
     public abstract string GuideArcadeMatchList { get; }
     public abstract string GuideArcadePackage { get; }
     public abstract string GuideArcadePatch { get; }
@@ -921,9 +926,11 @@ public abstract class LocalizedStrings
     public abstract string HeaderRegion { get; }
     public abstract string HeaderRequiredUpdate { get; }
     public abstract string HeaderResult { get; }
+    public abstract string HeaderSavedSize { get; }
     public abstract string HeaderSize { get; }
     public abstract string HeaderTitle { get; }
     public abstract string HeaderTitleId { get; }
+    public abstract string HeaderTrimmedSize { get; }
     public abstract string HeaderVersion { get; }
 
     // Hint
@@ -1092,6 +1099,7 @@ public abstract class LocalizedStrings
     public abstract string LogAddFilesError(object? arg0);
     public abstract string LogAllDoneElapsed(object? arg0);
     public abstract string LogAlreadyDecrypted(object? arg0);
+    public abstract string LogAlreadyTrimmed(object? arg0);
     public abstract string LogAnalyzeMetadata { get; }
     public abstract string LogArcadeCrcMismatchBlocked { get; }
     public abstract string LogArchiveCannotOpenPasswordOrCorrupt(object? arg0, object? arg1);
@@ -1242,6 +1250,7 @@ public abstract class LocalizedStrings
     public abstract string LogJobsStartingConvert(object? arg0);
     public abstract string LogJobsStartingDecrypt(object? arg0);
     public abstract string LogJobsStartingIntegratedConvert(object? arg0);
+    public abstract string LogJobsStartingTrim(object? arg0);
     public abstract string LogJobsStartingUnpack(object? arg0);
     public abstract string LogKoreanPatchPathNotFound(object? arg0);
     public abstract string LogLabelExtractDone(object? arg0, object? arg1);
@@ -1412,6 +1421,9 @@ public abstract class LocalizedStrings
     public abstract string LogTmdReadFailed(object? arg0, object? arg1);
     public abstract string LogTmdSaved(object? arg0);
     public abstract string LogTrackFileNotFound(object? arg0);
+    public abstract string LogTrimFailed(object? arg0, object? arg1);
+    public abstract string LogTrimResult(object? arg0, object? arg1, object? arg2);
+    public abstract string LogTrimSkippedCard2(object? arg0);
     public abstract string LogTryingPatchOnArchive { get; }
     public abstract string LogUnpackDone { get; }
     public abstract string LogUnpackDoneFilesTo(object? arg0, object? arg1);
@@ -1740,6 +1752,7 @@ public abstract class LocalizedStrings
     public abstract string StatusSelectSdAndMovable { get; }
     public abstract string StatusSkipped { get; }
     public abstract string StatusTitlesLoaded(object? arg0);
+    public abstract string StatusTrimming { get; }
     public abstract string StatusUnmatched { get; }
     public abstract string StatusUnpacking { get; }
     public abstract string StatusUnpackingPatchedArchive { get; }
@@ -1802,6 +1815,7 @@ public abstract class LocalizedStrings
     public abstract string TabSettings { get; }
     public abstract string TabSplit { get; }
     public abstract string TabTistoryDownloader { get; }
+    public abstract string TabTrim { get; }
     public abstract string TabUtil { get; }
 
     // Title
@@ -1896,6 +1910,7 @@ public abstract class LocalizedStrings
         ItemStatus.Waiting => StatusWaiting,
         ItemStatus.Converting => StatusConverting,
         ItemStatus.Decrypting => StatusDecrypting,
+        ItemStatus.Trimming => StatusTrimming,
         ItemStatus.Extracting => StatusExtracting,
         ItemStatus.Downloading => StatusDownloading,
         ItemStatus.Unzipping => StatusUnzipping,

@@ -82,6 +82,7 @@ public sealed class German : LocalizedStrings
     public override string DescSelectSdLoadList => "SD-Karte auswählen und Installationsliste laden";
     public override string DescTistoryEnterUrl => "Tistory-URL eingeben und auf „Analysieren“ klicken";
     public override string DescTistoryFindAttachments => "Sucht Anhang-Links und fügt sie der Liste hinzu";
+    public override string DescTrimFiles => "Entfernt ungenutzten Speicherplatz aus Dateien";
     public override string DescVitaAutoClassify => "App/Patch/AddCont werden automatisch klassifiziert";
     public override string DescVitaDecryptAll => "Entschlüsselt alle Dateien und gibt eine Emulator-Struktur (app/addcont/license) aus, wobei Spiel und Update zusammengeführt werden";
     public override string DescVitaGroupToNoNpDrm => "App/Patch/AddCont mit derselben Title-ID werden zusammengefasst und ins NoNpDrm-Format konvertiert";
@@ -106,6 +107,7 @@ public sealed class German : LocalizedStrings
     public override string DialogSelectFileToDecrypt => "Zu entschlüsselnde Dateien auswählen";
     public override string DialogSelectFileToInstall => "Zu installierende Dateien auswählen";
     public override string DialogSelectFileToRename => "Umzubenennende Dateien auswählen";
+    public override string DialogSelectFileToTrim => "Dateien zum Trimmen auswählen";
     public override string DialogSelectFolderToAdd => "Wählen Sie einen Ordner zum Hinzufügen aus";
     public override string DialogSelectFolderToAddWupOrLoadiine => "Wählen Sie einen Ordner zum Hinzufügen aus (WUP- oder Loadiine-Ordner)";
     public override string DialogSelectGameFile => "Spieldatei auswählen";
@@ -712,6 +714,9 @@ public sealed class German : LocalizedStrings
     public override string Guide3dsRepackSource => "Ziehen Sie eine 3DS-Datei (3DS, CCI, ZCCI, CIA, BCCI, BCIA) hierher oder klicken Sie, um eine auszuwählen. Werden mehrere Dateien abgelegt, wird nur die erste verwendet. Bei einem Bundle (BCCI/BCIA) wird dessen Hauptdatei verwendet. Danach erscheinen darunter die Spielinformationen.";
     public override string Guide3dsRepackStart => "Führt den Repack per Streaming direkt vom gewählten Spiel aus, ohne es vorher auf die Festplatte zu entpacken. Auch der gewählte Patch sowie der geänderte Name und Publisher werden angewendet. Ein Spiel muss gewählt sein; während der Ausführung wird die Schaltfläche zur Abbrechen-Schaltfläche, und der Fortschritt erscheint auf der Leiste darunter. Bei Abbruch oder Fehler wird die unfertige Ergebnisdatei gelöscht.";
     public override string Guide3dsRepackUnpack => "Entpackt das Spiel in den unpacked-Ordner im Arbeitsordner. Ein Spiel muss gewählt sein, und existiert bereits ein unpacked-Ordner, werden Sie gefragt, bevor er gelöscht und neu angelegt wird. Der Patch wird hier nicht angewendet. Bei Abbruch oder Fehler wird der unfertige unpacked-Ordner gelöscht.";
+    public override string Guide3dsTrimButtons => "Dateien lassen sich auch über die Schaltflächen Datei hinzufügen und Ordner hinzufügen einfügen. Auswahl entfernen löscht nur die gewählten Zeilen, Leeren löscht die ganze Liste.";
+    public override string Guide3dsTrimList => "Ziehe die 3DS- oder CCI-Dateien oder Ordner, die du trimmen möchtest, hierher. Nach dem Hinzufügen sieht die Liste wie im Beispiel unten aus und zeigt die aktuelle Größe, die Größe nach dem Trimmen und den eingesparten Platz. Beim Trimmen wird der leere Bereich nach der letzten Partition abgeschnitten. Die getrimmte Datei wird im selben Ordner wie das Original erstellt, mit angehängtem _trim im Namen.";
+    public override string Guide3dsTrimStart => "Drücke auf Start, um die Dateien in der Liste von oben nach unten nacheinander zu trimmen. Dateien ohne ungenutzten Platz werden übersprungen und im Protokoll vermerkt, bereits abgeschlossene Einträge ebenfalls. Der Fortschritt wird in der Fortschrittsspalte jeder Zeile angezeigt, und mit der Abbrechen-Schaltfläche lässt sich der Vorgang stoppen. Beim Abbrechen wird die unfertige Ausgabedatei gelöscht.";
     public override string GuideArcadeMatchList => "Sobald Quelle und Patch festgelegt sind, erscheinen die Zuordnungsergebnisse pro Datei so wie hier. Ein grünes Badge bedeutet automatische Zuordnung, ein rotes keine Zuordnung. Ziehen Sie dann eine Patch-Datei hinein oder wählen Sie eine aus der Liste. Probieren Sie es im Beispiel unten aus!";
     public override string GuideArcadePackage => "Enthält der Patch mehrere Patch-Pakete, können Sie hier das zu verwendende auswählen. Nach dem Wechsel wird die Zuordnungsliste unten neu berechnet.";
     public override string GuideArcadePatch => "Wählen Sie den Patch aus. Ziehen Sie einen Ordner oder eine IPS/ZIP-Datei hierher oder klicken Sie und wählen Sie im Menü.";
@@ -921,9 +926,11 @@ public sealed class German : LocalizedStrings
     public override string HeaderRegion => "Region";
     public override string HeaderRequiredUpdate => "Benötigte Version";
     public override string HeaderResult => "Ergebnis";
+    public override string HeaderSavedSize => "Gespart";
     public override string HeaderSize => "Größe";
     public override string HeaderTitle => "Titel";
     public override string HeaderTitleId => "Titel-ID";
+    public override string HeaderTrimmedSize => "Nach dem Trimmen";
     public override string HeaderVersion => "Version";
 
     // Hint
@@ -1092,6 +1099,7 @@ public sealed class German : LocalizedStrings
     public override string LogAddFilesError(object? arg0) => $"Fehler beim Hinzufügen von Dateien: {arg0}";
     public override string LogAllDoneElapsed(object? arg0) => $"Alles abgeschlossen ({arg0})";
     public override string LogAlreadyDecrypted(object? arg0) => $"[{arg0}] Die Datei ist bereits entschlüsselt.";
+    public override string LogAlreadyTrimmed(object? arg0) => $"[{arg0}] Die Datei enthält keinen ungenutzten Platz zum Trimmen.";
     public override string LogAnalyzeMetadata => "━━ Metadaten werden analysiert... ━━";
     public override string LogArcadeCrcMismatchBlocked => "Das Patchen kann nicht fortgesetzt werden, da Einträge mit CRC-Abweichung vorhanden sind.";
     public override string LogArchiveCannotOpenPasswordOrCorrupt(object? arg0, object? arg1) => $"Archiv kann nicht geöffnet werden (passwortgeschützt, beschädigt usw.): {arg0} — {arg1}";
@@ -1242,6 +1250,7 @@ public sealed class German : LocalizedStrings
     public override string LogJobsStartingConvert(object? arg0) => $"{arg0} Konvertierungsaufträge werden gestartet.";
     public override string LogJobsStartingDecrypt(object? arg0) => $"{arg0} Entschlüsselungsaufträge werden gestartet.";
     public override string LogJobsStartingIntegratedConvert(object? arg0) => $"Insgesamt {arg0} integrierte Konvertierungsaufträge werden gestartet.";
+    public override string LogJobsStartingTrim(object? arg0) => $"{arg0} Trimm-Aufgaben werden gestartet.";
     public override string LogJobsStartingUnpack(object? arg0) => $"{arg0} Entpack-Aufträge werden gestartet.";
     public override string LogKoreanPatchPathNotFound(object? arg0) => $"Pfad des koreanischen Patches nicht gefunden: {arg0}";
     public override string LogLabelExtractDone(object? arg0, object? arg1) => $"{arg0}-Extraktion abgeschlossen ({arg1} Trackdateien)";
@@ -1412,6 +1421,9 @@ public sealed class German : LocalizedStrings
     public override string LogTmdReadFailed(object? arg0, object? arg1) => $"TMD konnte nicht gelesen werden ({arg0}): {arg1}";
     public override string LogTmdSaved(object? arg0) => $"TMD gespeichert: {arg0}";
     public override string LogTrackFileNotFound(object? arg0) => $"Die Track-Datei wurde nicht gefunden: {arg0}";
+    public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] Trimmen fehlgeschlagen: {arg1}";
+    public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Getrimmt: {arg1} -> {arg2}";
+    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Dies ist ein Card2-Spiel. Beim Trimmen würde der Speicherbereich abgeschnitten, daher wurde es übersprungen.";
     public override string LogTryingPatchOnArchive => "Es wird versucht, die komprimierte Quelle direkt zu patchen...";
     public override string LogUnpackDone => "Entpacken abgeschlossen";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Entpacken abgeschlossen: {arg0} Dateien -> {arg1}";
@@ -1740,6 +1752,7 @@ public sealed class German : LocalizedStrings
     public override string StatusSelectSdAndMovable => "SD-Karte und movable.sed auswählen";
     public override string StatusSkipped => "Übersprungen";
     public override string StatusTitlesLoaded(object? arg0) => $"{arg0} Titel geladen";
+    public override string StatusTrimming => "Trimmen";
     public override string StatusUnmatched => "Nicht zugeordnet";
     public override string StatusUnpacking => "Wird entpackt";
     public override string StatusUnpackingPatchedArchive => "Gepatchtes Archiv wird entpackt";
@@ -1802,6 +1815,7 @@ public sealed class German : LocalizedStrings
     public override string TabSettings => "Einstellungen";
     public override string TabSplit => "Aufteilen";
     public override string TabTistoryDownloader => "Tistory-Downloader";
+    public override string TabTrim => "Trimmen";
     public override string TabUtil => "Dienstprogramme";
 
     // Title

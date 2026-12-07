@@ -82,6 +82,7 @@ public sealed class English : LocalizedStrings
     public override string DescSelectSdLoadList => "Select an SD card and load the install list";
     public override string DescTistoryEnterUrl => "Enter a Tistory URL and click Analyze";
     public override string DescTistoryFindAttachments => "Finds attachment links and adds them to the list";
+    public override string DescTrimFiles => "Trims unused space from files";
     public override string DescVitaAutoClassify => "App/Patch/AddCont are classified automatically";
     public override string DescVitaDecryptAll => "Decrypts every file and outputs an emulator-ready layout (app/addcont/license), merging the base game and update";
     public override string DescVitaGroupToNoNpDrm => "App/Patch/AddCont with the same Title ID are grouped together and converted to NoNpDrm format";
@@ -106,6 +107,7 @@ public sealed class English : LocalizedStrings
     public override string DialogSelectFileToDecrypt => "Select files to decrypt";
     public override string DialogSelectFileToInstall => "Select files to install";
     public override string DialogSelectFileToRename => "Select files to rename";
+    public override string DialogSelectFileToTrim => "Select files to trim";
     public override string DialogSelectFolderToAdd => "Select a folder to add";
     public override string DialogSelectFolderToAddWupOrLoadiine => "Select a folder to add (a WUP or Loadiine folder)";
     public override string DialogSelectGameFile => "Select game file";
@@ -712,6 +714,9 @@ public sealed class English : LocalizedStrings
     public override string Guide3dsRepackSource => "Drag a 3DS file (3DS, CCI, ZCCI, CIA, BCCI or BCIA) here, or click to choose one. If you drop several files, only the first one is used. For a bundle (BCCI/BCIA), its main file is used. Once set, the game info appears below.";
     public override string Guide3dsRepackStart => "Repacks straight from the chosen game using streaming, without unpacking it to disk first. The chosen patch and any edited name and publisher are applied too. A game must be chosen; while running, the button becomes a cancel button, and progress is shown on the bar below. If you cancel or it fails, the unfinished output file is deleted.";
     public override string Guide3dsRepackUnpack => "Unpacks the game into the unpacked folder inside the work folder. A game must be chosen, and if an unpacked folder already exists you are asked before it is deleted and recreated. The patch is not applied here. If you cancel or it fails, the unfinished unpacked folder is deleted.";
+    public override string Guide3dsTrimButtons => "You can also add files with the Add file and Add folder buttons. Remove selected deletes only the chosen rows, and Clear empties the whole list.";
+    public override string Guide3dsTrimList => "Drag the 3DS or CCI files or folders you want to trim here. Once added, the list looks like the example below, showing the current size, the size after trimming, and the space you save. Trimming cuts off the empty space left after the last partition. The trimmed file is created in the same folder as the original, with _trim added to its name.";
+    public override string Guide3dsTrimStart => "Press Start to trim the files in the list one by one from the top. Files that have no unused space are skipped and noted in the log, and items that are already done are skipped too. Progress is shown in each row's progress column, and you can stop with the cancel button. If you cancel, the unfinished output file is deleted.";
     public override string GuideArcadeMatchList => "Once the source and patch are set, per-file match results appear like this. A green badge means auto-matched, red means unmatched. For unmatched files, drop a patch file or pick one from the list. Try picking one in the example below!";
     public override string GuideArcadePackage => "If the patch contains several patch packages, choose the one to use here. Changing it recalculates the match list below.";
     public override string GuideArcadePatch => "Select the patch. Drag a folder or an IPS/ZIP file here, or click to choose from the menu.";
@@ -921,9 +926,11 @@ public sealed class English : LocalizedStrings
     public override string HeaderRegion => "Region";
     public override string HeaderRequiredUpdate => "Required Ver";
     public override string HeaderResult => "Result";
+    public override string HeaderSavedSize => "Saved";
     public override string HeaderSize => "Size";
     public override string HeaderTitle => "Title";
     public override string HeaderTitleId => "Title ID";
+    public override string HeaderTrimmedSize => "Trimmed";
     public override string HeaderVersion => "Version";
 
     // Hint
@@ -1092,6 +1099,7 @@ public sealed class English : LocalizedStrings
     public override string LogAddFilesError(object? arg0) => $"Error while adding files: {arg0}";
     public override string LogAllDoneElapsed(object? arg0) => $"All done ({arg0})";
     public override string LogAlreadyDecrypted(object? arg0) => $"[{arg0}] The file is already decrypted.";
+    public override string LogAlreadyTrimmed(object? arg0) => $"[{arg0}] The file has no unused space to trim.";
     public override string LogAnalyzeMetadata => "━━ Analyzing metadata... ━━";
     public override string LogArcadeCrcMismatchBlocked => "Cannot proceed with patching because there are items with a CRC mismatch.";
     public override string LogArchiveCannotOpenPasswordOrCorrupt(object? arg0, object? arg1) => $"Cannot open the archive (password-protected, corrupted, etc.): {arg0} — {arg1}";
@@ -1242,6 +1250,7 @@ public sealed class English : LocalizedStrings
     public override string LogJobsStartingConvert(object? arg0) => $"Starting {arg0} conversion jobs.";
     public override string LogJobsStartingDecrypt(object? arg0) => $"Starting {arg0} decryption jobs.";
     public override string LogJobsStartingIntegratedConvert(object? arg0) => $"Starting {arg0} integrated conversion jobs in total.";
+    public override string LogJobsStartingTrim(object? arg0) => $"Starting {arg0} trim jobs.";
     public override string LogJobsStartingUnpack(object? arg0) => $"Starting {arg0} unpack jobs.";
     public override string LogKoreanPatchPathNotFound(object? arg0) => $"Korean patch path not found: {arg0}";
     public override string LogLabelExtractDone(object? arg0, object? arg1) => $"{arg0} extraction complete ({arg1} track files)";
@@ -1412,6 +1421,9 @@ public sealed class English : LocalizedStrings
     public override string LogTmdReadFailed(object? arg0, object? arg1) => $"Failed to read TMD ({arg0}): {arg1}";
     public override string LogTmdSaved(object? arg0) => $"TMD saved: {arg0}";
     public override string LogTrackFileNotFound(object? arg0) => $"Cannot find the track file: {arg0}";
+    public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] Trim failed: {arg1}";
+    public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Trimmed: {arg1} -> {arg2}";
+    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] This is a Card2 game. Trimming would cut off the save area, so it was skipped.";
     public override string LogTryingPatchOnArchive => "Trying to patch the compressed source directly...";
     public override string LogUnpackDone => "Unpack complete";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Unpack complete: {arg0} files -> {arg1}";
@@ -1740,6 +1752,7 @@ public sealed class English : LocalizedStrings
     public override string StatusSelectSdAndMovable => "Select the SD card and movable.sed";
     public override string StatusSkipped => "Skipped";
     public override string StatusTitlesLoaded(object? arg0) => $"{arg0} titles loaded";
+    public override string StatusTrimming => "Trimming";
     public override string StatusUnmatched => "Unmatched";
     public override string StatusUnpacking => "Unpacking";
     public override string StatusUnpackingPatchedArchive => "Unpacking patched archive";
@@ -1802,6 +1815,7 @@ public sealed class English : LocalizedStrings
     public override string TabSettings => "Settings";
     public override string TabSplit => "Split";
     public override string TabTistoryDownloader => "Tistory downloader";
+    public override string TabTrim => "Trim";
     public override string TabUtil => "Utilities";
 
     // Title
