@@ -180,7 +180,6 @@ public sealed class PkgSourceAccessor : ISourceAccessor
         if (IsVirtualFile(rel) || !_items.TryGetValue(rel, out var item))
         {
             byte[] data = ReadAllBytes(relativePath);
-
             destination.Write(data);
             onProgress?.Invoke(data.Length);
             return;

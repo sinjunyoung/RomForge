@@ -37,7 +37,6 @@ internal sealed class PackageManifestRule(string titleId) : ITitleRule
             return 0;
 
         long total = manifest.Files.Where(e => !e.IsDirect).Sum(e => e.TargetSize);
-
         var archives = manifest.Files
             .Where(e => e.SourceKind == PackageManifestSourceKinds.PackageMember)
             .Select(e => PatchShared.NormalizeZipPath(e.Source?.Archive ?? string.Empty))
@@ -60,6 +59,5 @@ internal sealed class PackageManifestRule(string titleId) : ITitleRule
         return new PackageManifestGenerator(TitleId, group, manifest, emit, onBytes, log).GenerateAsync(tempDirectory, ct);
     }
 
-    private PackageManifest? ReadManifest(MergeGroup group)
-        => group.Category == ContentCategory.App ? PackageManifestReader.TryRead(TitleId, group.PatchCtx.Files, group.PatchCtx.Accessor) : null;
+    private PackageManifest? ReadManifest(MergeGroup group) => group.Category == ContentCategory.App ? PackageManifestReader.TryRead(TitleId, group.PatchCtx.Files, group.PatchCtx.Accessor) : null;
 }

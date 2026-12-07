@@ -20,8 +20,6 @@ public class InstallMainViewModel : ToolTabViewModel
 
     public ObservableCollection<TitleViewModel> Items { get; } = [];
 
-    public override string? HelpPageKey => "3ds-pc-install";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.Install.List", () => Loc.S.Guide3dsInstallList, this, () => Items.Count > 0, () => IsGuideDemoVisible = Items.Count == 0, () => IsGuideDemoVisible = false),
@@ -108,6 +106,7 @@ public class InstallMainViewModel : ToolTabViewModel
         foreach (var child in children)
         {
             child.BundleHeader = header;
+
             header.BundleChildren.Add(child);
         }
 
@@ -136,7 +135,9 @@ public class InstallMainViewModel : ToolTabViewModel
         if (result?.IconPixels is not null)
         {
             var bitmap = BitmapSource.Create(48, 48, 96, 96, PixelFormats.Bgr32, null, result?.IconPixels, 48 * 4);
+
             bitmap.Freeze();
+
             vm.Icon = bitmap;
         }
 

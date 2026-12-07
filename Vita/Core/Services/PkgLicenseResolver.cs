@@ -54,9 +54,7 @@ public static class PkgLicenseResolver
         return (contentId, rif.AsSpan(WorkBinLicense.KlicenseeOffset, WorkBinLicense.KlicenseeSize).ToArray(), false);
     }
 
-    private static string MismatchMessage(bool fromFile, string licenseContentId, string expectedContentId)
-        => fromFile ? Loc.S.ErrVitaLicenseContentIdMismatch(licenseContentId, expectedContentId) : Loc.S.ErrVitaZrifContentIdMismatch(licenseContentId, expectedContentId);
+    private static string MismatchMessage(bool fromFile, string licenseContentId, string expectedContentId) => fromFile ? Loc.S.ErrVitaLicenseContentIdMismatch(licenseContentId, expectedContentId) : Loc.S.ErrVitaZrifContentIdMismatch(licenseContentId, expectedContentId);
 
-    private static bool HasSameTitleId(string a, string b)
-        => WorkBinReader.TryGetTitleIdFromContentId(a, out string titleA) && WorkBinReader.TryGetTitleIdFromContentId(b, out string titleB) && titleA.Equals(titleB, StringComparison.OrdinalIgnoreCase);
+    private static bool HasSameTitleId(string a, string b) => WorkBinReader.TryGetTitleIdFromContentId(a, out string titleA) && WorkBinReader.TryGetTitleIdFromContentId(b, out string titleB) && titleA.Equals(titleB, StringComparison.OrdinalIgnoreCase);
 }

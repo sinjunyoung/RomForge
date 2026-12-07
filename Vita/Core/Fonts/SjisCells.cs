@@ -11,7 +11,6 @@ internal static class SjisCells
     public static (int First, int Second) FromCell(int cell)
     {
         int offset = cell % 188;
-
         return (0x81 + cell / 188, offset < 63 ? 0x40 + offset : 0x41 + offset);
     }
 }

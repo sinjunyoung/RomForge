@@ -1,8 +1,6 @@
 using Common.Models;
 
-namespace RomForge.Core.Services.Browser;
-
-public sealed record BrowserFolder(string Name, string Path, string ParentPath);
+namespace RomForge.Core.Models.Browser;
 
 public sealed record BrowserListEntry(string Name, string FullPath, BrowserFile? File)
 {

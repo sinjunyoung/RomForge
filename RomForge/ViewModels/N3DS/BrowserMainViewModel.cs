@@ -8,8 +8,6 @@ namespace RomForge.ViewModels.N3DS;
 
 public class BrowserMainViewModel : FileBrowserViewModelBase
 {
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Browser.Content", () => Loc.S.Guide3dsBrowserContent, this, () => SourcePath != null),

@@ -43,8 +43,6 @@ public class RepackMainViewModel : ProgressToolTabViewModel
 
     public Visibility OutputHintVisibility => string.IsNullOrWhiteSpace(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Vita.Repack.List", () => Loc.S.GuideVitaRepackList, this, () => SourceRows.Count > 0, () => IsGuideDemoVisible = SourceRows.Count == 0, () => IsGuideDemoVisible = false),
@@ -78,20 +76,19 @@ public class RepackMainViewModel : ProgressToolTabViewModel
     public SourceRowViewModel? SelectedRow { get; set { SetProperty(ref field, value); } }
 
     public ICommand RemoveSelectedCommand { get; }
+
     public ICommand RemoveAllCommand { get; }
+
     public ICommand BrowseOutputCommand { get; }
 
     public RepackMainViewModel()
     {
         _sources = new SourceRowCollection(AppendLog);
-
         OutputPath = OutputFolderDefaults.Resolve(AppConfig.Instance.OutputFolders.VitaOutputPath);
-
         RemoveSelectedCommand = new RelayCommand(_ => _sources.Remove(SelectedRow), _ => SelectedRow != null);
         RemoveAllCommand = new RelayCommand(_ => SourceRows.Clear(), _ => SourceRows.Count > 0);
         BrowseOutputCommand = new RelayCommand(_ => BrowseOutput());
         CancelCommand = new RelayCommand(_ => Cancel());
-
         SourceRows.CollectionChanged += (_, _) =>
         {
             _choiceCache.Clear();
@@ -174,7 +171,6 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         try
         {
             await BuildAsync(ct);
-
             AppendLog(Loc.S.LogAllDoneElapsed(_totalSw.Elapsed.ToString("mm\\:ss")), LogLevel.Ok);
             await SoundPlayer.PlayCompleteAsync();
             OutputPath?.OpenFolder();

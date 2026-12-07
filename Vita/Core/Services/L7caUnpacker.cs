@@ -17,7 +17,6 @@ internal static class L7caUnpacker
         try
         {
             var index = ReadIndex(archive, prefix);
-
             return index.Targets.Sum(t => (long)I32(archive, t.EntryPos + 4));
         }
         catch (Exception ex) when (ex is InvalidDataException or IndexOutOfRangeException or ArgumentException)
@@ -53,7 +52,6 @@ internal static class L7caUnpacker
         int fsEntries = I32(archive, 24);
         int files = I32(archive, 32);
         int stringTableSize = I32(archive, 40);
-
         var strings = ReadStrings(archive, stringTableSize);
         var nameToId = new Dictionary<string, int>(StringComparer.Ordinal);
 
@@ -94,7 +92,6 @@ internal static class L7caUnpacker
             int chunkCount = I32(archive, entryPos + 12);
             int offset = I32(archive, entryPos + 16);
             uint crc = U32(archive, entryPos + 20);
-
             var output = new GrowBuffer();
             int blobPos = offset;
             int blobEnd = Math.Min(archive.Length, offset + compressedSize);

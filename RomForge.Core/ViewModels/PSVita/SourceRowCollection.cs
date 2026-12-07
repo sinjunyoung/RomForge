@@ -21,7 +21,6 @@ public sealed class SourceRowCollection
     public SourceRowCollection(Action<string, LogLevel> log)
     {
         _log = log;
-
         Rows.CollectionChanged += Rows_CollectionChanged;
     }
 

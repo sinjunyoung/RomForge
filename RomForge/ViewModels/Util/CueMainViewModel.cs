@@ -29,8 +29,6 @@ public class CueMainViewModel : BatchToolTabViewModel
 
     public event Action<CueFileItem>? ScrollToItemRequested;
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Util.Cue.List", () => Loc.S.GuideUtilCueList),

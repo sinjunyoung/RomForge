@@ -100,7 +100,7 @@ public class PatchMainViewModel : ProgressToolTabViewModel
         }
     }
 
-    public EmulatorPathsViewModel Emulator => EmulatorPathsViewModel.Instance;
+    public static EmulatorPathsViewModel Emulator => EmulatorPathsViewModel.Instance;
 
     public Visibility EmulatorPathsVisibility => ModeInstall && InstallEmu ? Visibility.Visible : Visibility.Collapsed;
 
@@ -121,8 +121,6 @@ public class PatchMainViewModel : ProgressToolTabViewModel
     public ICommand ToggleAllCheckedCommand { get; }
 
     public ICommand BrowseTargetCommand { get; }
-
-    public override bool HasHelpKey => true;
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
@@ -277,7 +275,7 @@ public class PatchMainViewModel : ProgressToolTabViewModel
 
         if (ModeInstall && InstallEmu)
         {
-            emulator = Emulator.TryResolve(AppendLog);
+            emulator = EmulatorPathsViewModel.TryResolve(AppendLog);
 
             if (emulator is null)
             {

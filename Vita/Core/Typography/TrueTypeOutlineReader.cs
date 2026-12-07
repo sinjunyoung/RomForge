@@ -7,9 +7,7 @@ internal sealed class TrueTypeOutlineReader(byte[] data, int glyfOffset, int loc
     public GlyphPath GetOutline(int glyphIndex)
     {
         var path = new GlyphPath();
-
         Append(path, glyphIndex, 1, 0, 0, 1, 0, 0, 0);
-
         return path;
     }
 
@@ -29,9 +27,7 @@ internal sealed class TrueTypeOutlineReader(byte[] data, int glyfOffset, int loc
         if (contours >= 0)
         {
             var simple = ReadSimple(start, contours);
-
             target.AppendTransformed(simple, xx, xy, yx, yy, dx, dy);
-
             return;
         }
 

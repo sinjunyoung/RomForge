@@ -27,8 +27,6 @@ public class ConverterViewModel : ToolTabViewModel
 
     public bool IsConverting { get; set { SetPropertyAndRequery(ref field, value); } }
 
-    public override string? HelpPageKey => "psp-format";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Psp.Converter.List", () => Loc.S.GuidePspConverterList),

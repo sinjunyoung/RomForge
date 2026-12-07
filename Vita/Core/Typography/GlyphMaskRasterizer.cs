@@ -11,11 +11,11 @@ internal static class GlyphMaskRasterizer
         {
             for (int i = 0; i < polygon.Count; i++)
             {
-                var a = polygon[i];
+                var (X, Y) = polygon[i];
                 var b = polygon[(i + 1) % polygon.Count];
 
-                if (a.Y != b.Y)
-                    edges.Add((a.X, a.Y, b.X, b.Y));
+                if (Y != b.Y)
+                    edges.Add((X, Y, b.X, b.Y));
             }
         }
 

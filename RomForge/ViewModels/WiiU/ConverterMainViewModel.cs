@@ -36,11 +36,10 @@ public class ConverterMainViewModel : ToolTabViewModel
         {
             SetProperty(ref field, value);
             OnPropertyChanged(nameof(OutputHintVisibility));
+
             AppConfig.Instance.OutputFolders.WiiUConvertOutputPath = value;
         }
     }
-
-    public override string? HelpPageKey => "wiiu-format";
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
@@ -183,8 +182,10 @@ public class ConverterMainViewModel : ToolTabViewModel
                 await Task.Run(() =>
                 {
                     using ITitleSource source = item.Extension == "wup" ? new WupTitleSource(item.FilePath) : new FolderTitleSource(item.FilePath);
+
                     item.TitleIdHex = source.TitleIdHex;
                     item.TitleVersion = source.TitleVersion;
+
                     var meta = item.Extension == "wup" ? MetadataExtractor.ExtractFromTitleSource(source) : MetadataExtractor.ExtractFromFolder(item.FilePath);
 
                     ApplyMetadata(item, meta);
@@ -282,7 +283,9 @@ public class ConverterMainViewModel : ToolTabViewModel
 
                         item.State = ItemStatus.Waiting;
                         item.Progress = 0;
+
                         MainViewModel.SetTaskbarProgress(0);
+
                         item.State = ItemStatus.Converting;
 
                         ScrollToItemRequested?.Invoke(item);
@@ -292,7 +295,9 @@ public class ConverterMainViewModel : ToolTabViewModel
                             ConvertOne(item, _cts.Token);
 
                             item.Progress = 100;
+
                             MainViewModel.SetTaskbarProgress(100);
+
                             item.State = ItemStatus.Done;
                             cnt++;
                         }
@@ -304,6 +309,7 @@ public class ConverterMainViewModel : ToolTabViewModel
                         {
                             AppendLog(Loc.S.LogConvertFailed(item.FileName, ex.Message), LogLevel.Error);
                             MainViewModel.SetTaskbarProgress(100, System.Windows.Shell.TaskbarItemProgressState.Error);
+
                             item.State = ItemStatus.Failed;
                             item.Progress = 0;                            
                         }
@@ -365,6 +371,7 @@ public class ConverterMainViewModel : ToolTabViewModel
                 void OnFileProgress(int done, int totalFiles, string label)
                 {
                     int subPercent = totalFiles > 0 ? (int)(done * 100.0 / totalFiles) : 100;
+
                     item.Progress = (int)(((i * 100.0) + subPercent) / total);
                 }
 

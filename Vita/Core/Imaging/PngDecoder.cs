@@ -20,7 +20,6 @@ internal static class PngDecoder
         int interlace = 0;
         int position = 8;
         bool ended = false;
-
         using var compressed = new MemoryStream();
 
         while (!ended && position + 8 <= png.Length)
@@ -40,15 +39,12 @@ internal static class PngDecoder
                     depth = png[dataStart + 8];
                     colorType = png[dataStart + 9];
                     interlace = png[dataStart + 12];
-
                     break;
                 case "IDAT":
                     compressed.Write(png, dataStart, length);
-
                     break;
                 case "IEND":
                     ended = true;
-
                     break;
             }
 

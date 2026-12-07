@@ -55,7 +55,6 @@ public static class PatchOnlyBuilder
 
             int groupMatched = 0;
             int groupSuccess = 0;
-
             var generated = await WriteGeneratedAsync(zip, writtenEntries, group, target, tempDirectory ?? DefaultTempDirectory, reporter, log, ct);
 
             groupMatched += generated.Candidates;

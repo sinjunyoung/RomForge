@@ -29,7 +29,6 @@ internal sealed class ChunkPatchRealHardwareBuilder(string titleId, ChunkPatchAs
             if (entry is null)
             {
                 log($"{titleId} {cpkName}: {ftxPath} not found", LogLevel.Warning);
-
                 continue;
             }
 
@@ -59,7 +58,6 @@ internal sealed class ChunkPatchRealHardwareBuilder(string titleId, ChunkPatchAs
         if (!FontBakeResourceLoader.TryLoad(assets, GlyphRasterizerProvider.Current, out var resources, out string? error))
         {
             log($"{titleId}: {error}", LogLevel.Warning);
-
             return;
         }
 
@@ -75,7 +73,6 @@ internal sealed class ChunkPatchRealHardwareBuilder(string titleId, ChunkPatchAs
             if (entry is null)
             {
                 log($"{titleId}: {path} not found", LogLevel.Warning);
-
                 continue;
             }
 

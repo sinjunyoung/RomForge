@@ -59,8 +59,6 @@ public class CertsMainViewModel : BatchToolTabViewModel
 
     public ICommand ClearFileCommand { get; }
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Util.Certs.Drop", () => Loc.S.GuideUtilCertsDrop),

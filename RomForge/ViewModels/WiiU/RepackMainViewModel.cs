@@ -219,8 +219,6 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         }
     }
 
-    public override string? HelpPageKey => "wiiu-repack";
-
     public override IReadOnlyList<GuideStep>? BuildGuide()
     {
         GuideStep ListStep(string key, Func<string> text, INotifyPropertyChanged? source = null, Func<bool>? isCompleted = null) =>

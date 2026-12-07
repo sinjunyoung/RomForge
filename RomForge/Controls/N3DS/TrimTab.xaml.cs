@@ -19,6 +19,7 @@ public partial class TrimTab : UserControl
     public TrimTab()
     {
         InitializeComponent();
+
         DataContextChanged += TrimTab_DataContextChanged;
     }
 

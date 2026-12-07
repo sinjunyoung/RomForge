@@ -27,7 +27,6 @@ internal static class FtxParser
             if (textureCount == 0 || textureCount > 256)
             {
                 position = gxt + 4;
-
                 continue;
             }
 

@@ -1,8 +1,10 @@
-namespace RomForge.Core.Services.Browser;
+namespace RomForge.Core.Models.Browser;
 
 public enum BrowserViewKind
 {
     Hex,
+
     Image,
+
     Text
 }

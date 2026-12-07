@@ -24,7 +24,7 @@ internal sealed class FontPageBaker(FontBakeResources resources)
         var ink = white ? new GlyphColor(255, 255, 255, 255) : new GlyphColor(247, 247, 247, 255);
         int columns = page.Width / CellSize;
         int spaceLocal = SjisCells.ToCell(SjisCells.Space.First, SjisCells.Space.Second) - known.PageBase;
-        var protectedCells = menu ? Enumerable.Range(0x30, 10).Select(code => RuntimeOffset + code).ToHashSet() : new HashSet<int>();
+        var protectedCells = menu ? [.. Enumerable.Range(0x30, 10).Select(code => RuntimeOffset + code)] : new HashSet<int>();
         var koreanCells = new Dictionary<int, string>();
 
         foreach (var (character, first, second) in resources.Mapping.Entries)
@@ -40,7 +40,6 @@ internal sealed class FontPageBaker(FontBakeResources resources)
         foreach (var (local, character) in koreanCells)
         {
             ClearCell(page, local, columns, clear);
-
             painter.Draw(page, local % columns * CellSize, local / columns * CellSize, CellSize, character, profile, profile.KoreanPoints, ink, GlyphAlign.Center);
         }
 
@@ -57,7 +56,6 @@ internal sealed class FontPageBaker(FontBakeResources resources)
         foreach (var (character, local) in AsciiOverflowMap.BuildCells(resources.Mapping, resources.UsedAsciiCodes))
         {
             ClearCell(page, local, columns, clear);
-
             painter.Draw(page, local % columns * CellSize, local / columns * CellSize, CellSize, character.ToString(), profile, asciiPoints, ink, character is '.' or ',' ? GlyphAlign.BottomLeft : GlyphAlign.Center);
         }
 
@@ -70,12 +68,10 @@ internal sealed class FontPageBaker(FontBakeResources resources)
             char character = (char)code;
 
             ClearCell(page, local, columns, clear);
-
             painter.Draw(page, local % columns * CellSize, local / columns * CellSize, CellSize, character.ToString(), profile, asciiPoints, ink, character is '.' or ',' ? GlyphAlign.BottomLeft : character == ':' ? GlyphAlign.ColonLeft : GlyphAlign.Center);
         }
 
         ClearCell(page, 454, columns, clear);
-
         painter.Draw(page, 454 % columns * CellSize, 454 / columns * CellSize, CellSize, ":", profile, asciiPoints, ink, GlyphAlign.Center);
 
         return koreanCells.Count;

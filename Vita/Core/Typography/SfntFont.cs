@@ -31,14 +31,12 @@ internal sealed class SfntFont
         if (tables.TryGetValue("CFF ", out var cff))
         {
             outlines = new CffOutlineReader(data, cff.Offset);
-
             return;
         }
 
         if (tables.TryGetValue("glyf", out var glyf) && tables.TryGetValue("loca", out var loca) && tables.TryGetValue("maxp", out var maxp))
         {
             outlines = new TrueTypeOutlineReader(data, glyf.Offset, loca.Offset, BigEndian.I16(data, head.Offset + 50) != 0, BigEndian.U16(data, maxp.Offset + 4));
-
             return;
         }
 

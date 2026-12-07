@@ -65,9 +65,7 @@ internal sealed class SingleFileBundle
     public SingleFileBundleEntry? FindAssembly(string? name)
     {
         var assemblies = Entries.Where(e => e.IsAssembly).ToList();
-
-        return assemblies.FirstOrDefault(e => name is not null && e.Path.Equals(name, StringComparison.OrdinalIgnoreCase))
-            ?? assemblies.OrderByDescending(e => e.Size).FirstOrDefault();
+        return assemblies.FirstOrDefault(e => name is not null && e.Path.Equals(name, StringComparison.OrdinalIgnoreCase)) ?? assemblies.OrderByDescending(e => e.Size).FirstOrDefault();
     }
 
     private static long FindSignature(Stream stream)

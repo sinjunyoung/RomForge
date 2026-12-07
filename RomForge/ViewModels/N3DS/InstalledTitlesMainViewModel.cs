@@ -26,8 +26,6 @@ public class InstalledTitlesMainViewModel(Action<string> setStatus) : ToolTabVie
 
     public ObservableCollection<TitleViewModel> FilteredTitles { get; } = [];
 
-    public override string? HelpPageKey => "3ds-extract";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.Installed.Search", () => Loc.S.Guide3dsInstalledSearch),

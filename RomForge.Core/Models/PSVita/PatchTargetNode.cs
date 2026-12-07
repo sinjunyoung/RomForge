@@ -35,6 +35,7 @@ public sealed class PatchTargetNode(string name, string? fullPath)
                 {
                     folder = new PatchTargetNode(segments[i], null);
                     folders[folderPath] = folder;
+
                     current.Children.Add(folder);
                 }
 

@@ -14,7 +14,6 @@ using RomForge.Core.Services.PSVita;
 using RomForge.Core.UI.Command;
 using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.PSVita;
-using static System.Windows.Forms.Design.AxImporter;
 
 namespace RomForge.ViewModels.PSVita;
 
@@ -124,7 +123,7 @@ public class DownloadMainViewModel : ProgressToolTabViewModel
 
     public System.Windows.Visibility OutputHintVisibility => !ModeInstall && string.IsNullOrWhiteSpace(TargetPath) ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
 
-    public EmulatorPathsViewModel Emulator => EmulatorPathsViewModel.Instance;
+    public static EmulatorPathsViewModel Emulator => EmulatorPathsViewModel.Instance;
 
     public System.Windows.Visibility EmulatorPathsVisibility => ModeInstall && InstallEmu ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
 
@@ -149,8 +148,6 @@ public class DownloadMainViewModel : ProgressToolTabViewModel
     }
 
     public bool CanShowCheckedOnly => ShowCheckedOnly || _checkedItems.Count > 0;
-
-    public override bool HasHelpKey => true;
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
@@ -398,7 +395,7 @@ public class DownloadMainViewModel : ProgressToolTabViewModel
 
         if (IsInstall && InstallEmu)
         {
-            _emulator = Emulator.TryResolve(AppendLog);
+            _emulator = EmulatorPathsViewModel.TryResolve(AppendLog);
 
             if (_emulator is null)
             {

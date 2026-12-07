@@ -11,6 +11,7 @@ internal interface ITitleRule
     IReadOnlyList<PatchContainerFile> RewritePatchFiles(ContentCategory category, IReadOnlyList<PatchContainerFile> files) => files;
 
     IReadOnlyList<PatchContainerFile> RewritePatchFiles(ContentCategory category, IReadOnlyList<PatchContainerFile> files, ISourceAccessor accessor) => RewritePatchFiles(category, files);
+
     IReadOnlyList<PatchContainerFile> RewritePatchFiles(ContentCategory category, IReadOnlyList<PatchContainerFile> files, ISourceAccessor accessor, IReadOnlyCollection<string> targetPaths) => RewritePatchFiles(category, files, accessor);
 
     byte[] RewriteSource(string relativePath, byte[] sourceBytes, OwnerContext owner) => sourceBytes;

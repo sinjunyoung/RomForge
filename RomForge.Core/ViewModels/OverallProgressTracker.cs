@@ -3,38 +3,24 @@
 public sealed class OverallProgressTracker(Action<int> onChanged)
 {
     private readonly Lock _gate = new();
+    private readonly Dictionary<object, int> _inFlight = [];
+    private readonly HashSet<object> _completedKeys = [];
+
     private int _total;
     private int _finished;
     private int _failed;
     private int _currentPercent;
     private int _published;
-    private readonly Dictionary<object, int> _inFlight = [];
-    private readonly HashSet<object> _completedKeys = [];
 
-    public int Total
-    {
-        get { lock (_gate) return _total; }
-    }
+    public int Total { get { lock (_gate) return _total; } }
 
-    public int Finished
-    {
-        get { lock (_gate) return _finished; }
-    }
+    public int Finished { get { lock (_gate) return _finished; } }
 
-    public bool HasFailures
-    {
-        get { lock (_gate) return _failed > 0; }
-    }
+    public bool HasFailures { get { lock (_gate) return _failed > 0; } }
 
-    public int CurrentIndex
-    {
-        get { lock (_gate) return Math.Min(_finished + 1, _total); }
-    }
+    public int CurrentIndex { get { lock (_gate) return Math.Min(_finished + 1, _total); } }
 
-    public int Percent
-    {
-        get { lock (_gate) return _published; }
-    }
+    public int Percent { get { lock (_gate) return _published; } }
 
     public void Begin(int total)
     {

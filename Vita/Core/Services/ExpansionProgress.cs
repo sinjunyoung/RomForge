@@ -15,7 +15,6 @@ internal sealed class ExpansionProgress
         if (total <= 0)
         {
             Reporter = reporter;
-
             return;
         }
 

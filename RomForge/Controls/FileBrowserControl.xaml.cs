@@ -39,7 +39,6 @@ public partial class FileBrowserControl : UserControl
     public FileBrowserControl()
     {
         InitializeComponent();
-
         ApplyLockColumn();
     }
 
@@ -117,7 +116,7 @@ public partial class FileBrowserControl : UserControl
 
     private async void MenuSaveAs_Click(object sender, RoutedEventArgs e)
     {
-        if ((sender as MenuItem)?.Parent is ContextMenu { PlacementTarget: FrameworkElement { DataContext: BrowserItemViewModel item } })
+        if (sender is MenuItem { Parent: ContextMenu { PlacementTarget: FrameworkElement { DataContext: BrowserItemViewModel item } } })
             await ViewModel.SaveItemAsync(item);
     }
 }

@@ -59,8 +59,6 @@ public class CompressMainViewModel : ToolTabViewModel
         }
     }
 
-    public override string? HelpPageKey => "compression";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Compress.List", () => Loc.S.GuideCompressList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),

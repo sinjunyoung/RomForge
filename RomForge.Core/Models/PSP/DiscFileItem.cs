@@ -17,16 +17,7 @@ public class DiscFileItem(string filePath) : ProcessableItemBase
 
     public bool IsGameIdResolved { get; private set => SetProperty(ref field, value); }
 
-    public string GameId
-    {
-        get => IsGameIdResolved ? _gameId : Loc.S.StatusRecognizing;
-        set
-        {
-            _gameId = value;
-            IsGameIdResolved = !string.IsNullOrEmpty(value);
-            OnPropertyChanged();
-        }
-    }
+    public string GameId { get => IsGameIdResolved ? _gameId : Loc.S.StatusRecognizing; set { _gameId = value; IsGameIdResolved = !string.IsNullOrEmpty(value); OnPropertyChanged(); } }
 
     public long FileSizeBytes
     {

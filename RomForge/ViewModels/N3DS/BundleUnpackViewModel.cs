@@ -23,9 +23,7 @@ public class BundleUnpackViewModel : ToolTabViewModel
     public bool IsUnpacking { get; set { SetPropertyAndRequery(ref field, value); } }
 
     public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
-
-    public override bool HasHelpKey => true;
-
+    
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.BundleUnpack.List", () => Loc.S.Guide3dsBundleUnpackList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
@@ -97,7 +95,6 @@ public class BundleUnpackViewModel : ToolTabViewModel
     public void ClearItems()
     {
         FileItems.Clear();
-
         Renumber();
     }
 

@@ -3,7 +3,6 @@ using Common.Localization;
 using RomForge.Core;
 using RomForge.Core.ViewModels;
 using RomForge.Core.ViewModels.Settings;
-using System.ComponentModel;
 
 namespace RomForge.ViewModels.N3DS;
 
@@ -38,7 +37,6 @@ public class N3DSMainViewModel : MultiToolTabViewModel
         keyFiles.PropertyChanged += (_, _) => RefreshKeysStatus();
         InstallerVM.RunNavigateCerts += (s, e) => RunNavigateCerts?.Invoke(s, e);
         ConverterVM.RunNavigateCerts += (s, e) => RunNavigateCerts?.Invoke(s, e);
-        InstallerVM.PropertyChanged += InstallerVM_PropertyChanged;
 
         Tools.Add(RepackVM);
         Tools.Add(InstallerVM);
@@ -67,17 +65,5 @@ public class N3DSMainViewModel : MultiToolTabViewModel
         _keysWereAvailable = available;
 
         KeyOverlay.Refresh();
-    }
-
-    private void InstallerVM_PropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (SelectedViewModel != InstallerVM)
-            return;
-
-        if (e.PropertyName == nameof(HasHelpKey))
-            OnPropertyChanged(nameof(HasHelpKey));
-
-        if (e.PropertyName == nameof(HelpPageKey))
-            OnPropertyChanged(nameof(HelpPageKey));
     }
 }

@@ -131,7 +131,6 @@ public static class PatchInstallService
         if (result.PatchedSuccessfully == 0)
         {
             LogPatchArchiveContents(patchPath, log);
-
             log(Loc.S.LogPsvPatchNothingPatched(plan.Patch.Name), LogLevel.Error);
 
             if (archive)
@@ -164,7 +163,6 @@ public static class PatchInstallService
         }
 
         tracker!.Commit();
-
         log(Loc.S.LogPsvPatchInstalled(plan.Patch.Name, destination), LogLevel.Ok);
 
         return true;
@@ -186,7 +184,6 @@ public static class PatchInstallService
         try
         {
             using var accessor = SourceAccessorFactory.Open(patchPath);
-
             var files = accessor.EnumerateAllFiles().ToList();
 
             log(Loc.S.LogPsvPatchArchiveContents(files.Count, string.Join(", ", files.Take(12))), LogLevel.Info);

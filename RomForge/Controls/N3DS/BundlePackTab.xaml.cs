@@ -7,20 +7,16 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Threading;
 
 namespace RomForge.Controls.N3DS;
 
 public partial class BundlePackTab : UserControl
 {
     private BundlePackViewModel ViewModel => (BundlePackViewModel)DataContext;
+
     private readonly ListViewColumnSorter _sorter = new();
 
-    public BundlePackTab()
-    {
-        InitializeComponent();
-    }
-
+    public BundlePackTab() => InitializeComponent();
 
     private void LvFiles_DragOver(object sender, DragEventArgs e)
     {

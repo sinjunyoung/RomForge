@@ -22,8 +22,6 @@ public class ConverterMainViewModel : ToolTabViewModel
 
     public ObservableCollection<ConverterFileItem> FileItems { get; } = [];
 
-    public override string? HelpPageKey => "switch-format";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Switch.Converter.List", () => Loc.S.GuideSwitchConverterList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),

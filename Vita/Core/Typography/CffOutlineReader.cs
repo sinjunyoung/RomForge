@@ -36,7 +36,6 @@ internal sealed class CffOutlineReader : IGlyphOutlineSource
             for (int i = 0; i < fontDicts.Count; i++)
             {
                 var (start, end) = fontDicts.Get(i);
-
                 localSubrs[i] = ReadLocalSubrs(offset, CffDict.Parse(data, start, end));
             }
 

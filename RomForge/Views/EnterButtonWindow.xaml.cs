@@ -38,11 +38,7 @@ public partial class EnterButtonWindow : Window
         _ = Win32API.DwmSetWindowAttribute(hWnd, 20, ref value, sizeof(int));
     }
 
-    private void Radio_Checked(object sender, RoutedEventArgs e)
-    {
-        if (HintText != null)
-            HintText.Visibility = CrossRadio.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
-    }
+    private void Radio_Checked(object sender, RoutedEventArgs e) => HintText?.Visibility = CrossRadio.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
 
     private void OkButton_Click(object sender, RoutedEventArgs e) => DialogResult = true;
 }

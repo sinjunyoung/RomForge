@@ -33,9 +33,7 @@ public static class EmulatorTargetResolver
         if (hasUx0 && !Directory.Exists(ux0Path))
             throw new DirectoryNotFoundException(Loc.S.ErrPsvPatchInstallPathNotFound(ux0Path));
 
-        string? texturesPath = !string.IsNullOrWhiteSpace(textures)
-            ? Path.GetFullPath(textures)
-            : info is null ? null : Path.Combine(info.RootPath, TexturesFolderName);
+        string? texturesPath = !string.IsNullOrWhiteSpace(textures) ? Path.GetFullPath(textures) : info is null ? null : Path.Combine(info.RootPath, TexturesFolderName);
 
         return new EmulatorTarget(ux0Path, texturesPath, info?.RootPath, info?.ExePath);
     }
@@ -43,9 +41,7 @@ public static class EmulatorTargetResolver
     private static bool IsBareUx0Folder(string path)
     {
         string full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
-
-        return string.Equals(Path.GetFileName(full), Ux0FolderName, StringComparison.OrdinalIgnoreCase)
-            && !File.Exists(Path.Combine(full, ExeFileName));
+        return string.Equals(Path.GetFileName(full), Ux0FolderName, StringComparison.OrdinalIgnoreCase) && !File.Exists(Path.Combine(full, ExeFileName));
     }
 
     private static Vita3kInfo? LocateVita3k(string root, bool ux0Specified)

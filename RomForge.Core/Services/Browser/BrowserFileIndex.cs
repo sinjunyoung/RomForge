@@ -1,4 +1,5 @@
 using Common.Models;
+using RomForge.Core.Models.Browser;
 
 namespace RomForge.Core.Services.Browser;
 

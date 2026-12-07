@@ -87,6 +87,7 @@ public partial class LanguageTabControl : UserControl
         if (metadata != null)
         {
             CurrentMetadata = metadata;
+
             BindMetadataToUI(metadata);
         }
 

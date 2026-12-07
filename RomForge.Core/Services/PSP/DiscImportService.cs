@@ -143,7 +143,6 @@ public class DiscImportService
     public static string GetFileDialogFilter()
     {
         var wildcards = string.Join(";", SupportedExtensions.Select(ext => $"*{ext}"));
-
         return $"{Loc.S.FilterSupportedFiles}|{wildcards}|{Loc.S.FilterAllFiles}|*.*";
     }
 }

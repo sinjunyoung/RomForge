@@ -87,11 +87,9 @@ public sealed class GuideOverlay : Grid
         panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         panel.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         panel.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-
         SetRow(_counter, 0);
         SetRow(_scroll, 1);
         SetRow(buttons, 2);
-
         panel.Children.Add(_counter);
         panel.Children.Add(_scroll);
         panel.Children.Add(buttons);
@@ -196,7 +194,6 @@ public sealed class GuideOverlay : Grid
             if (target == null)
             {
                 step.OnExit?.Invoke();
-
                 continue;
             }
 
@@ -288,12 +285,7 @@ public sealed class GuideOverlay : Grid
 
         _lastRect = rect;
         _lastSize = size;
-
-        _dim.Data = new CombinedGeometry(
-            GeometryCombineMode.Exclude,
-            new RectangleGeometry(new Rect(0, 0, size.Width, size.Height)),
-            new RectangleGeometry(rect, 8, 8));
-
+        _dim.Data = new CombinedGeometry(GeometryCombineMode.Exclude, new RectangleGeometry(new Rect(0, 0, size.Width, size.Height)), new RectangleGeometry(rect, 8, 8));
         _ring.Margin = new Thickness(rect.Left, rect.Top, 0, 0);
         _ring.Width = rect.Width;
         _ring.Height = rect.Height;
@@ -315,7 +307,6 @@ public sealed class GuideOverlay : Grid
             _bubble.VerticalAlignment = VerticalAlignment.Bottom;
             _bubble.MaxHeight = full;
             _bubble.Margin = new Thickness(0, 0, gap, gap);
-
             return;
         }
 

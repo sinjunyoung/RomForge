@@ -253,7 +253,6 @@ internal static class PatchShared
         var files = TitleRuleRegistry.RewritePatchFiles(titleId, category, ctx.Files, ctx.Accessor, targetPaths);
         var layoutRoots = FindLayoutRoots(files, GetLayoutDirs(isAddcont, target), titleId, isAddcont ? contentIdSuffix : null);
         var rawByRelative = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-
         var claimedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (string layoutRoot in layoutRoots)
@@ -613,7 +612,6 @@ internal static class PatchShared
         catch
         {
             DeleteTempQuietly(tempPath);
-
             throw;
         }
 

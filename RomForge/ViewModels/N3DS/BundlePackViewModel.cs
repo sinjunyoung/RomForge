@@ -27,8 +27,6 @@ public class BundlePackViewModel : ToolTabViewModel
 
     public Visibility HintVisibility => FileItems.Count == 0 && !IsGuideDemoVisible ? Visibility.Visible : Visibility.Collapsed;
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.BundlePack.List", () => Loc.S.Guide3dsBundlePackList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
@@ -117,7 +115,6 @@ public class BundlePackViewModel : ToolTabViewModel
     public void ClearItems()
     {
         FileItems.Clear();
-
         RefreshOrder();
     }
 
@@ -181,7 +178,6 @@ public class BundlePackViewModel : ToolTabViewModel
                 var main = FileItems[0];
                 string outputPath = Utils.GetUniqueFilePath(Path.Combine(main.Directory, main.FileName + BundleFormat.ResolveBundleExtension(main.FilePath)));
                 var sources = FileItems.Select(i => new BundleSource(i.FilePath, i.TitleId!, i.ShortDescription)).ToList();
-
                 long[] starts = new long[FileItems.Count];
                 long total = 0;
 
@@ -214,7 +210,6 @@ public class BundlePackViewModel : ToolTabViewModel
                 }
 
                 MainViewModel.SetTaskbarProgress(100);
-
                 AppendLog(Loc.S.LogBundlePackDone(outputPath), LogLevel.Ok);
                 await SoundPlayer.PlayCompleteAsync();
             }

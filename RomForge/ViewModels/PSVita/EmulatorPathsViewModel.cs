@@ -17,29 +17,29 @@ public sealed class EmulatorPathsViewModel : ViewModelBase
 
     private static OutputFoldersConfig Config => AppConfig.Instance.OutputFolders;
 
-    public string? RootPath
+    public static string? RootPath
     {
         get => Config.VitaPatchEmuRootPath;
         set => Config.VitaPatchEmuRootPath = value;
     }
 
-    public string? Ux0Path
+    public static string? Ux0Path
     {
         get => Config.VitaPatchEmuUx0Path;
         set => Config.VitaPatchEmuUx0Path = value;
     }
 
-    public string? TexturesPath
+    public static string? TexturesPath
     {
         get => Config.VitaPatchEmuTexturesPath;
         set => Config.VitaPatchEmuTexturesPath = value;
     }
 
-    public Visibility RootHintVisibility => HintVisibility(RootPath);
+    public static Visibility RootHintVisibility => HintVisibility(RootPath);
 
-    public Visibility Ux0HintVisibility => HintVisibility(Ux0Path);
+    public static Visibility Ux0HintVisibility => HintVisibility(Ux0Path);
 
-    public Visibility TexturesHintVisibility => HintVisibility(TexturesPath);
+    public static Visibility TexturesHintVisibility => HintVisibility(TexturesPath);
 
     public ICommand BrowseRootCommand { get; }
 
@@ -73,9 +73,9 @@ public sealed class EmulatorPathsViewModel : ViewModelBase
         BrowseTexturesCommand = new RelayCommand(_ => Browse(Loc.S.HintVita3kTexturesFolder, path => TexturesPath = path));
     }
 
-    public void BrowseRoot() => Browse(Loc.S.HintVita3kFolder, path => RootPath = path);
+    public static void BrowseRoot() => Browse(Loc.S.HintVita3kFolder, path => RootPath = path);
 
-    public EmulatorTarget? TryResolve(Action<string, LogLevel> log)
+    public static EmulatorTarget? TryResolve(Action<string, LogLevel> log)
     {
         if (string.IsNullOrWhiteSpace(RootPath) && string.IsNullOrWhiteSpace(Ux0Path))
             BrowseRoot();

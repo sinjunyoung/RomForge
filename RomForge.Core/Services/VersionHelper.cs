@@ -27,9 +27,7 @@ public static class VersionHelper
     private static async Task<GitHubRelease?> GetLatestReleaseAsync()
     {
         const string url = "https://api.github.com/repos/sinjunyoung/RomForge/releases/latest";
-
         var json = await _httpClient.GetStringAsync(url);
-
         return JsonSerializer.Deserialize<GitHubRelease>(json);
     }
 

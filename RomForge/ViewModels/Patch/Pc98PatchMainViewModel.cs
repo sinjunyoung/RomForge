@@ -19,8 +19,6 @@ public class Pc98PatchMainViewModel : ProgressToolTabViewModel, IPatchViewModel
 
     public string PatchLabel => Path.GetFileName(PatchPath) ?? Loc.S.HintDragOrClickPatchFolderZip;
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Pc98.Source", () => Loc.S.GuidePc98Source, this, () => !string.IsNullOrEmpty(SourcePath)),

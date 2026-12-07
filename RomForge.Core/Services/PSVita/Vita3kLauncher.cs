@@ -2,7 +2,6 @@
 using Common.Models;
 using System.Diagnostics;
 using System.IO;
-using System.Text;
 using RomForge.Core.Models.PSVita;
 
 namespace RomForge.Core.Services.PSVita;
@@ -49,7 +48,6 @@ public static class Vita3kLauncher
         catch (Exception ex)
         {
             log(Loc.S.LogError(ex.Message), LogLevel.Error);
-
             return false;
         }
     }

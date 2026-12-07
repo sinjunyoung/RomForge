@@ -178,10 +178,7 @@ public class RepackRowViewModel : ToolTabViewModel
         {
             if (source.HasIdDirs || !source.HasGeneric)
             {
-                string reason = source.HasIdDirs
-                    ? Loc.S.MsgPatchAssignFailedNoMatch(file.TitleName, string.Join(", ", source.FoundIds), string.Join(", ", ids))
-                    : Loc.S.MsgPatchAssignFailedNotFound(file.TitleName);
-
+                string reason = source.HasIdDirs ? Loc.S.MsgPatchAssignFailedNoMatch(file.TitleName, string.Join(", ", source.FoundIds), string.Join(", ", ids)) : Loc.S.MsgPatchAssignFailedNotFound(file.TitleName);
                 AppendLog(reason, LogLevel.Error);
                 _ = SoundPlayer.PlayErrorAsync();
                 MessageBox.Show(reason, Loc.S.MsgTitlePatchAssignFailed, MessageBoxButton.OK, MessageBoxImage.Error);
@@ -206,6 +203,7 @@ public class RepackRowViewModel : ToolTabViewModel
 
         file.PatchPath = path;
         file.PatchPassword = password;
+
         return true;
     }
 
@@ -231,7 +229,9 @@ public class RepackRowViewModel : ToolTabViewModel
                 foreach (var line in report.Details.Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries))
                 {
                     var parts = line.Split(':');
-                    if (parts.Length < 2) continue;
+
+                    if (parts.Length < 2) 
+                        continue;
 
                     string gameTitle = parts[0].Trim();
                     string detailContent = parts[1].Trim();

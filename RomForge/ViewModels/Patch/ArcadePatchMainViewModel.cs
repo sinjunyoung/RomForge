@@ -103,8 +103,6 @@ public class ArcadePatchMainViewModel : BatchToolTabViewModel, IPatchViewModel
 
     public Visibility MismatchVisibility => MismatchReason is not null ? Visibility.Visible : Visibility.Collapsed;
 
-    public override string? HelpPageKey => "patch-arcade";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Arcade.Source", () => Loc.S.GuideArcadeSource, this, () => !string.IsNullOrEmpty(SourcePath)),

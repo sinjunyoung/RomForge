@@ -21,9 +21,7 @@ public class PbpFileItem(string filePath) : FileItemBase(filePath), Interfaces.I
     private static SolidColorBrush CreateForegroundBrush()
     {
         var brush = new SolidColorBrush(Color.FromRgb(0x11, 0x11, 0x11));
-
         brush.Freeze();
-
         return brush;
     }
 

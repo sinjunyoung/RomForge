@@ -21,21 +21,9 @@ public class KeyFilePathItemViewModel : ViewModelBase
 
     public string Hint => Loc.S.HintKeyFileEmptyUsesExeFolder(DefaultFileName);
 
-    public string? FilePath
-    {
-        get => _getPath();
-        set => Accept(value);
-    }
+    public string? FilePath { get => _getPath(); set => Accept(value); }
 
-    public string? ErrorMessage
-    {
-        get;
-        private set
-        {
-            SetProperty(ref field, value);
-            OnPropertyChanged(nameof(ErrorVisibility));
-        }
-    }
+    public string? ErrorMessage { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(ErrorVisibility)); } }
 
     public Visibility ErrorVisibility => string.IsNullOrEmpty(ErrorMessage) ? Visibility.Collapsed : Visibility.Visible;
 

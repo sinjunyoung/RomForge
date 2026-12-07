@@ -26,7 +26,7 @@ public class RepresentativeTitleNameConverter : IValueConverter
                 return updateGame.TitleName;
 
             var dlcGames = gameFiles.Where(f => {
-                string? suffix = f.TitleID?.Length >= 3 ? f.TitleID[^3..] : "";
+                string? suffix = f.TitleID?.Length >= 3 ? f.TitleID[^3..] : string.Empty;
                 return int.TryParse(suffix, NumberStyles.HexNumber, null, out int val) && val > 0 && val != 0x800;
             }).OrderBy(f => {
                 string? suffix = f.TitleID?[^3..];

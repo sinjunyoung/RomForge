@@ -22,7 +22,6 @@ internal sealed class DecryptedArchiveFile(FileStream stream) : IDisposable
             await Task.Run(() => NoNpDrmDecryptor.DecryptEntryTo(owner.Item.Accessor!, owner.Item.SourcePath, owner.License.Klicensee, appEntry.FileEntry, owner.Table.UnicvEntries[appEntry.EntryIndex], owner.Table.FilesSalt, temp, delta =>
             {
                 ct.ThrowIfCancellationRequested();
-
                 onBytes(delta);
             }), ct);
 
@@ -33,7 +32,6 @@ internal sealed class DecryptedArchiveFile(FileStream stream) : IDisposable
         catch
         {
             temp.Dispose();
-
             throw;
         }
     }

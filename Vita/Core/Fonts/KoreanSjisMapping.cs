@@ -4,10 +4,7 @@ namespace Vita.Core.Fonts;
 
 internal sealed class KoreanSjisMapping
 {
-    private KoreanSjisMapping(IReadOnlyList<(string Character, int First, int Second)> entries)
-    {
-        Entries = entries;
-    }
+    private KoreanSjisMapping(IReadOnlyList<(string Character, int First, int Second)> entries) => Entries = entries;
 
     public IReadOnlyList<(string Character, int First, int Second)> Entries { get; }
 

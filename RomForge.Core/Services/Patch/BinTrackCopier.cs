@@ -17,7 +17,6 @@ public partial class BinTrackCopier(Action<string, LogLevel>? log)
             throw new NullReferenceException();
 
         string[] cueCandidates = Directory.GetFiles(Path.GetDirectoryName(sourcePath) ?? throw new NullReferenceException(), "*.cue");
-
         string? cuePath = null;
         IReadOnlyList<string>? referencedBins = null;
 

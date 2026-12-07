@@ -46,16 +46,7 @@ public class TitleViewModel : ViewModelBase
 
     public string FilePath { get; set { SetProperty(ref field, value); } } = string.Empty;
 
-    public string? ProductCode
-    {
-        get;
-        set
-        {
-            SetProperty(ref field, value);
-            Region = GetRegionFromProductCode(value);
-            LocaleRegionCode = GetLocaleRegionFromProductCode(value);
-        }
-    }
+    public string? ProductCode { get; set { SetProperty(ref field, value); Region = GetRegionFromProductCode(value); LocaleRegionCode = GetLocaleRegionFromProductCode(value); } }
 
     public string Region { get; set { SetProperty(ref field, value); } } = string.Empty;
 
@@ -69,16 +60,7 @@ public class TitleViewModel : ViewModelBase
 
     public bool Crypto { get; set { SetProperty(ref field, value); } } = false;
 
-    public double Progress
-    {
-        get;
-        set
-        {
-            SetProperty(ref field, value);
-            OnPropertyChanged(nameof(ProgressText));
-            BundleHeader?.RefreshBundleProgress();
-        }
-    }
+    public double Progress { get; set { SetProperty(ref field, value); OnPropertyChanged(nameof(ProgressText)); BundleHeader?.RefreshBundleProgress(); } }
 
     public string ProgressText => $"{Progress:F0}";
 

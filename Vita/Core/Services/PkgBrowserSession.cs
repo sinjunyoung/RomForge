@@ -80,7 +80,6 @@ public sealed class PkgBrowserSession : IBrowserSession
         if (decrypted && file.IsEncrypted && _table is not null && _pfsIndex.TryGetValue(file.Path, out int index))
         {
             NoNpDrmDecryptor.DecryptEntryTo(_accessor, string.Empty, GetKlicensee(), _table.Entries[index], _table.UnicvEntries[index], _table.FilesSalt, destination, onProgress);
-
             return;
         }
 

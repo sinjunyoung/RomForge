@@ -33,7 +33,6 @@ internal sealed class FontFtxBaker(FontBakeResources resources)
             int glyphs = pageBaker.Bake(page, known);
 
             FtxTextureWriter.Replace(ftx, texture, baseSize, page.Pixels);
-
             log($"{known.FullHash} page baked ({glyphs} Korean glyphs, {texture.Width}x{texture.Height})");
 
             baked++;

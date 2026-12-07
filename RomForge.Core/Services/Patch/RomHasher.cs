@@ -17,9 +17,7 @@ public static class RomHasher
     public static RomHashResult HashStream(Stream source, long totalBytes, IProgress<double>? progress, CancellationToken ct)
     {
         using var sink = new RomHashSink(totalBytes, progress, ct);
-
         source.CopyTo(sink, CopyBufferSize);
-
         return sink.Complete();
     }
 }

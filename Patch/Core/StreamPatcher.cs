@@ -73,7 +73,6 @@ public static class StreamPatcher
     {
         byte[] source = ReadAll(openSource, sourceLength, ct);
         byte[] patch = ReadAll(openPatch, patchLength, ct);
-
         return await UniversalPatcher.ApplyPatchAsync(source, patch, progress, ct);
     }
 

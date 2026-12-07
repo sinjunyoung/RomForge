@@ -31,7 +31,6 @@ public sealed class ZipSourceAccessor : ISourceAccessor
         {
             _zip?.Dispose();
             _stream.Dispose();
-
             throw;
         }
     }
@@ -78,8 +77,7 @@ public sealed class ZipSourceAccessor : ISourceAccessor
         return _directories.Contains(prefix);
     }
 
-    public IEnumerable<string> EnumerateDirectoryNames(string relativePath)
-        => _children.TryGetValue(Normalize(relativePath), out var names) ? [.. names] : [];
+    public IEnumerable<string> EnumerateDirectoryNames(string relativePath) => _children.TryGetValue(Normalize(relativePath), out var names) ? [.. names] : [];
 
     public IEnumerable<string> EnumerateAllFiles()
     {

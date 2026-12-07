@@ -29,7 +29,6 @@ public abstract class FileItemBase : ProcessableItemBase, IFileMetadata
     protected virtual long CalculateSize(string filePath)
     {
         var info = new FileInfo(filePath);
-
         return info.Exists ? info.Length : 0;
     }
 

@@ -19,6 +19,7 @@ public partial class HashTab : UserControl
     public HashTab()
     {
         InitializeComponent();
+
         DataContextChanged += HashTab_DataContextChanged;
     }
 

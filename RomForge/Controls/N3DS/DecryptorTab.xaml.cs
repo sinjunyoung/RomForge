@@ -19,6 +19,7 @@ public partial class DecryptorTab : UserControl
     public DecryptorTab()
     {
         InitializeComponent();
+
         DataContextChanged += DecryptorTab_DataContextChanged;
     }
 

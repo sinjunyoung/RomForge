@@ -15,10 +15,10 @@ public partial class CueTab : UserControl
 {
     private CueMainViewModel ViewModel => (CueMainViewModel)DataContext;
 
-
     public CueTab()
     {
         InitializeComponent();
+
         DataContextChanged += CompressTab_DataContextChanged;
 
     }

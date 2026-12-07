@@ -53,11 +53,9 @@ internal sealed class ChunkPatchRule(string titleId) : ITitleRule
         return new ChunkPatchDlcGenerator(TitleId, assets, files, emit, onBytes, log).GenerateAsync(ct);
     }
 
-    private static IReadOnlyList<ChunkPatchDlcFile> FindDlcFiles(MergeGroup group, OutputTarget target)
-        => target == OutputTarget.Retail ? ChunkPatchDlcFinder.Find(group, CreateAssets(group)) : [];
+    private static IReadOnlyList<ChunkPatchDlcFile> FindDlcFiles(MergeGroup group, OutputTarget target) => target == OutputTarget.Retail ? ChunkPatchDlcFinder.Find(group, CreateAssets(group)) : [];
 
     private static ChunkPatchAssets CreateAssets(MergeGroup group) => new(group.PatchCtx.Files, group.PatchCtx.Accessor);
 
-    private static IReadOnlyList<ChunkPatchDefinition> ReadDefinitions(MergeGroup group)
-        => group.Category == ContentCategory.App ? ChunkPatchReader.Read(group.PatchCtx.Files, group.PatchCtx.Accessor) : [];
+    private static IReadOnlyList<ChunkPatchDefinition> ReadDefinitions(MergeGroup group) => group.Category == ContentCategory.App ? ChunkPatchReader.Read(group.PatchCtx.Files, group.PatchCtx.Accessor) : [];
 }

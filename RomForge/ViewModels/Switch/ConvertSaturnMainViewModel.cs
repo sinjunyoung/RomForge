@@ -82,8 +82,6 @@ namespace RomForge.ViewModels.Switch
 
         public bool IsConverting { get; set { SetProperty(ref field, value); } }
 
-        public override string? HelpPageKey => "switch-nsp-convert";
-
         public override IReadOnlyList<GuideStep>? BuildGuide() =>
         [
             new GuideStep("Switch.Saturn.Cue", () => Loc.S.GuideSwitchSaturnCue),

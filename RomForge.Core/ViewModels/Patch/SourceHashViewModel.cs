@@ -123,9 +123,7 @@ public class SourceHashViewModel : ViewModelBase
                 AddEntry(Path.GetFileName(path), hashes);
             }
         }
-        catch (Exception) when (ct.IsCancellationRequested)
-        {
-        }
+        catch (Exception) when (ct.IsCancellationRequested) { }
         catch (Exception)
         {
             HasError = true;

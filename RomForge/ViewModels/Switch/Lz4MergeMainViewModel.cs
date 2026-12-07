@@ -31,8 +31,6 @@ public class Lz4MergeMainViewModel : BatchToolTabViewModel
 
     public ICommand OpenWorkSpaceCommand { get; }
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide()
     {
         var files = GuideFiles;

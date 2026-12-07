@@ -5,8 +5,7 @@ namespace RomForge.Core.UI.Guide;
 
 public static class GuideTarget
 {
-    public static readonly DependencyProperty KeyProperty =
-        DependencyProperty.RegisterAttached("Key", typeof(string), typeof(GuideTarget), new PropertyMetadata(null));
+    public static readonly DependencyProperty KeyProperty = DependencyProperty.RegisterAttached("Key", typeof(string), typeof(GuideTarget), new PropertyMetadata(null));
 
     public static string? GetKey(DependencyObject element) => (string?)element.GetValue(KeyProperty);
 

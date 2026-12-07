@@ -12,7 +12,6 @@ internal static class AsciiOverflowMap
     public static HashSet<int> ReadUsedCodes(byte[] messagesJson)
     {
         var used = new HashSet<int>();
-
         using var document = JsonDocument.Parse(messagesJson);
 
         foreach (var section in document.RootElement.EnumerateObject())
@@ -51,6 +50,7 @@ internal static class AsciiOverflowMap
                 continue;
 
             result.Add(((char)code, free[next]));
+
             next++;
         }
 

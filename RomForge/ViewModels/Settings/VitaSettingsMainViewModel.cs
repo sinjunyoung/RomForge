@@ -17,6 +17,7 @@ public class VitaSettingsMainViewModel : ToolTabViewModel
         set
         {
             AppConfig.Instance.VitaDownload.DownloadPath = value;
+
             OnPropertyChanged();
             OnPropertyChanged(nameof(DownloadHintVisibility));
         }
@@ -28,6 +29,7 @@ public class VitaSettingsMainViewModel : ToolTabViewModel
         set
         {
             AppConfig.Instance.VitaDownload.DeleteAfterInstall = value;
+
             OnPropertyChanged();
         }
     }
@@ -47,7 +49,6 @@ public class VitaSettingsMainViewModel : ToolTabViewModel
             if (e.PropertyName == nameof(Loc.Instance.Current))
                 OnPropertyChanged(nameof(DownloadHint));
         };
-
         BrowseDownloadPathCommand = new RelayCommand(_ => BrowseDownloadPath());
         ClearCacheCommand = new RelayCommand(_ => ClearCache());
     }

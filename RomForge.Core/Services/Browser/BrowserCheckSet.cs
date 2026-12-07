@@ -15,7 +15,6 @@ public sealed class BrowserCheckSet
         if (!value)
         {
             _paths.Remove(path);
-
             return;
         }
 

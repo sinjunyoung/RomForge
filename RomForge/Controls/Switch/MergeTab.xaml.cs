@@ -17,6 +17,7 @@ public partial class MergeTab : UserControl
     public MergeTab()
     {
         InitializeComponent();
+
         Loaded += MergeTab_Loaded;
     }
 

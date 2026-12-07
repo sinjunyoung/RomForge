@@ -19,7 +19,7 @@ public partial class EmulatorPathsControl : UserControl
     {
         e.Handled = true;
 
-        if (sender is not TextBox { Tag: string key } || DataContext is not EmulatorPathsViewModel vm)
+        if (sender is not TextBox { Tag: string key } || DataContext is not EmulatorPathsViewModel)
             return;
 
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] { Length: > 0 } paths)
@@ -30,13 +30,13 @@ public partial class EmulatorPathsControl : UserControl
         switch (key)
         {
             case "Root":
-                vm.RootPath = path;
+                EmulatorPathsViewModel.RootPath = path;
                 break;
             case "Ux0":
-                vm.Ux0Path = path;
+                EmulatorPathsViewModel.Ux0Path = path;
                 break;
             default:
-                vm.TexturesPath = path;
+                EmulatorPathsViewModel.TexturesPath = path;
                 break;
         }
     }

@@ -8,7 +8,6 @@ using RomForge.Core.UI.Guide;
 using RomForge.Core.UI.Helpers;
 using RomForge.Core.ViewModels;
 using RomForge.ViewModels.N3DS;
-using RomForge.ViewModels.Patch;
 using RomForge.ViewModels.PSP;
 using RomForge.ViewModels.PSVita;
 using RomForge.ViewModels.Settings;
@@ -86,7 +85,6 @@ public class MainViewModel : ToolTabViewModel
         {
             SetProperty(ref field, value);
             OnPropertyChanged(nameof(ActiveLogEntries));
-            OnPropertyChanged(nameof(HasHelpKey));
 
             var selected = Tools[field];
 
@@ -132,10 +130,6 @@ public class MainViewModel : ToolTabViewModel
 
     public TaskbarItemProgressState TaskbarProgressState { get; set => SetProperty(ref field, value); } = TaskbarItemProgressState.None;
 
-    public override bool HasHelpKey => SelectedViewModel?.HasHelpKey ?? false;
-
-    public override string? HelpPageKey => SelectedViewModel?.HelpPageKey;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() => SelectedViewModel?.BuildGuide();
 
     internal static MainViewModel? Current { get; set; }
@@ -143,7 +137,6 @@ public class MainViewModel : ToolTabViewModel
     public MainViewModel()
     {
         Current = this;
-
         PatchVM = new Patch.PatchMainViewModel(async (file) => await MapsToHashAndProcess(file));
         CompressVM.RunNavigatePackingSettings += CompressVM_RunNavigatePackingSettings;
         Main3DsVM.RunNavigateCerts += MainVM_RunNavigateCerts;
@@ -163,15 +156,7 @@ public class MainViewModel : ToolTabViewModel
         Tools.Add(Settings);
 
         foreach (var tool in Tools)
-        {
             RegisterChild(tool);
-
-            tool.PropertyChanged += (_, e) =>
-            {
-                if (e.PropertyName == nameof(HasHelpKey))
-                    OnPropertyChanged(nameof(HasHelpKey));
-            };
-        }
     }
 
     public async Task MapsToHashAndProcess(string fileName)
@@ -181,6 +166,7 @@ public class MainViewModel : ToolTabViewModel
         await UtilMainVM.HashVM.AddPaths([fileName]);
 
         var window = new BaseToolWindow(UtilMainVM.HashVM, tab, Loc.S.TabCalculateHash);
+
         window.Show();
 
         if (UtilMainVM.HashVM.RunCommand.CanExecute(null))

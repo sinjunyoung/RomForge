@@ -32,9 +32,7 @@ public class RenameMainViewModel : ToolTabViewModel
 
     public ObservableCollection<RenameFileItem> Items { get; } = [];
 
-    public IReadOnlyList<NamingTokenDefinition> NamingTokens => NamingTokenCatalog.Rename;
-
-    public override bool HasHelpKey => true;
+    public static IReadOnlyList<NamingTokenDefinition> NamingTokens => NamingTokenCatalog.Rename;
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [

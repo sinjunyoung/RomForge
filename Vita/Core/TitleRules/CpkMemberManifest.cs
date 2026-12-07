@@ -3,10 +3,6 @@ using Vita.Core.Models;
 
 namespace Vita.Core.TitleRules;
 
-internal sealed record CpkArchive(string Path, long Bytes, string Sha256);
-
-internal sealed record CpkMember(string Path, int Archive, long Offset, long SourceBytes, string SourceSha256, long TargetBytes, string TargetSha256, string? Delta, string? DeltaSha256);
-
 internal sealed class CpkMemberManifest
 {
     public required string TitleId { get; init; }

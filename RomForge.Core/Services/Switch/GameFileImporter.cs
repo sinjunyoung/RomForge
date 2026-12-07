@@ -4,7 +4,6 @@ using NSW.Core.Models;
 using RomForge.Core.ViewModels.Switch;
 using System.Collections.ObjectModel;
 using System.IO;
-using Common.Localization;
 
 namespace RomForge.Core.Services.Switch;
 
@@ -250,5 +249,4 @@ public sealed class GameFileImporter(ObservableCollection<GameFile> gameFiles, G
         patchSync.Attach(vm);
         patchSync.SyncPatchToPartner(vm);
     }
-
 }

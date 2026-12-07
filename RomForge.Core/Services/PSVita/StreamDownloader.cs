@@ -31,7 +31,6 @@ public static class StreamDownloader
         try
         {
             await using var target = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None, BufferSize, true);
-
             var buffer = new byte[BufferSize];
             long total = 0;
 
@@ -43,7 +42,6 @@ public static class StreamDownloader
                     break;
 
                 process?.Invoke(buffer, read);
-
                 await target.WriteAsync(buffer.AsMemory(0, read), ct);
 
                 total += read;
@@ -57,7 +55,6 @@ public static class StreamDownloader
         catch
         {
             DeleteQuietly(destinationPath);
-
             throw;
         }
     }

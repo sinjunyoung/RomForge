@@ -24,7 +24,6 @@ public static class PkgBatchDownloader
             reporter.Label = $"{Loc.S.StatusDownloading} ({i + 1}/{downloads.Count}): {item.Name}";
 
             log(Loc.S.LogNpsDownloadingItem(i + 1, downloads.Count, item.Name), LogLevel.Info);
-
             await FetchAsync(item, pkgPath, reporter, log, ct);
 
             var probe = await Task.Run(() => PkgProbe.Probe(pkgPath), ct);
@@ -49,9 +48,7 @@ public static class PkgBatchDownloader
         if (DownloadCache.IsComplete(pkgPath, item))
         {
             log(Loc.S.LogPsvDownloadReused(Path.GetFileName(pkgPath)), LogLevel.Info);
-
             reporter.AddProgress(item.Size);
-
             return;
         }
 

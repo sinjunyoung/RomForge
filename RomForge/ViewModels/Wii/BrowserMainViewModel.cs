@@ -7,8 +7,6 @@ namespace RomForge.ViewModels.Wii;
 
 public class BrowserMainViewModel : FileBrowserViewModelBase
 {
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Browser.Content", () => Loc.S.GuideWiiBrowserContent, this, () => SourcePath != null),

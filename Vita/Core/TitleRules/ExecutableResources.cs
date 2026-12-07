@@ -44,16 +44,13 @@ internal sealed class ExecutableResources : IDisposable
         {
             image?.Dispose();
             executable.Dispose();
-
             throw;
         }
     }
 
     public byte[] Read(string name)
     {
-        var resource = _resources.FirstOrDefault(r => r.Key.EndsWith($"{_marker}{name}", StringComparison.OrdinalIgnoreCase)).Value
-            ?? throw new InvalidDataException($"embedded resource not found: {name}");
-
+        var resource = _resources.FirstOrDefault(r => r.Key.EndsWith($"{_marker}{name}", StringComparison.OrdinalIgnoreCase)).Value ?? throw new InvalidDataException($"embedded resource not found: {name}");
         byte[] data = new byte[resource.Length];
 
         _image.Position = resource.Offset;
@@ -68,8 +65,7 @@ internal sealed class ExecutableResources : IDisposable
         _executable.Dispose();
     }
 
-    private static FileStream CreateTempFile(string tempDirectory, string extension)
-        => new(Path.Combine(tempDirectory, $"vf_{Guid.NewGuid():N}{extension}"), FileMode.Create, FileAccess.ReadWrite, FileShare.None, 1 << 20, FileOptions.DeleteOnClose);
+    private static FileStream CreateTempFile(string tempDirectory, string extension) => new(Path.Combine(tempDirectory, $"vf_{Guid.NewGuid():N}{extension}"), FileMode.Create, FileAccess.ReadWrite, FileShare.None, 1 << 20, FileOptions.DeleteOnClose);
 
     private static Stream OpenImage(FileStream executable, string? assemblyName, string tempDirectory)
     {
@@ -98,7 +94,6 @@ internal sealed class ExecutableResources : IDisposable
         catch
         {
             inflated.Dispose();
-
             throw;
         }
     }

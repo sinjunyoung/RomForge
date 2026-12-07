@@ -1,5 +1,4 @@
-﻿using LibHac;
-using Common.Localization;
+﻿using Common.Localization;
 using LibHac.Common;
 using LibHac.Common.Keys;
 using LibHac.Fs;

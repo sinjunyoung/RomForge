@@ -104,7 +104,6 @@ public sealed class SevenZipArchivePatchSource : IArchivePatchSource
         public Stream Open()
         {
             var diskPath = owner.ExtractToDisk(fullPath);
-
             return new FileStream(diskPath, FileMode.Open, FileAccess.Read, FileShare.Read);
         }
     }

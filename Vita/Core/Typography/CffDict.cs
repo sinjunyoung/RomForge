@@ -36,21 +36,13 @@ internal static class CffDict
                 position += 4;
             }
             else if (b0 == 30)
-            {
                 position = ReadReal(data, position, operands);
-            }
             else if (b0 >= 32 && b0 <= 246)
-            {
                 operands.Add(b0 - 139);
-            }
             else if (b0 >= 247 && b0 <= 250)
-            {
                 operands.Add((b0 - 247) * 256 + data[position++] + 108);
-            }
             else if (b0 >= 251 && b0 <= 254)
-            {
                 operands.Add(-(b0 - 251) * 256 - data[position++] - 108);
-            }
         }
 
         return result;
@@ -70,7 +62,6 @@ internal static class CffDict
                 if (nibble == 0x0F)
                 {
                     done = true;
-
                     break;
                 }
 

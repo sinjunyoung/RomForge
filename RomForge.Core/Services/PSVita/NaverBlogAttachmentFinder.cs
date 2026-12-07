@@ -7,13 +7,14 @@ using RomForge.Core.Models.PSVita;
 
 namespace RomForge.Core.Services.PSVita;
 
-public static class NaverBlogAttachmentFinder
+public static partial class NaverBlogAttachmentFinder
 {
     private const string UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
     private const string BlogReferrer = "https://blog.naver.com/";
     private const int TimeoutSeconds = 30;
 
-    private static readonly Regex DownloadUrlRegex = new(@"https?://download\.blog\.naver\.com/open/[^\s""'<>\\]+", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    [GeneratedRegex(@"https?://download\.blog\.naver\.com/open/[^\s""'<>\\]+", RegexOptions.IgnoreCase)]
+    private static partial Regex DownloadUrlRegex();
 
     public static HttpClient Client { get; } = CreateClient();
 
@@ -58,7 +59,7 @@ public static class NaverBlogAttachmentFinder
         var attachments = new List<NaverBlogAttachment>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (Match match in DownloadUrlRegex.Matches(text))
+        foreach (Match match in DownloadUrlRegex().Matches(text))
         {
             string name = GetUrlFileName(match.Value);
 

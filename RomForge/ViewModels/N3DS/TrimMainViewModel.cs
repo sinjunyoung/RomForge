@@ -23,9 +23,7 @@ public class TrimMainViewModel : ToolTabViewModel
     public ObservableCollection<TrimFileItem> FileItems { get; } = [];
 
     public bool IsTrimming { get; set { SetPropertyAndRequery(ref field, value); } }
-
-    public override bool HasHelpKey => true;
-
+    
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.Trim.List", () => Loc.S.Guide3dsTrimList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),

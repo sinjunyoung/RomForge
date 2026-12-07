@@ -7,13 +7,13 @@ internal static class StatusLanguageRefresher
     private const int PruneInterval = 512;
 
     private static readonly List<WeakReference<ProcessableItemBase>> Items = [];
-    private static readonly object Gate = new();
+    private static readonly Lock gateLock = new();
 
     static StatusLanguageRefresher() => Loc.Instance.PropertyChanged += (_, _) => RefreshAll();
 
     public static void Register(ProcessableItemBase item)
     {
-        lock (Gate)
+        lock (gateLock)
         {
             Items.Add(new WeakReference<ProcessableItemBase>(item));
 
@@ -26,7 +26,7 @@ internal static class StatusLanguageRefresher
     {
         List<ProcessableItemBase> alive = [];
 
-        lock (Gate)
+        lock (gateLock)
         {
             Items.RemoveAll(x => !x.TryGetTarget(out _));
 

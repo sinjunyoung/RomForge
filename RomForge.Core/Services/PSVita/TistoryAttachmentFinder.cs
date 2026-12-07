@@ -1,7 +1,6 @@
 ﻿using HtmlAgilityPack;
 using System.IO;
 using System.Net.Http;
-using System.Xml;
 using RomForge.Core.Models.PSVita;
 
 namespace RomForge.Core.Services.PSVita;
@@ -67,7 +66,6 @@ public static class TistoryAttachmentFinder
     {
         string urlName = GetUrlFileName(url);
         string displayName = HtmlEntity.DeEntitize(node.SelectSingleNode(".//span[contains(@class, 'name')]")?.InnerText ?? string.Empty).Trim();
-
         return new TistoryAttachment(url, displayName.Length > 0 ? displayName : urlName, urlName, GetUrlPriority(url));
     }
 
@@ -76,7 +74,6 @@ public static class TistoryAttachmentFinder
         try
         {
             string name = Uri.UnescapeDataString(Path.GetFileName(new Uri(url).LocalPath));
-
             return name.Contains('.') ? name : string.Empty;
         }
         catch (UriFormatException)
@@ -109,7 +106,6 @@ public static class TistoryAttachmentFinder
         try
         {
             string ext = Path.GetExtension(new Uri(url).LocalPath);
-
             return !string.IsNullOrEmpty(ext) && ExcludedExtensions.Contains(ext);
         }
         catch (UriFormatException)
@@ -152,9 +148,7 @@ public static class TistoryAttachmentFinder
     private static HttpClient CreateClient()
     {
         var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = true }) { Timeout = TimeSpan.FromMinutes(30) };
-
         client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
-
         return client;
     }
 }

@@ -11,7 +11,6 @@ public sealed class ChdmanCompressionOption : ViewModelBase
     {
         Value = value;
         _display = display;
-
         Loc.Instance.PropertyChanged += (_, _) => OnPropertyChanged(nameof(Display));
     }
 

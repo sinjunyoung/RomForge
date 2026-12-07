@@ -23,7 +23,6 @@ public sealed class WrittenFileTracker
             }
 
             Directory.CreateDirectory(path);
-
             _directories.AddRange(missing);
         }
     }

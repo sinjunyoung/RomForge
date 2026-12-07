@@ -27,8 +27,6 @@ public class ConverterMainViewModel : ToolTabViewModel
 
     public bool IsConverting { get; set { SetPropertyAndRequery(ref field, value); } }
 
-    public override string? HelpPageKey => "3ds-format";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.Converter.List", () => Loc.S.Guide3dsConverterList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),
@@ -86,7 +84,9 @@ public class ConverterMainViewModel : ToolTabViewModel
                 if (result?.IconPixels is not null)
                 {
                     var bitmap = BitmapSource.Create(48, 48, 96, 96, PixelFormats.Bgr32, null, result?.IconPixels, 48 * 4);
+
                     bitmap.Freeze();
+
                     vm.Icon = bitmap;
                 }
 
@@ -197,6 +197,7 @@ public class ConverterMainViewModel : ToolTabViewModel
                         }
 
                         item.Progress = 100;
+
                         MainViewModel.SetTaskbarProgress(100);
 
                         item.State = ItemStatus.Done;                        

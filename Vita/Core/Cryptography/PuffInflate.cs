@@ -152,7 +152,6 @@ internal sealed class PuffInflate
                 {
                     _bitBuf = bitBuf;
                     _bitCnt = (_bitCnt - len) & 7;
-
                     return h.Symbol[index + (code - first)];
                 }
 

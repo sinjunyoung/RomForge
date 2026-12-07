@@ -75,7 +75,6 @@ internal sealed class PackageManifestGenerator(string titleId, MergeGroup group,
             byte[] output = await UniversalPatcher.ApplyPatchAsync(source, ReadPatch(entry), null, ct);
 
             Verify("result", output, entry.TargetSize, entry.TargetSha256);
-
             await emit(new ExpandedFile(PatchShared.NormalizeZipPath(entry.Destination), output));
 
             return true;
@@ -83,9 +82,7 @@ internal sealed class PackageManifestGenerator(string titleId, MergeGroup group,
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             log($"{titleId} {entry.Destination}: {ex.Message}", LogLevel.Error);
-
             onBytes(entry.TargetSize);
-
             return false;
         }
     }

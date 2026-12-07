@@ -103,15 +103,13 @@ public class NormalPatchMainViewModel : ProgressToolTabViewModel, IPatchViewMode
         }
     }
 
-    public IReadOnlyList<NamingTokenDefinition> NamingTokens => NamingTokenCatalog.Patch;
+    public static IReadOnlyList<NamingTokenDefinition> NamingTokens => NamingTokenCatalog.Patch;
 
     public string? NamingPreview { get; private set { SetProperty(ref field, value); } }
 
     public Func<IReadOnlyList<ArchiveCandidate>, Task<string?>>? RequestSourceSelectionAsync { get; set; }
 
     public string SourceLabel => Path.GetFileName(SourcePath) ?? Loc.S.HintDragOrClickSourceFile;
-
-    public override string? HelpPageKey => "patch-general";
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [

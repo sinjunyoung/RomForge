@@ -2,19 +2,13 @@
 
 namespace Patch.Core.Models;
 
-public sealed class PatchMatchOptions
+public sealed class PatchMatchOptions(IReadOnlyList<PatchTargetRule> targetRules, IReadOnlyList<string> nameStrips)
 {
     public static readonly PatchMatchOptions Empty = new([], []);
 
-    private readonly Regex[] _nameStrips;
+    private readonly Regex[] _nameStrips = [.. nameStrips.Select(TryCreate).OfType<Regex>()];
 
-    public PatchMatchOptions(IReadOnlyList<PatchTargetRule> targetRules, IReadOnlyList<string> nameStrips)
-    {
-        TargetRules = targetRules;
-        _nameStrips = [.. nameStrips.Select(TryCreate).OfType<Regex>()];
-    }
-
-    public IReadOnlyList<PatchTargetRule> TargetRules { get; }
+    public IReadOnlyList<PatchTargetRule> TargetRules { get; } = targetRules;
 
     public PatchMatchOptions WithNameStrips(IReadOnlyList<string> nameStrips) => new(TargetRules, nameStrips);
 

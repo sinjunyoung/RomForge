@@ -1,5 +1,4 @@
-﻿
-using Common.Models;
+﻿using Common.Models;
 using Common.Localization;
 using N3DS.Core.Crypto;
 using N3DS.Core.Enums;
@@ -43,13 +42,9 @@ public class InstallerMainViewModel : ProgressToolTabViewModel
             SetProperty(ref field, value);
             OnPropertyChanged(nameof(SelectedViewModel));
             OnPropertyChanged(nameof(SelectedTool));
-            OnPropertyChanged(nameof(HasHelpKey));
-            OnPropertyChanged(nameof(HelpPageKey));
             SyncLogEntries();
         }
     }
-
-    public override bool HasHelpKey => SelectedViewModel?.HasHelpKey ?? false;
 
     public ToolTabViewModel? SelectedViewModel
     {
@@ -66,15 +61,11 @@ public class InstallerMainViewModel : ProgressToolTabViewModel
                 SubTabIndex = index;
 
                 OnPropertyChanged(nameof(SelectedViewModel));
-                OnPropertyChanged(nameof(HasHelpKey));
-                OnPropertyChanged(nameof(HelpPageKey));
             }
         }
     }
 
     public ToolTabViewModel? SelectedTool => (SubTabIndex >= 0 && SubTabIndex < Tools.Count) ? Tools[SubTabIndex] : null;
-
-    public override string? HelpPageKey => SelectedViewModel?.HelpPageKey;
 
     public override IReadOnlyList<GuideStep>? BuildGuide()
     {
@@ -585,15 +576,6 @@ public class InstallerMainViewModel : ProgressToolTabViewModel
         foreach (var tool in AllTabs)
         {
             RegisterChild(tool);
-
-            tool.PropertyChanged += (_, e) =>
-            {
-                if (e.PropertyName == nameof(HasHelpKey) && SelectedViewModel == tool)
-                    OnPropertyChanged(nameof(HasHelpKey));
-
-                if (e.PropertyName == nameof(HelpPageKey) && SelectedViewModel == tool)
-                    OnPropertyChanged(nameof(HelpPageKey));
-            };
 
             var logProp = tool.GetType().GetProperty(nameof(LogEntries));
 

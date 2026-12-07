@@ -20,6 +20,7 @@ public partial class TistoryTab : UserControl
     public TistoryTab()
     {
         InitializeComponent();
+
         DataContextChanged += TistoryTab_DataContextChanged;
     }
 
@@ -134,10 +135,9 @@ public partial class TistoryTab : UserControl
         if (sender is CheckBox headerCheckBox && lvFiles.ItemsSource is IEnumerable<TistoryDownloadItem> items)
         {
             bool isChecked = headerCheckBox.IsChecked == true;
+
             foreach (var item in items)
-            {
                 item.IsSelected = isChecked;
-            }
         }
     }
 }

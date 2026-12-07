@@ -13,14 +13,12 @@ public static class PatchInstallPlanner
         if (game == null)
         {
             log(Loc.S.LogPsvPatchGameNotFound(patch.TitleId, patch.Name), LogLevel.Error);
-
             return null;
         }
 
         if (!game.Game.HasKey || string.IsNullOrWhiteSpace(game.Game.Url))
         {
             log(Loc.S.LogNpsKeyMissingSkipped(patch.TitleId, patch.Name), LogLevel.Error);
-
             return null;
         }
 
@@ -42,7 +40,6 @@ public static class PatchInstallPlanner
         if (candidates.Count == 0)
         {
             log(Loc.S.LogPsvPatchUpdateFallback(patch.TitleId, required, "-"), LogLevel.Info);
-
             return null;
         }
 
@@ -52,7 +49,6 @@ public static class PatchInstallPlanner
             return exact;
 
         var versionComparer = Comparer<string>.Create(NpsCatalogService.CompareVersion);
-
         var fallback = candidates
             .Where(u => NpsCatalogService.CompareVersion(u.Version, required) > 0)
             .OrderBy(u => u.Version, versionComparer)

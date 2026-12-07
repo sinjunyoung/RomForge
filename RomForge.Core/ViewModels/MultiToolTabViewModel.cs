@@ -8,9 +8,7 @@ namespace RomForge.Core.ViewModels;
 
 public abstract class MultiToolTabViewModel : ToolTabViewModel
 {
-    public int SubTabIndex { get; set { SetProperty(ref field, value); OnPropertyChanged(nameof(HasHelpKey)); SyncLogEntries(); } }
-
-    public override bool HasHelpKey => SelectedViewModel?.HasHelpKey ?? false;
+    public int SubTabIndex { get; set { SetProperty(ref field, value); SyncLogEntries(); } }
 
     public ToolTabViewModel? SelectedViewModel
     {
@@ -25,15 +23,12 @@ public abstract class MultiToolTabViewModel : ToolTabViewModel
                 {
                     SubTabIndex = index;
                     OnPropertyChanged(nameof(SelectedViewModel));
-                    OnPropertyChanged(nameof(HasHelpKey));
                 }
             }
         }
     }
 
     public ToolTabViewModel? SelectedTool => (SubTabIndex >= 0 && SubTabIndex < Tools.Count) ? Tools[SubTabIndex] : null;
-
-    public override string? HelpPageKey => SelectedViewModel?.HelpPageKey;
 
     public override IReadOnlyList<GuideStep>? BuildGuide() => SelectedViewModel?.BuildGuide();
 

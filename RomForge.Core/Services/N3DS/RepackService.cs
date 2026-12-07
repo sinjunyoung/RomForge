@@ -21,7 +21,6 @@ public class RepackService(Action<string, LogLevel> log, Func<string?> getPatchP
         log(Loc.S.LogUnpackStart, LogLevel.Highlight);
 
         await using var source = await OpenSourceAsync(inputPath, keyStore, ct);
-
         long totalBytes = 0;
 
         foreach (var content in source.Contents)

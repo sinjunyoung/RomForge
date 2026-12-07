@@ -15,6 +15,7 @@ public partial class UpdateWindow : Window
 {
     private readonly GitHubRelease _release;
     private readonly bool _canInstall;
+
     private CancellationTokenSource? _cts;
 
     public UpdateWindow(GitHubRelease release)
@@ -24,7 +25,6 @@ public partial class UpdateWindow : Window
         _release = release;
         _canInstall = UpdateInstaller.CanInstall(release);
         DataContext = release;
-
         UpdateButtonText.Text = _canInstall ? Loc.S.ButtonUpdate : Loc.S.ButtonDownload;
     }
 
@@ -41,7 +41,6 @@ public partial class UpdateWindow : Window
     protected override void OnClosing(CancelEventArgs e)
     {
         _cts?.Cancel();
-
         base.OnClosing(e);
     }
 
@@ -129,6 +128,7 @@ public partial class UpdateWindow : Window
         if (!_canInstall)
         {
             OpenReleasePage();
+
             DialogResult = true;
 
             return;
@@ -147,12 +147,9 @@ public partial class UpdateWindow : Window
             StatusText.Text = Loc.S.UpdateRestarting;
 
             UpdateInstaller.Launch(prepared);
-
             Application.Current.Shutdown();
         }
-        catch (OperationCanceledException)
-        {
-        }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
             MessageBoxHelper.ShowError(Loc.S.ErrUpdateInstallFailed(ex.Message));
@@ -167,10 +164,7 @@ public partial class UpdateWindow : Window
     private void OnProgress(UpdateProgress progress)
     {
         DownloadProgress.Value = progress.Percent;
-
-        StatusText.Text = progress.Stage == UpdateStage.Downloading
-            ? $"{Loc.S.UpdateDownloading} {progress.Percent:0}%"
-            : Loc.S.UpdatePreparing;
+        StatusText.Text = progress.Stage == UpdateStage.Downloading ? $"{Loc.S.UpdateDownloading} {progress.Percent:0}%" : Loc.S.UpdatePreparing;
     }
 
     private void OpenReleasePage()

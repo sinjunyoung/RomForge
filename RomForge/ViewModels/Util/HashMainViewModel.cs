@@ -51,8 +51,6 @@ public class HashMainViewModel : BatchToolTabViewModel
 
     public event Action<HashFileItem>? ScrollToItemRequested;
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Util.Hash.Options", () => Loc.S.GuideUtilHashOptions),

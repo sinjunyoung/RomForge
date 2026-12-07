@@ -19,6 +19,7 @@ public partial class BundleUnpackTab : UserControl
     public BundleUnpackTab()
     {
         InitializeComponent();
+
         DataContextChanged += BundleUnpackTab_DataContextChanged;
     }
 

@@ -2,10 +2,8 @@
 using Common;
 using Microsoft.Win32;
 using RomForge.Core.Models.Patch;
-using RomForge.Core.UI.Helpers;
 using RomForge.Core.ViewModels.Patch;
 using RomForge.ViewModels;
-using RomForge.ViewModels.Patch;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,6 +27,7 @@ public partial class NormalTab : UserControl
     public NormalTab()
     {
         InitializeComponent();
+
         Loaded += (_, _) =>
         {
             if (ViewModel != null)

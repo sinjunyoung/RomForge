@@ -13,7 +13,6 @@ internal sealed class CffIndex
         {
             offsets = [];
             End = position + 2;
-
             return;
         }
 

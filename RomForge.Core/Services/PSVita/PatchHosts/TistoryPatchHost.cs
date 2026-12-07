@@ -15,9 +15,7 @@ public sealed class TistoryPatchHost : IPatchHostDownloader
         if (attachments.Count == 0)
             throw new InvalidOperationException(Loc.S.ErrPsvPatchTistoryNoAttachment(patchLink.Url));
 
-        var attachment = patchLink.HasSelector
-            ? PatchFileSelector.Select(attachments, a => [a.Name, a.UrlName], patchLink)
-            : attachments.OrderByDescending(a => a.Priority).First();
+        var attachment = patchLink.HasSelector ? PatchFileSelector.Select(attachments, a => [a.Name, a.UrlName], patchLink) : attachments.OrderByDescending(a => a.Priority).First();
 
         log(Loc.S.LogPsvPatchTistoryAttachment(attachment.Name.Length > 0 ? attachment.Name : attachment.Url), LogLevel.Info);
 

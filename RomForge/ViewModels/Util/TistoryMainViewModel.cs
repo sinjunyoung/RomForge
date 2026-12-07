@@ -17,6 +17,7 @@ namespace RomForge.ViewModels.Util;
 public class TistoryMainViewModel : BatchToolTabViewModel
 {
     private static readonly char[] separator = ['\r', '\n'];
+
     private CancellationTokenSource _cts = new();
 
     public ObservableCollection<TistoryDownloadItem> FileItems { get; } = [];
@@ -48,8 +49,6 @@ public class TistoryMainViewModel : BatchToolTabViewModel
                 AppConfig.Instance.Tistory.AutoExtractAfterDownload = value;
         }
     } = AppConfig.Instance.Tistory.AutoExtractAfterDownload;
-
-    public override string? HelpPageKey => "util-tistory";
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [

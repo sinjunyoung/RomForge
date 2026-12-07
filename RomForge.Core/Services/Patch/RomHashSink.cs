@@ -75,7 +75,6 @@ public sealed class RomHashSink : Stream
     public override void Write(ReadOnlySpan<byte> buffer)
     {
         ThrowIfFaulted();
-
         _cts.Token.ThrowIfCancellationRequested();
 
         while (buffer.Length > 0)

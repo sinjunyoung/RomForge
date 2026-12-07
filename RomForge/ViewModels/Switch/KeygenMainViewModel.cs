@@ -15,8 +15,6 @@ public class KeygenMainViewModel : ProgressToolTabViewModel
 {
     private readonly Stopwatch _totalSw = new();
 
-    public override string? HelpPageKey => "switch-version-ignore";
-
     public override IReadOnlyList<GuideStep>? BuildGuide()
     {
         var files = GuideFiles;

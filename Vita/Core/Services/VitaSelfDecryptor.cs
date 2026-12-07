@@ -47,8 +47,7 @@ internal static class VitaSelfDecryptor
         Entry(5, 0, MaxVersion, "12D64D0172495226010A687DE245A73DE028B3561E25E69BABC325636F3CAE0A", "F149EED1757E5A915B24309795BFC380")
     ];
 
-    private static KeyEntry Entry(int revision, ulong min, ulong max, string key, string iv)
-        => new(min, max, revision, Convert.FromHexString(key), Convert.FromHexString(iv));
+    private static KeyEntry Entry(int revision, ulong min, ulong max, string key, string iv) => new(min, max, revision, Convert.FromHexString(key), Convert.FromHexString(iv));
 
     public static bool IsSelf(ReadOnlySpan<byte> data) => data.Length >= 0x80 && BinaryPrimitives.ReadUInt32LittleEndian(data) == SceMagic;
 
@@ -65,7 +64,6 @@ internal static class VitaSelfDecryptor
         uint selfType = U32(self, (int)appInfoOffset + 12);
         ulong sysVersion = U64(self, (int)appInfoOffset + 16);
         int phnum = U16(self, (int)elfOffset + 44);
-
         var phdrs = new List<Phdr>(phnum);
         var segmentInfos = new List<SegmentInfo>(phnum);
         bool encrypted = false;
@@ -159,20 +157,15 @@ internal static class VitaSelfDecryptor
         int headerLength = (int)U64(self, 16);
         int datLength = headerLength - (int)metadataOffset - 48;
         var dat = self.AsSpan((int)metadataOffset + 48, datLength).ToArray();
-
         var metadataKey = Select(MetadataKeys, sysVersion, keyRevision);
         var npdrmKey = Select(NpdrmKeys, sysVersion, keyRevision >= 2 ? 1 : 0);
-
         byte[] predec = CbcDecrypt(npdrmKey.Key, npdrmKey.Iv, klicensee);
         byte[] decIn = CbcDecrypt(predec, npdrmKey.Iv, dat.AsSpan(0, MetadataInfoSize).ToArray());
         byte[] dec = CbcDecrypt(metadataKey.Key, metadataKey.Iv, decIn);
-
         byte[] segKey = dec.AsSpan(0, 16).ToArray();
         byte[] segIv = dec.AsSpan(32, 16).ToArray();
-
         int restLength = (datLength - MetadataInfoSize) & ~15;
         byte[] dec1 = CbcDecrypt(segKey, segIv, dat.AsSpan(MetadataInfoSize, restLength).ToArray());
-
         uint sectionCount = U32(dec1, 12);
         uint keyCount = U32(dec1, 16);
         int start = MetadataHeaderSize + (int)sectionCount * MetadataSectionSize;
@@ -200,22 +193,21 @@ internal static class VitaSelfDecryptor
 
     private static byte[] MakeFself(byte[] elf, ulong authId, FselfLayout layout)
     {
+        const int appInfoOffset = 0x80;
+        const int elfOffset = 0x80 + 0x20;
+        const int control5Size = 0x110;
+        const int control6Size = 0x110;
+        const int control7Size = 0x50;
+
         int fileSize = elf.Length;
         int phnum = U16(elf, 44);
         int phoff = (int)U32(elf, 28);
         int phentsize = U16(elf, 42);
-
-        var output = new byte[HeaderLength + fileSize];
-
-        const int appInfoOffset = 0x80;
-        const int elfOffset = 0x80 + 0x20;
+        var output = new byte[HeaderLength + fileSize];        
         int phdrOffset = (elfOffset + ElfHeaderSize + 0xF) & ~0xF;
         int sectionInfoOffset = layout == FselfLayout.Vita3K ? (phdrOffset + PhdrSize) * phnum : phdrOffset + PhdrSize * phnum;
         int versionOffset = sectionInfoOffset + SegmentInfoSize * phnum;
-        int controlOffset = versionOffset + 16;
-        const int control5Size = 0x110;
-        const int control6Size = 0x110;
-        const int control7Size = 0x50;
+        int controlOffset = versionOffset + 16;        
 
         W32(output, 0, SceMagic);
         W32(output, 4, 3);
@@ -236,7 +228,6 @@ internal static class VitaSelfDecryptor
         W64(output, 0x68, (ulong)controlOffset);
         W64(output, 0x70, control5Size + control6Size + control7Size);
         W64(output, 0x78, 0);
-
         W64(output, appInfoOffset, authId);
         W32(output, appInfoOffset + 8, 0);
         W32(output, appInfoOffset + 12, 8);
@@ -250,6 +241,7 @@ internal static class VitaSelfDecryptor
         output[elfOffset + 4] = 1;
         output[elfOffset + 5] = 1;
         output[elfOffset + 6] = 1;
+
         W16(output, elfOffset + 16, U16(elf, 16));
         W16(output, elfOffset + 18, 0x28);
         W32(output, elfOffset + 20, 1);
@@ -287,7 +279,6 @@ internal static class VitaSelfDecryptor
         W32(output, versionOffset + 4, 0);
         W32(output, versionOffset + 8, 16);
         W32(output, versionOffset + 12, 0);
-
         W32(output, controlOffset, 5);
         W32(output, controlOffset + 4, control5Size);
         W32(output, controlOffset + 8, 1);
@@ -303,7 +294,6 @@ internal static class VitaSelfDecryptor
 
         W32(output, c7, 7);
         W32(output, c7 + 4, control7Size);
-
         Buffer.BlockCopy(elf, 0, output, HeaderLength, fileSize);
 
         return output;
@@ -323,9 +313,7 @@ internal static class VitaSelfDecryptor
     private static byte[] CbcDecrypt(byte[] key, byte[] iv, byte[] data)
     {
         using var aes = Aes.Create();
-
         aes.Key = key;
-
         return aes.DecryptCbc(data, iv, PaddingMode.None);
     }
 
@@ -339,9 +327,7 @@ internal static class VitaSelfDecryptor
 
             z.CopyTo(output);
         }
-        catch (InvalidDataException)
-        {
-        }
+        catch (InvalidDataException) { }
 
         return output.ToArray();
     }

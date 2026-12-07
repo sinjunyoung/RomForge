@@ -163,8 +163,6 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         _patchCts.Cancel();
     }
 
-    public override string? HelpPageKey => "3ds-merge";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.Repack.Source", () => Loc.S.Guide3dsRepackSource),

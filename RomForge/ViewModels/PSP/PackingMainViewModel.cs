@@ -33,8 +33,6 @@ public class PackingMainViewModel : ProgressToolTabViewModel
 
     public bool CanRun => !IsLocked && Files.FileItems.Count > 0 && !Images.IsDownloading;
 
-    public override string? HelpPageKey => "psp-pbp-convert";
-
     public int MediaTabIndex { get; set { SetProperty(ref field, value); } }
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>

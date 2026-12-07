@@ -25,7 +25,6 @@ public static class TitleExtraInstaller
             ct.ThrowIfCancellationRequested();
 
             string relative = extra.TargetPath.StartsWith(TexturesPrefix, StringComparison.OrdinalIgnoreCase) ? extra.TargetPath[TexturesPrefix.Length..] : extra.TargetPath;
-
             using var stream = sink.Open(relative);
 
             accessor.CopyTo(extra.Raw, stream);
@@ -39,14 +38,12 @@ public static class TitleExtraInstaller
     public static bool HasExtraFiles(string patchPath, string titleId)
     {
         using var accessor = SourceAccessorFactory.Open(patchPath);
-
         return Collect(accessor, titleId).Count > 0;
     }
 
     private static List<ExtraPatchFile> Collect(ISourceAccessor accessor, string titleId)
     {
         var files = accessor.EnumerateAllFiles().Select(raw => new PatchContainerFile(PatchShared.NormalizeZipPath(raw), raw)).ToList();
-
         return [.. TitleRuleRegistry.SelectExtraFiles(titleId, files).Where(e => !e.TargetPath.Split('/').Contains(".."))];
     }
 }

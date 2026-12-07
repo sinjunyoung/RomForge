@@ -2,7 +2,6 @@
 using RomForge.Core.ViewModels.Switch;
 using System.Globalization;
 using System.IO;
-using System.Windows.Media;
 
 namespace RomForge.Core.Services.Switch;
 

@@ -212,9 +212,7 @@ public sealed class PatchPlan
     public static bool MatchesLoosely(PatchFileEntry entry, IEnumerable<string> targetPaths, PatchMatchOptions? options = null)
     {
         string stripped = options?.StripName(entry.BaseName) ?? entry.BaseName;
-
         bool nameHit = targetPaths.Any(t => NameMatches(FileNameOf(t), entry.BaseName) || NameMatches(FileNameOf(t), stripped));
-
         return nameHit && PatchMatchPolicy.AllowsLooseNameMatch(DetectFormat(entry.File));
     }
 
@@ -223,7 +221,6 @@ public sealed class PatchPlan
         byte[] header = new byte[8];
         using var stream = file.OpenRead();
         int read = stream.ReadAtLeast(header, header.Length, throwOnEndOfStream: false);
-
         return UniversalPatcher.DetectFormat(header.AsSpan(0, read));
     }
 

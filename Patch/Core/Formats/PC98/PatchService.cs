@@ -1,5 +1,4 @@
 using Common.Localization;
-using Common;
 using Common.Models;
 using Common.Services;
 using Patch.Core.Formats.PC98.Models;

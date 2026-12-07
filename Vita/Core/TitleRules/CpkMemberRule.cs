@@ -7,8 +7,7 @@ internal sealed class CpkMemberRule(string titleId) : ITitleRule
 {
     public string TitleId { get; } = titleId;
 
-    public IReadOnlyList<PatchContainerFile> RewritePatchFiles(ContentCategory category, IReadOnlyList<PatchContainerFile> files)
-        => [.. files.Where(f => !IsPayload(f.Path))];
+    public IReadOnlyList<PatchContainerFile> RewritePatchFiles(ContentCategory category, IReadOnlyList<PatchContainerFile> files) => [.. files.Where(f => !IsPayload(f.Path))];
 
     public long EstimateGeneratedSize(MergeGroup group, OutputTarget target)
     {
@@ -41,7 +40,6 @@ internal sealed class CpkMemberRule(string titleId) : ITitleRule
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             log($"{TitleId} manifest: {ex.Message}", LogLevel.Error);
-
             return new GenerationResult(1, 0);
         }
 
@@ -51,9 +49,6 @@ internal sealed class CpkMemberRule(string titleId) : ITitleRule
         return await new CpkMemberGenerator(TitleId, group, manifest, emit, onBytes, log).GenerateAsync(tempDirectory, ct);
     }
 
-    private static bool IsPayload(string path)
-        => path.Equals("manifest.json", StringComparison.OrdinalIgnoreCase)
-            || path.EndsWith("/manifest.json", StringComparison.OrdinalIgnoreCase)
-            || path.StartsWith("deltas/", StringComparison.OrdinalIgnoreCase)
-            || path.Contains("/deltas/", StringComparison.OrdinalIgnoreCase);
+    private static bool IsPayload(string path) => path.Equals("manifest.json", StringComparison.OrdinalIgnoreCase) || 
+        path.EndsWith("/manifest.json", StringComparison.OrdinalIgnoreCase) || path.StartsWith("deltas/", StringComparison.OrdinalIgnoreCase) || path.Contains("/deltas/", StringComparison.OrdinalIgnoreCase);
 }

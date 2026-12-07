@@ -1,6 +1,6 @@
 using Common.Models;
 using Common.Services;
-using RomForge.Core.Services.Browser;
+using RomForge.Core.Models.Browser;
 using System.Windows;
 
 namespace RomForge.Core.ViewModels.Browser;
@@ -43,13 +43,10 @@ public sealed class BrowserItemViewModel(Action<BrowserItemViewModel, bool> onCh
     public void SetCheckState(bool isChecked, bool isEnabled)
     {
         _suppress = true;
-
         IsChecked = isChecked;
         IsCheckEnabled = isEnabled;
-
         _suppress = false;
     }
 
-    public static BrowserItemViewModel From(BrowserListEntry entry, Action<BrowserItemViewModel, bool> onChecked)
-        => new(onChecked) { Name = entry.Name, FullPath = entry.FullPath, IsDirectory = entry.IsDirectory, File = entry.File };
+    public static BrowserItemViewModel From(BrowserListEntry entry, Action<BrowserItemViewModel, bool> onChecked) => new(onChecked) { Name = entry.Name, FullPath = entry.FullPath, IsDirectory = entry.IsDirectory, File = entry.File };
 }

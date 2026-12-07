@@ -11,7 +11,7 @@ public sealed class HexViewerViewModel(string fileName, HexRowSource rows, long 
 
     public string SizeText { get; } = FileSize.FormatSize(length);
 
-    public IReadOnlyList<HexEncodingOption> Encodings => HexEncodingOption.All;
+    public static IReadOnlyList<HexEncodingOption> Encodings => HexEncodingOption.All;
 
     public HexEncodingOption SelectedEncoding { get; set { SetProperty(ref field, value); } } = HexEncodingOption.Default;
 }

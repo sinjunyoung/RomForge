@@ -40,8 +40,8 @@ public sealed class ZipArchivePatchSource : IArchivePatchSource
                     throw new ArchivePasswordRequiredException(path);
 
                 var probe = encrypted.OrderBy(e => e.Size).First();
-
                 using var probeStream = probe.OpenEntryStream();
+
                 probeStream.CopyTo(Stream.Null);
             }
 

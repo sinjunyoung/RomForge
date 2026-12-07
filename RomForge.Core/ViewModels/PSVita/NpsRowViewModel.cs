@@ -19,15 +19,7 @@ public class NpsRowViewModel(NpsCatalogItem item, NpsCatalogGame? game, bool isC
 
     public string ExpandGlyph => !HasChildren ? string.Empty : IsExpanded ? "▼" : "▶";
 
-    public bool IsChecked
-    {
-        get => isChecked(Item);
-        set
-        {
-            setChecked(Item, value);
-            OnPropertyChanged();
-        }
-    }
+    public bool IsChecked { get => isChecked(Item); set { setChecked(Item, value); OnPropertyChanged(); } }
 
     public ContentCategory Category => Item.Kind switch
     {

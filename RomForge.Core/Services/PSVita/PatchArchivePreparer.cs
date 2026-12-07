@@ -36,7 +36,6 @@ public static class PatchArchivePreparer
 
             default:
                 MoveRawFile(rawPath, folderPath, link);
-
                 return folderPath;
         }
     }
@@ -92,7 +91,6 @@ public static class PatchArchivePreparer
         string zipPath = Path.Combine(workDir, "patch.zip");
 
         File.Move(sourcePath, zipPath, true);
-
         return UnwrapNestedPatchZip(zipPath, workDir);
     }
 

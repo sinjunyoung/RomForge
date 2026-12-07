@@ -53,7 +53,6 @@ public sealed class WiiUBrowserSession : IBrowserSession
             foreach (string path in paths)
             {
                 ct.ThrowIfCancellationRequested();
-
                 sources.AddRange(Converter.OpenSources(path, keysTxtPath));
             }
 
@@ -84,7 +83,6 @@ public sealed class WiiUBrowserSession : IBrowserSession
             while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
             {
                 destination.Write(buffer, 0, read);
-
                 onProgress?.Invoke(read);
             }
         }

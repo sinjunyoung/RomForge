@@ -9,7 +9,6 @@ using RomForge.Core.UI.Guide;
 using RomForge.Core.ViewModels.PSVita;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using Vita.Core.Models;
@@ -37,8 +36,6 @@ public class DecryptMainViewModel : ProgressToolTabViewModel
     }
 
     public Visibility OutputHintVisibility => string.IsNullOrWhiteSpace(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
-
-    public override bool HasHelpKey => true;
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [

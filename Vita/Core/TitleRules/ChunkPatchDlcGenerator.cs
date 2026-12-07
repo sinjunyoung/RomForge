@@ -1,5 +1,4 @@
 ﻿using Common.Models;
-using Vita.Core.Models;
 
 namespace Vita.Core.TitleRules;
 

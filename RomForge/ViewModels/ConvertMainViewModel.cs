@@ -73,8 +73,6 @@ public class ConvertMainViewModel : ToolTabViewModel
 
     public string? OutputPath { get => AppConfig.Instance.OutputFolders.ConvertOutputPath; set {  AppConfig.Instance.OutputFolders.ConvertOutputPath = value; OnPropertyChanged(); } }
 
-    public override string? HelpPageKey => "convert";
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Convert.List", () => Loc.S.GuideConvertList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),

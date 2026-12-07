@@ -1,13 +1,9 @@
 ﻿using Common.Localization;
 using Common.Services;
 using Microsoft.Win32;
-using RomForge.Controls.Settings;
-using RomForge.Controls.Util;
 using RomForge.Core;
 using RomForge.Core.Models.Compression;
 using RomForge.ViewModels;
-using RomForge.ViewModels.Settings;
-using RomForge.Views;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,6 +21,7 @@ public partial class CompressTab : UserControl
     public CompressTab()
     {
         InitializeComponent();
+
         DataContextChanged += CompressTab_DataContextChanged;
     }
 

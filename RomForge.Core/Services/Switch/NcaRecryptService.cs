@@ -18,9 +18,7 @@ public static class NcaRecryptService
         if (nca.Header.KeyGeneration == newKeyGeneration)
         {
             inputStream.Position = 0;
-
             await Utils.CopyStreamAsync(inputStream, outputStream, onRead, ct);
-
             return;
         }
 

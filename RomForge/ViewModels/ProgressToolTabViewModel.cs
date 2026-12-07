@@ -24,37 +24,13 @@ public abstract class ProgressToolTabViewModel : ToolTabViewModel
         };
     }
 
-    public int ProgressPct
-    {
-        get;
-        set
-        {
-            SetProperty(ref field, value);
-            MainViewModel.SetTaskbarProgress(field);
-        }
-    }
+    public int ProgressPct { get; set { SetProperty(ref field, value); MainViewModel.SetTaskbarProgress(field); } }
 
-    public string ProgressLabel
-    {
-        get => _hasCustomProgressLabel ? field : Loc.S.StatusWaiting;
-        set
-        {
-            _hasCustomProgressLabel = true;
-            SetProperty(ref field, value);
-        }
-    } = string.Empty;
+    public string ProgressLabel { get => _hasCustomProgressLabel ? field : Loc.S.StatusWaiting; set { _hasCustomProgressLabel = true; SetProperty(ref field, value); } } = string.Empty;
 
     public string ProgressPercent { get; set { SetProperty(ref field, value); } } = string.Empty;
 
-    public string ProgressTime
-    {
-        get => _hasCustomProgressTime ? field : Loc.S.ProgressElapsed("00:00");
-        set
-        {
-            _hasCustomProgressTime = true;
-            SetProperty(ref field, value);
-        }
-    } = string.Empty;
+    public string ProgressTime { get => _hasCustomProgressTime ? field : Loc.S.ProgressElapsed("00:00"); set { _hasCustomProgressTime = true; SetProperty(ref field, value); } } = string.Empty;
 
     public string ProgressSpeed { get; set { SetProperty(ref field, value); } } = string.Empty;
 

@@ -115,7 +115,6 @@ public static class PatchOutputBuilder
                         if (writtenEntries.Contains(entryPath))
                         {
                             reporter.AddProgress(appEntry.FileEntry.Size);
-
                             continue;
                         }
 
@@ -143,7 +142,6 @@ public static class PatchOutputBuilder
                             if (!WriteOwnedFile(sink, writtenEntries, owner, group, relativePath, size, reporter, log, ct))
                             {
                                 failedFiles++;
-
                                 continue;
                             }
 
@@ -182,7 +180,6 @@ public static class PatchOutputBuilder
     private static Task<GenerationResult> WriteGeneratedAsync(IDecryptSink sink, HashSet<string> writtenEntries, MergeGroup group, OutputTarget target, string tempDirectory, ProgressReporter reporter, Action<string, LogLevel> log, CancellationToken ct)
     {
         string prefix = PatchShared.GetPatchedPrefix(group.Category, target);
-
         return TitleRuleRegistry.GenerateFilesAsync(group.TitleId, group, target, tempDirectory, file => WriteEntryAsync(sink, writtenEntries, PatchShared.BuildEntryPath(prefix, group, file.RelativePath), file.Data, file.Data.Length, reporter, ct), reporter.AddProgress, log, ct);
     }
 
@@ -200,7 +197,6 @@ public static class PatchOutputBuilder
         if (payload.Bytes is { } bytes)
         {
             await WriteEntryAsync(sink, writtenEntries, entryPath, bytes, estimatedSize, reporter, ct);
-
             return;
         }
 

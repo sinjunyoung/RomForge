@@ -75,7 +75,7 @@ internal sealed class CriUtfTable
 
     public static CriUtfTable Parse(byte[] data) => new(data);
 
-    public CriUtfTable Clone() => new(Data.ToArray());
+    public CriUtfTable Clone() => new([.. Data]);
 
     public bool HasColumn(string name) => columns.ContainsKey(name);
 
@@ -120,12 +120,10 @@ internal sealed class CriUtfTable
             case 4:
             case 5:
                 BinaryPrimitives.WriteUInt32BigEndian(span, checked((uint)value));
-
                 break;
             case 6:
             case 7:
                 BinaryPrimitives.WriteUInt64BigEndian(span, checked((ulong)value));
-
                 break;
             default:
                 throw new NotSupportedException($"UTF column {name} has unsupported type {column.Type}");

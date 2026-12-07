@@ -3,8 +3,8 @@ using Common.Models;
 using Common.Services;
 using NSW.Core;
 using NSW.Core.Services;
+using RomForge.Core.Models.Browser;
 using RomForge.Core.Models.Switch;
-using RomForge.Core.Services.Browser;
 using RomForge.Core.UI.Guide;
 using System.IO;
 
@@ -12,8 +12,6 @@ namespace RomForge.ViewModels.Switch;
 
 public class BrowserMainViewModel : FileBrowserViewModelBase
 {
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Browser.Content", () => Loc.S.GuideSwitchBrowserContent, this, () => SourcePath != null),

@@ -40,7 +40,6 @@ public sealed class PfsGameDataCipher
     {
         using var hmac = new HMACSHA1(HmacKey0);
         byte[] digest = hmac.ComputeHash(dbSeed.ToArray());
-
         return digest.AsSpan(0, 16).ToArray();
     }
 

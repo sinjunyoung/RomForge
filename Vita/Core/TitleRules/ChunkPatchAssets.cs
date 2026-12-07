@@ -6,32 +6,19 @@ using Vita.Core.Services;
 
 namespace Vita.Core.TitleRules;
 
-internal sealed class ChunkPatchAssets
+internal sealed class ChunkPatchAssets(IReadOnlyList<PatchContainerFile> files, ISourceAccessor accessor)
 {
+    private readonly JsonSerializerOptions _jsonOptions = new() { AllowTrailingCommas = true };
     private const string ManifestSuffix = "translations/ftx_texture_map.json";
     private const string ImageFolder = "/textures/kr/ui/";
     private const string VariantImageFolder = "/textures/kr/ui_xbutton/";
-
-    private readonly IReadOnlyList<PatchContainerFile> files;
-    private readonly ISourceAccessor accessor;
-    private readonly PatchContainerFile? manifestFile;
-    private readonly Dictionary<string, PatchContainerFile> images;
-    private readonly Dictionary<string, PatchContainerFile> variantImages;
-    private Dictionary<string, FtxTextureInfo>? manifest;
-
-    public ChunkPatchAssets(IReadOnlyList<PatchContainerFile> files, ISourceAccessor accessor)
-    {
-        this.files = files;
-        this.accessor = accessor;
-
-        manifestFile = files
+    private readonly PatchContainerFile? manifestFile = files
             .Where(f => f.Path.EndsWith(ManifestSuffix, StringComparison.OrdinalIgnoreCase))
             .OrderBy(f => f.Path.Count(c => c == '/'))
             .FirstOrDefault();
-
-        images = IndexImages(files, ImageFolder);
-        variantImages = IndexImages(files, VariantImageFolder);
-    }
+    private readonly Dictionary<string, PatchContainerFile> images = IndexImages(files, ImageFolder);
+    private readonly Dictionary<string, PatchContainerFile> variantImages = IndexImages(files, VariantImageFolder);
+    private Dictionary<string, FtxTextureInfo>? manifest;
 
     public bool HasTextures => manifestFile is not null && images.Count > 0;
 
@@ -63,7 +50,6 @@ internal sealed class ChunkPatchAssets
     private Dictionary<string, FtxTextureInfo> LoadManifest()
     {
         byte[] bytes = accessor.ReadAllBytes(manifestFile!.Raw);
-
-        return JsonSerializer.Deserialize<Dictionary<string, FtxTextureInfo>>(bytes, new JsonSerializerOptions { AllowTrailingCommas = true }) ?? [];
+        return JsonSerializer.Deserialize<Dictionary<string, FtxTextureInfo>>(bytes, _jsonOptions) ?? [];
     }
 }

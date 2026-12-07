@@ -10,8 +10,7 @@ internal sealed class OutlineGlyphRasterizer : IGlyphRasterizer
     private readonly ConcurrentDictionary<string, SfntFont> fonts = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<(string FontKey, string Character, double Em, double Stroke, GlyphColor Fill, GlyphColor StrokeFill), GlyphInk?> cache = new();
 
-    public GlyphInk? Render(GlyphInkRequest request)
-        => cache.GetOrAdd((request.FontKey, request.Character, request.EmSizePixels, request.StrokePixels, request.Fill, request.StrokeFill), _ => RenderGlyph(request));
+    public GlyphInk? Render(GlyphInkRequest request) => cache.GetOrAdd((request.FontKey, request.Character, request.EmSizePixels, request.StrokePixels, request.Fill, request.StrokeFill), _ => RenderGlyph(request));
 
     private GlyphInk? RenderGlyph(GlyphInkRequest request)
     {
@@ -24,10 +23,10 @@ internal sealed class OutlineGlyphRasterizer : IGlyphRasterizer
 
         double radius = Math.Max(0, request.StrokePixels);
         int pad = (int)Math.Ceiling(radius) + 2;
-        double minX = polygons.Min(p => p.Min(q => q.X));
-        double maxX = polygons.Max(p => p.Max(q => q.X));
-        double minY = polygons.Min(p => p.Min(q => q.Y));
-        double maxY = polygons.Max(p => p.Max(q => q.Y));
+        double minX = polygons.SelectMany(p => p).Min(q => q.X);
+        double maxX = polygons.SelectMany(p => p).Max(q => q.X);
+        double minY = polygons.SelectMany(p => p).Min(q => q.Y);
+        double maxY = polygons.SelectMany(p => p).Max(q => q.Y);
         int left = (int)Math.Floor(minX) - pad;
         int top = (int)Math.Floor(minY) - pad;
         int width = (int)Math.Ceiling(maxX) + pad - left;

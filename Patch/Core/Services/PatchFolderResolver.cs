@@ -21,8 +21,14 @@ public static class PatchFolderResolver
             string current = queue.Dequeue();
             string[] subDirs;
 
-            try { subDirs = Directory.GetDirectories(current); }
-            catch { continue; }
+            try 
+            { 
+                subDirs = Directory.GetDirectories(current); 
+            }
+            catch 
+            {
+                continue;
+            }
 
             foreach (string dir in subDirs)
             {
@@ -55,8 +61,14 @@ public static class PatchFolderResolver
             string current = queue.Dequeue();
             string[] subDirs;
 
-            try { subDirs = Directory.GetDirectories(current); }
-            catch { continue; }
+            try 
+            { 
+                subDirs = Directory.GetDirectories(current); 
+            }
+            catch 
+            { 
+                continue; 
+            }
 
             foreach (string dir in subDirs)
             {

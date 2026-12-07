@@ -46,7 +46,6 @@ internal sealed class CpkArchive
         bool encrypted = !data.AsSpan(0x10, 4).SequenceEqual("@UTF"u8);
         int headerSize = ReadTableSize(data, length, 0);
         var header = ParseTable(data, 0, headerSize, encrypted);
-
         long tocOffset = header.GetInteger(0, "TocOffset");
         long contentOffset = header.GetInteger(0, "ContentOffset");
         long align = header.GetInteger(0, "Align");
@@ -119,7 +118,6 @@ internal sealed class CpkArchive
     private static CriUtfTable ParseTable(byte[] data, int position, int size, bool encrypted)
     {
         var table = data.AsSpan(position + 0x10, size);
-
         return CriUtfTable.Parse(encrypted ? CriCipher.Decrypt(table) : table.ToArray());
     }
 }

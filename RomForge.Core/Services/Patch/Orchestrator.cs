@@ -14,6 +14,7 @@ public class Orchestrator(Action<string, LogLevel>? log, IProgress<ProgressInfo>
     private string? _outputCcdPath;
     private string? _outputGdiPath;
     private List<string> _copiedTrackPaths = [];
+
     private readonly BinTrackCopier _binTrackCopier = new(log);
     private readonly CcdCompanionCopier _ccdCompanionCopier = new(log);
     private readonly GdiTrackCopier _gdiTrackCopier = new(log);

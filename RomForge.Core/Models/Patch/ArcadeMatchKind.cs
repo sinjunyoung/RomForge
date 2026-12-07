@@ -3,7 +3,10 @@
 public enum ArcadeMatchKind
 {
     None,
+
     CrcMatched,
+
     CrcMismatch,
+
     PatchNotRegistered
 }

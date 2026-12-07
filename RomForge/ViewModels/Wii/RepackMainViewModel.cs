@@ -156,8 +156,6 @@ public class RepackMainViewModel : ProgressToolTabViewModel
 
     public ICommand BrowseOutputCommand { get; }
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Wii.Repack.Source", () => Loc.S.GuideWiiRepackSource),

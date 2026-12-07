@@ -3,9 +3,10 @@ using System.Text.RegularExpressions;
 
 namespace Patch.Core.Formats;
 
-public static class XdeltaAppHeaderReader
+public static partial class XdeltaAppHeaderReader
 {
-    private static readonly Regex CompressedExtensionRegex = new(@"\.(chd|rvz)(\W|$)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    [GeneratedRegex(@"\.(chd|rvz)(\W|$)", RegexOptions.IgnoreCase)]
+    private static partial Regex CompressedExtensionRegex();
 
     public static string? ReadSourceFileNameHint(string patchPath)
     {
@@ -55,7 +56,7 @@ public static class XdeltaAppHeaderReader
     public static bool TargetsCompressedContainer(string patchPath)
     {
         string? hint = ReadSourceFileNameHint(patchPath);
-        return hint is not null && CompressedExtensionRegex.IsMatch(hint);
+        return hint is not null && CompressedExtensionRegex().IsMatch(hint);
     }
 
     private static int ReadVcdiffInt(BinaryReader br)

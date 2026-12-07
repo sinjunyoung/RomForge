@@ -27,11 +27,7 @@ public class PatchSlotViewModel : ViewModelBase
         }
     }
     
-    public string Title
-    {
-        get => field ?? Loc.S.HeaderPatch;
-        set => SetProperty(ref field, value);
-    }
+    public string Title { get => field ?? Loc.S.HeaderPatch; set => SetProperty(ref field, value); }
 
     public string Label => Path.GetFileName(FilePath) ?? Loc.S.HintDragOrClickPatchFile;
 }

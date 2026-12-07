@@ -3,6 +3,8 @@
 public enum FileTypeState
 {
     Resolved,
+
     Analyzing,
+
     NoKey
 }

@@ -74,10 +74,7 @@ public class FileItem(string filePath) : FileItemBase(filePath)
                     .Select(l =>
                     {
                         var parts = SplitGdiLine(l.Trim());
-
-                        return parts.Count >= 5
-                            ? parts[4].Trim('"')
-                            : string.Empty;
+                        return parts.Count >= 5 ? parts[4].Trim('"') : string.Empty;
                     })
                     .Where(f => !string.IsNullOrEmpty(f))),
 

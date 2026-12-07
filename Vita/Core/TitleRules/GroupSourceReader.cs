@@ -68,7 +68,6 @@ internal static class GroupSourceReader
         return Task.Run(() => NoNpDrmDecryptor.DecryptEntryTo(owner.Item.Accessor!, owner.Item.SourcePath, owner.License.Klicensee, appEntry.FileEntry, owner.Table.UnicvEntries[appEntry.EntryIndex], owner.Table.FilesSalt, destination, delta =>
         {
             ct.ThrowIfCancellationRequested();
-
             onBytes(delta);
         }), ct);
     }

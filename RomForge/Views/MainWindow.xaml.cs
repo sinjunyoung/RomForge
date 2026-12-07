@@ -20,7 +20,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         DataContext = ViewModel;
+
         InitializeComponent();
+
         Closing += MainWindow_Closing;
         Loaded += MainWindow_Loaded;
 
@@ -161,12 +163,6 @@ public partial class MainWindow : Window
         var guide = ViewModel.BuildGuide();
 
         if (guide is { Count: > 0 })
-        {
             GuideOverlay.Start(RootGrid, guide, 1, 3);
-
-            return;
-        }
-
-        (ViewModel.HelpPageKey != null ? "https://sinjunyoung.github.io/RomForge/" + ViewModel.HelpPageKey : null)?.OpenUrl();
     }
 }

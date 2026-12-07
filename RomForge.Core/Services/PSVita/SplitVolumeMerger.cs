@@ -4,15 +4,15 @@ using System.Text.RegularExpressions;
 
 namespace RomForge.Core.Services.PSVita;
 
-public static class SplitVolumeMerger
+public static partial class SplitVolumeMerger
 {
     private const int BufferSize = 1024 * 1024;
     private const int SuffixLength = 4;
 
-    private static readonly Regex NumberedVolumeRegex = new(@"\.(\d{3})$", RegexOptions.Compiled);
+    [GeneratedRegex(@"\.(\d{3})$")]
+    private static partial Regex NumberedVolumeRegex();
 
-    public static bool IsNumbered(IReadOnlyList<string> volumePaths)
-        => volumePaths.Count > 0 && volumePaths.All(p => NumberedVolumeRegex.IsMatch(p));
+    public static bool IsNumbered(IReadOnlyList<string> volumePaths) => volumePaths.Count > 0 && volumePaths.All(p => NumberedVolumeRegex().IsMatch(p));
 
     public static async Task<string> MergeAsync(IReadOnlyList<string> volumePaths, CancellationToken ct)
     {
@@ -45,14 +45,13 @@ public static class SplitVolumeMerger
         catch
         {
             DeleteFileQuietly(tempPath);
-
             throw;
         }
 
         return mergedPath;
     }
 
-    private static int GetNumber(string path) => int.Parse(NumberedVolumeRegex.Match(path).Groups[1].Value);
+    private static int GetNumber(string path) => int.Parse(NumberedVolumeRegex().Match(path).Groups[1].Value);
 
     private static void DeleteFileQuietly(string path)
     {

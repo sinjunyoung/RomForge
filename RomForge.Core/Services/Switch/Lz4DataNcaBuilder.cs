@@ -36,6 +36,7 @@ internal static class Lz4DataNcaBuilder
         };
 
         var (hash, size) = NcaGenerator.GenerateRomfsNcaInto(output, settings, lz4Level, onAdvance, null, ct);
+
         return (hash[..0x10], hash, size);
     }
 }

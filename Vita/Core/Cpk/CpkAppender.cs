@@ -36,7 +36,6 @@ internal static class CpkAppender
         foreach (var (entry, raw, block, offset) in placements)
         {
             block.CopyTo(output, offset);
-
             toc.SetInteger(entry.RowIndex, "FileOffset", offset - source.AddOffset);
             toc.SetInteger(entry.RowIndex, "FileSize", block.Length);
             toc.SetInteger(entry.RowIndex, "ExtractSize", raw.Length);

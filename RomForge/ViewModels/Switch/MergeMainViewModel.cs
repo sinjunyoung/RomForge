@@ -103,8 +103,6 @@ public class MergeMainViewModel : ProgressToolTabViewModel
         }
     }
 
-    public override string? HelpPageKey => "switch-merge";
-
     public override IReadOnlyList<GuideStep>? BuildGuide()
     {
         var files = GuideFiles;

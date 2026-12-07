@@ -13,9 +13,7 @@ public static class Vita3kLocator
     public static Vita3kInfo Resolve(string rootPath)
     {
         string root = Path.GetFullPath(rootPath);
-
         string prefPath = ReadPrefPath(root) ?? FindExistingDataPath(root) ?? root;
-
         return new Vita3kInfo(root, prefPath, Path.Combine(root, ExeFileName));
     }
 
@@ -47,7 +45,6 @@ public static class Vita3kLocator
         {
             using var stream = new FileStream(configPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             using var reader = new StreamReader(stream);
-
             string? line;
 
             while ((line = reader.ReadLine()) != null)
@@ -63,9 +60,7 @@ public static class Vita3kLocator
                 return Path.GetFullPath(Path.IsPathRooted(value) ? value : Path.Combine(root, value));
             }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
-        {
-        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { }
 
         return null;
     }

@@ -18,6 +18,5 @@ internal sealed class VersionFolderRule(string titleId, string updateMarkerPath,
         return [.. files.Where(f => !IsUnder(f.Path, unused))];
     }
 
-    private static bool IsUnder(string path, string folder)
-        => path.StartsWith($"{folder}/", StringComparison.OrdinalIgnoreCase) || path.Contains($"/{folder}/", StringComparison.OrdinalIgnoreCase);
+    private static bool IsUnder(string path, string folder) => path.StartsWith($"{folder}/", StringComparison.OrdinalIgnoreCase) || path.Contains($"/{folder}/", StringComparison.OrdinalIgnoreCase);
 }

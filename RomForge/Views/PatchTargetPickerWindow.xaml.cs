@@ -24,9 +24,7 @@ public partial class PatchTargetPickerWindow : Window
         HeaderText.Text = Loc.S.MsgPatchTargetsNotFound(request.PatchFileNames.Count);
         SubText.Text = request.ContentIdSuffix is { Length: > 0 } suffix ? $"{request.TitleId} · {request.Category} · {suffix}" : $"{request.TitleId} · {request.Category}";
         HintText.Text = Loc.S.HintPatchTargetLink;
-
         _items = [.. request.PatchFileNames.Select(n => new PatchTargetLinkItem(n))];
-
         TargetTree.ItemsSource = PatchTargetNode.Build(request.CandidatePaths);
         PatchList.ItemsSource = _items;
         PatchList.SelectedIndex = 0;
@@ -59,7 +57,6 @@ public partial class PatchTargetPickerWindow : Window
     private void TargetTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
         _selectedPath = e.NewValue is PatchTargetNode { IsFile: true } node ? node.FullPath : null;
-
         SelectedText.Text = _selectedPath ?? string.Empty;
 
         UpdateButtons();

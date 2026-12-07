@@ -14,7 +14,6 @@ namespace RomForge.Core.Services.WiiU;
 
 public sealed class RepackService()
 {
-
     public static async Task<IReadOnlyList<TitleInputEntry>> PeekFileAsync(string path, string keysTxtPath, CancellationToken ct)
     {
         return await Task.Run(async () =>
@@ -28,7 +27,6 @@ public sealed class RepackService()
                 for (int i = 0; i < sources.Count; i++)
                 {
                     ct.ThrowIfCancellationRequested();
-
                     rows.Add(await BuildRowAsync(path, keysTxtPath, isFolder: false, subTitleIndex: i, sources[i]));
                 }
 
@@ -195,7 +193,6 @@ public sealed class RepackService()
             if (patch is not null && patch.Plan.IsPatched(relPath))
             {
                 byte[] patchedData = patch.ApplyPatches(relPath, () => capturedSource.OpenRead(capturedRelPath), capturedSource.GetFileSize(capturedRelPath), log, CancellationToken.None);
-
                 result.Add(new WupFileEntry(relPath, () => new MemoryStream(patchedData, writable: false), patchedData.Length));
                 continue;
             }

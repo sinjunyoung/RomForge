@@ -1,5 +1,4 @@
 ﻿using Common.Localization;
-
 using System.IO;
 
 namespace RomForge.Core.Services.Switch;

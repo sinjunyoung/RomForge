@@ -15,9 +15,7 @@ public partial class HexViewerWindow : ViewerWindowBase
         var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.RandomAccess);
 
         _rows = new HexRowSource(stream);
-
         DataContext = new HexViewerViewModel(fileName, _rows, stream.Length);
-
         Closed += (_, _) => _rows.Dispose();
     }
 }

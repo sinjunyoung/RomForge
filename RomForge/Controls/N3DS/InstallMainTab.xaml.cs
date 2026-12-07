@@ -17,6 +17,7 @@ public partial class InstallMainTab : UserControl
     public InstallMainTab()
     {
         InitializeComponent();
+
         Loaded += MainTab_Loaded;
     }
 

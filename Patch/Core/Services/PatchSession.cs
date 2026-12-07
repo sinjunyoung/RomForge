@@ -21,9 +21,7 @@ public sealed class PatchSession : IDisposable
         try
         {
             var plan = PatchPlan.Build(source.Index, targetPaths);
-
             plan.LogSummary(log, label);
-
             return new PatchSession(source, plan);
         }
         catch

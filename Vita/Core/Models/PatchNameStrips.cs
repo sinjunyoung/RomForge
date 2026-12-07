@@ -1,4 +1,4 @@
-﻿namespace Vita.Core.Services;
+﻿namespace Vita.Core.Models;
 
 public static class PatchNameStrips
 {

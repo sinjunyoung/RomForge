@@ -49,9 +49,7 @@ internal static class DxtDecoder
                     output[target] = (byte)palette[colorIndex * 3];
                     output[target + 1] = (byte)palette[colorIndex * 3 + 1];
                     output[target + 2] = (byte)palette[colorIndex * 3 + 2];
-                    output[target + 3] = format == DxtFormat.Dxt5
-                        ? (byte)alpha[(int)((alphaBits >> (3 * i)) & 7)]
-                        : (byte)(((block[i / 2] >> (i % 2 == 0 ? 0 : 4)) & 0x0F) * 17);
+                    output[target + 3] = format == DxtFormat.Dxt5 ? (byte)alpha[(int)((alphaBits >> (3 * i)) & 7)] : (byte)(((block[i / 2] >> (i % 2 == 0 ? 0 : 4)) & 0x0F) * 17);
                 }
             }
         }

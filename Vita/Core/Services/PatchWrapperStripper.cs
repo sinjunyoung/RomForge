@@ -88,9 +88,9 @@ internal static class PatchWrapperStripper
         if (votes.Count == 0)
             return null;
 
-        var best = votes.OrderByDescending(v => v.Value).ThenBy(v => v.Key.Skip).ThenBy(v => v.Key.Prefix, StringComparer.Ordinal).First().Key;
+        var (Skip, Prefix) = votes.OrderByDescending(v => v.Value).ThenBy(v => v.Key.Skip).ThenBy(v => v.Key.Prefix, StringComparer.Ordinal).First().Key;
 
-        return new Alignment(best.Skip, best.Prefix);
+        return new Alignment(Skip, Prefix);
     }
 
     private static PatchFileEntry Align(PatchFileEntry entry, Alignment alignment, HashSet<string> targetSet)

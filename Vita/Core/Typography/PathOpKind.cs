@@ -3,8 +3,12 @@
 internal enum PathOpKind
 {
     Move,
+
     Line,
+
     Quad,
+
     Cubic,
+
     Close
 }

@@ -14,8 +14,5 @@ public partial class SwitchOutputFormatSelector : UserControl
         set => SetValue(FormatProperty, value);
     }
 
-    public SwitchOutputFormatSelector()
-    {
-        InitializeComponent();
-    }
+    public SwitchOutputFormatSelector() => InitializeComponent();
 }

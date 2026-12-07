@@ -68,7 +68,6 @@ internal static class CriLayla
             if (reader.Read(1) == 0)
             {
                 output[position--] = (byte)reader.Read(8);
-
                 continue;
             }
 
@@ -85,7 +84,6 @@ internal static class CriLayla
                 if (level != (1 << bits) - 1)
                 {
                     overflow = false;
-
                     break;
                 }
             }
@@ -97,7 +95,6 @@ internal static class CriLayla
                 do
                 {
                     level = reader.Read(8);
-
                     length += level;
                 }
                 while (level == 255);
@@ -109,7 +106,6 @@ internal static class CriLayla
                     throw new InvalidDataException("invalid CRILAYLA back reference");
 
                 output[position] = output[position + offset];
-
                 position--;
             }
         }
@@ -156,7 +152,6 @@ internal static class CriLayla
             {
                 writer.Write(1, 1);
                 writer.Write(bestOffset - 3, 13);
-
                 WriteLength(writer, bestLength - 3);
 
                 int registered = Math.Min(bestLength, RegisterLimit);
@@ -193,7 +188,6 @@ internal static class CriLayla
             if (remaining < max)
             {
                 writer.Write(remaining, bits);
-
                 return;
             }
 

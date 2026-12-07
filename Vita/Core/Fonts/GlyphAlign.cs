@@ -3,6 +3,8 @@
 internal enum GlyphAlign
 {
     Center,
+
     BottomLeft,
+
     ColonLeft
 }

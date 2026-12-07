@@ -14,8 +14,6 @@ public class PkgBrowserMainViewModel : FileBrowserViewModelBase
 {
     private string? _autoLicense;
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Browser.Content", () => Loc.S.GuideVitaBrowserContent, this, () => SourcePath != null),

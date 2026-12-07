@@ -96,7 +96,6 @@ public static class Sn6Sparse
                 throw new InvalidDataException("truncated patch payload");
 
             segments[index++] = new Segment(offset, (int)length, compressedLength, payloadOffset, element.GetProperty("sha256").GetString() ?? string.Empty);
-
             payloadOffset += compressedLength;
             previousEnd = offset + length;
         }
@@ -118,14 +117,12 @@ public static class Sn6Sparse
     {
         using var stream = openSource();
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-
         byte[] buffer = new byte[1 << 20];
         int read;
 
         while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
         {
             ct.ThrowIfCancellationRequested();
-
             hash.AppendData(buffer, 0, read);
         }
 
@@ -192,7 +189,6 @@ public static class Sn6Sparse
                 source.ReadExactly(span[..fromBase]);
 
             span[fromBase..].Clear();
-
             Overlay(span);
 
             _position += count;

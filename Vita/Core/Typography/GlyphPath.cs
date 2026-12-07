@@ -26,6 +26,5 @@ internal sealed class GlyphPath
         }
     }
 
-    private static (double X, double Y) Transform(double x, double y, double xx, double xy, double yx, double yy, double dx, double dy)
-        => (xx * x + yx * y + dx, xy * x + yy * y + dy);
+    private static (double X, double Y) Transform(double x, double y, double xx, double xy, double yx, double yy, double dx, double dy) => (xx * x + yx * y + dx, xy * x + yy * y + dy);
 }

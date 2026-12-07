@@ -290,12 +290,12 @@ namespace RomForge.Core.Services.WiiU
 
                     var disc = WuDiscReader.Open(wud, discKey);
                     var metadata = new ExtractorMetadata();
-
                     var metaXmlBytes = disc.ExtractFile(disc.GmVolume, "meta/meta.xml");
 
                     if (metaXmlBytes != null)
                     {
                         var xmlText = Encoding.UTF8.GetString(metaXmlBytes);
+
                         ParseMetaXml(xmlText, metadata);
                     }
 
@@ -498,9 +498,7 @@ namespace RomForge.Core.Services.WiiU
         private static WuaSectionInfo ReadSectionInfoBE(byte[] data, ref int offset)
         {
             var info = new WuaSectionInfo(BinaryPrimitives.ReadUInt64BigEndian(data.AsSpan(offset, 8)), BinaryPrimitives.ReadUInt64BigEndian(data.AsSpan(offset + 8, 8)));
-
             offset += 16;
-
             return info;
         }
 
@@ -510,6 +508,7 @@ namespace RomForge.Core.Services.WiiU
                 return null;
 
             stream.Seek((long)section.Offset, SeekOrigin.Begin);
+
             byte[] data = new byte[section.Size];
 
             return stream.Read(data, 0, (int)section.Size) == (int)section.Size ? data : null;
@@ -541,7 +540,6 @@ namespace RomForge.Core.Services.WiiU
                 uint value1 = BinaryPrimitives.ReadUInt32BigEndian(data.AsSpan(offset + 4, 4));
                 uint value2 = BinaryPrimitives.ReadUInt32BigEndian(data.AsSpan(offset + 8, 4));
                 uint value3 = BinaryPrimitives.ReadUInt32BigEndian(data.AsSpan(offset + 12, 4));
-
                 bool isFile = (flags & 0x80000000) != 0;
 
                 entries[i] = new FileEntry(flags & 0x7FFFFFFF, isFile, isFile ? value1 | ((ulong)(value3 & 0xFFFF) << 32) : value1, isFile ? value2 | ((ulong)(value3 >> 16) << 32) : value2);
@@ -671,7 +669,6 @@ namespace RomForge.Core.Services.WiiU
 
                 int recordOffset = recordIndex * recordSize;
                 ulong baseOffset = BinaryPrimitives.ReadUInt64BigEndian(offsetRecords.AsSpan(recordOffset, 8));
-
                 ulong blockOffset = baseOffset;
 
                 for (int i = 0; i < subIndex; i++)
@@ -688,7 +685,6 @@ namespace RomForge.Core.Services.WiiU
                 if (compressedSize == BLOCK_SIZE)
                 {
                     byte[] uncompressed = new byte[BLOCK_SIZE];
-
                     return stream.Read(uncompressed, 0, BLOCK_SIZE) == BLOCK_SIZE ? uncompressed : null;
                 }
 

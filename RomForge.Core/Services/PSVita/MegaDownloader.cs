@@ -1,6 +1,5 @@
 ﻿using Common.Localization;
 using System.Buffers.Binary;
-using System.IO;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
@@ -42,7 +41,6 @@ public static class MegaDownloader
             onTotal?.Invoke(total);
 
         await using var source = await response.Content.ReadAsStreamAsync(ct);
-
         var counterBlocks = new byte[BufferSize];
         var keystream = new byte[BufferSize];
         long blockIndex = 0;
@@ -52,7 +50,6 @@ public static class MegaDownloader
             int blocks = (read + 15) / 16;
 
             FillCounterBlocks(counterBlocks, nonce, blockIndex, blocks);
-
             aes.EncryptEcb(counterBlocks.AsSpan(0, blocks * 16), keystream.AsSpan(0, blocks * 16), PaddingMode.None);
 
             for (int i = 0; i < read; i++)
@@ -69,7 +66,6 @@ public static class MegaDownloader
             int offset = b * 16;
 
             nonce.CopyTo(counterBlocks, offset);
-
             BinaryPrimitives.WriteUInt64BigEndian(counterBlocks.AsSpan(offset + 8, 8), (ulong)(firstBlockIndex + b));
         }
     }
@@ -90,7 +86,6 @@ public static class MegaDownloader
             response.EnsureSuccessStatusCode();
 
             using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
-
             var root = doc.RootElement;
 
             if (root.ValueKind == JsonValueKind.Array && root.GetArrayLength() > 0)

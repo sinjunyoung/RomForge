@@ -27,9 +27,7 @@ internal static class GoogleDriveHttp
     public static async Task<string> GetStringAsync(string url, CancellationToken ct)
     {
         using var response = await Client.GetAsync(url, ct);
-
         response.EnsureSuccessStatusCode();
-
         return await response.Content.ReadAsStringAsync(ct);
     }
 }

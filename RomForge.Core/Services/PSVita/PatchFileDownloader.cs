@@ -39,7 +39,6 @@ public static class PatchFileDownloader
             string rawPath = Path.Combine(workDir, $"patch_{i}.download");
 
             log(Loc.S.LogPsvPatchDownloadingPart(i + 1, links.Count, DisplayName(links[i])), LogLevel.Info);
-
             await FetchAsync(links[i], Path.Combine(cacheDir, $"patch_{i}.download"), rawPath, progress, log, ct);
             await PatchArchivePreparer.MergeIntoFolderAsync(rawPath, folderPath, links[i], ct);
         }
@@ -68,9 +67,7 @@ public static class PatchFileDownloader
             string volumePath = Path.Combine(partsPath, links[i].LocalFileName);
 
             log(Loc.S.LogPsvPatchDownloadingPart(i + 1, links.Count, DisplayName(links[i])), LogLevel.Info);
-
             await FetchAsync(links[i], Path.Combine(cacheDir, "patch_parts", links[i].LocalFileName), volumePath, progress, log, ct);
-
             volumePaths.Add(volumePath);
         }
 
@@ -90,19 +87,16 @@ public static class PatchFileDownloader
             try
             {
                 await DownloadLinkAsync(link, partPath, progress, log, ct);
-
                 File.Move(partPath, cachePath, true);
             }
             catch
             {
                 PkgOutputPaths.DeleteQuietly(partPath);
-
                 throw;
             }
         }
 
         Directory.CreateDirectory(Path.GetDirectoryName(workPath)!);
-
         File.Copy(cachePath, workPath, true);
     }
 

@@ -1,6 +1,5 @@
 ﻿using Common.Models;
 using Common.Localization;
-using Common.Services;
 using Microsoft.Win32;
 using NSW.Core;
 using Patch.Core.Services;
@@ -54,6 +53,7 @@ public partial class RepackListControl : SwitchListControlBase
     public void SetGuideDemo(bool value)
     {
         _guideDemo = value;
+
         UpdateDropHint();
     }
 
@@ -231,6 +231,7 @@ public partial class RepackListControl : SwitchListControlBase
     private CancellationToken BeginPatchOpen()
     {
         _patchOpenCts?.Cancel();
+
         _patchOpenCts = new CancellationTokenSource();
 
         return _patchOpenCts.Token;
@@ -263,15 +264,9 @@ public partial class RepackListControl : SwitchListControlBase
         }
     }
 
-    private void HeaderCheckBox_Checked(object sender, RoutedEventArgs e)
-    {
-        SetAllItemsChecked(true);
-    }
+    private void HeaderCheckBox_Checked(object sender, RoutedEventArgs e) => SetAllItemsChecked(true);
 
-    private void HeaderCheckBox_Unchecked(object sender, RoutedEventArgs e)
-    {
-        SetAllItemsChecked(false);
-    }
+    private void HeaderCheckBox_Unchecked(object sender, RoutedEventArgs e) => SetAllItemsChecked(false);
 
     private void SetAllItemsChecked(bool isChecked)
     {

@@ -36,18 +36,14 @@ public static class UpdateInstaller
     private static HttpClient CreateClient()
     {
         var client = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
-
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("RomForge", "1.0.0"));
-
         return client;
     }
 
     public static GitHubAsset? FindAsset(GitHubRelease release)
     {
         var assets = release.Assets.Where(a => !string.IsNullOrEmpty(a.BrowserDownloadUrl)).ToList();
-
-        return assets.FirstOrDefault(a => string.Equals(a.Name, AssetName, StringComparison.OrdinalIgnoreCase))
-            ?? assets.FirstOrDefault(a => a.Name?.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) == true);
+        return assets.FirstOrDefault(a => string.Equals(a.Name, AssetName, StringComparison.OrdinalIgnoreCase)) ?? assets.FirstOrDefault(a => a.Name?.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) == true);
     }
 
     public static bool CanInstall(GitHubRelease release) => FindAsset(release) != null && IsWritable(AppContext.BaseDirectory);
@@ -89,15 +85,13 @@ public static class UpdateInstaller
 
             File.Delete(zipPath);
 
-            var exePath = Directory.EnumerateFiles(extractDir, ExecutableName, SearchOption.AllDirectories).FirstOrDefault()
-                ?? throw new FileNotFoundException(ExecutableName);
+            var exePath = Directory.EnumerateFiles(extractDir, ExecutableName, SearchOption.AllDirectories).FirstOrDefault() ?? throw new FileNotFoundException(ExecutableName);
 
             return new PreparedUpdate(stageDir, Path.GetDirectoryName(exePath)!);
         }
         catch
         {
             TryDeleteDirectory(stageDir);
-
             throw;
         }
     }
@@ -153,8 +147,6 @@ public static class UpdateInstaller
         {
             Directory.Delete(directory, true);
         }
-        catch
-        {
-        }
+        catch { }
     }
 }

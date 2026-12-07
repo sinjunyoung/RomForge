@@ -37,6 +37,7 @@ public class CompressSettingsMainViewModel : ToolTabViewModel
                 return;
 
             AppConfig.Instance.Switch.CompressionMode = value;
+
             OnPropertyChanged();
         }
     }

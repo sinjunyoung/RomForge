@@ -3,7 +3,6 @@ using Common;
 using Patch.Core.Interfaces;
 using Patch.Core.Models;
 using Patch.Core.Services;
-using RomForge.Core.UI.Helpers;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;

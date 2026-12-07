@@ -16,7 +16,8 @@ namespace RomForge.Core.Services.Switch;
 
 internal static class ContainerConverter
 {
-    public static Task<string> CompressOrDecompressAsync(OutputContainer output, string inputPath, string? outputDir, bool isCompressMode, int compressionLevel, bool validation, SwitchCompressionMode compressionMode, IProgress<ProgressInfo>? progress, Action<string, LogLevel, string?>? log, CancellationToken ct = default)
+    public static Task<string> CompressOrDecompressAsync(OutputContainer output, string inputPath, string? outputDir, bool isCompressMode, int compressionLevel, bool validation, SwitchCompressionMode compressionMode, 
+        IProgress<ProgressInfo>? progress, Action<string, LogLevel, string?>? log, CancellationToken ct = default)
     {
         var keySet = KeySetProvider.Instance.KeySet ?? throw new InvalidOperationException(Loc.S.MainErrNoKeys);
         var profile = ConvertProfile.ForCompression(inputPath, isCompressMode);

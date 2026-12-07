@@ -20,6 +20,7 @@ public partial class InstallTab : UserControl
     public InstallTab()
     {
         InitializeComponent();
+
         DataContextChanged += (_, _) =>
         {
             if (DataContext is InstallerMainViewModel vm)

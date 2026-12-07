@@ -227,7 +227,7 @@ public sealed class NpsCatalogService
         string zRif = row["zRIF"];
         bool hasKey = !string.IsNullOrEmpty(zRif) && !zRif.Equals("MISSING", StringComparison.OrdinalIgnoreCase) && !zRif.Equals("NOT REQUIRED", StringComparison.OrdinalIgnoreCase);
 
-        long.TryParse(row["File Size"], out long size);
+        _ = long.TryParse(row["File Size"], out long size);
 
         return new NpsCatalogItem
         {

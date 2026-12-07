@@ -17,9 +17,7 @@ public static partial class GoogleDriveLink
     private static bool TryGet(Regex regex, string url, out string id)
     {
         var match = regex.Match(url ?? string.Empty);
-
         id = match.Success ? match.Groups["id"].Value : string.Empty;
-
         return match.Success;
     }
 }

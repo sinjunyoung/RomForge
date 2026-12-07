@@ -21,12 +21,13 @@ public partial class RepackTab : UserControl
     public RepackTab()
     {
         InitializeComponent();
+
         Loaded += RepackTab_Loaded;
     }
 
     private void RepackTab_Loaded(object sender, RoutedEventArgs e)
     {
-        if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(this))
+        if (DesignerProperties.GetIsInDesignMode(this))
             return;
 
         if (titleList.DataContext is RepackRowViewModel vm)

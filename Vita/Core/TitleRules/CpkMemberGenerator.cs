@@ -35,7 +35,6 @@ internal sealed class CpkMemberGenerator(string titleId, MergeGroup group, CpkMe
     {
         var info = manifest.Archives[index];
         var members = manifest.Members.Where(m => m.Archive == index).OrderBy(m => m.Offset).ToList();
-
         DecryptedArchiveFile archive;
 
         try
@@ -45,9 +44,7 @@ internal sealed class CpkMemberGenerator(string titleId, MergeGroup group, CpkMe
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             log($"{titleId} {info.Path}: {ex.Message}", LogLevel.Error);
-
             onBytes(members.Sum(m => m.TargetBytes));
-
             return 0;
         }
 
@@ -58,9 +55,7 @@ internal sealed class CpkMemberGenerator(string titleId, MergeGroup group, CpkMe
             if (!actual.Equals(info.Sha256, StringComparison.OrdinalIgnoreCase))
             {
                 log($"{titleId} {info.Path}: unsupported source archive (sha256 {actual})", LogLevel.Error);
-
                 onBytes(members.Sum(m => m.TargetBytes));
-
                 return 0;
             }
 
@@ -105,9 +100,7 @@ internal sealed class CpkMemberGenerator(string titleId, MergeGroup group, CpkMe
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             log($"{titleId} {member.Path}: {ex.Message}", LogLevel.Error);
-
             onBytes(member.TargetBytes);
-
             return false;
         }
     }

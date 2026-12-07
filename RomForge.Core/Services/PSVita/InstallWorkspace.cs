@@ -52,9 +52,7 @@ public static class InstallWorkspace
             {
                 try
                 {
-                    using (new FileStream(Path.Combine(dir, LockFileName), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
-                    {
-                    }
+                    using (new FileStream(Path.Combine(dir, LockFileName), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None)) { }
                 }
                 catch
                 {

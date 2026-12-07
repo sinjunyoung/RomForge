@@ -18,6 +18,7 @@ public partial class UnpackingTab : UserControl
     public UnpackingTab()
     {
         InitializeComponent();
+
         DataContextChanged += ConverterTab_DataContextChanged;
     }
 

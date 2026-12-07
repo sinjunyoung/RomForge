@@ -29,11 +29,15 @@ namespace RomForge.Converters
             {
                 string path = $"pack://application:,,,/RomForge.Core;component/Assets/Images/{fileName}";
                 var img = new BitmapImage();
+
                 img.BeginInit();
+
                 img.UriSource = new Uri(path, UriKind.Absolute);
                 img.CacheOption = BitmapCacheOption.OnLoad;
+
                 img.EndInit();
                 img.Freeze();
+
                 return img;
             }
             catch

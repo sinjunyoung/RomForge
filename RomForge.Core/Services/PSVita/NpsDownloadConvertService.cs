@@ -28,9 +28,7 @@ public static class NpsDownloadConvertService
             var downloads = plans.Select(p => (p.Item, p.License)).ToList();
             var entries = await PkgBatchDownloader.DownloadAsync(downloads, null, reporter, log, ct);
 
-            return target == OutputTarget.Emu
-                ? await DecryptService.DecryptAsync(entries, outputRoot, output, log, progress, tracker, ct)
-                : await NoNpDrmConvertService.ConvertAsync(entries, outputRoot, output, log, progress, tracker, ct);
+            return target == OutputTarget.Emu ? await DecryptService.DecryptAsync(entries, outputRoot, output, log, progress, tracker, ct) : await NoNpDrmConvertService.ConvertAsync(entries, outputRoot, output, log, progress, tracker, ct);
         }
         finally
         {

@@ -32,14 +32,7 @@ public sealed record PatchDisplay(string KindText, string XmlName, string Target
         string target = patch.GameIds.Count == 0 ? Loc.S.LabelUnlimited : string.Join(", ", patch.GameIds);
         string warning = patch.Warnings.Count == 0 ? Loc.S.LabelNone : Loc.S.LabelWarningsCountShownInLog(patch.Warnings.Count);
 
-        return new PatchDisplay(
-            kindText,
-            Path.GetFileName(patch.XmlPath),
-            Loc.S.LabelTargetGameId(target),
-            Loc.S.LabelReplacementFiles(patch.Replacements.Count.ToString("N0")),
-            Loc.S.LabelWarningValue(warning),
-            status,
-            isError);
+        return new PatchDisplay(kindText, Path.GetFileName(patch.XmlPath), Loc.S.LabelTargetGameId(target), Loc.S.LabelReplacementFiles(patch.Replacements.Count.ToString("N0")), Loc.S.LabelWarningValue(warning), status, isError);
     }
 
     public static PatchDisplay Failed(string message) => new(Loc.S.MsgTitleError, "-", string.Empty, string.Empty, string.Empty, message, true);

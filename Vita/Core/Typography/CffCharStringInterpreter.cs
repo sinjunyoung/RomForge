@@ -17,9 +17,7 @@ internal sealed class CffCharStringInterpreter(byte[] data, CffIndex globalSubrs
     public GlyphPath Run(int start, int end)
     {
         Execute(start, end, 0);
-
         CloseContour();
-
         return path;
     }
 
@@ -39,7 +37,6 @@ internal sealed class CffCharStringInterpreter(byte[] data, CffIndex globalSubrs
             if (b0 >= 32 || b0 == 28)
             {
                 position = ReadNumber(b0, position);
-
                 continue;
             }
 
@@ -166,17 +163,11 @@ internal sealed class CffCharStringInterpreter(byte[] data, CffIndex globalSubrs
             position += 2;
         }
         else if (b0 <= 246)
-        {
             value = b0 - 139;
-        }
         else if (b0 <= 250)
-        {
             value = (b0 - 247) * 256 + data[position++] + 108;
-        }
         else if (b0 <= 254)
-        {
             value = -(b0 - 251) * 256 - data[position++] - 108;
-        }
         else
         {
             value = BigEndian.I32(data, position) / 65536.0;

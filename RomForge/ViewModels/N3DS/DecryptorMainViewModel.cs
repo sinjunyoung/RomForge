@@ -26,9 +26,7 @@ public class DecryptorMainViewModel : ToolTabViewModel
     public ObservableCollection<DecryptorFileItem> FileItems { get; } = [];
 
     public bool IsDecrypting { get; set { SetPropertyAndRequery(ref field, value); } }
-
-    public override string? HelpPageKey => "3ds-decrypt";
-
+    
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("N3DS.Decryptor.List", () => Loc.S.Guide3dsDecryptorList, this, () => FileItems.Count > 0, () => IsGuideDemoVisible = FileItems.Count == 0, () => IsGuideDemoVisible = false),

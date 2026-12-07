@@ -8,7 +8,6 @@ public static class PkgProbe
     public static PkgProbeResult Probe(string pkgPath)
     {
         using var accessor = new PkgSourceAccessor(pkgPath);
-
         return Probe(accessor);
     }
 

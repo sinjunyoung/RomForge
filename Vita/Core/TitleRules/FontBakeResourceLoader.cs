@@ -25,16 +25,10 @@ internal static class FontBakeResourceLoader
         if (missing is not null)
         {
             error = $"font bake data is missing from the patch package: {missing}";
-
             return false;
         }
 
-        resources = new FontBakeResources(
-            new FontRenderProfile("RIDIBatang.otf", body!, 20, 16, 1.5),
-            new FontRenderProfile("Griun_PolSensibility-Rg.ttf", menu!, 20, 18, 0),
-            KoreanSjisMapping.Parse(mapping!),
-            AsciiOverflowMap.ReadUsedCodes(messages!),
-            rasterizer);
+        resources = new FontBakeResources( new FontRenderProfile("RIDIBatang.otf", body!, 20, 16, 1.5), new FontRenderProfile("Griun_PolSensibility-Rg.ttf", menu!, 20, 18, 0), KoreanSjisMapping.Parse(mapping!), AsciiOverflowMap.ReadUsedCodes(messages!), rasterizer);
 
         return true;
     }

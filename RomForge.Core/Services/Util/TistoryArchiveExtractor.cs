@@ -1,5 +1,4 @@
 ﻿using Patch.Core.Services;
-using SevenZip;
 using SharpCompress.Archives;
 using SharpCompress.Common;
 using System.IO;

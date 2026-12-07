@@ -18,8 +18,8 @@ public sealed class NestedArchivePatchSource : IArchivePatchSource
     public NestedArchivePatchSource(IArchivePatchSource root, int maxDepth = 4, CancellationToken ct = default)
     {
         _ownedSources.Add(root);
-
         Expand(root, string.Empty, maxDepth, isRoot: true, ct);
+
         EntryPaths = [.. _byFlatPath.Keys];
     }
 

@@ -18,14 +18,12 @@ public sealed class BrowserHistory
     public string GoBack(string current)
     {
         _forward.Push(current);
-
         return _back.Pop();
     }
 
     public string GoForward(string current)
     {
         _back.Push(current);
-
         return _forward.Pop();
     }
 

@@ -69,13 +69,10 @@ public static partial class NpsPkgDownloadService
         string urlName = GetUrlFileName(item.Url);
         var urlMatch = StandardNameRegex().Match(urlName);
         string contentId = ResolveContentId(item, urlMatch);
-
         string name;
 
         if (string.IsNullOrWhiteSpace(contentId))
-        {
             name = urlName.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase) ? urlName : $"{item.TitleId}_{item.Kind}.pkg";
-        }
         else if (item.Kind == NpsEntryKind.Update)
         {
             string appVersion = urlMatch.Groups["a"].Success ? urlMatch.Groups["a"].Value : FormatVersion(NpsCatalogService.Instance.FindGame(item.TitleId)?.Game.Version);

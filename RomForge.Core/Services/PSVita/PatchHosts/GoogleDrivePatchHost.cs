@@ -35,9 +35,7 @@ public sealed class GoogleDrivePatchHost : IPatchHostDownloader
         if (patchLink.HasSelector)
         {
             var selected = PatchFileSelector.Select(sorted, f => [f.Name], patchLink);
-
             log(Loc.S.LogPsvPatchDriveFilePicked(selected.Name, sorted.Count), LogLevel.Info);
-
             return selected;
         }
 

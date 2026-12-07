@@ -270,8 +270,6 @@ public class SplitMainViewModel : ProgressToolTabViewModel
             file.SetExceptBase();
     }
 
-    public override bool HasHelpKey => true;
-
     public override IReadOnlyList<GuideStep>? BuildGuide()
     {
         GuideStep ListStep(string key, Func<string> text, INotifyPropertyChanged? source = null, Func<bool>? isCompleted = null) =>

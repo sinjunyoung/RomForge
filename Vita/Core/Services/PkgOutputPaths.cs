@@ -12,9 +12,7 @@ public static class PkgOutputPaths
 
         string name = SanitizeFileName(titleId);
 
-        return output == PkgConvertOutput.Zip
-            ? Utils.GetUniqueFilePath(Path.Combine(outputRoot, name + ".zip"))
-            : GetUniqueDirectoryPath(Path.Combine(outputRoot, name));
+        return output == PkgConvertOutput.Zip ? Utils.GetUniqueFilePath(Path.Combine(outputRoot, name + ".zip")) : GetUniqueDirectoryPath(Path.Combine(outputRoot, name));
     }
 
     public static void Discard(string path, PkgConvertOutput output)

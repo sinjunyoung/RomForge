@@ -9,7 +9,6 @@ internal static class LanczosResizer
         byte[] premultiplied = Premultiply(source.Pixels);
         byte[] horizontal = ResizeHorizontal(premultiplied, source.Width, source.Height, width);
         byte[] vertical = ResizeVertical(horizontal, width, source.Height, height);
-
         return new RgbaImage(width, height, Unpremultiply(vertical));
     }
 

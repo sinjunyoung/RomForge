@@ -2,6 +2,7 @@ using Common.Localization;
 using Common.Models;
 using Common.Services;
 using Microsoft.Win32;
+using RomForge.Core.Models.Browser;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Browser;
 using RomForge.Core.UI.Command;
@@ -21,6 +22,7 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
     private readonly BrowserCheckSet _checks = new();
     private readonly BrowserHistory _history = new();
     private readonly BrowserTreeController _tree;
+
     private IBrowserSession? _session;
     private BrowserFileIndex? _index;
     private bool _bulk;
@@ -30,15 +32,7 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
 
     public ObservableCollection<BrowserTreeNode> TreeRoots => _tree.Roots;
 
-    public string? SourcePath
-    {
-        get;
-        private set
-        {
-            SetProperty(ref field, value);
-            OnPropertyChanged(nameof(EntriesHintVisibility));
-        }
-    }
+    public string? SourcePath { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(EntriesHintVisibility)); } }
 
     public string SearchText
     {
@@ -57,28 +51,11 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
 
     public Visibility SearchHintVisibility => string.IsNullOrEmpty(SearchText) ? Visibility.Visible : Visibility.Collapsed;
 
-    public string CurrentFolder
-    {
-        get;
-        private set
-        {
-            SetProperty(ref field, value);
-            OnPropertyChanged(nameof(DisplayPath));
-        }
-    } = string.Empty;
+    public string CurrentFolder { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(DisplayPath)); } } = string.Empty;
 
     public string DisplayPath => "/" + CurrentFolder;
 
-    public int CheckedCount
-    {
-        get;
-        private set
-        {
-            SetProperty(ref field, value);
-            OnPropertyChanged(nameof(CheckedText));
-            OnPropertyChanged(nameof(HasChecked));
-        }
-    }
+    public int CheckedCount { get; private set { SetProperty(ref field, value); OnPropertyChanged(nameof(CheckedText)); OnPropertyChanged(nameof(HasChecked)); } }
 
     public bool HasChecked => CheckedCount > 0;
 
@@ -117,7 +94,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
     protected FileBrowserViewModelBase()
     {
         _tree = new BrowserTreeController(NavigateTo);
-
         AddCommand = new RelayCommand(async _ => await AddAsync());
         ClearCommand = new RelayCommand(_ => Clear(), _ => SourcePath is not null);
         UncheckAllCommand = new RelayCommand(_ => UncheckAll(), _ => HasChecked);
@@ -144,7 +120,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         if (!AllowMultiple && files.Length != 1)
         {
             AppendLog(Loc.S.ErrFileBrowserSingleFileOnly, LogLevel.Error);
-
             return;
         }
 
@@ -158,12 +133,10 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         if (!item.IsDirectory)
         {
             await ViewFileAsync(item.File!);
-
             return;
         }
 
         ClearSearch();
-
         NavigateTo(item.FullPath);
     }
 
@@ -251,7 +224,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         if (!paths.All(IsSupported))
         {
             AppendLog(Loc.S.ErrNotFormatFile(FormatName), LogLevel.Error);
-
             return;
         }
 
@@ -264,21 +236,15 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
                 _session?.Dispose();
                 _session = session;
                 _index = new BrowserFileIndex(session.Files);
-
                 SourcePath = paths[0];
 
                 _checks.Clear();
                 _history.Clear();
-
                 ClearSearch();
-
                 _tree.Build(_index, session.RootName);
-
                 Navigate(string.Empty);
                 RefreshChecked();
-
                 await OnSessionOpenedAsync(paths[0], session);
-
                 AppendLog(Loc.S.LogFileBrowserOpened(string.Join(", ", paths.Select(Path.GetFileName)), session.Files.Count), LogLevel.Ok);
             }
             catch (Exception ex)
@@ -292,9 +258,9 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
     private void Clear()
     {
         _session?.Dispose();
+
         _session = null;
         _index = null;
-
         SourcePath = null;
 
         _checks.Clear();
@@ -316,9 +282,7 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
             return;
 
         _suppressSearch = true;
-
         SearchText = string.Empty;
-
         _suppressSearch = false;
     }
 
@@ -328,7 +292,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
             return;
 
         _history.Visit(CurrentFolder);
-
         Navigate(folder);
     }
 
@@ -337,9 +300,7 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         CurrentFolder = folder;
 
         RebuildItems();
-
         _tree.Sync(folder);
-
         CommandManager.InvalidateRequerySuggested();
     }
 
@@ -355,7 +316,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
             var item = BrowserItemViewModel.From(entry, OnItemChecked);
 
             ApplyCheckState(item);
-
             Items.Add(item);
         }
 
@@ -365,7 +325,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
     private void UncheckAll()
     {
         _checks.Clear();
-
         RefreshChecked();
     }
 
@@ -435,7 +394,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         {
             AppendLog(blocker, LogLevel.Error);
             await SoundPlayer.PlayErrorAsync();
-
             return;
         }
 
@@ -462,7 +420,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         {
             AppendLog(blocker, LogLevel.Error);
             await SoundPlayer.PlayErrorAsync();
-
             return;
         }
 
@@ -490,7 +447,6 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
             try
             {
                 await job(BuildProgressReporter(), CancellationTokenSource.Token);
-
                 return true;
             }
             catch (OperationCanceledException)

@@ -1,4 +1,4 @@
-using RomForge.Core.Services.Browser;
+using RomForge.Core.Models.Browser;
 using System.Windows;
 
 namespace RomForge.Views;

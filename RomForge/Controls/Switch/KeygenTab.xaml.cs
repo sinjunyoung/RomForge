@@ -13,6 +13,7 @@ public partial class KeygenTab : UserControl
     public KeygenTab()
     {
         InitializeComponent();
+
         Loaded += KeygenTab_Loaded;
     }
 

@@ -7,8 +7,7 @@ internal sealed class AddFileRule(string titleId, params string[] relativePaths)
 {
     public string TitleId { get; } = titleId;
 
-    public long EstimateGeneratedSize(MergeGroup group, OutputTarget target)
-        => FindAdditions(group).Sum(a => group.PatchCtx.Accessor.GetFileSize(a.Patch.Raw));
+    public long EstimateGeneratedSize(MergeGroup group, OutputTarget target) => FindAdditions(group).Sum(a => group.PatchCtx.Accessor.GetFileSize(a.Patch.Raw));
 
     public async Task<GenerationResult> GenerateFilesAsync(MergeGroup group, OutputTarget target, string tempDirectory, Func<ExpandedFile, Task> emit, Action<long> onBytes, Action<string, LogLevel> log, CancellationToken ct)
     {
@@ -34,7 +33,6 @@ internal sealed class AddFileRule(string titleId, params string[] relativePaths)
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 log($"{TitleId} {relativePath}: {ex.Message}", LogLevel.Error);
-
                 onBytes(group.PatchCtx.Accessor.GetFileSize(patch.Raw));
             }
         }

@@ -16,14 +16,16 @@ public static partial class FlashTaskbar
     public static void FlashTaskbarIcon(Window window)
     {
         IntPtr hwnd = window.Dispatcher.Invoke(() => new WindowInteropHelper(window).Handle);
-        if (hwnd == IntPtr.Zero) return;
+
+        if (hwnd == IntPtr.Zero) 
+            return;
 
         lock (_lock)
         {
-            if (_flashTimer != null) return;
+            if (_flashTimer != null) 
+                return;
 
             _flashingHwnd = hwnd;
-
             _flashTimer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromMilliseconds(800)
@@ -82,6 +84,7 @@ public static partial class FlashTaskbar
                 };
 
                 FlashWindowEx(ref info);
+
                 _flashingHwnd = IntPtr.Zero;
             }
         }

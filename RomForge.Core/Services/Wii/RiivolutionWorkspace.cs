@@ -75,7 +75,6 @@ public sealed class RiivolutionWorkspace : IDisposable
         catch
         {
             DeleteQuietly(tempRoot);
-
             throw;
         }
         finally

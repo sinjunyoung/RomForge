@@ -6,11 +6,13 @@ namespace RomForge.Core.Services.PSVita;
 public sealed class PatchTargetChoiceCache
 {
     private readonly Dictionary<string, IReadOnlyList<string?>> _choices = new(StringComparer.OrdinalIgnoreCase);
+
     private string _fingerprint = string.Empty;
 
     public void Clear()
     {
         _choices.Clear();
+
         _fingerprint = string.Empty;
     }
 
@@ -20,6 +22,7 @@ public sealed class PatchTargetChoiceCache
             return;
 
         _choices.Clear();
+
         _fingerprint = fingerprint;
     }
 
@@ -28,12 +31,10 @@ public sealed class PatchTargetChoiceCache
         if (_choices.TryGetValue(KeyOf(request), out var cached) && cached.All(s => s == null || request.CandidatePaths.Contains(s, StringComparer.OrdinalIgnoreCase)))
         {
             selections = cached;
-
             return true;
         }
 
         selections = [];
-
         return false;
     }
 
@@ -58,7 +59,6 @@ public sealed class PatchTargetChoiceCache
         if (File.Exists(path))
         {
             var info = new FileInfo(path);
-
             return $"{path}|{info.Length}|{info.LastWriteTimeUtc.Ticks}";
         }
 
