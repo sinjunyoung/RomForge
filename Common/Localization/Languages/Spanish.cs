@@ -49,6 +49,7 @@ public sealed class Spanish : LocalizedStrings
     public override string ButtonUnpack => "Desempaquetar";
     public override string ButtonUnpackAndRepackFull => "Desempaquetar + Reempaquetar (Full)";
     public override string ButtonUnpackAndRepackStreaming => "Desempaquetar + Reempaquetar (streaming)";
+    public override string ButtonUpdate => "Actualizar";
 
     // Check
     public override string CheckExtraOption => "Opción adicional (cmd 0x0B)";
@@ -589,6 +590,7 @@ public sealed class Spanish : LocalizedStrings
     public override string ErrUpdateCannotBuildCia => "Este archivo es un [parche de actualización]. Los archivos de actualización no se pueden crear como CIA.";
     public override string ErrUpdateCannotConvertToCci => "Este archivo es un [parche de actualización]. Los archivos de actualización no se pueden convertir a CCI ni combinar con el juego base.";
     public override string ErrUpdateInfoCheckFailed(object? arg0) => $"No se puede comprobar la información de la actualización.\n\nError: {arg0}";
+    public override string ErrUpdateInstallFailed(object? arg0) => $"No se puede instalar la actualización.\n\nError: {arg0}";
     public override string ErrUpdateNotesDisplayFailed(object? arg0) => $"No se pueden mostrar las notas de la actualización.\n\nError: {arg0}";
     public override string ErrUpdateSameAsBase(object? arg0) => $"'{arg0}' es idéntico al juego base, por lo que esta actualización no contiene datos reales para él. Debe leerse del juego base.";
     public override string ErrUseFlushAsync => "Usa FlushAsync con PipeWriterStream.";
@@ -1869,6 +1871,9 @@ public sealed class Spanish : LocalizedStrings
     public override string NoUpdateNotes => "No hay notas de actualización disponibles.";
     public override string UpdateAvailable => "Actualización disponible";
     public override string UpdateDescription => "Se ha publicado una nueva versión de RomForge.";
+    public override string UpdateDownloading => "Descargando la actualización...";
+    public override string UpdatePreparing => "Preparando la actualización...";
+    public override string UpdateRestarting => "Reiniciando RomForge para finalizar la actualización...";
     public override string UpdateTitle => "Actualización de RomForge";
 
     // Warn

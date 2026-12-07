@@ -49,6 +49,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ButtonUnpack => "解包";
     public override string ButtonUnpackAndRepackFull => "解包 + 重新打包 (Full)";
     public override string ButtonUnpackAndRepackStreaming => "解包 + 重新打包 (以串流為基礎)";
+    public override string ButtonUpdate => "更新";
 
     // Check
     public override string CheckExtraOption => "額外選項 (cmd 0x0B)";
@@ -589,6 +590,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrUpdateCannotBuildCia => "此檔案為[更新修補檔]。更新檔案無法製作為 CIA。";
     public override string ErrUpdateCannotConvertToCci => "此檔案為[更新修補檔]。更新檔案無法轉換為 CCI，也無法與本體合併。";
     public override string ErrUpdateInfoCheckFailed(object? arg0) => $"無法檢查更新資訊。\n\n錯誤內容: {arg0}";
+    public override string ErrUpdateInstallFailed(object? arg0) => $"無法安裝更新。\n\n錯誤內容: {arg0}";
     public override string ErrUpdateNotesDisplayFailed(object? arg0) => $"無法顯示更新內容。\n\n錯誤內容: {arg0}";
     public override string ErrUpdateSameAsBase(object? arg0) => $"'{arg0}' 與本體相同，因此此更新中沒有實際資料。需要從本體讀取。";
     public override string ErrUseFlushAsync => "請在 PipeWriterStream 中使用 FlushAsync。";
@@ -1869,6 +1871,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string NoUpdateNotes => "沒有更新內容。";
     public override string UpdateAvailable => "有可用的更新";
     public override string UpdateDescription => "RomForge 已發布新版本。";
+    public override string UpdateDownloading => "正在下載更新...";
+    public override string UpdatePreparing => "正在準備更新...";
+    public override string UpdateRestarting => "正在重新啟動 RomForge 以完成更新...";
     public override string UpdateTitle => "RomForge 更新";
 
     // Warn

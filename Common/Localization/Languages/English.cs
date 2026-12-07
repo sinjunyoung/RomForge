@@ -49,6 +49,7 @@ public sealed class English : LocalizedStrings
     public override string ButtonUnpack => "Unpack";
     public override string ButtonUnpackAndRepackFull => "Unpack + Repack (Full)";
     public override string ButtonUnpackAndRepackStreaming => "Unpack + Repack (streaming-based)";
+    public override string ButtonUpdate => "Update";
 
     // Check
     public override string CheckExtraOption => "Extra option (cmd 0x0B)";
@@ -589,6 +590,7 @@ public sealed class English : LocalizedStrings
     public override string ErrUpdateCannotBuildCia => "This file is an [update patch]. Update files cannot be built as CIA.";
     public override string ErrUpdateCannotConvertToCci => "This file is an [update patch]. Update files cannot be converted to CCI or merged with the base game.";
     public override string ErrUpdateInfoCheckFailed(object? arg0) => $"Cannot check the update information.\n\nError: {arg0}";
+    public override string ErrUpdateInstallFailed(object? arg0) => $"Cannot install the update.\n\nError: {arg0}";
     public override string ErrUpdateNotesDisplayFailed(object? arg0) => $"Cannot display the update notes.\n\nError: {arg0}";
     public override string ErrUpdateSameAsBase(object? arg0) => $"'{arg0}' is identical to the base game, so this update contains no actual data for it. It must be read from the base game.";
     public override string ErrUseFlushAsync => "Use FlushAsync with PipeWriterStream.";
@@ -1869,6 +1871,9 @@ public sealed class English : LocalizedStrings
     public override string NoUpdateNotes => "No update notes available.";
     public override string UpdateAvailable => "Update available";
     public override string UpdateDescription => "A new version of RomForge has been released.";
+    public override string UpdateDownloading => "Downloading the update...";
+    public override string UpdatePreparing => "Preparing the update...";
+    public override string UpdateRestarting => "Restarting RomForge to finish the update...";
     public override string UpdateTitle => "RomForge Update";
 
     // Warn

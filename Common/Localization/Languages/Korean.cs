@@ -49,6 +49,7 @@ public sealed class Korean : LocalizedStrings
     public override string ButtonUnpack => "언팩";
     public override string ButtonUnpackAndRepackFull => "언팩 + 리팩 (Full)";
     public override string ButtonUnpackAndRepackStreaming => "언팩 + 리팩 (스트리밍 기반)";
+    public override string ButtonUpdate => "업데이트";
 
     // Check
     public override string CheckExtraOption => "추가 옵션 (cmd 0x0B)";
@@ -589,6 +590,7 @@ public sealed class Korean : LocalizedStrings
     public override string ErrUpdateCannotBuildCia => "이 파일은 [업데이트 패치]입니다. 업데이트 파일은 CIA로 만들 수 없습니다.";
     public override string ErrUpdateCannotConvertToCci => "이 파일은 [업데이트 패치]입니다. 업데이트 파일은 CCI로 변환하거나 본편과 합칠 수 없습니다.";
     public override string ErrUpdateInfoCheckFailed(object? arg0) => $"업데이트 정보를 확인할 수 없습니다.\n\n오류 내용: {arg0}";
+    public override string ErrUpdateInstallFailed(object? arg0) => $"업데이트를 설치할 수 없습니다.\n\n오류 내용: {arg0}";
     public override string ErrUpdateNotesDisplayFailed(object? arg0) => $"업데이트 내용을 표시할 수 없습니다.\n\n오류 내용: {arg0}";
     public override string ErrUpdateSameAsBase(object? arg0) => $"'{arg0}'는 본편과 동일해서 이 업데이트 안에는 실제 데이터가 없습니다. 본편 쪽에서 읽어야 합니다.";
     public override string ErrUseFlushAsync => "PipeWriterStream에서는 FlushAsync를 사용하세요.";
@@ -1869,6 +1871,9 @@ public sealed class Korean : LocalizedStrings
     public override string NoUpdateNotes => "업데이트 내용이 없습니다.";
     public override string UpdateAvailable => "새로운 업데이트";
     public override string UpdateDescription => "RomForge의 새로운 버전이 릴리즈 되었습니다.";
+    public override string UpdateDownloading => "업데이트 다운로드 중...";
+    public override string UpdatePreparing => "업데이트 준비 중...";
+    public override string UpdateRestarting => "업데이트를 마무리하기 위해 RomForge를 다시 시작합니다...";
     public override string UpdateTitle => "RomForge 업데이트";
 
     // Warn

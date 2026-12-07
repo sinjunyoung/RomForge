@@ -49,6 +49,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ButtonUnpack => "アンパック";
     public override string ButtonUnpackAndRepackFull => "アンパック + リパック (Full)";
     public override string ButtonUnpackAndRepackStreaming => "アンパック + リパック (ストリーミング基準)";
+    public override string ButtonUpdate => "アップデート";
 
     // Check
     public override string CheckExtraOption => "追加オプション (cmd 0x0B)";
@@ -589,6 +590,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrUpdateCannotBuildCia => "このファイルは[アップデートパッチ]です。アップデートファイルはCIAにできません。";
     public override string ErrUpdateCannotConvertToCci => "このファイルは[アップデートパッチ]です。アップデートファイルはCCIに変換したり本編と統合したりできません。";
     public override string ErrUpdateInfoCheckFailed(object? arg0) => $"アップデート情報を確認できません。\n\nエラー内容: {arg0}";
+    public override string ErrUpdateInstallFailed(object? arg0) => $"アップデートをインストールできません。\n\nエラー内容: {arg0}";
     public override string ErrUpdateNotesDisplayFailed(object? arg0) => $"アップデート内容を表示できません。\n\nエラー内容: {arg0}";
     public override string ErrUpdateSameAsBase(object? arg0) => $"'{arg0}'は本編と同一のため、このアップデートには実データがありません。本編側から読み取る必要があります。";
     public override string ErrUseFlushAsync => "PipeWriterStreamではFlushAsyncを使用してください。";
@@ -1869,6 +1871,9 @@ public sealed class Japanese : LocalizedStrings
     public override string NoUpdateNotes => "アップデート内容がありません。";
     public override string UpdateAvailable => "新しいアップデート";
     public override string UpdateDescription => "RomForgeの新しいバージョンがリリースされました。";
+    public override string UpdateDownloading => "アップデートをダウンロードしています...";
+    public override string UpdatePreparing => "アップデートを準備しています...";
+    public override string UpdateRestarting => "アップデートを完了するため RomForge を再起動します...";
     public override string UpdateTitle => "RomForgeアップデート";
 
     // Warn

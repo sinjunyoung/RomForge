@@ -49,6 +49,7 @@ public abstract class LocalizedStrings
     public abstract string ButtonUnpack { get; }
     public abstract string ButtonUnpackAndRepackFull { get; }
     public abstract string ButtonUnpackAndRepackStreaming { get; }
+    public abstract string ButtonUpdate { get; }
 
     // Check
     public abstract string CheckExtraOption { get; }
@@ -589,6 +590,7 @@ public abstract class LocalizedStrings
     public abstract string ErrUpdateCannotBuildCia { get; }
     public abstract string ErrUpdateCannotConvertToCci { get; }
     public abstract string ErrUpdateInfoCheckFailed(object? arg0);
+    public abstract string ErrUpdateInstallFailed(object? arg0);
     public abstract string ErrUpdateNotesDisplayFailed(object? arg0);
     public abstract string ErrUpdateSameAsBase(object? arg0);
     public abstract string ErrUseFlushAsync { get; }
@@ -1869,6 +1871,9 @@ public abstract class LocalizedStrings
     public abstract string NoUpdateNotes { get; }
     public abstract string UpdateAvailable { get; }
     public abstract string UpdateDescription { get; }
+    public abstract string UpdateDownloading { get; }
+    public abstract string UpdatePreparing { get; }
+    public abstract string UpdateRestarting { get; }
     public abstract string UpdateTitle { get; }
 
     // Warn

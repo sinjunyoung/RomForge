@@ -49,6 +49,7 @@ public sealed class Russian : LocalizedStrings
     public override string ButtonUnpack => "Распаковка";
     public override string ButtonUnpackAndRepackFull => "Распаковка + перепаковка (Full)";
     public override string ButtonUnpackAndRepackStreaming => "Распаковка + перепаковка (потоковая)";
+    public override string ButtonUpdate => "Обновить";
 
     // Check
     public override string CheckExtraOption => "Дополнительная опция (cmd 0x0B)";
@@ -589,6 +590,7 @@ public sealed class Russian : LocalizedStrings
     public override string ErrUpdateCannotBuildCia => "Это файл [патча обновления]. Файлы обновлений нельзя создать в формате CIA.";
     public override string ErrUpdateCannotConvertToCci => "Это файл [патча обновления]. Файлы обновлений нельзя преобразовать в CCI или объединить с базовой игрой.";
     public override string ErrUpdateInfoCheckFailed(object? arg0) => $"Не удаётся проверить сведения об обновлении.\n\nОшибка: {arg0}";
+    public override string ErrUpdateInstallFailed(object? arg0) => $"Не удаётся установить обновление.\n\nОшибка: {arg0}";
     public override string ErrUpdateNotesDisplayFailed(object? arg0) => $"Не удаётся показать примечания к обновлению.\n\nОшибка: {arg0}";
     public override string ErrUpdateSameAsBase(object? arg0) => $"'{arg0}' совпадает с базовой игрой, поэтому в этом обновлении нет его реальных данных. Его нужно читать из базовой игры.";
     public override string ErrUseFlushAsync => "Для PipeWriterStream используйте FlushAsync.";
@@ -1869,6 +1871,9 @@ public sealed class Russian : LocalizedStrings
     public override string NoUpdateNotes => "Нет информации об обновлениях.";
     public override string UpdateAvailable => "Доступно обновление";
     public override string UpdateDescription => "Выпущена новая версия RomForge.";
+    public override string UpdateDownloading => "Загрузка обновления...";
+    public override string UpdatePreparing => "Подготовка обновления...";
+    public override string UpdateRestarting => "Перезапуск RomForge для завершения обновления...";
     public override string UpdateTitle => "Обновление RomForge";
 
     // Warn

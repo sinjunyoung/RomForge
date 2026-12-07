@@ -1,7 +1,11 @@
-﻿using Common.Localization;
-using Common;
+﻿using Common;
+using Common.Localization;
+using Common.Services;
 using Markdig;
+using RomForge.Core;
 using RomForge.Core.Models;
+using RomForge.Core.Services;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Interop;
 
@@ -10,13 +14,18 @@ namespace RomForge.Views;
 public partial class UpdateWindow : Window
 {
     private readonly GitHubRelease _release;
+    private readonly bool _canInstall;
+    private CancellationTokenSource? _cts;
 
     public UpdateWindow(GitHubRelease release)
     {
         InitializeComponent();
 
         _release = release;
+        _canInstall = UpdateInstaller.CanInstall(release);
         DataContext = release;
+
+        UpdateButtonText.Text = _canInstall ? Loc.S.ButtonUpdate : Loc.S.ButtonDownload;
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -27,6 +36,13 @@ public partial class UpdateWindow : Window
         int value = 1;
 
         _ = Win32API.DwmSetWindowAttribute(hWnd, 20, ref value, sizeof(int));
+    }
+
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        _cts?.Cancel();
+
+        base.OnClosing(e);
     }
 
     private void ReleaseNotesBrowser_Loaded(object sender, RoutedEventArgs e)
@@ -108,5 +124,64 @@ public partial class UpdateWindow : Window
             """;
     }
 
-    private void DownloadButton_Click(object sender, RoutedEventArgs e) => DialogResult = true;
+    private async void UpdateButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_canInstall)
+        {
+            OpenReleasePage();
+            DialogResult = true;
+
+            return;
+        }
+
+        UpdateButton.IsEnabled = false;
+        LaterButton.Content = Loc.S.ButtonCancel;
+        ProgressPanel.Visibility = Visibility.Visible;
+
+        _cts = new CancellationTokenSource();
+
+        try
+        {
+            var prepared = await UpdateInstaller.PrepareAsync(_release, new Progress<UpdateProgress>(OnProgress), _cts.Token);
+
+            StatusText.Text = Loc.S.UpdateRestarting;
+
+            UpdateInstaller.Launch(prepared);
+
+            Application.Current.Shutdown();
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            MessageBoxHelper.ShowError(Loc.S.ErrUpdateInstallFailed(ex.Message));
+
+            ProgressPanel.Visibility = Visibility.Collapsed;
+            UpdateButton.IsEnabled = true;
+            LaterButton.Content = Loc.S.ButtonLater;
+            _cts = null;
+        }
+    }
+
+    private void OnProgress(UpdateProgress progress)
+    {
+        DownloadProgress.Value = progress.Percent;
+
+        StatusText.Text = progress.Stage == UpdateStage.Downloading
+            ? $"{Loc.S.UpdateDownloading} {progress.Percent:0}%"
+            : Loc.S.UpdatePreparing;
+    }
+
+    private void OpenReleasePage()
+    {
+        try
+        {
+            (_release.HtmlUrl ?? "https://github.com/sinjunyoung/RomForge/releases/latest").OpenUrl();
+        }
+        catch (Exception ex)
+        {
+            MessageBoxHelper.ShowError(Loc.S.ErrOpenDownloadPageFailed(ex.Message));
+        }
+    }
 }

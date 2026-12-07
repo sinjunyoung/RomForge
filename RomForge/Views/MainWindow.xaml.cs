@@ -46,17 +46,7 @@ public partial class MainWindow : Window
                 return;
 
             var updateWindow = new UpdateWindow(update) { Owner = this };
-            if (updateWindow.ShowDialog() == true)
-            {
-                try
-                {
-                    (update.HtmlUrl ?? "https://github.com/sinjunyoung/RomForge/releases/latest").OpenUrl();
-                }
-                catch (Exception ex)
-                {
-                    MessageBoxHelper.ShowError(Loc.S.ErrOpenDownloadPageFailed(ex.Message));
-                }
-            }
+            updateWindow.ShowDialog();
         }
         catch (Exception ex)
         {
