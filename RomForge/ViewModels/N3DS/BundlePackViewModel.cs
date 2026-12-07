@@ -2,6 +2,7 @@ using Common.Localization;
 using Common.Models;
 using Common.Services;
 using N3DS.Core.Enums;
+using N3DS.Core.Models;
 using N3DS.Core.Services;
 using RomForge.Core.Models.N3DS;
 using RomForge.Core.Services;
