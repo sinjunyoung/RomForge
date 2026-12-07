@@ -1,4 +1,5 @@
 ﻿using Common.Localization;
+using RomForge.Core.UI.Guide;
 using Common.Models;
 using RomForge.Core;
 using RomForge.Core.ViewModels;
@@ -60,6 +61,15 @@ public class CompressSettingsMainViewModel : ToolTabViewModel
         get => AppConfig.Instance.WiiGC.CompressLevel;
         set { AppConfig.Instance.WiiGC.CompressLevel = (int)value; OnPropertyChanged(); }
     }
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Settings.Compress.Chdman", () => Loc.S.GuideSettingsCompressChdman, null, null, () => SelectedTabIndex = 0),
+        new GuideStep("Settings.Compress.SwitchMode", () => Loc.S.GuideSettingsCompressSwitchMode, null, null, () => SelectedTabIndex = 1),
+        new GuideStep("Settings.Compress.SwitchLevel", () => Loc.S.GuideSettingsCompressSwitchLevel, null, null, () => SelectedTabIndex = 1),
+        new GuideStep("Settings.Compress.Azahar", () => Loc.S.GuideSettingsCompressAzahar, null, null, () => SelectedTabIndex = 2),
+        new GuideStep("Settings.Compress.WiiGC", () => Loc.S.GuideSettingsCompressWiiGC, null, null, () => SelectedTabIndex = 3)
+    ];
 
     public CompressSettingsMainViewModel()
     {

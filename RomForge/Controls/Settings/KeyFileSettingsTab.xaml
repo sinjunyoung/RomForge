@@ -1,13 +1,14 @@
 ﻿<UserControl x:Class="RomForge.Controls.Settings.KeyFileSettingsTab"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:controls="clr-namespace:RomForge.Controls">
     <UserControl.Resources>
         <DataTemplate x:Key="KeyFileRowTemplate">
             <controls:KeyFileRow Margin="0,0,0,10"/>
         </DataTemplate>
     </UserControl.Resources>
-    <TabControl Background="Transparent" BorderThickness="0">
+    <TabControl SelectedIndex="{Binding SelectedTabIndex}" Background="Transparent" BorderThickness="0">
         <TabItem>
             <TabItem.Header>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -15,7 +16,7 @@
                     <TextBlock Text="Switch" VerticalAlignment="Center"/>
                 </StackPanel>
             </TabItem.Header>
-            <ItemsControl ItemsSource="{Binding SwitchItems}" ItemTemplate="{StaticResource KeyFileRowTemplate}" Margin="5,5,5,5"/>
+            <ItemsControl guide:GuideTarget.Key="Settings.Keys.Switch" ItemsSource="{Binding SwitchItems}" ItemTemplate="{StaticResource KeyFileRowTemplate}" Margin="5,5,5,5"/>
         </TabItem>
         <TabItem>
             <TabItem.Header>
@@ -24,7 +25,7 @@
                     <TextBlock Text="WiiU" VerticalAlignment="Center"/>
                 </StackPanel>
             </TabItem.Header>
-            <ItemsControl ItemsSource="{Binding WiiUItems}" ItemTemplate="{StaticResource KeyFileRowTemplate}" Margin="5,5,5,5"/>
+            <ItemsControl guide:GuideTarget.Key="Settings.Keys.WiiU" ItemsSource="{Binding WiiUItems}" ItemTemplate="{StaticResource KeyFileRowTemplate}" Margin="5,5,5,5"/>
         </TabItem>
         <TabItem>
             <TabItem.Header>
@@ -33,7 +34,7 @@
                     <TextBlock Text="3DS" VerticalAlignment="Center"/>
                 </StackPanel>
             </TabItem.Header>
-            <ItemsControl ItemsSource="{Binding N3dsItems}" ItemTemplate="{StaticResource KeyFileRowTemplate}" Margin="5,5,5,5"/>
+            <ItemsControl guide:GuideTarget.Key="Settings.Keys.N3ds" ItemsSource="{Binding N3dsItems}" ItemTemplate="{StaticResource KeyFileRowTemplate}" Margin="5,5,5,5"/>
         </TabItem>
     </TabControl>
 </UserControl>

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using RomForge.Core.UI.Guide;
 using RomForge.Core;
 using RomForge.Core.Services;
 using RomForge.Core.UI.Command;
@@ -115,6 +116,27 @@ public class GeneralSettingsMainViewModel : ToolTabViewModel
     public ICommand BrowseCancelSoundCommand { get; }
 
     public ICommand BrowseErrorSoundCommand { get; }
+
+    public override IReadOnlyList<GuideStep>? BuildGuide()
+    {
+        List<GuideStep> steps =
+        [
+            new GuideStep("Settings.General.Language", () => Loc.S.GuideSettingsGeneralLanguage),
+            new GuideStep("Settings.General.Topmost", () => Loc.S.GuideSettingsGeneralTopmost),
+            new GuideStep("Settings.General.Update", () => Loc.S.GuideSettingsGeneralUpdate),
+            new GuideStep("Settings.General.Sound", () => Loc.S.GuideSettingsGeneralSoundToggle),
+            new GuideStep("Settings.General.Volume", () => Loc.S.GuideSettingsGeneralVolume)
+        ];
+
+        if (!IsMuted)
+        {
+            steps.Add(new GuideStep("Settings.General.SoundComplete", () => Loc.S.GuideSettingsGeneralSoundComplete));
+            steps.Add(new GuideStep("Settings.General.SoundCancel", () => Loc.S.GuideSettingsGeneralSoundCancel));
+            steps.Add(new GuideStep("Settings.General.SoundError", () => Loc.S.GuideSettingsGeneralSoundError));
+        }
+
+        return steps;
+    }
 
     public GeneralSettingsMainViewModel()
     {

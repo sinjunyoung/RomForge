@@ -758,6 +758,31 @@ public abstract class LocalizedStrings
     public abstract string GuidePspUnpackList { get; }
     public abstract string GuidePspUnpackStart { get; }
     public abstract string GuideSample { get; }
+    public abstract string GuideSettingsCompressAzahar { get; }
+    public abstract string GuideSettingsCompressChdman { get; }
+    public abstract string GuideSettingsCompressSwitchLevel { get; }
+    public abstract string GuideSettingsCompressSwitchMode { get; }
+    public abstract string GuideSettingsCompressWiiGC { get; }
+    public abstract string GuideSettingsGeneralLanguage { get; }
+    public abstract string GuideSettingsGeneralSoundCancel { get; }
+    public abstract string GuideSettingsGeneralSoundComplete { get; }
+    public abstract string GuideSettingsGeneralSoundError { get; }
+    public abstract string GuideSettingsGeneralSoundToggle { get; }
+    public abstract string GuideSettingsGeneralTopmost { get; }
+    public abstract string GuideSettingsGeneralUpdate { get; }
+    public abstract string GuideSettingsGeneralVolume { get; }
+    public abstract string GuideSettingsKeysN3ds { get; }
+    public abstract string GuideSettingsKeysSwitch { get; }
+    public abstract string GuideSettingsKeysWiiU { get; }
+    public abstract string GuideSettingsPatchAutoCompress { get; }
+    public abstract string GuideSettingsPatchOutputFolder { get; }
+    public abstract string GuideSettingsPatchOutputPath { get; }
+    public abstract string GuideSettingsPsCase { get; }
+    public abstract string GuideSettingsPsLevel { get; }
+    public abstract string GuideSettingsPsOutput { get; }
+    public abstract string GuideSettingsVitaClearCache { get; }
+    public abstract string GuideSettingsVitaDeleteAfter { get; }
+    public abstract string GuideSettingsVitaPath { get; }
     public abstract string GuideSwitchBrowserAdd { get; }
     public abstract string GuideSwitchBrowserClear { get; }
     public abstract string GuideSwitchBrowserContent { get; }

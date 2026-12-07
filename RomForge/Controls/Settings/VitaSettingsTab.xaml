@@ -1,9 +1,10 @@
 ﻿<UserControl x:Class="RomForge.Controls.Settings.VitaSettingsTab"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              xmlns:l="clr-namespace:Common.Localization;assembly=Common">
     <StackPanel>
-        <Grid Margin="0,0,0,6">
+        <Grid guide:GuideTarget.Key="Settings.Vita.Path" Margin="0,0,0,6">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -20,11 +21,11 @@
             <Button BorderThickness="1" Command="{Binding BrowseDownloadPathCommand}" Grid.Column="1" Height="30" Margin="5,0,0,0" Padding="0" Style="{StaticResource GrayButton}" Width="30">
                 <Image Height="30" RenderOptions.BitmapScalingMode="HighQuality" Source="/RomForge.Core;component/Assets/Images/AddFolder.png" Width="30"/>
             </Button>
-            <Button BorderThickness="1" Command="{Binding ClearCacheCommand}" Grid.Column="2" Height="30" Margin="5,0,0,0" Padding="0" Style="{StaticResource GrayButton}" Width="30" ToolTip="Clear Cache">
+            <Button guide:GuideTarget.Key="Settings.Vita.ClearCache" BorderThickness="1" Command="{Binding ClearCacheCommand}" Grid.Column="2" Height="30" Margin="5,0,0,0" Padding="0" Style="{StaticResource GrayButton}" Width="30" ToolTip="Clear Cache">
                 <Image Height="30" RenderOptions.BitmapScalingMode="HighQuality" Source="/Assets/Images/Clear.png" Width="30"/>
             </Button>
         </Grid>
-        <ToggleButton Style="{StaticResource SlideToggleStyle}" IsChecked="{Binding DeleteAfterInstall}">
+        <ToggleButton guide:GuideTarget.Key="Settings.Vita.DeleteAfter" Style="{StaticResource SlideToggleStyle}" IsChecked="{Binding DeleteAfterInstall}">
             <StackPanel Orientation="Horizontal">
                 <Image Width="24" Margin="0,0,10,0" Source="/Assets/Images/Delete.png"/>
                 <TextBlock Text="{Binding Path=Current.ToggleDeleteDownloadsAfterInstall, Source={x:Static l:Loc.Instance}}" Style="{StaticResource SettingTextStyle}"/>

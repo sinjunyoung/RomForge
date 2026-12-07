@@ -21,8 +21,8 @@ public class SettingsMainViewModel : MultiToolTabViewModel
         Tools.Add(General);
         Tools.Add(Patch);
         Tools.Add(Compress);
-        Tools.Add(PS1);
         Tools.Add(KeyFiles);
+        Tools.Add(PS1);
         Tools.Add(Vita);
 
         InitializeMultiTools();

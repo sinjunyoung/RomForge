@@ -1,4 +1,5 @@
 ﻿using Common.Localization;
+using RomForge.Core.UI.Guide;
 using RomForge.Core;
 using RomForge.Core.UI.Command;
 using RomForge.Core.ViewModels;
@@ -32,6 +33,20 @@ public class PatchSettingsMainViewModel : ToolTabViewModel
     public Visibility OutputPathVisibility => UseCustomOutputPath ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility OutputHintVisibility => string.IsNullOrWhiteSpace(OutputPath) ? Visibility.Visible : Visibility.Collapsed;
+
+    public override IReadOnlyList<GuideStep>? BuildGuide()
+    {
+        List<GuideStep> steps =
+        [
+            new GuideStep("Settings.Patch.AutoCompress", () => Loc.S.GuideSettingsPatchAutoCompress),
+            new GuideStep("Settings.Patch.OutputFolder", () => Loc.S.GuideSettingsPatchOutputFolder)
+        ];
+
+        if (UseCustomOutputPath)
+            steps.Add(new GuideStep("Settings.Patch.OutputPath", () => Loc.S.GuideSettingsPatchOutputPath));
+
+        return steps;
+    }
 
     public PatchSettingsMainViewModel()
     {

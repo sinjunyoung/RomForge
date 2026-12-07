@@ -1,10 +1,19 @@
 ﻿using RomForge.Core;
+using RomForge.Core.UI.Guide;
+using Common.Localization;
 using RomForge.Core.ViewModels;
 
 namespace RomForge.ViewModels.Settings;
 
 public class PSSettingsMainViewModel() : ToolTabViewModel
 {
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Settings.Ps.Level", () => Loc.S.GuideSettingsPsLevel),
+        new GuideStep("Settings.Ps.Output", () => Loc.S.GuideSettingsPsOutput),
+        new GuideStep("Settings.Ps.Case", () => Loc.S.GuideSettingsPsCase)
+    ];
+
     public double CompressLevel
     {
         get => AppConfig.Instance.PS1.CompressLevel;

@@ -1,4 +1,5 @@
 ﻿using Common.Localization;
+using RomForge.Core.UI.Guide;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
@@ -41,6 +42,13 @@ public class VitaSettingsMainViewModel : ToolTabViewModel
     public ICommand BrowseDownloadPathCommand { get; }
     
     public ICommand ClearCacheCommand { get; }
+
+    public override IReadOnlyList<GuideStep>? BuildGuide() =>
+    [
+        new GuideStep("Settings.Vita.Path", () => Loc.S.GuideSettingsVitaPath),
+        new GuideStep("Settings.Vita.ClearCache", () => Loc.S.GuideSettingsVitaClearCache),
+        new GuideStep("Settings.Vita.DeleteAfter", () => Loc.S.GuideSettingsVitaDeleteAfter)
+    ];
 
     public VitaSettingsMainViewModel()
     {
