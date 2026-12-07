@@ -1003,6 +1003,7 @@ public sealed class Korean : LocalizedStrings
     public override string LabelFileBrowserChecked(object? arg0) => $"선택됨 {arg0}개";
     public override string LabelFileCount(object? arg0) => $"파일 {arg0}개";
     public override string LabelFileCountN(object? arg0) => $"파일: {arg0}개";
+    public override string LabelFileViewerEncoding => "인코딩";
     public override string LabelFolder => "폴더";
     public override string LabelFormat3dsCci => "3DS (CCI와 같은 포맷)";
     public override string LabelFormatBinCueSingleTrack => "BIN+CUE (단일 트랙)";

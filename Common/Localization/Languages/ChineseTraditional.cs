@@ -1003,6 +1003,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelFileBrowserChecked(object? arg0) => $"已選取 {arg0} 個";
     public override string LabelFileCount(object? arg0) => $"{arg0} 個檔案";
     public override string LabelFileCountN(object? arg0) => $"檔案: {arg0} 個";
+    public override string LabelFileViewerEncoding => "編碼";
     public override string LabelFolder => "資料夾";
     public override string LabelFormat3dsCci => "3DS (與 CCI 格式相同)";
     public override string LabelFormatBinCueSingleTrack => "BIN+CUE (單軌)";

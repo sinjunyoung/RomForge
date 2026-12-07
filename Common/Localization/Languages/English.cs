@@ -1003,6 +1003,7 @@ public sealed class English : LocalizedStrings
     public override string LabelFileBrowserChecked(object? arg0) => $"{arg0} selected";
     public override string LabelFileCount(object? arg0) => $"{arg0} files";
     public override string LabelFileCountN(object? arg0) => $"Files: {arg0}";
+    public override string LabelFileViewerEncoding => "Encoding";
     public override string LabelFolder => "Folder";
     public override string LabelFormat3dsCci => "3DS (same format as CCI)";
     public override string LabelFormatBinCueSingleTrack => "BIN+CUE (single track)";

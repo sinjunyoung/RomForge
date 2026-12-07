@@ -1003,6 +1003,7 @@ public abstract class LocalizedStrings
     public abstract string LabelFileBrowserChecked(object? arg0);
     public abstract string LabelFileCount(object? arg0);
     public abstract string LabelFileCountN(object? arg0);
+    public abstract string LabelFileViewerEncoding { get; }
     public abstract string LabelFolder { get; }
     public abstract string LabelFormat3dsCci { get; }
     public abstract string LabelFormatBinCueSingleTrack { get; }

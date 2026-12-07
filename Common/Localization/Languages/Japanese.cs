@@ -1003,6 +1003,7 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelFileBrowserChecked(object? arg0) => $"{arg0}個選択中";
     public override string LabelFileCount(object? arg0) => $"ファイル {arg0}個";
     public override string LabelFileCountN(object? arg0) => $"ファイル: {arg0}件";
+    public override string LabelFileViewerEncoding => "エンコーディング";
     public override string LabelFolder => "フォルダー";
     public override string LabelFormat3dsCci => "3DS (CCIと同じフォーマット)";
     public override string LabelFormatBinCueSingleTrack => "BIN+CUE (シングルトラック)";

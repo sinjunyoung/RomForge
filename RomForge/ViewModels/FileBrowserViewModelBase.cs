@@ -6,6 +6,7 @@ using RomForge.Core.Services;
 using RomForge.Core.Services.Browser;
 using RomForge.Core.UI.Command;
 using RomForge.Core.ViewModels.Browser;
+using RomForge.Views;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
@@ -15,6 +16,8 @@ namespace RomForge.ViewModels;
 
 public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
 {
+    private static readonly HashSet<string> ImageExtensions = new(StringComparer.OrdinalIgnoreCase) { ".png", ".gif", ".jpg", ".jpeg", ".bmp", ".ico", ".tif", ".tiff" };
+
     private readonly BrowserCheckSet _checks = new();
     private readonly BrowserHistory _history = new();
     private readonly BrowserTreeController _tree;
@@ -147,11 +150,17 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
 
         await OpenSourceAsync(files);
     }
-
-    public void OpenItem(BrowserItemViewModel item)
+    
+    protected virtual BrowserViewKind GetViewKind(BrowserFile file) => ImageExtensions.Contains(Path.GetExtension(file.Path)) ? BrowserViewKind.Image : BrowserViewKind.Hex;
+    
+    public async Task OpenItemAsync(BrowserItemViewModel item)
     {
         if (!item.IsDirectory)
+        {
+            await ViewFileAsync(item.File!);
+
             return;
+        }
 
         ClearSearch();
 
@@ -234,9 +243,9 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
             await OpenSourceAsync(dialog.FileNames);
     }
 
-    private async Task OpenSourceAsync(IReadOnlyList<string> paths)
+    private async Task OpenSourceAsync(string[] paths)
     {
-        if (IsLocked || paths.Count == 0)
+        if (IsLocked || paths.Length == 0)
             return;
 
         if (!paths.All(IsSupported))
@@ -430,32 +439,75 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
             return;
         }
 
+        bool done = await RunJobAsync((progress, ct) => Task.Run(() => BrowserFileSaver.Write(session, jobs, decrypted, progress, ct), ct));
+
+        if (!done)
+            return;
+
+        AppendLog(Loc.S.LogFileBrowserSaved(jobs.Count, openFolderPath), LogLevel.Ok);
+        await SoundPlayer.PlayCompleteAsync();
+        openFolderPath.OpenFolder();
+    }
+
+    private async Task ViewFileAsync(BrowserFile file)
+    {
+        if (_session is null || IsLocked)
+            return;
+
+        var session = _session;
+        bool decrypted = DecryptOnSave;
+        string? blocker = PrepareSave(session, [file], decrypted);
+
+        if (blocker is not null)
+        {
+            AppendLog(blocker, LogLevel.Error);
+            await SoundPlayer.PlayErrorAsync();
+
+            return;
+        }
+
+        string tempPath = Path.Combine(Path.GetTempPath(), $"RomForge_{Guid.NewGuid():N}.tmp");
+
+        try
+        {
+            bool done = await RunJobAsync((progress, ct) => Task.Run(() => BrowserFileSaver.Write(session, [(file, tempPath)], decrypted, progress, ct), ct));
+
+            if (done)
+                BrowserFileViewer.Show(Application.Current.MainWindow, Path.GetFileName(file.Path), tempPath, GetViewKind(file));
+        }
+        finally
+        {
+            TryDeleteTemp(tempPath);
+        }
+    }
+
+    private async Task<bool> RunJobAsync(Func<IProgress<ProgressInfo>, CancellationToken, Task> job)
+    {
         using (BeginWork())
         {
             CancellationTokenSource = new CancellationTokenSource();
 
             try
             {
-                var ct = CancellationTokenSource.Token;
-                var progress = BuildProgressReporter();
+                await job(BuildProgressReporter(), CancellationTokenSource.Token);
 
-                await Task.Run(() => BrowserFileSaver.Write(session, jobs, decrypted, progress, ct), ct);
-
-                AppendLog(Loc.S.LogFileBrowserSaved(jobs.Count, openFolderPath), LogLevel.Ok);
-                await SoundPlayer.PlayCompleteAsync();
-                openFolderPath.OpenFolder();
+                return true;
             }
             catch (OperationCanceledException)
             {
                 AppendLog(Loc.S.LogJobCancelled, LogLevel.Error);
                 await SoundPlayer.PlayCancelAsync();
                 MainViewModel.SetTaskbarProgress(0);
+
+                return false;
             }
             catch (Exception ex)
             {
                 AppendLog(Loc.S.LogError(ex.Message), LogLevel.Error);
                 await SoundPlayer.PlayErrorAsync();
                 MainViewModel.SetTaskbarProgress(100, System.Windows.Shell.TaskbarItemProgressState.Error);
+
+                return false;
             }
             finally
             {
@@ -466,5 +518,14 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
                 CleanupTask();
             }
         }
+    }
+
+    private static void TryDeleteTemp(string path)
+    {
+        try
+        {
+            File.Delete(path);
+        }
+        catch { }
     }
 }

@@ -1,8 +1,10 @@
 ﻿using Common.Localization;
+using Common.Models;
 using Common.Services;
 using NSW.Core;
 using NSW.Core.Services;
 using RomForge.Core.Models.Switch;
+using RomForge.Core.Services.Browser;
 using RomForge.Core.UI.Guide;
 using System.IO;
 
@@ -32,6 +34,20 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
 
     protected override bool IsSupported(string path) => SwitchFileTypes.Extensions.Contains(Path.GetExtension(path));
 
+    protected override BrowserViewKind GetViewKind(BrowserFile file)
+    {
+        string[] parts = file.Path.Split('/');
+        string name = parts[^1];
+
+        if (parts.Length == 1 && name.EndsWith(".cnmt.xml", StringComparison.OrdinalIgnoreCase))
+            return BrowserViewKind.Text;
+
+        if (parts.AsSpan()[..^1].Contains("control", StringComparer.OrdinalIgnoreCase) && name.StartsWith("icon", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".dat", StringComparison.OrdinalIgnoreCase))
+            return BrowserViewKind.Image;
+
+        return base.GetViewKind(file);
+    }
+
     protected override Task<IBrowserSession> OpenSessionAsync(string path) => OpenAsync([path]);
 
     protected override Task<IBrowserSession> OpenSessionAsync(IReadOnlyList<string> paths) => OpenAsync(paths);
@@ -39,7 +55,6 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
     private static Task<IBrowserSession> OpenAsync(IReadOnlyList<string> paths)
     {
         var keySet = KeySetProvider.Instance.KeySet ?? throw new InvalidOperationException(Loc.S.MainErrNoKeys);
-
         return Task.Run<IBrowserSession>(() => SwitchBrowserSession.Open(paths, keySet));
     }
 }

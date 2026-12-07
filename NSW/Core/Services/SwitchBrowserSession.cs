@@ -14,6 +14,7 @@ using LibHac.Tools.FsSystem.NcaUtils;
 using System.Buffers;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using Cnmt = LibHac.Tools.Ncm.Cnmt;
 using ContentType = LibHac.Ncm.ContentType;
 
@@ -28,7 +29,10 @@ public sealed class SwitchBrowserSession : IBrowserSession
     private readonly List<IFileSystem> _fileSystems = [];
     private readonly Dictionary<string, (IFileSystem Fs, string InnerPath)> _entries = new(StringComparer.Ordinal);
     private readonly List<BrowserFile> _files = [];
+    private readonly Dictionary<string, byte[]> _virtualFiles = new(StringComparer.Ordinal);
     private Exception? _firstError;
+
+    private sealed record MetaSource(Cnmt Cnmt, Nca Nca, string NcaId);
 
     private sealed record NcaRole(Nca Nca, ContentMetaType MetaType, ulong ApplicationId, ulong TitleId, uint Version, byte IdOffset, ContentType Type);
 
@@ -58,6 +62,15 @@ public sealed class SwitchBrowserSession : IBrowserSession
 
     public void Save(BrowserFile file, Stream destination, bool decrypted, Action<long>? onProgress)
     {
+        if (_virtualFiles.TryGetValue(file.Path, out byte[]? virtualBytes))
+        {
+            destination.Write(virtualBytes, 0, virtualBytes.Length);
+
+            onProgress?.Invoke(virtualBytes.Length);
+
+            return;
+        }
+
         var (fs, innerPath) = _entries[file.Path];
 
         using var source = new UniqueRef<IFile>();
@@ -126,6 +139,7 @@ public sealed class SwitchBrowserSession : IBrowserSession
 
         var ncas = new Dictionary<string, Nca>(StringComparer.OrdinalIgnoreCase);
         var cnmts = new List<Cnmt>();
+        var metas = new List<MetaSource>();
 
         foreach (var container in containers)
         {
@@ -151,7 +165,12 @@ public sealed class SwitchBrowserSession : IBrowserSession
                 ncas[ncaId] = nca;
 
                 if (nca.Header.ContentType == NcaContentType.Meta)
-                    cnmts.AddRange(ReadCnmts(nca));
+                {
+                    var read = ReadCnmts(nca);
+
+                    cnmts.AddRange(read);
+                    metas.AddRange(read.Select(c => new MetaSource(c, nca, ncaId.ToLowerInvariant())));
+                }
             }
         }
 
@@ -173,6 +192,7 @@ public sealed class SwitchBrowserSession : IBrowserSession
         AddAuxiliary(roles, ContentType.LegalInformation, "legal", (b, u) => OpenSection(b, u, NcaSectionType.Data), ct);
 
         AddDlcs(roles, ct);
+        AddCnmtXmls(metas, ncas);
 
         if (_files.Count == 0)
             throw _firstError ?? new InvalidDataException(Loc.S.ErrUnsupportedRomFormat);
@@ -187,6 +207,25 @@ public sealed class SwitchBrowserSession : IBrowserSession
             .FirstOrDefault();
 
         RootName = rootId == 0 ? null : rootId.ToString("X16");
+    }
+
+    private void AddCnmtXmls(List<MetaSource> metas, Dictionary<string, Nca> ncas)
+    {
+        foreach (var meta in metas)
+        {
+            try
+            {
+                byte[] bytes = Encoding.UTF8.GetBytes(CnmtXmlBuilder.Build(meta.Cnmt, meta.Nca, meta.NcaId, ncas));
+                string path = $"{meta.NcaId}.cnmt.xml";
+
+                if (_virtualFiles.TryAdd(path, bytes))
+                    _files.Add(new BrowserFile(path, bytes.Length, bytes.Length, false));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"cnmt.xml 생성 실패 ({meta.NcaId}): {ex.Message}");
+            }
+        }
     }
 
     private void AddPrograms(List<NcaRole> roles, CancellationToken ct)

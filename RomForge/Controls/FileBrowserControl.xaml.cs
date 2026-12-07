@@ -91,16 +91,16 @@ public partial class FileBrowserControl : UserControl
         item.IsSelected = true;
     }
 
-    private void LvItems_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    private async void LvItems_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (e.OriginalSource is CheckBox || (e.OriginalSource as FrameworkElement)?.TemplatedParent is CheckBox)
             return;
 
         if (LvItems.SelectedItem is BrowserItemViewModel item)
-            ViewModel.OpenItem(item);
+            await ViewModel.OpenItemAsync(item);
     }
 
-    private void LvItems_KeyUp(object sender, KeyEventArgs e)
+    private async void LvItems_KeyUp(object sender, KeyEventArgs e)
     {
         bool alt = Keyboard.Modifiers.HasFlag(ModifierKeys.Alt);
         Key key = e.Key == Key.System ? e.SystemKey : e.Key;
@@ -112,7 +112,7 @@ public partial class FileBrowserControl : UserControl
         else if (alt && key == Key.Up)
             ViewModel.GoUp();
         else if (key == Key.Enter && LvItems.SelectedItem is BrowserItemViewModel item)
-            ViewModel.OpenItem(item);
+            await ViewModel.OpenItemAsync(item);
     }
 
     private async void MenuSaveAs_Click(object sender, RoutedEventArgs e)

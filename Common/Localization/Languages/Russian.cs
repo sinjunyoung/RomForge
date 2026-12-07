@@ -1003,6 +1003,7 @@ public sealed class Russian : LocalizedStrings
     public override string LabelFileBrowserChecked(object? arg0) => $"Выбрано: {arg0}";
     public override string LabelFileCount(object? arg0) => $"Файлов: {arg0}";
     public override string LabelFileCountN(object? arg0) => $"Файлов: {arg0}";
+    public override string LabelFileViewerEncoding => "Кодировка";
     public override string LabelFolder => "Папка";
     public override string LabelFormat3dsCci => "3DS (тот же формат, что и CCI)";
     public override string LabelFormatBinCueSingleTrack => "BIN+CUE (один трек)";
