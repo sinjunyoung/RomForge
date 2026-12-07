@@ -8,6 +8,8 @@ public class KeyStore
 {
     private readonly KeySlot[] _slots = new KeySlot[0x40];
     private readonly byte[]?[] _commonKeys = new byte[]?[6];
+
+    private readonly byte[]?[] _commonKeyYs = new byte[]?[6];
     private byte[]? _sdKeyY;
     private readonly Dictionary<ulong, byte[]> _seeds = [];
 
@@ -46,7 +48,7 @@ public class KeyStore
             else if (key.StartsWith("commonkey") && int.TryParse(key["commonkey".Length..], out int cidx) && (uint)cidx < 6)
                 _commonKeys[cidx] = Convert.FromHexString(value);
             else if (key.StartsWith("common") && int.TryParse(key["common".Length..], out int cidx2) && (uint)cidx2 < 6)
-                _commonKeys[cidx2] = Convert.FromHexString(value);
+                _commonKeyYs[cidx2] = Convert.FromHexString(value);
         }
     }
 
@@ -146,10 +148,16 @@ public class KeyStore
 
     public byte[] GetCommonKey(int index)
     {
-        if ((uint)index >= _commonKeys.Length || _commonKeys[index] is null)
-            throw new InvalidOperationException(Loc.S.ErrCommonKeyMissing(index));
+        if ((uint)index < _commonKeys.Length)
+        {
+            if (_commonKeys[index] is { } commonKey)
+                return commonKey;
 
-        return _commonKeys[index]!;
+            if (_commonKeyYs[index] is { } keyY && _slots[0x3D].KeyX is { } keyX)
+                return KeySlot.ComputeNormalKey(keyX, keyY);
+        }
+
+        throw new InvalidOperationException(Loc.S.ErrCommonKeyMissing(index));
     }
 
     public bool IsMovableLoaded => _sdKeyY is not null;
