@@ -688,7 +688,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string Guide3dsBundleUnpackStart => "按下開始後，會從上到下依序解包清單中的套件包。每個套件包會解包到套件包檔案旁邊、以套件包名稱命名的新資料夾中。已完成的項目會被跳過，失敗或已取消的項目會重試。進度顯示在每一列的進度欄中，可以用取消按鈕停止。";
     public override string Guide3dsConverterButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
     public override string Guide3dsConverterList => "請把要轉換的 3DS、CCI、CIA、ZCCI 檔案或資料夾拖到這裡。新增後，清單會像下方範例一樣顯示。在輸出欄的下拉選單中為每個檔案選擇目標格式。3DS 和 CCI 可以轉為 CIA 或 ZCCI，CIA 可以轉為 CCI 或 ZCCI，ZCCI 可以轉為 CCI 或 CIA。結果會建立在與原檔案相同的資料夾中。在範例裡試著選一個吧！";
-    public override string Guide3dsConverterStart => "按下開始後，會從上到下依序轉換清單中的檔案。已完成或不支援的項目會被跳過，失敗或已取消的項目會重試。轉換為 ZCCI 時，會使用設定中儲存的壓縮等級。進度顯示在每一列的進度欄中，可以用取消按鈕停止。";
+    public override string Guide3dsConverterStart => "按下開始後，會從上到下依序轉換清單中的檔案。已完成或不支援的項目會被跳過，失敗或已取消的項目會重試。轉換為 ZCCI 時，會使用設定中儲存的壓縮模式。進度顯示在每一列的進度欄中，可以用取消按鈕停止。";
     public override string Guide3dsDecryptorButtons => "也可以用新增檔案、新增資料夾按鈕來加入。刪除所選只刪除選取的列，清空則清除整個清單。";
     public override string Guide3dsDecryptorList => "請把要解密的 3DS、CCI、CIA 檔案或資料夾拖到這裡。新增後，清單會像下方範例一樣顯示。鎖頭圖示表示檔案是否仍處於加密狀態。解密後的檔案會建立在與原檔案相同的資料夾中，檔名後面會加上 _dec。";
     public override string Guide3dsDecryptorStart => "按下開始後，會從上到下依序解密清單中的檔案。已經解密的檔案會記錄到日誌並被跳過，已完成的項目也會被跳過。進度顯示在每一列的進度欄中，可以用取消按鈕停止。取消時，未完成的輸出檔案會被刪除。";
@@ -1637,6 +1637,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP 建立完成: {arg0}_v{arg1}";
 
     // Radio
+    public override string RadioAzaharFastest => "最快速度 (Azahar)";
+    public override string RadioAzaharMaximum => "最高壓縮率";
     public override string RadioBlock => "區塊";
     public override string RadioBlockless => "無區塊";
     public override string RadioCciEmulator => "CCI (模擬器)";
@@ -1824,6 +1826,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ToolTipAddFolder => "新增資料夾";
     public override string ToolTipAddSequentialPatch => "新增要連續套用的修補檔";
     public override string ToolTipAutoExtractDelete => "如果下載的檔案是壓縮檔 (zip/7z/rar)，將自動解壓縮並刪除原始壓縮檔";
+    public override string ToolTipAzaharFastest => "與 Azahar 相同 (256KB 幀，壓縮與解壓速度快)";
+    public override string ToolTipAzaharMaximum => "容量優先 (32MB 幀，zstd 等級 18)。檔案更小，但解壓與遊戲中讀取較慢";
     public override string ToolTipBatchKoreanPatch => "批次指定韓文修補檔 (根資料夾或壓縮檔)";
     public override string ToolTipBlockMode => "隨機存取 (速度優先)";
     public override string ToolTipBlocklessMode => "循序存取 (容量優先)";

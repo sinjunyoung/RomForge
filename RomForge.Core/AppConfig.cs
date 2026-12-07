@@ -80,7 +80,7 @@ public class SwitchConfig : ViewModelBase
 
 public class AzaharConfig : ViewModelBase
 {
-    public int CompressLevel { get; set { SetProperty(ref field, value); } } = 18;
+    public AzaharCompressionMode CompressionMode { get; set { SetProperty(ref field, value); } } = AzaharCompressionMode.Fastest;
 }
 
 public class WiiGCConfig : ViewModelBase

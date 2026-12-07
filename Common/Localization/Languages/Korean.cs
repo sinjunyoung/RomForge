@@ -688,7 +688,7 @@ public sealed class Korean : LocalizedStrings
     public override string Guide3dsBundleUnpackStart => "시작을 누르면 목록의 번들을 위에서부터 차례로 풀어요. 각 번들은 번들 파일 옆에 번들 이름의 새 폴더로 풀려요. 이미 완료된 항목은 건너뛰고, 실패했거나 취소된 항목은 다시 시도해요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요.";
     public override string Guide3dsConverterButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
     public override string Guide3dsConverterList => "변환할 3DS, CCI, CIA, ZCCI 파일이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 출력 칸의 콤보박스에서 파일마다 변환할 형식을 고르세요. 3DS와 CCI는 CIA나 ZCCI로, CIA는 CCI나 ZCCI로, ZCCI는 CCI나 CIA로 바꿀 수 있어요. 결과물은 원본과 같은 폴더에 만들어져요. 예시에서 직접 골라보세요!";
-    public override string Guide3dsConverterStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 변환해요. 이미 완료됐거나 지원하지 않는 항목은 건너뛰고, 실패했거나 취소된 항목은 다시 시도해요. ZCCI로 변환할 때는 설정에 저장된 압축 레벨을 사용해요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요.";
+    public override string Guide3dsConverterStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 변환해요. 이미 완료됐거나 지원하지 않는 항목은 건너뛰고, 실패했거나 취소된 항목은 다시 시도해요. ZCCI로 변환할 때는 설정에 저장된 압축 모드을 사용해요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요.";
     public override string Guide3dsDecryptorButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요.";
     public override string Guide3dsDecryptorList => "복호화할 3DS, CCI, CIA 파일이나 폴더를 여기로 드래그하세요. 추가하면 아래 예시처럼 목록이 나와요. 자물쇠 아이콘은 파일이 아직 암호화되어 있는지 보여줘요. 복호화한 파일은 원본과 같은 폴더에 이름 뒤에 _dec가 붙어서 만들어져요.";
     public override string Guide3dsDecryptorStart => "시작을 누르면 목록의 파일을 위에서부터 차례로 복호화해요. 이미 복호화된 파일은 로그에 남기고 건너뛰고, 이미 완료된 항목도 건너뛰어요. 진행 상황은 각 줄의 진행 칸에 표시되고, 취소 버튼으로 멈출 수 있어요. 취소하면 만들던 출력 파일은 삭제돼요.";
@@ -1637,6 +1637,8 @@ public sealed class Korean : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP 생성 완료: {arg0}_v{arg1}";
 
     // Radio
+    public override string RadioAzaharFastest => "최고 속도 (Azahar)";
+    public override string RadioAzaharMaximum => "최대 압축률";
     public override string RadioBlock => "블록";
     public override string RadioBlockless => "블록리스";
     public override string RadioCciEmulator => "CCI (에뮬레이터)";
@@ -1824,6 +1826,8 @@ public sealed class Korean : LocalizedStrings
     public override string ToolTipAddFolder => "폴더 추가";
     public override string ToolTipAddSequentialPatch => "연속으로 적용할 패치 추가";
     public override string ToolTipAutoExtractDelete => "다운로드한 파일이 압축파일 (zip/7z/rar)이면 자동으로 압축을 풀고 원본 압축파일을 삭제합니다";
+    public override string ToolTipAzaharFastest => "Azahar와 같은 방식 (256KB 프레임, 빠른 압축·해제)";
+    public override string ToolTipAzaharMaximum => "용량 우선 (32MB 프레임, zstd 레벨 18). 파일은 작아지지만 압축 해제와 실행 중 읽기는 느려요";
     public override string ToolTipBatchKoreanPatch => "한글패치 일괄 지정 (루트 폴더 또는 압축파일)";
     public override string ToolTipBlockMode => "랜덤 액세스 (속도 우선)";
     public override string ToolTipBlocklessMode => "순차 액세스 (용량 우선)";

@@ -489,10 +489,10 @@ public class ConvertMainViewModel : ToolTabViewModel
                             await new CiaToCciConverter(key).ConvertAsync(ds.FilePath, _outputDir, progress, AppendLog, _cts.Token);
                             break;
                         case ("cci", "ZCCI") or ("3ds", "ZCCI"):
-                            await Z3dsCompressor.CompressAsync(ds.FilePath, _outputDir, AppConfig.Instance.Azahar.CompressLevel, progress, AppendLog, _cts.Token);
+                            await Z3dsCompressor.CompressAsync(ds.FilePath, _outputDir, AppConfig.Instance.Azahar.CompressionMode, progress, AppendLog, _cts.Token);
                             break;
                         case ("cia", "ZCCI"):
-                            await Z3dsCompressor.CompressFromCiaAsync(ds.FilePath, _outputDir, AppConfig.Instance.Azahar.CompressLevel, progress, AppendLog, _cts.Token);
+                            await Z3dsCompressor.CompressFromCiaAsync(ds.FilePath, _outputDir, AppConfig.Instance.Azahar.CompressionMode, progress, AppendLog, _cts.Token);
                             break;
                         case ("zcci", "CCI"):
                             await Z3dsDecompressor.DecompressAsync(ds.FilePath, _outputDir, progress, AppendLog, _cts.Token);

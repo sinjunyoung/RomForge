@@ -9,10 +9,12 @@ public class ZcciDecompressStream : Stream
 {
     private readonly Stream _base;
     private readonly List<(long compOffset, int compSize, int decompSize)> _blocks;
+    private readonly long[] _blockStarts;
     private readonly long _totalSize;
+    private readonly Decompressor _decompressor = new();
+    private readonly byte[] _cache;
 
     private int _cachedBlockIndex = -1;
-    private byte[]? _cachedBlock;
 
     public ZcciDecompressStream(Stream baseStream, Z3dsHeader header)
     {
@@ -24,15 +26,24 @@ public class ZcciDecompressStream : Stream
         var entries = Z3dsFormat.ParseSeekTable(_base, compressedDataOffset, compressedDataLength);
 
         _blocks = new List<(long, int, int)>(entries.Count);
+        _blockStarts = new long[entries.Count];
 
         long offset = compressedDataOffset;
+        long decompStart = 0;
+        int maxDecompSize = 0;
+        int blockIndex = 0;
 
         foreach (var e in entries)
         {
             _blocks.Add((offset, (int)e.CompressedSize, (int)e.DecompressedSize));
+            _blockStarts[blockIndex++] = decompStart;
 
             offset += e.CompressedSize;
+            decompStart += e.DecompressedSize;
+            maxDecompSize = Math.Max(maxDecompSize, (int)e.DecompressedSize);
         }
+
+        _cache = new byte[maxDecompSize];
     }
 
     public override long Length => _totalSize;
@@ -47,7 +58,7 @@ public class ZcciDecompressStream : Stream
 
     public override int Read(byte[] buffer, int offset, int count)
     {
-        if (Position >= _totalSize) 
+        if (Position >= _totalSize)
             return 0;
 
         count = (int)Math.Min(count, _totalSize - Position);
@@ -56,57 +67,35 @@ public class ZcciDecompressStream : Stream
 
         while (totalRead < count)
         {
-            long decompPos = 0;
-            int blockIndex = 0;
+            int blockIndex = FindBlock(Position);
 
-            for (int i = 0; i < _blocks.Count; i++)
-            {
-                if (Position < decompPos + _blocks[i].decompSize)
-                {
-                    blockIndex = i;
-                    break;
-                }
-
-                decompPos += _blocks[i].decompSize;
-                blockIndex = i + 1;
-            }
-
-            if (blockIndex >= _blocks.Count)
+            if (blockIndex < 0)
                 break;
 
             if (_cachedBlockIndex != blockIndex)
             {
                 var (compOffset, compSize, decompSize) = _blocks[blockIndex];
                 byte[] compBuf = ArrayPool<byte>.Shared.Rent(compSize);
-                byte[] decompBuf = new byte[decompSize];
 
                 try
                 {
                     _base.Position = compOffset;
                     _base.ReadExactly(compBuf, 0, compSize);
 
-                    using var decompressor = new Decompressor();
-
-                    decompressor.Unwrap(compBuf.AsSpan(0, compSize), decompBuf.AsSpan(0, decompSize));
+                    _cachedBlockIndex = -1;
+                    _decompressor.Unwrap(compBuf.AsSpan(0, compSize), _cache.AsSpan(0, decompSize));
+                    _cachedBlockIndex = blockIndex;
                 }
-                finally 
-                { 
-                    ArrayPool<byte>.Shared.Return(compBuf); 
+                finally
+                {
+                    ArrayPool<byte>.Shared.Return(compBuf);
                 }
-
-                _cachedBlock = decompBuf;
-                _cachedBlockIndex = blockIndex;
             }
 
-            long blockDecompStart = 0;
+            int blockOffset = (int)(Position - _blockStarts[blockIndex]);
+            int canRead = Math.Min(count - totalRead, _blocks[blockIndex].decompSize - blockOffset);
 
-            for (int i = 0; i < blockIndex; i++)
-                blockDecompStart += _blocks[i].decompSize;
-
-            int blockOffset = (int)(Position - blockDecompStart);
-            int canRead = Math.Min(count - totalRead, _cachedBlock!.Length - blockOffset);
-
-            Buffer.BlockCopy(_cachedBlock, blockOffset, buffer, offset + totalRead, canRead);
+            Buffer.BlockCopy(_cache, blockOffset, buffer, offset + totalRead, canRead);
 
             totalRead += canRead;
             Position += canRead;
@@ -135,9 +124,28 @@ public class ZcciDecompressStream : Stream
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) 
+        if (disposing)
+        {
+            _decompressor.Dispose();
             _base.Dispose();
+        }
 
         base.Dispose(disposing);
+    }
+
+    private int FindBlock(long position)
+    {
+        if (_blockStarts.Length == 0 || position < 0)
+            return -1;
+
+        int index = Array.BinarySearch(_blockStarts, position);
+
+        if (index < 0)
+            index = ~index - 1;
+
+        while (index < _blocks.Count && _blocks[index].decompSize == 0)
+            index++;
+
+        return index < _blocks.Count ? index : -1;
     }
 }

@@ -126,7 +126,7 @@ public class CompressKnownConverter(Action<string, LogLevel>? log, IProgress<Pro
                 {
                     progress?.Report(new ProgressInfo { Label = Loc.S.ProgressCompressingZcci, Percent = 0 });
 
-                    await Z3dsCompressor.CompressAsync(outputPath, null, AppConfig.Instance.Azahar.CompressLevel, progress, log, ct);
+                    await Z3dsCompressor.CompressAsync(outputPath, null, AppConfig.Instance.Azahar.CompressionMode, progress, log, ct);
 
                     File.Delete(outputPath);
 
@@ -136,7 +136,7 @@ public class CompressKnownConverter(Action<string, LogLevel>? log, IProgress<Pro
                 {
                     progress?.Report(new ProgressInfo { Label = Loc.S.ProgressCompressingZcci, Percent = 0 });
 
-                    await Z3dsCompressor.CompressFromCiaAsync(outputPath, null, AppConfig.Instance.Azahar.CompressLevel, progress, log, ct);
+                    await Z3dsCompressor.CompressFromCiaAsync(outputPath, null, AppConfig.Instance.Azahar.CompressionMode, progress, log, ct);
 
                     File.Delete(outputPath);
 

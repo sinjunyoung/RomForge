@@ -688,7 +688,7 @@ public sealed class Japanese : LocalizedStrings
     public override string Guide3dsBundleUnpackStart => "開始を押すと、リストのバンドルを上から順に展開します。各バンドルは、バンドルファイルの隣にバンドル名の新しいフォルダーとして展開されます。完了済みの項目はスキップされ、失敗またはキャンセルされた項目は再試行されます。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。";
     public override string Guide3dsConverterButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
     public override string Guide3dsConverterList => "変換したい3DS、CCI、CIA、ZCCIファイルまたはフォルダーをここにドラッグしてください。追加すると下の例のようなリストになります。出力列のコンボボックスで、ファイルごとに変換先の形式を選びます。3DSとCCIはCIAまたはZCCIに、CIAはCCIまたはZCCIに、ZCCIはCCIまたはCIAに変換できます。結果は元のファイルと同じフォルダーに作られます。例で実際に選んでみてください!";
-    public override string Guide3dsConverterStart => "開始を押すと、リストのファイルを上から順に変換します。完了済みや未対応の項目はスキップされ、失敗またはキャンセルされた項目は再試行されます。ZCCIに変換するときは、設定に保存された圧縮レベルが使われます。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。";
+    public override string Guide3dsConverterStart => "開始を押すと、リストのファイルを上から順に変換します。完了済みや未対応の項目はスキップされ、失敗またはキャンセルされた項目は再試行されます。ZCCIに変換するときは、設定に保存された圧縮モードが使われます。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。";
     public override string Guide3dsDecryptorButtons => "ファイル追加・フォルダー追加ボタンでも追加できます。選択削除は選んだ行だけ、クリアはリスト全体を消します。";
     public override string Guide3dsDecryptorList => "復号したい3DS、CCI、CIAファイルまたはフォルダーをここにドラッグしてください。追加すると下の例のようなリストになります。鍵アイコンは、ファイルがまだ暗号化されているかどうかを示します。復号したファイルは、元のファイルと同じフォルダーに名前の末尾に_decが付いて作られます。";
     public override string Guide3dsDecryptorStart => "開始を押すと、リストのファイルを上から順に復号します。すでに復号済みのファイルはログに記録してスキップし、完了済みの項目もスキップします。進行状況は各行の進行列に表示され、キャンセルボタンで停止できます。キャンセルすると、作成途中の出力ファイルは削除されます。";
@@ -1637,6 +1637,8 @@ public sealed class Japanese : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP作成完了: {arg0}_v{arg1}";
 
     // Radio
+    public override string RadioAzaharFastest => "最高速度 (Azahar)";
+    public override string RadioAzaharMaximum => "最大圧縮率";
     public override string RadioBlock => "ブロック";
     public override string RadioBlockless => "ブロックレス";
     public override string RadioCciEmulator => "CCI (エミュレーター)";
@@ -1824,6 +1826,8 @@ public sealed class Japanese : LocalizedStrings
     public override string ToolTipAddFolder => "フォルダーを追加";
     public override string ToolTipAddSequentialPatch => "連続して適用するパッチを追加";
     public override string ToolTipAutoExtractDelete => "ダウンロードしたファイルが圧縮ファイル (zip/7z/rar) の場合、自動的に解凍して元の圧縮ファイルを削除します";
+    public override string ToolTipAzaharFastest => "Azaharと同じ方式 (256KBフレーム、高速な圧縮・展開)";
+    public override string ToolTipAzaharMaximum => "容量優先 (32MBフレーム、zstdレベル18)。ファイルは小さくなりますが、展開やゲーム中の読み込みは遅くなります";
     public override string ToolTipBatchKoreanPatch => "韓国語パッチを一括指定 (ルートフォルダーまたは圧縮ファイル)";
     public override string ToolTipBlockMode => "ランダムアクセス (速度優先)";
     public override string ToolTipBlocklessMode => "シーケンシャルアクセス (容量優先)";

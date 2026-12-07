@@ -688,7 +688,7 @@ public sealed class English : LocalizedStrings
     public override string Guide3dsBundleUnpackStart => "Press Start to unpack the bundles in the list one by one from the top. Each bundle is extracted into a new folder with the bundle's name, next to the bundle file. Items that are already done are skipped, and failed or cancelled ones are retried. Progress is shown in each row's progress column, and you can stop with the cancel button.";
     public override string Guide3dsConverterButtons => "You can also add files with the Add file and Add folder buttons. Remove selected deletes only the chosen rows, and Clear empties the whole list.";
     public override string Guide3dsConverterList => "Drag the 3DS, CCI, CIA or ZCCI files or folders you want to convert here. Once added, the list looks like the example below. In the Output column, pick the target format per file with the combo box: 3DS and CCI can become CIA or ZCCI, CIA can become CCI or ZCCI, and ZCCI can become CCI or CIA. The result is created in the same folder as the original. Try picking one in the example!";
-    public override string Guide3dsConverterStart => "Press Start to convert the files in the list one by one from the top. Items that are already done or unsupported are skipped, and failed or cancelled items are retried. When converting to ZCCI, the compression level saved in settings is used. Progress is shown in each row's progress column, and you can stop with the cancel button.";
+    public override string Guide3dsConverterStart => "Press Start to convert the files in the list one by one from the top. Items that are already done or unsupported are skipped, and failed or cancelled items are retried. When converting to ZCCI, the compression mode saved in settings is used. Progress is shown in each row's progress column, and you can stop with the cancel button.";
     public override string Guide3dsDecryptorButtons => "You can also add files with the Add file and Add folder buttons. Remove selected deletes only the chosen rows, and Clear empties the whole list.";
     public override string Guide3dsDecryptorList => "Drag the 3DS, CCI or CIA files or folders you want to decrypt here. Once added, the list looks like the example below. The lock icon shows whether the file is still encrypted. The decrypted file is created in the same folder as the original, with _dec added to its name.";
     public override string Guide3dsDecryptorStart => "Press Start to decrypt the files in the list one by one from the top. Files that are already decrypted are skipped and noted in the log, and items that are already done are skipped too. Progress is shown in each row's progress column, and you can stop with the cancel button. If you cancel, the unfinished output file is deleted.";
@@ -1637,6 +1637,8 @@ public sealed class English : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP created: {arg0}_v{arg1}";
 
     // Radio
+    public override string RadioAzaharFastest => "Fastest (Azahar)";
+    public override string RadioAzaharMaximum => "Maximum compression";
     public override string RadioBlock => "Block";
     public override string RadioBlockless => "Blockless";
     public override string RadioCciEmulator => "CCI (emulator)";
@@ -1824,6 +1826,8 @@ public sealed class English : LocalizedStrings
     public override string ToolTipAddFolder => "Add Folder";
     public override string ToolTipAddSequentialPatch => "Add a patch to apply in sequence";
     public override string ToolTipAutoExtractDelete => "If a downloaded file is an archive (zip/7z/rar), it is extracted automatically and the original archive is deleted";
+    public override string ToolTipAzaharFastest => "Same as Azahar (256 KB frames, fast compression and decompression)";
+    public override string ToolTipAzaharMaximum => "Size priority (32 MB frames, zstd level 18). Smaller files, but slower decompression and in-game reads";
     public override string ToolTipBatchKoreanPatch => "Assign Korean patches in bulk (root folder or archive)";
     public override string ToolTipBlockMode => "Random Access (Speed Priority)";
     public override string ToolTipBlocklessMode => "Sequential Access (Space Priority)";

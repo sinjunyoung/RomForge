@@ -41,10 +41,17 @@ public class CompressSettingsMainViewModel : ToolTabViewModel
         }
     }
 
-    public double AzaharCompressLevel
+    public AzaharCompressionMode AzaharCompressionMode
     {
-        get => AppConfig.Instance.Azahar.CompressLevel;
-        set { AppConfig.Instance.Azahar.CompressLevel = (int)value; OnPropertyChanged(); }
+        get => AppConfig.Instance.Azahar.CompressionMode;
+        set
+        {
+            if (AppConfig.Instance.Azahar.CompressionMode == value)
+                return;
+
+            AppConfig.Instance.Azahar.CompressionMode = value;
+            OnPropertyChanged();
+        }
     }
 
     public double WiiGCCompressLevel

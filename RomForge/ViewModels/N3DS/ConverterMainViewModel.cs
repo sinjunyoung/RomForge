@@ -174,9 +174,9 @@ public class ConverterMainViewModel : ToolTabViewModel
                             case "ZCCI":
                                 {
                                     if (inputExt == "cia")
-                                        await Z3dsCompressor.CompressFromCiaAsync(item.FilePath, null, AppConfig.Instance.Azahar.CompressLevel, progressHandler, AppendLog, _cts.Token);
+                                        await Z3dsCompressor.CompressFromCiaAsync(item.FilePath, null, AppConfig.Instance.Azahar.CompressionMode, progressHandler, AppendLog, _cts.Token);
                                     else
-                                        await Z3dsCompressor.CompressAsync(item.FilePath, null, AppConfig.Instance.Azahar.CompressLevel, progressHandler, AppendLog, _cts.Token);
+                                        await Z3dsCompressor.CompressAsync(item.FilePath, null, AppConfig.Instance.Azahar.CompressionMode, progressHandler, AppendLog, _cts.Token);
                                 }
                                 break;
                             case "CCI":

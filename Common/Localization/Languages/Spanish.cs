@@ -688,7 +688,7 @@ public sealed class Spanish : LocalizedStrings
     public override string Guide3dsBundleUnpackStart => "Iniciar extrae los paquetes de la lista uno por uno, de arriba abajo. Cada paquete se extrae en una carpeta nueva con su nombre, junto al archivo del paquete. Los elementos ya terminados se omiten, y los que fallaron o se cancelaron se reintentan. El progreso se muestra en la columna de progreso de cada fila, y puedes detenerlo con el botón Cancelar.";
     public override string Guide3dsConverterButtons => "También puedes añadir archivos con los botones Añadir archivo y Añadir carpeta. Quitar selección elimina solo las filas elegidas, y Vaciar borra toda la lista.";
     public override string Guide3dsConverterList => "Arrastra aquí los archivos o carpetas 3DS, CCI, CIA, ZCCI que quieras convertir. Una vez añadidos, la lista se ve como el ejemplo de abajo. En la columna Salida, elige con el cuadro combinado el formato de destino de cada archivo: 3DS y CCI pueden pasar a CIA o ZCCI, CIA puede pasar a CCI o ZCCI, y ZCCI puede pasar a CCI o CIA. El resultado se crea en la misma carpeta que el original. ¡Prueba a elegir uno en el ejemplo!";
-    public override string Guide3dsConverterStart => "Iniciar convierte los archivos de la lista uno por uno, de arriba abajo. Los elementos ya terminados o no compatibles se omiten, y los que fallaron o se cancelaron se reintentan. Al convertir a ZCCI se usa el nivel de compresión guardado en los ajustes. El progreso se muestra en la columna de progreso de cada fila, y puedes detenerlo con el botón Cancelar.";
+    public override string Guide3dsConverterStart => "Iniciar convierte los archivos de la lista uno por uno, de arriba abajo. Los elementos ya terminados o no compatibles se omiten, y los que fallaron o se cancelaron se reintentan. Al convertir a ZCCI se usa el modo de compresión guardado en los ajustes. El progreso se muestra en la columna de progreso de cada fila, y puedes detenerlo con el botón Cancelar.";
     public override string Guide3dsDecryptorButtons => "También puedes añadir archivos con los botones Añadir archivo y Añadir carpeta. Quitar selección elimina solo las filas elegidas, y Vaciar borra toda la lista.";
     public override string Guide3dsDecryptorList => "Arrastra aquí los archivos o carpetas 3DS, CCI, CIA que quieras descifrar. Una vez añadidos, la lista se ve como el ejemplo de abajo. El icono del candado muestra si el archivo sigue cifrado. El archivo descifrado se crea en la misma carpeta que el original, con _dec añadido a su nombre.";
     public override string Guide3dsDecryptorStart => "Iniciar descifra los archivos de la lista uno por uno, de arriba abajo. Los archivos ya descifrados se anotan en el registro y se omiten, igual que los elementos ya terminados. El progreso se muestra en la columna de progreso de cada fila, y puedes detenerlo con el botón Cancelar. Al cancelar, se elimina el archivo de salida sin terminar.";
@@ -1637,6 +1637,8 @@ public sealed class Spanish : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP creado: {arg0}_v{arg1}";
 
     // Radio
+    public override string RadioAzaharFastest => "Máxima velocidad (Azahar)";
+    public override string RadioAzaharMaximum => "Máxima compresión";
     public override string RadioBlock => "Bloque";
     public override string RadioBlockless => "Sin bloques";
     public override string RadioCciEmulator => "CCI (emulador)";
@@ -1824,6 +1826,8 @@ public sealed class Spanish : LocalizedStrings
     public override string ToolTipAddFolder => "Añadir carpeta";
     public override string ToolTipAddSequentialPatch => "Añadir un parche para aplicar en secuencia";
     public override string ToolTipAutoExtractDelete => "Si un archivo descargado es un archivo comprimido (zip/7z/rar), se extrae automáticamente y se elimina el original";
+    public override string ToolTipAzaharFastest => "Igual que Azahar (bloques de 256 KB, compresión y descompresión rápidas)";
+    public override string ToolTipAzaharMaximum => "Prioridad al tamaño (bloques de 32 MB, zstd nivel 18). Archivos más pequeños, pero descompresión y lecturas en juego más lentas";
     public override string ToolTipBatchKoreanPatch => "Asignar parches de coreano por lotes (carpeta raíz o archivo comprimido)";
     public override string ToolTipBlockMode => "Acceso aleatorio (prioridad de velocidad)";
     public override string ToolTipBlocklessMode => "Acceso secuencial (prioridad de espacio)";

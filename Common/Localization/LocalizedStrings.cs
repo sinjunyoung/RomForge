@@ -1637,6 +1637,8 @@ public abstract class LocalizedStrings
     public abstract string ProgressWupCreated(object? arg0, object? arg1);
 
     // Radio
+    public abstract string RadioAzaharFastest { get; }
+    public abstract string RadioAzaharMaximum { get; }
     public abstract string RadioBlock { get; }
     public abstract string RadioBlockless { get; }
     public abstract string RadioCciEmulator { get; }
@@ -1824,6 +1826,8 @@ public abstract class LocalizedStrings
     public abstract string ToolTipAddFolder { get; }
     public abstract string ToolTipAddSequentialPatch { get; }
     public abstract string ToolTipAutoExtractDelete { get; }
+    public abstract string ToolTipAzaharFastest { get; }
+    public abstract string ToolTipAzaharMaximum { get; }
     public abstract string ToolTipBatchKoreanPatch { get; }
     public abstract string ToolTipBlockMode { get; }
     public abstract string ToolTipBlocklessMode { get; }

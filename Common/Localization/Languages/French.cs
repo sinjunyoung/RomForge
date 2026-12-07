@@ -688,7 +688,7 @@ public sealed class French : LocalizedStrings
     public override string Guide3dsBundleUnpackStart => "Démarrer extrait les bundles de la liste un par un, de haut en bas. Chaque bundle est extrait dans un nouveau dossier portant son nom, à côté du fichier bundle. Les éléments déjà terminés sont ignorés, et ceux qui ont échoué ou ont été annulés sont réessayés. La progression s'affiche dans la colonne de progression de chaque ligne, et le bouton Annuler permet d'arrêter.";
     public override string Guide3dsConverterButtons => "Vous pouvez aussi ajouter des fichiers avec les boutons Ajouter un fichier et Ajouter un dossier. Supprimer la sélection ne supprime que les lignes choisies, et Vider efface toute la liste.";
     public override string Guide3dsConverterList => "Faites glisser ici les fichiers ou dossiers 3DS, CCI, CIA, ZCCI à convertir. Une fois ajoutée, la liste ressemble à l'exemple ci-dessous. Dans la colonne Sortie, choisissez le format cible de chaque fichier avec la liste déroulante : 3DS et CCI peuvent devenir CIA ou ZCCI, CIA peut devenir CCI ou ZCCI, et ZCCI peut devenir CCI ou CIA. Le résultat est créé dans le même dossier que l'original. Essayez d'en choisir un dans l'exemple !";
-    public override string Guide3dsConverterStart => "Démarrer convertit les fichiers de la liste un par un, de haut en bas. Les éléments déjà terminés ou non pris en charge sont ignorés, et ceux qui ont échoué ou ont été annulés sont réessayés. Pour une conversion en ZCCI, le niveau de compression enregistré dans les paramètres est utilisé. La progression s'affiche dans la colonne de progression de chaque ligne, et le bouton Annuler permet d'arrêter.";
+    public override string Guide3dsConverterStart => "Démarrer convertit les fichiers de la liste un par un, de haut en bas. Les éléments déjà terminés ou non pris en charge sont ignorés, et ceux qui ont échoué ou ont été annulés sont réessayés. Pour une conversion en ZCCI, le mode de compression enregistré dans les paramètres est utilisé. La progression s'affiche dans la colonne de progression de chaque ligne, et le bouton Annuler permet d'arrêter.";
     public override string Guide3dsDecryptorButtons => "Vous pouvez aussi ajouter des fichiers avec les boutons Ajouter un fichier et Ajouter un dossier. Supprimer la sélection ne supprime que les lignes choisies, et Vider efface toute la liste.";
     public override string Guide3dsDecryptorList => "Faites glisser ici les fichiers ou dossiers 3DS, CCI, CIA à déchiffrer. Une fois ajoutée, la liste ressemble à l'exemple ci-dessous. L'icône de cadenas indique si le fichier est encore chiffré. Le fichier déchiffré est créé dans le même dossier que l'original, avec _dec ajouté à son nom.";
     public override string Guide3dsDecryptorStart => "Démarrer déchiffre les fichiers de la liste un par un, de haut en bas. Les fichiers déjà déchiffrés sont signalés dans le journal et ignorés, tout comme les éléments déjà terminés. La progression s'affiche dans la colonne de progression de chaque ligne, et le bouton Annuler permet d'arrêter. En cas d'annulation, le fichier de sortie inachevé est supprimé.";
@@ -1637,6 +1637,8 @@ public sealed class French : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP créé : {arg0}_v{arg1}";
 
     // Radio
+    public override string RadioAzaharFastest => "Vitesse maximale (Azahar)";
+    public override string RadioAzaharMaximum => "Compression maximale";
     public override string RadioBlock => "Bloc";
     public override string RadioBlockless => "Sans bloc";
     public override string RadioCciEmulator => "CCI (émulateur)";
@@ -1824,6 +1826,8 @@ public sealed class French : LocalizedStrings
     public override string ToolTipAddFolder => "Ajouter un dossier";
     public override string ToolTipAddSequentialPatch => "Ajouter un patch à appliquer en séquence";
     public override string ToolTipAutoExtractDelete => "Si un fichier téléchargé est une archive (zip/7z/rar), elle est extraite automatiquement et l’archive d’origine est supprimée";
+    public override string ToolTipAzaharFastest => "Identique à Azahar (trames de 256 Ko, compression et décompression rapides)";
+    public override string ToolTipAzaharMaximum => "Priorité à la taille (trames de 32 Mo, zstd niveau 18). Fichiers plus petits, mais décompression et lectures en jeu plus lentes";
     public override string ToolTipBatchKoreanPatch => "Attribuer les patchs coréens en lot (dossier racine ou archive)";
     public override string ToolTipBlockMode => "Accès aléatoire (priorité vitesse)";
     public override string ToolTipBlocklessMode => "Accès séquentiel (priorité espace)";

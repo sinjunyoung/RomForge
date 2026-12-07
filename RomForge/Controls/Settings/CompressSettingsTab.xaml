@@ -94,28 +94,24 @@
                 </StackPanel>
             </TabItem.Header>
             <Grid>
-                <Border  Margin="5,0,5,5" Style="{StaticResource OptionBorder}" Height="Auto" Padding="12,6">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding Path=Current.LabelCompressionLevel, Source={x:Static l:Loc.Instance}}" Foreground="#A0A0A0" FontSize="11" Margin="0,0,20,0"/>
-                            <TextBlock Text="{Binding Path=Current.OptionLevel3Fastest, Source={x:Static l:Loc.Instance}}" FontSize="11" Foreground="#00FFFF"/>
-                            <TextBlock FontSize="11" Foreground="Gray" Margin="20,0,20,0">|</TextBlock>
-                            <TextBlock Text="{Binding Path=Current.OptionLevel9Balanced, Source={x:Static l:Loc.Instance}}" FontSize="11" Foreground="#66FFAD"/>
-                            <TextBlock FontSize="11" Foreground="Gray" Margin="20,0,20,0">|</TextBlock>
-                            <TextBlock Text="{Binding Path=Current.OptionLevel18Recommended, Source={x:Static l:Loc.Instance}}" FontSize="11" Foreground="#FFFF33"/>
+                <Border Margin="5,0,5,5" Style="{StaticResource OptionBorder}" Height="Auto" Padding="12,6" VerticalAlignment="Top">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Image Grid.Column="0" Source="/Assets/Images/BlockMode.png" Width="20" Margin="0,0,8,0"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Path=Current.LabelCompressionMode, Source={x:Static l:Loc.Instance}}" Foreground="#A0A0A0" FontSize="11" VerticalAlignment="Center"/>
+                        <Border Grid.Column="2" Width="1" Background="#3F3F46" Margin="12,8"/>
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                            <RadioButton Content="{Binding Path=Current.RadioAzaharFastest, Source={x:Static l:Loc.Instance}}" Margin="0,0,16,0" IsChecked="{Binding AzaharCompressionMode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static common:AzaharCompressionMode.Fastest}}"
+                                         ToolTip="{Binding Path=Current.ToolTipAzaharFastest, Source={x:Static l:Loc.Instance}}"/>
+                            <RadioButton Content="{Binding Path=Current.RadioAzaharMaximum, Source={x:Static l:Loc.Instance}}" IsChecked="{Binding AzaharCompressionMode, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static common:AzaharCompressionMode.Maximum}}"
+                                         ToolTip="{Binding Path=Current.ToolTipAzaharMaximum, Source={x:Static l:Loc.Instance}}"/>
                         </StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <Image Grid.Column="0" Source="/Assets/Images/Level.png" Width="24" Margin="0,0,10,0"/>
-                            <Slider Grid.Column="1" x:Name="sliderAzahar" Style="{StaticResource SliderStyle}" Minimum="3" Maximum="18" Value="{Binding AzaharCompressLevel}" SmallChange="1" LargeChange="1" IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center" Cursor="Hand"/>
-                            <TextBlock Grid.Column="2" Text="{Binding ElementName=sliderAzahar, Path=Value}" Foreground="{Binding ElementName=sliderAzahar, Path=Value, Converter={StaticResource LevelToColorConverter}}" 
-                                       FontWeight="Bold" VerticalAlignment="Center" Width="30" TextAlignment="Center" Margin="10,0,0,0"/>
-                        </Grid>
-                    </StackPanel>
+                    </Grid>
                 </Border>
             </Grid>
         </TabItem>

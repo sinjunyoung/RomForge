@@ -688,7 +688,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string Guide3dsBundleUnpackStart => "点击开始后，会从上到下依次解包列表中的捆绑包。每个捆绑包会解包到捆绑包文件旁边、以捆绑包名称命名的新文件夹中。已完成的项目会被跳过，失败或已取消的项目会重试。进度显示在每一行的进度列中，可以用取消按钮停止。";
     public override string Guide3dsConverterButtons => "也可以用添加文件、添加文件夹按钮来添加。删除所选只删除选中的行，清空则清除整个列表。";
     public override string Guide3dsConverterList => "请把要转换的 3DS、CCI、CIA、ZCCI 文件或文件夹拖到这里。添加后，列表会像下面的示例一样显示。在输出列的下拉框中为每个文件选择目标格式。3DS 和 CCI 可以转为 CIA 或 ZCCI，CIA 可以转为 CCI 或 ZCCI，ZCCI 可以转为 CCI 或 CIA。结果会创建在与原文件相同的文件夹中。在示例里试着选一个吧！";
-    public override string Guide3dsConverterStart => "点击开始后，会从上到下依次转换列表中的文件。已完成或不支持的项目会被跳过，失败或已取消的项目会重试。转换为 ZCCI 时，会使用设置中保存的压缩等级。进度显示在每一行的进度列中，可以用取消按钮停止。";
+    public override string Guide3dsConverterStart => "点击开始后，会从上到下依次转换列表中的文件。已完成或不支持的项目会被跳过，失败或已取消的项目会重试。转换为 ZCCI 时，会使用设置中保存的压缩模式。进度显示在每一行的进度列中，可以用取消按钮停止。";
     public override string Guide3dsDecryptorButtons => "也可以用添加文件、添加文件夹按钮来添加。删除所选只删除选中的行，清空则清除整个列表。";
     public override string Guide3dsDecryptorList => "请把要解密的 3DS、CCI、CIA 文件或文件夹拖到这里。添加后，列表会像下面的示例一样显示。锁形图标表示文件是否仍处于加密状态。解密后的文件会创建在与原文件相同的文件夹中，文件名后面会加上 _dec。";
     public override string Guide3dsDecryptorStart => "点击开始后，会从上到下依次解密列表中的文件。已经解密的文件会记录到日志并被跳过，已完成的项目也会被跳过。进度显示在每一行的进度列中，可以用取消按钮停止。取消时，未完成的输出文件会被删除。";
@@ -1637,6 +1637,8 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP 创建完成: {arg0}_v{arg1}";
 
     // Radio
+    public override string RadioAzaharFastest => "最快速度 (Azahar)";
+    public override string RadioAzaharMaximum => "最高压缩率";
     public override string RadioBlock => "分块";
     public override string RadioBlockless => "无分块";
     public override string RadioCciEmulator => "CCI (模拟器)";
@@ -1824,6 +1826,8 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ToolTipAddFolder => "添加文件夹";
     public override string ToolTipAddSequentialPatch => "添加要连续应用的补丁";
     public override string ToolTipAutoExtractDelete => "如果下载的文件是压缩文件 (zip/7z/rar)，将自动解压并删除原压缩文件";
+    public override string ToolTipAzaharFastest => "与 Azahar 相同 (256KB 帧，压缩和解压速度快)";
+    public override string ToolTipAzaharMaximum => "容量优先 (32MB 帧，zstd 等级 18)。文件更小，但解压和游戏中读取较慢";
     public override string ToolTipBatchKoreanPatch => "批量指定韩文补丁 (根文件夹或压缩文件)";
     public override string ToolTipBlockMode => "随机访问 (速度优先)";
     public override string ToolTipBlocklessMode => "顺序访问 (容量优先)";

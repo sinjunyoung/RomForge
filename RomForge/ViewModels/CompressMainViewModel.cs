@@ -234,10 +234,10 @@ public class CompressMainViewModel : ToolTabViewModel
                                 await XciCompressService.DecompressAsync(item.FilePath, outputDir, progressHandler, Log, CancellationTokenSource.Token);
                                 break;
                             case RomFormat.Cci:
-                                await Z3dsCompressor.CompressAsync(item.FilePath, outputDir, AppConfig.Instance.Azahar.CompressLevel, progressHandler, AppendLog, CancellationTokenSource.Token);
+                                await Z3dsCompressor.CompressAsync(item.FilePath, outputDir, AppConfig.Instance.Azahar.CompressionMode, progressHandler, AppendLog, CancellationTokenSource.Token);
                                 break;
                             case RomFormat.Cia:
-                                await Z3dsCompressor.CompressFromCiaAsync(item.FilePath, outputDir, AppConfig.Instance.Azahar.CompressLevel, progressHandler, AppendLog, CancellationTokenSource.Token);
+                                await Z3dsCompressor.CompressFromCiaAsync(item.FilePath, outputDir, AppConfig.Instance.Azahar.CompressionMode, progressHandler, AppendLog, CancellationTokenSource.Token);
                                 break;
                             case RomFormat.ZCci:
                                 await Z3dsDecompressor.DecompressAsync(item.FilePath, outputDir, progressHandler, AppendLog, CancellationTokenSource.Token);

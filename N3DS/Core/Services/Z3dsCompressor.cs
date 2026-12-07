@@ -16,9 +16,17 @@ public static class Z3dsCompressor
 
     private const string CompressExtension = ".zcci";
 
-    private const int FrameSize = 32 * 1024 * 1024;
+    private const int FastestFrameSize = 256 * 1024;
 
-    public static async Task<string> CompressAsync(string inputPath, string? outputDir, int compressionLevel, IProgress<ProgressInfo>? progress = null, Action<string, LogLevel>? log = null, CancellationToken ct = default)
+    private const int FastestLevel = 3;
+
+    private const int MaximumFrameSize = 32 * 1024 * 1024;
+
+    private const int MaximumLevel = 18;
+
+    private const int MaximumWindowLog = 25;
+
+    public static async Task<string> CompressAsync(string inputPath, string? outputDir, AzaharCompressionMode mode, IProgress<ProgressInfo>? progress = null, Action<string, LogLevel>? log = null, CancellationToken ct = default)
     {
         string? outputPath = null;
         bool isCompleted = false;
@@ -58,7 +66,7 @@ public static class Z3dsCompressor
                 using var outputStream = File.Open(outputPath, FileMode.Create, FileAccess.Write);
 
                 log?.Invoke(Loc.S.LogCompressStart(Path.GetFileName(inputPath)), LogLevel.Highlight);
-                await CompressInternalAsync(inputStream, outputStream, fileStream.Length, compressionLevel, progress, ct);
+                await CompressInternalAsync(inputStream, outputStream, fileStream.Length, mode, progress, ct);
 
                 long originalSize = new FileInfo(inputPath).Length;
                 long compressedSize = new FileInfo(outputPath).Length;
@@ -82,7 +90,7 @@ public static class Z3dsCompressor
         }
     }
 
-    public static async Task CompressFromCiaAsync(string inputPath, string? outputDir, int compressionLevel, IProgress<ProgressInfo>? progress = null, Action<string, LogLevel>? log = null, CancellationToken ct = default)
+    public static async Task CompressFromCiaAsync(string inputPath, string? outputDir, AzaharCompressionMode mode, IProgress<ProgressInfo>? progress = null, Action<string, LogLevel>? log = null, CancellationToken ct = default)
     {
         string? outputPath = null;
         bool isCompleted = false;
@@ -122,7 +130,7 @@ public static class Z3dsCompressor
             long uncompressedSize = NcsdBuilder.CalculateOutputSize(ctx);
 
             log?.Invoke(Loc.S.LogCompressStart(Path.GetFileName(inputPath)), LogLevel.Highlight);
-            await CompressInternalAsync(new PipeReaderStream(pipe.Reader), outputStream, uncompressedSize, compressionLevel, progress, ct);
+            await CompressInternalAsync(new PipeReaderStream(pipe.Reader), outputStream, uncompressedSize, mode, progress, ct);
 
             await buildTask;
 
@@ -145,8 +153,11 @@ public static class Z3dsCompressor
         }
     }
 
-    private static async Task CompressInternalAsync(Stream input, Stream output, long uncompressedSize, int compressionLevel, IProgress<ProgressInfo>? progress, CancellationToken ct)
+    private static async Task CompressInternalAsync(Stream input, Stream output, long uncompressedSize, AzaharCompressionMode mode, IProgress<ProgressInfo>? progress, CancellationToken ct)
     {
+        bool maximum = mode == AzaharCompressionMode.Maximum;
+        int frameSize = maximum ? MaximumFrameSize : FastestFrameSize;
+        int level = maximum ? MaximumLevel : FastestLevel;
         long readBytes = 0;
         long writtenBytes = 0;
         byte[] underlyingMagic = MagicNcsd;
@@ -163,7 +174,7 @@ public static class Z3dsCompressor
             input.Position = 0;
         }
 
-        byte[] metadata = Z3dsFormat.BuildMetadata(FrameSize);
+        byte[] metadata = Z3dsFormat.BuildMetadata(frameSize);
         int metadataAligned = Z3dsFormat.AlignUp(metadata.Length, 16);
         byte[] metadataPadded = new byte[metadataAligned];
 
@@ -174,13 +185,13 @@ public static class Z3dsCompressor
         await output.WriteAsync(new byte[0x20 + metadataAligned], ct);
 
         long bodyStartOffset = output.Position;
-        int blockCount = (int)((uncompressedSize + FrameSize - 1) / FrameSize);
+        int blockCount = (int)((uncompressedSize + frameSize - 1) / frameSize);
         var tasks = new Task<(byte[] data, int size, int index)>[blockCount];
         var semaphore = new SemaphoreSlim(Environment.ProcessorCount);
 
         for (int i = 0; i < blockCount; i++)
         {
-            int size = (int)Math.Min(FrameSize, uncompressedSize - (long)i * FrameSize);
+            int size = (int)Math.Min(frameSize, uncompressedSize - (long)i * frameSize);
             byte[] buf = new byte[size];
 
             await input.ReadExactlyAsync(buf, 0, size, ct);
@@ -193,9 +204,10 @@ public static class Z3dsCompressor
                 await semaphore.WaitAsync(ct);
                 try
                 {
-                    var compressor = new Compressor(compressionLevel);
+                    using var compressor = new Compressor(level);
 
-                    compressor.SetParameter(ZSTD_cParameter.ZSTD_c_windowLog, 25);
+                    if (maximum)
+                        compressor.SetParameter(ZSTD_cParameter.ZSTD_c_windowLog, MaximumWindowLog);
 
                     int maxBound = Compressor.GetCompressBound(size);
                     byte[] compBuf = new byte[maxBound];
