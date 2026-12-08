@@ -1816,7 +1816,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string TabDecrypt => "解密";
     public override string TabDownload => "下載";
     public override string TabExtractCertsBin => "提取 certs.bin";
-    public override string TabFileBrowser => "檔案瀏覽器";
+    public override string TabFileBrowser => "檔案檢視器";
     public override string TabFormatConvert => "格式轉換";
     public override string TabGeneral => "一般";
     public override string TabIgnoreVersion => "忽略版本";
@@ -1830,7 +1830,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string TabPatch => "修補檔";
     public override string TabPbpPacking => "PBP 打包";
     public override string TabPbpUnpack => "PBP 解包";
-    public override string TabPkgBrowser => "PKG 瀏覽器";
+    public override string TabPkgBrowser => "PKG 檢視器";
     public override string TabRename => "變更檔名";
     public override string TabRepack => "重新打包";
     public override string TabSaturnNspConvert => "Saturn NSP 轉換";
@@ -1886,7 +1886,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ToolTipMergeGroupByTitleId => "依標題 ID 將項目分組，並分別合併為獨立檔案。";
     public override string ToolTipMovableSedGuide => "1. 執行 GodMode9 (START + POWER)\n2. 選擇 SYSNAND CTRNAND → private → movable.sed\n3. 執行最下方的 Copy to 0:/gm9/out";
     public override string ToolTipOpenGithubReleases => "開啟 GitHub 發行頁面";
-    public override string ToolTipOpenHelp => "開啟說明頁面";
+    public override string ToolTipOpenHelp => "顯示使用方法";
     public override string ToolTipOpenReleasePage => "開啟發佈頁面";
     public override string ToolTipOpenWorkSpace => "開啟輸出資料夾";
     public override string ToolTipPlayPause => "播放/暫停";

@@ -1816,7 +1816,7 @@ public sealed class Korean : LocalizedStrings
     public override string TabDecrypt => "복호화";
     public override string TabDownload => "다운로드";
     public override string TabExtractCertsBin => "certs.bin 추출";
-    public override string TabFileBrowser => "파일 브라우저";
+    public override string TabFileBrowser => "파일 뷰어";
     public override string TabFormatConvert => "포맷 변환";
     public override string TabGeneral => "일반";
     public override string TabIgnoreVersion => "버전 무시";
@@ -1830,7 +1830,7 @@ public sealed class Korean : LocalizedStrings
     public override string TabPatch => "패치";
     public override string TabPbpPacking => "PBP 패킹";
     public override string TabPbpUnpack => "PBP 언팩";
-    public override string TabPkgBrowser => "PKG 브라우저";
+    public override string TabPkgBrowser => "PKG 뷰어";
     public override string TabRename => "파일명 변경";
     public override string TabRepack => "리팩";
     public override string TabSaturnNspConvert => "새턴 NSP 변환";
@@ -1886,7 +1886,7 @@ public sealed class Korean : LocalizedStrings
     public override string ToolTipMergeGroupByTitleId => "타이틀 ID별로 항목을 그룹화하여 각각 별도의 파일로 병합합니다.";
     public override string ToolTipMovableSedGuide => "1. GodMode9 실행 (START + POWER)\n2. SYSNAND CTRNAND → private → movable.sed 선택\n3. 가장 하단 Copy to 0:/gm9/out 실행";
     public override string ToolTipOpenGithubReleases => "깃허브 릴리즈 페이지를 엽니다";
-    public override string ToolTipOpenHelp => "도움말 페이지를 엽니다";
+    public override string ToolTipOpenHelp => "사용 방법을 표시합니다";
     public override string ToolTipOpenReleasePage => "배포 페이지 열기";
     public override string ToolTipOpenWorkSpace => "출력 폴더 열기";
     public override string ToolTipPlayPause => "재생/일시정지";

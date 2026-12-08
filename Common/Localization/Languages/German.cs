@@ -1816,7 +1816,7 @@ public sealed class German : LocalizedStrings
     public override string TabDecrypt => "Entschlüsseln";
     public override string TabDownload => "Download";
     public override string TabExtractCertsBin => "certs.bin extrahieren";
-    public override string TabFileBrowser => "Dateibrowser";
+    public override string TabFileBrowser => "Dateiviewer";
     public override string TabFormatConvert => "Formatkonvertierung";
     public override string TabGeneral => "Allgemein";
     public override string TabIgnoreVersion => "Version ignorieren";
@@ -1830,7 +1830,7 @@ public sealed class German : LocalizedStrings
     public override string TabPatch => "Patch";
     public override string TabPbpPacking => "PBP-Packen";
     public override string TabPbpUnpack => "PBP-Entpacken";
-    public override string TabPkgBrowser => "PKG-Browser";
+    public override string TabPkgBrowser => "PKG-Viewer";
     public override string TabRename => "Dateien umbenennen";
     public override string TabRepack => "Repack";
     public override string TabSaturnNspConvert => "Saturn-NSP-Konvertierung";
@@ -1886,7 +1886,7 @@ public sealed class German : LocalizedStrings
     public override string ToolTipMergeGroupByTitleId => "Gruppiert Einträge nach Title-ID und führt jede Gruppe in einer eigenen Datei zusammen.";
     public override string ToolTipMovableSedGuide => "1. GodMode9 starten (START + POWER)\n2. SYSNAND CTRNAND → private → movable.sed auswählen\n3. Ganz unten Copy to 0:/gm9/out ausführen";
     public override string ToolTipOpenGithubReleases => "Öffnet die GitHub-Releases-Seite";
-    public override string ToolTipOpenHelp => "Öffnet die Hilfeseite";
+    public override string ToolTipOpenHelp => "Zeigt die Anleitung an";
     public override string ToolTipOpenReleasePage => "Release-Seite öffnen";
     public override string ToolTipOpenWorkSpace => "Ausgabeordner öffnen";
     public override string ToolTipPlayPause => "Wiedergabe/Pause";

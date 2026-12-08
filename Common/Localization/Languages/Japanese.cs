@@ -1816,7 +1816,7 @@ public sealed class Japanese : LocalizedStrings
     public override string TabDecrypt => "復号";
     public override string TabDownload => "ダウンロード";
     public override string TabExtractCertsBin => "certs.bin抽出";
-    public override string TabFileBrowser => "ファイルブラウザ";
+    public override string TabFileBrowser => "ファイルビューア";
     public override string TabFormatConvert => "フォーマット変換";
     public override string TabGeneral => "一般";
     public override string TabIgnoreVersion => "バージョン無視";
@@ -1830,7 +1830,7 @@ public sealed class Japanese : LocalizedStrings
     public override string TabPatch => "パッチ";
     public override string TabPbpPacking => "PBPパッキング";
     public override string TabPbpUnpack => "PBPアンパック";
-    public override string TabPkgBrowser => "PKGブラウザ";
+    public override string TabPkgBrowser => "PKGビューア";
     public override string TabRename => "ファイル名変更";
     public override string TabRepack => "リパック";
     public override string TabSaturnNspConvert => "Saturn NSP変換";
@@ -1886,7 +1886,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ToolTipMergeGroupByTitleId => "タイトルIDごとに項目をグループ化し、それぞれ別のファイルにマージします。";
     public override string ToolTipMovableSedGuide => "1. GodMode9を実行 (START + POWER)\n2. SYSNAND CTRNAND → private → movable.sed を選択\n3. 一番下の Copy to 0:/gm9/out を実行";
     public override string ToolTipOpenGithubReleases => "GitHubのリリースページを開きます";
-    public override string ToolTipOpenHelp => "ヘルプページを開きます";
+    public override string ToolTipOpenHelp => "使い方を表示します";
     public override string ToolTipOpenReleasePage => "リリースページを開く";
     public override string ToolTipOpenWorkSpace => "出力フォルダーを開く";
     public override string ToolTipPlayPause => "再生/一時停止";

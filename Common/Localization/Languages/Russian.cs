@@ -1816,7 +1816,7 @@ public sealed class Russian : LocalizedStrings
     public override string TabDecrypt => "Расшифровка";
     public override string TabDownload => "Загрузка";
     public override string TabExtractCertsBin => "Извлечение certs.bin";
-    public override string TabFileBrowser => "Обозреватель файлов";
+    public override string TabFileBrowser => "Просмотр файлов";
     public override string TabFormatConvert => "Конвертация формата";
     public override string TabGeneral => "Общие";
     public override string TabIgnoreVersion => "Игнорировать версию";
@@ -1830,7 +1830,7 @@ public sealed class Russian : LocalizedStrings
     public override string TabPatch => "Патч";
     public override string TabPbpPacking => "Упаковка PBP";
     public override string TabPbpUnpack => "Распаковка PBP";
-    public override string TabPkgBrowser => "Обозреватель PKG";
+    public override string TabPkgBrowser => "Просмотр PKG";
     public override string TabRename => "Переименование файлов";
     public override string TabRepack => "Перепаковка";
     public override string TabSaturnNspConvert => "Конвертация Saturn NSP";
@@ -1886,7 +1886,7 @@ public sealed class Russian : LocalizedStrings
     public override string ToolTipMergeGroupByTitleId => "Группирует элементы по Title ID и объединяет каждую группу в отдельный файл.";
     public override string ToolTipMovableSedGuide => "1. Запустите GodMode9 (START + POWER)\n2. Выберите SYSNAND CTRNAND → private → movable.sed\n3. Выполните Copy to 0:/gm9/out в самом низу";
     public override string ToolTipOpenGithubReleases => "Открывает страницу релизов на GitHub";
-    public override string ToolTipOpenHelp => "Открывает страницу справки";
+    public override string ToolTipOpenHelp => "Показывает инструкцию";
     public override string ToolTipOpenReleasePage => "Открыть страницу релиза";
     public override string ToolTipOpenWorkSpace => "Открыть папку вывода";
     public override string ToolTipPlayPause => "Воспроизведение/Пауза";
