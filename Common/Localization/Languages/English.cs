@@ -951,11 +951,9 @@ public sealed class English : LocalizedStrings
     public override string HeaderRegion => "Region";
     public override string HeaderRequiredUpdate => "Required Ver";
     public override string HeaderResult => "Result";
-    public override string HeaderSavedSize => "Saved";
     public override string HeaderSize => "Size";
     public override string HeaderTitle => "Title";
     public override string HeaderTitleId => "Title ID";
-    public override string HeaderTrimmedSize => "Trimmed";
     public override string HeaderVersion => "Version";
 
     // Hint
@@ -1448,7 +1446,6 @@ public sealed class English : LocalizedStrings
     public override string LogTrackFileNotFound(object? arg0) => $"Cannot find the track file: {arg0}";
     public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] Trim failed: {arg1}";
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Trimmed: {arg1} -> {arg2}";
-    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] This is a Card2 game. Trimming would cut off the save area, so it was skipped.";
     public override string LogTryingPatchOnArchive => "Trying to patch the compressed source directly...";
     public override string LogUnpackDone => "Unpack complete";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Unpack complete: {arg0} files -> {arg1}";

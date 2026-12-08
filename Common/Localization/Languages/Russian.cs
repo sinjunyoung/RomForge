@@ -951,11 +951,9 @@ public sealed class Russian : LocalizedStrings
     public override string HeaderRegion => "Регион";
     public override string HeaderRequiredUpdate => "Нужная версия";
     public override string HeaderResult => "Результат";
-    public override string HeaderSavedSize => "Экономия";
     public override string HeaderSize => "Размер";
     public override string HeaderTitle => "Название";
     public override string HeaderTitleId => "ID тайтла";
-    public override string HeaderTrimmedSize => "После обрезки";
     public override string HeaderVersion => "Версия";
 
     // Hint
@@ -1448,7 +1446,6 @@ public sealed class Russian : LocalizedStrings
     public override string LogTrackFileNotFound(object? arg0) => $"Файл дорожки не найден: {arg0}";
     public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] Не удалось обрезать: {arg1}";
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Обрезано: {arg1} -> {arg2}";
-    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Это игра Card2. Обрезка удалила бы область сохранений, поэтому файл пропущен.";
     public override string LogTryingPatchOnArchive => "Попытка применить патч непосредственно к сжатому источнику...";
     public override string LogUnpackDone => "Распаковка завершена";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Распаковка завершена: файлов — {arg0} -> {arg1}";

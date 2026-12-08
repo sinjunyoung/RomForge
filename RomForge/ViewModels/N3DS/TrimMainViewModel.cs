@@ -70,11 +70,10 @@ public class TrimMainViewModel : ToolTabViewModel
             try
             {
                 var result = await Task.Run(() => Core.Services.N3DS.Util.ParseFile(path));
-                var (trimmedSize, isCard2) = await Task.Run(() => NcsdTrimmer.GetLayout(path));
+                long trimmedSize = await Task.Run(() => NcsdTrimmer.GetTrimmedSize(path));
                 var vm = new TrimFileItem(path)
                 {
                     TrimmedSizeBytes = trimmedSize,
-                    IsCard2 = isCard2,
                     TitleId = result.Title!.TitleId,
                     ProductCode = result.ProductCode,
                     ShortDescription = result.ShortDescription,
@@ -151,15 +150,6 @@ public class TrimMainViewModel : ToolTabViewModel
                     if (item.State is ItemStatus.Done or ItemStatus.Skipped)
                         continue;
 
-                    if (item.IsCard2)
-                    {
-                        AppendLog(Loc.S.LogTrimSkippedCard2(item.FileName), LogLevel.Info);
-
-                        item.State = ItemStatus.Skipped;
-
-                        continue;
-                    }
-
                     if (item.SavedSizeBytes <= 0)
                     {
                         AppendLog(Loc.S.LogAlreadyTrimmed(item.FileName), LogLevel.Info);
@@ -179,7 +169,7 @@ public class TrimMainViewModel : ToolTabViewModel
 
                     try
                     {
-                        await NcsdTrimmer.TrimAsync(item.FilePath, outputPath, item.TrimmedSizeBytes, (written, total) =>
+                        await NcsdTrimmer.TrimAsync(item.FilePath, outputPath, (written, total) =>
                         {
                             item.Progress = total > 0 ? (int)(written * 100 / total) : 0;
 

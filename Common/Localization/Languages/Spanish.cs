@@ -951,11 +951,9 @@ public sealed class Spanish : LocalizedStrings
     public override string HeaderRegion => "Región";
     public override string HeaderRequiredUpdate => "Versión requerida";
     public override string HeaderResult => "Resultado";
-    public override string HeaderSavedSize => "Ahorro";
     public override string HeaderSize => "Tamaño";
     public override string HeaderTitle => "Título";
     public override string HeaderTitleId => "ID del título";
-    public override string HeaderTrimmedSize => "Recortado";
     public override string HeaderVersion => "Versión";
 
     // Hint
@@ -1448,7 +1446,6 @@ public sealed class Spanish : LocalizedStrings
     public override string LogTrackFileNotFound(object? arg0) => $"No se encontró el archivo de pista: {arg0}";
     public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] Error al recortar: {arg1}";
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Recortado: {arg1} -> {arg2}";
-    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Este es un juego Card2. Recortar eliminaría el área de guardado, así que se omitió.";
     public override string LogTryingPatchOnArchive => "Intentando parchear directamente el origen comprimido...";
     public override string LogUnpackDone => "Desempaquetado completado";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Desempaquetado completado: {arg0} archivos -> {arg1}";

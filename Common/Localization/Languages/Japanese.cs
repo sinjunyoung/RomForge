@@ -951,11 +951,9 @@ public sealed class Japanese : LocalizedStrings
     public override string HeaderRegion => "地域";
     public override string HeaderRequiredUpdate => "必要バージョン";
     public override string HeaderResult => "結果";
-    public override string HeaderSavedSize => "削減";
     public override string HeaderSize => "サイズ";
     public override string HeaderTitle => "タイトル";
     public override string HeaderTitleId => "タイトルID";
-    public override string HeaderTrimmedSize => "トリミング後";
     public override string HeaderVersion => "バージョン";
 
     // Hint
@@ -1448,7 +1446,6 @@ public sealed class Japanese : LocalizedStrings
     public override string LogTrackFileNotFound(object? arg0) => $"トラックファイルが見つかりません: {arg0}";
     public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] トリミング失敗: {arg1}";
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] トリミング完了: {arg1} -> {arg2}";
-    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Card2のゲームです。トリミングするとセーブ領域が切り落とされるためスキップしました。";
     public override string LogTryingPatchOnArchive => "圧縮された元ファイルに直接パッチを試みます...";
     public override string LogUnpackDone => "アンパック完了";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"アンパック完了: {arg0}ファイル -> {arg1}";

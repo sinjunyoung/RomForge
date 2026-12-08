@@ -951,11 +951,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HeaderRegion => "地區";
     public override string HeaderRequiredUpdate => "所需版本";
     public override string HeaderResult => "結果";
-    public override string HeaderSavedSize => "節省";
     public override string HeaderSize => "大小";
     public override string HeaderTitle => "標題";
     public override string HeaderTitleId => "標題 ID";
-    public override string HeaderTrimmedSize => "裁剪後";
     public override string HeaderVersion => "版本";
 
     // Hint
@@ -1448,7 +1446,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogTrackFileNotFound(object? arg0) => $"找不到音軌檔案: {arg0}";
     public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] 裁剪失敗: {arg1}";
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 裁剪完成: {arg1} -> {arg2}";
-    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] 這是 Card2 遊戲。裁剪會截掉存檔區域，因此已略過。";
     public override string LogTryingPatchOnArchive => "正在嘗試直接對壓縮的原始檔案修補...";
     public override string LogUnpackDone => "解包完成";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"解包完成: {arg0} 個檔案 -> {arg1}";

@@ -69,6 +69,7 @@
     <None Remove="Assets\Images\Sound.png" />
     <None Remove="Assets\Images\Split.png" />
     <None Remove="Assets\Images\Tistory.png" />
+    <None Remove="Assets\Images\Trim.png" />
     <None Remove="Assets\Images\Unpack.png" />
     <None Remove="Assets\Images\UnRepack.png" />
     <None Remove="Assets\Images\UpperA.png" />
@@ -93,6 +94,8 @@
     <Resource Include="Assets\Images\Language.png" />
     <Resource Include="Assets\Images\PS3.png" />
     <Resource Include="Assets\Images\Rename.png" />
+    <Resource Include="Assets\Images\Trim.png" />
+    <Resource Include="Assets\Images\TrimFileSizeBytes.png" />
     <Resource Include="Assets\Images\UnRepack.png" />
   </ItemGroup>
   <ItemGroup>

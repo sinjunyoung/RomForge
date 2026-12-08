@@ -951,11 +951,9 @@ public sealed class French : LocalizedStrings
     public override string HeaderRegion => "Région";
     public override string HeaderRequiredUpdate => "Version requise";
     public override string HeaderResult => "Résultat";
-    public override string HeaderSavedSize => "Gain";
     public override string HeaderSize => "Taille";
     public override string HeaderTitle => "Titre";
     public override string HeaderTitleId => "ID du titre";
-    public override string HeaderTrimmedSize => "Après rognage";
     public override string HeaderVersion => "Version";
 
     // Hint
@@ -1448,7 +1446,6 @@ public sealed class French : LocalizedStrings
     public override string LogTrackFileNotFound(object? arg0) => $"Fichier de piste introuvable : {arg0}";
     public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] Échec du rognage : {arg1}";
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Rogné : {arg1} -> {arg2}";
-    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Ce jeu est de type Card2. Le rognage supprimerait la zone de sauvegarde, il a donc été ignoré.";
     public override string LogTryingPatchOnArchive => "Tentative de patch direct sur la source compressée...";
     public override string LogUnpackDone => "Extraction terminée";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Extraction terminée : {arg0} fichiers -> {arg1}";

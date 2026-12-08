@@ -150,25 +150,15 @@
                         <GridViewColumn Width="Auto">
                             <GridViewColumn.Header>
                                 <GridViewColumnHeader Tag="TrimmedSizeBytes">
-                                    <TextBlock Text="{Binding Path=Current.HeaderTrimmedSize, Source={x:Static l:Loc.Instance}}" Foreground="#BBBBBB" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <Image Source="/Assets/Images/TrimFileSizeBytes.png" Width="24" Height="24" Margin="0,0,5,0" VerticalAlignment="Center"/>
                                 </GridViewColumnHeader>
                             </GridViewColumn.Header>
                             <GridViewColumn.CellTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding TrimmedSize}" Padding="6,0" HorizontalAlignment="Right"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-
-                        <GridViewColumn Width="Auto">
-                            <GridViewColumn.Header>
-                                <GridViewColumnHeader Tag="SavedSizeBytes">
-                                    <TextBlock Text="{Binding Path=Current.HeaderSavedSize, Source={x:Static l:Loc.Instance}}" Foreground="#BBBBBB" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
-                                </GridViewColumnHeader>
-                            </GridViewColumn.Header>
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding SavedSize}" Foreground="#3DD68C" Padding="6,0" HorizontalAlignment="Right"/>
+                                    <StackPanel Orientation="Vertical" Margin="6,2" HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding TrimmedSize}" HorizontalAlignment="Right"/>
+                                        <TextBlock Text="{Binding SavedSize}" Foreground="#3DD68C" FontSize="12" HorizontalAlignment="Right"/>
+                                    </StackPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>

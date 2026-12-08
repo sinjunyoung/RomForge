@@ -951,11 +951,9 @@ public abstract class LocalizedStrings
     public abstract string HeaderRegion { get; }
     public abstract string HeaderRequiredUpdate { get; }
     public abstract string HeaderResult { get; }
-    public abstract string HeaderSavedSize { get; }
     public abstract string HeaderSize { get; }
     public abstract string HeaderTitle { get; }
     public abstract string HeaderTitleId { get; }
-    public abstract string HeaderTrimmedSize { get; }
     public abstract string HeaderVersion { get; }
 
     // Hint
@@ -1448,7 +1446,6 @@ public abstract class LocalizedStrings
     public abstract string LogTrackFileNotFound(object? arg0);
     public abstract string LogTrimFailed(object? arg0, object? arg1);
     public abstract string LogTrimResult(object? arg0, object? arg1, object? arg2);
-    public abstract string LogTrimSkippedCard2(object? arg0);
     public abstract string LogTryingPatchOnArchive { get; }
     public abstract string LogUnpackDone { get; }
     public abstract string LogUnpackDoneFilesTo(object? arg0, object? arg1);

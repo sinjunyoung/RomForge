@@ -951,11 +951,9 @@ public sealed class Korean : LocalizedStrings
     public override string HeaderRegion => "지역";
     public override string HeaderRequiredUpdate => "필요 버전";
     public override string HeaderResult => "결과";
-    public override string HeaderSavedSize => "절약";
     public override string HeaderSize => "용량";
     public override string HeaderTitle => "타이틀";
     public override string HeaderTitleId => "타이틀 ID";
-    public override string HeaderTrimmedSize => "트림 후";
     public override string HeaderVersion => "버전";
 
     // Hint
@@ -1448,7 +1446,6 @@ public sealed class Korean : LocalizedStrings
     public override string LogTrackFileNotFound(object? arg0) => $"트랙 파일을 찾을 수 없습니다: {arg0}";
     public override string LogTrimFailed(object? arg0, object? arg1) => $"[{arg0}] 트림 실패: {arg1}";
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 트림 완료: {arg1} -> {arg2}";
-    public override string LogTrimSkippedCard2(object? arg0) => $"[{arg0}] Card2 게임입니다. 트림하면 세이브 영역이 잘려서 건너뜁니다.";
     public override string LogTryingPatchOnArchive => "압축된 원본에 바로 패치를 시도합니다...";
     public override string LogUnpackDone => "언팩 완료";
     public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"언팩 완료: {arg0}개 파일 -> {arg1}";
