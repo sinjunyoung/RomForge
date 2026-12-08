@@ -1674,7 +1674,7 @@ public sealed class Korean : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP 생성 완료: {arg0}_v{arg1}";
 
     // Radio
-    public override string RadioAzaharFastest => "최고 속도 (Azahar)";
+    public override string RadioAzaharFastest => "최고 속도";
     public override string RadioAzaharMaximum => "최대 압축률";
     public override string RadioBlock => "블록";
     public override string RadioBlockless => "블록리스";

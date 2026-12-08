@@ -1674,7 +1674,7 @@ public sealed class Russian : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP создан: {arg0}_v{arg1}";
 
     // Radio
-    public override string RadioAzaharFastest => "Максимальная скорость (Azahar)";
+    public override string RadioAzaharFastest => "Максимальная скорость";
     public override string RadioAzaharMaximum => "Максимальное сжатие";
     public override string RadioBlock => "Блочный";
     public override string RadioBlockless => "Безблочный";

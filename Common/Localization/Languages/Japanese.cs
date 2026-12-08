@@ -1674,7 +1674,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP作成完了: {arg0}_v{arg1}";
 
     // Radio
-    public override string RadioAzaharFastest => "最高速度 (Azahar)";
+    public override string RadioAzaharFastest => "最高速度";
     public override string RadioAzaharMaximum => "最大圧縮率";
     public override string RadioBlock => "ブロック";
     public override string RadioBlockless => "ブロックレス";

@@ -1674,7 +1674,7 @@ public sealed class French : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP créé : {arg0}_v{arg1}";
 
     // Radio
-    public override string RadioAzaharFastest => "Vitesse maximale (Azahar)";
+    public override string RadioAzaharFastest => "Vitesse maximale";
     public override string RadioAzaharMaximum => "Compression maximale";
     public override string RadioBlock => "Bloc";
     public override string RadioBlockless => "Sans bloc";

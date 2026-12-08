@@ -1674,7 +1674,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ProgressWupCreated(object? arg0, object? arg1) => $"WUP 建立完成: {arg0}_v{arg1}";
 
     // Radio
-    public override string RadioAzaharFastest => "最快速度 (Azahar)";
+    public override string RadioAzaharFastest => "最快速度";
     public override string RadioAzaharMaximum => "最高壓縮率";
     public override string RadioBlock => "區塊";
     public override string RadioBlockless => "無區塊";
