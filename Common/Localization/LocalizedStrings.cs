@@ -30,7 +30,6 @@ public abstract class LocalizedStrings
     public abstract string ButtonLater { get; }
     public abstract string ButtonLink { get; }
     public abstract string ButtonLoadGameList { get; }
-    public abstract string ButtonLoadPatchCsv { get; }
     public abstract string ButtonOk { get; }
     public abstract string ButtonRecoverTitleDb { get; }
     public abstract string ButtonRemoveSelected { get; }
@@ -47,7 +46,6 @@ public abstract class LocalizedStrings
     public abstract string ButtonUncheckAll { get; }
     public abstract string ButtonUnlink { get; }
     public abstract string ButtonUnpack { get; }
-    public abstract string ButtonUnpackAndRepackFull { get; }
     public abstract string ButtonUnpackAndRepackStreaming { get; }
     public abstract string ButtonUpdate { get; }
 
@@ -615,8 +613,6 @@ public abstract class LocalizedStrings
     public abstract string ErrVitaSourceAccessorMissing { get; }
     public abstract string ErrVitaTitleIdFromContentId(object? arg0);
     public abstract string ErrVitaTitleWithoutApp { get; }
-    public abstract string ErrVitaUnpackedEntryReaddSource { get; }
-    public abstract string ErrVitaUnpackedFolderRepackOnly(object? arg0);
     public abstract string ErrVitaUnsupportedPkgContentType(object? arg0);
     public abstract string ErrVitaUnsupportedPkgKeyType(object? arg0);
     public abstract string ErrVitaUnsupportedSourceType(object? arg0);
@@ -938,7 +934,6 @@ public abstract class LocalizedStrings
     public abstract string HeaderBundleEntryCount { get; }
     public abstract string HeaderCompressionRatio { get; }
     public abstract string HeaderConvert { get; }
-    public abstract string HeaderDate { get; }
     public abstract string HeaderFileName { get; }
     public abstract string HeaderFileNameCompare { get; }
     public abstract string HeaderFilePath { get; }
@@ -950,12 +945,9 @@ public abstract class LocalizedStrings
     public abstract string HeaderOutput { get; }
     public abstract string HeaderPatch { get; }
     public abstract string HeaderProductCode { get; }
-    public abstract string HeaderRegion { get; }
-    public abstract string HeaderRequiredUpdate { get; }
     public abstract string HeaderResult { get; }
     public abstract string HeaderSize { get; }
     public abstract string HeaderTitle { get; }
-    public abstract string HeaderTitleId { get; }
     public abstract string HeaderVersion { get; }
 
     // Hint
@@ -1419,7 +1411,6 @@ public abstract class LocalizedStrings
     public abstract string LogStatusCopying { get; }
     public abstract string LogStatusDecompressing { get; }
     public abstract string LogStatusDone { get; }
-    public abstract string LogStatusUnpacking { get; }
     public abstract string LogStatusValidating { get; }
     public abstract string LogStreamingConvertStart { get; }
     public abstract string LogStreamingRepackStart { get; }
@@ -1452,7 +1443,6 @@ public abstract class LocalizedStrings
     public abstract string LogTrimResult(object? arg0, object? arg1, object? arg2);
     public abstract string LogTryingPatchOnArchive { get; }
     public abstract string LogUnpackDone { get; }
-    public abstract string LogUnpackDoneFilesTo(object? arg0, object? arg1);
     public abstract string LogUnpackDoneTime(object? arg0);
     public abstract string LogUnpackFolderInfoReadFailed(object? arg0);
     public abstract string LogUnpackFolderItemRemoved { get; }
@@ -1475,7 +1465,6 @@ public abstract class LocalizedStrings
     public abstract string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaFilesFailedDiscarded(object? arg0);
-    public abstract string LogVitaFolderRepacking(object? arg0);
     public abstract string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaMergingGamePatch(object? arg0);
     public abstract string LogVitaOnlyPkgAddable(object? arg0);
@@ -1496,7 +1485,6 @@ public abstract class LocalizedStrings
     public abstract string LogVitaRollbackDeleted(object? arg0);
     public abstract string LogVitaSharingAppKey(object? arg0, object? arg1);
     public abstract string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2);
-    public abstract string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2);
     public abstract string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1);
     public abstract string LogWorkCancelled(object? arg0, object? arg1);
     public abstract string LogWorkDone(object? arg0, object? arg1);
@@ -1569,7 +1557,6 @@ public abstract class LocalizedStrings
     public abstract string MsgPatchRomMismatch { get; }
     public abstract string MsgPatchSpecifyDiscToVerify { get; }
     public abstract string MsgPatchSpecifyRomToVerify { get; }
-    public abstract string MsgPatchTargetNotFound(object? arg0);
     public abstract string MsgPatchTargetsNotFound(object? arg0);
     public abstract string MsgTitleBulkAssignResult { get; }
     public abstract string MsgTitleError { get; }
@@ -1747,7 +1734,6 @@ public abstract class LocalizedStrings
     // Status
     public abstract string StatusAnalyzing { get; }
     public abstract string StatusApplyingPatch { get; }
-    public abstract string StatusApplyingPatchAndCompressing { get; }
     public abstract string StatusCancelled { get; }
     public abstract string StatusConverting { get; }
     public abstract string StatusConvertingToAt3 { get; }

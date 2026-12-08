@@ -30,7 +30,6 @@ public sealed class Russian : LocalizedStrings
     public override string ButtonLater => "Позже";
     public override string ButtonLink => "Связать";
     public override string ButtonLoadGameList => "Загрузить список игр";
-    public override string ButtonLoadPatchCsv => "Загрузить CSV";
     public override string ButtonOk => "ОК";
     public override string ButtonRecoverTitleDb => "Восстановить title.db";
     public override string ButtonRemoveSelected => "Удалить выбранное";
@@ -47,7 +46,6 @@ public sealed class Russian : LocalizedStrings
     public override string ButtonUncheckAll => "Снять выбор";
     public override string ButtonUnlink => "Отвязать";
     public override string ButtonUnpack => "Распаковка";
-    public override string ButtonUnpackAndRepackFull => "Распаковка + перепаковка (Full)";
     public override string ButtonUnpackAndRepackStreaming => "Распаковка + перепаковка (потоковая)";
     public override string ButtonUpdate => "Обновить";
 
@@ -615,8 +613,6 @@ public sealed class Russian : LocalizedStrings
     public override string ErrVitaSourceAccessorMissing => "Отсутствует accessor источника.";
     public override string ErrVitaTitleIdFromContentId(object? arg0) => $"Не удалось извлечь title id из content_id: {arg0}";
     public override string ErrVitaTitleWithoutApp => "У некоторых названий нет App.";
-    public override string ErrVitaUnpackedEntryReaddSource => "Это запись из папки распаковки. Добавьте файл PS Vita (pkg, zip) или папку заново.";
-    public override string ErrVitaUnpackedFolderRepackOnly(object? arg0) => $"Распакованную папку можно использовать только при перепаковке (на основе папки): {arg0}";
     public override string ErrVitaUnsupportedPkgContentType(object? arg0) => $"Неподдерживаемый content type PKG: 0x{arg0}";
     public override string ErrVitaUnsupportedPkgKeyType(object? arg0) => $"Неподдерживаемый key_type PKG: {arg0}";
     public override string ErrVitaUnsupportedSourceType(object? arg0) => $"Неподдерживаемый тип источника: {arg0} (поддерживаются только папки / zip)";
@@ -938,7 +934,6 @@ public sealed class Russian : LocalizedStrings
     public override string HeaderBundleEntryCount => "Файлов";
     public override string HeaderCompressionRatio => "Коэффициент сжатия";
     public override string HeaderConvert => "Конвертация";
-    public override string HeaderDate => "Дата";
     public override string HeaderFileName => "Имя файла";
     public override string HeaderFileNameCompare => "Сравнение имён файлов (текущее/новое)";
     public override string HeaderFilePath => "Путь";
@@ -950,12 +945,9 @@ public sealed class Russian : LocalizedStrings
     public override string HeaderOutput => "Вывод";
     public override string HeaderPatch => "Патч";
     public override string HeaderProductCode => "Код продукта";
-    public override string HeaderRegion => "Регион";
-    public override string HeaderRequiredUpdate => "Нужная версия";
     public override string HeaderResult => "Результат";
     public override string HeaderSize => "Размер";
     public override string HeaderTitle => "Название";
-    public override string HeaderTitleId => "ID тайтла";
     public override string HeaderVersion => "Версия";
 
     // Hint
@@ -1419,7 +1411,6 @@ public sealed class Russian : LocalizedStrings
     public override string LogStatusCopying => "Копирование...";
     public override string LogStatusDecompressing => "Распаковка...";
     public override string LogStatusDone => "Готово";
-    public override string LogStatusUnpacking => "Распаковка...";
     public override string LogStatusValidating => "Проверка...";
     public override string LogStreamingConvertStart => "Начало потоковой конвертации...";
     public override string LogStreamingRepackStart => "Начало потоковой перепаковки...";
@@ -1452,7 +1443,6 @@ public sealed class Russian : LocalizedStrings
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Обрезано: {arg1} -> {arg2}";
     public override string LogTryingPatchOnArchive => "Попытка применить патч непосредственно к сжатому источнику...";
     public override string LogUnpackDone => "Распаковка завершена";
-    public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Распаковка завершена: файлов — {arg0} -> {arg1}";
     public override string LogUnpackDoneTime(object? arg0) => $"Распаковка завершена ({arg0})";
     public override string LogUnpackFolderInfoReadFailed(object? arg0) => $"Не удалось прочитать сведения о папке распаковки: {arg0}";
     public override string LogUnpackFolderItemRemoved => "Элемент папки распаковки удалён из списка.";
@@ -1475,7 +1465,6 @@ public sealed class Russian : LocalizedStrings
     public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Расшифровано файлов: {arg1} -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: не удалось проверить список файлов - {arg2}";
     public override string LogVitaFilesFailedDiscarded(object? arg0) => $"Не удалось обработать файлов: {arg0}; результат отброшен.";
-    public override string LogVitaFolderRepacking(object? arg0) => $"Перепаковка на основе папки для: {arg0}...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: ошибка обработки - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"Объединение игры и патча для: {arg0}...";
     public override string LogVitaOnlyPkgAddable(object? arg0) => $"{arg0}: можно добавлять только файлы PKG.";
@@ -1496,7 +1485,6 @@ public sealed class Russian : LocalizedStrings
     public override string LogVitaRollbackDeleted(object? arg0) => $"Установка не удалась: удалено записанных файлов: {arg0}";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: Конвертация с общим ключом App";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: не удалось прочитать источник - {arg2}";
-    public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: распаковано файлов: {arg2}";
     public override string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1) => $"{arg0} {arg1}: нет work.bin, пропущено";
     public override string LogWorkCancelled(object? arg0, object? arg1) => $"{arg0} отменена: {arg1}";
     public override string LogWorkDone(object? arg0, object? arg1) => $"{arg0} завершена: {arg1}";
@@ -1569,7 +1557,6 @@ public sealed class Russian : LocalizedStrings
     public override string MsgPatchRomMismatch => "Цель патча не соответствует исходному ROM.";
     public override string MsgPatchSpecifyDiscToVerify => "Укажите исходный диск, чтобы проверить совпадение.";
     public override string MsgPatchSpecifyRomToVerify => "Укажите исходный ROM, чтобы проверить совпадение.";
-    public override string MsgPatchTargetNotFound(object? arg0) => $"Не найден целевой файл для патча '{arg0}'. Выберите файл, к которому его применить.";
     public override string MsgPatchTargetsNotFound(object? arg0) => $"Не найдены целевые файлы для патч-файлов (количество: {arg0}).";
     public override string MsgTitleBulkAssignResult => "Результат массового назначения";
     public override string MsgTitleError => "Ошибка";
@@ -1747,7 +1734,6 @@ public sealed class Russian : LocalizedStrings
     // Status
     public override string StatusAnalyzing => "Анализ...";
     public override string StatusApplyingPatch => "Применение патча";
-    public override string StatusApplyingPatchAndCompressing => "Применение патча и сжатие";
     public override string StatusCancelled => "Отменено";
     public override string StatusConverting => "Конвертация";
     public override string StatusConvertingToAt3 => "Конвертация в AT3...";

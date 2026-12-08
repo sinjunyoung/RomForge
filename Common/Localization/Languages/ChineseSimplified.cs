@@ -30,7 +30,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ButtonLater => "稍后";
     public override string ButtonLink => "关联";
     public override string ButtonLoadGameList => "加载游戏列表";
-    public override string ButtonLoadPatchCsv => "加载 CSV";
     public override string ButtonOk => "确定";
     public override string ButtonRecoverTitleDb => "恢复 title.db";
     public override string ButtonRemoveSelected => "删除选中";
@@ -47,7 +46,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ButtonUncheckAll => "取消选择";
     public override string ButtonUnlink => "取消关联";
     public override string ButtonUnpack => "解包";
-    public override string ButtonUnpackAndRepackFull => "解包 + 重新打包 (Full)";
     public override string ButtonUnpackAndRepackStreaming => "解包 + 重新打包 (基于流式处理)";
     public override string ButtonUpdate => "更新";
 
@@ -615,8 +613,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrVitaSourceAccessorMissing => "没有源 accessor。";
     public override string ErrVitaTitleIdFromContentId(object? arg0) => $"无法从 content_id 中提取 title id: {arg0}";
     public override string ErrVitaTitleWithoutApp => "有标题缺少 App。";
-    public override string ErrVitaUnpackedEntryReaddSource => "这是解包文件夹条目。请重新添加 PS Vita 文件 (pkg, zip) / 文件夹。";
-    public override string ErrVitaUnpackedFolderRepackOnly(object? arg0) => $"已解包的文件夹只能用于重新打包 (基于文件夹): {arg0}";
     public override string ErrVitaUnsupportedPkgContentType(object? arg0) => $"不支持的 PKG content type: 0x{arg0}";
     public override string ErrVitaUnsupportedPkgKeyType(object? arg0) => $"不支持的 PKG key_type: {arg0}";
     public override string ErrVitaUnsupportedSourceType(object? arg0) => $"不支持的源格式: {arg0} (仅支持文件夹 / zip)";
@@ -938,7 +934,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HeaderBundleEntryCount => "文件数";
     public override string HeaderCompressionRatio => "压缩率";
     public override string HeaderConvert => "转换";
-    public override string HeaderDate => "日期";
     public override string HeaderFileName => "文件名";
     public override string HeaderFileNameCompare => "文件名对比 (当前/更改后)";
     public override string HeaderFilePath => "路径";
@@ -950,12 +945,9 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HeaderOutput => "输出";
     public override string HeaderPatch => "补丁";
     public override string HeaderProductCode => "产品代码";
-    public override string HeaderRegion => "地区";
-    public override string HeaderRequiredUpdate => "所需版本";
     public override string HeaderResult => "结果";
     public override string HeaderSize => "大小";
     public override string HeaderTitle => "标题";
-    public override string HeaderTitleId => "标题 ID";
     public override string HeaderVersion => "版本";
 
     // Hint
@@ -1419,7 +1411,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogStatusCopying => "复制中...";
     public override string LogStatusDecompressing => "解压中...";
     public override string LogStatusDone => "完成";
-    public override string LogStatusUnpacking => "解包中...";
     public override string LogStatusValidating => "验证中...";
     public override string LogStreamingConvertStart => "开始流式转换...";
     public override string LogStreamingRepackStart => "开始基于流的重新打包...";
@@ -1452,7 +1443,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 裁剪完成: {arg1} -> {arg2}";
     public override string LogTryingPatchOnArchive => "正在尝试直接对压缩的原始文件打补丁...";
     public override string LogUnpackDone => "解包完成";
-    public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"解包完成: {arg0} 个文件 -> {arg1}";
     public override string LogUnpackDoneTime(object? arg0) => $"解包完成 ({arg0})";
     public override string LogUnpackFolderInfoReadFailed(object? arg0) => $"无法读取解包文件夹信息: {arg0}";
     public override string LogUnpackFolderItemRemoved => "已从列表中移除解包文件夹项目。";
@@ -1475,7 +1465,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 已解密 {arg1} 个文件 -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: 检查文件列表失败 - {arg2}";
     public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0} 个文件处理失败，已丢弃结果。";
-    public override string LogVitaFolderRepacking(object? arg0) => $"正在为{arg0}进行基于文件夹的重新打包...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 处理失败 - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"正在为{arg0}合并游戏+补丁...";
     public override string LogVitaOnlyPkgAddable(object? arg0) => $"{arg0}: 只能添加 PKG 文件。";
@@ -1496,7 +1485,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogVitaRollbackDeleted(object? arg0) => $"安装失败: 已删除 {arg0} 个已写入的文件";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: 共用 App 的密钥进行转换";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 读取原文件失败 - {arg2}";
-    public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 已解包 {arg2} 个文件";
     public override string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1) => $"{arg0} {arg1}: 没有 work.bin，已跳过";
     public override string LogWorkCancelled(object? arg0, object? arg1) => $"{arg0}已取消: {arg1}";
     public override string LogWorkDone(object? arg0, object? arg1) => $"{arg0}完成: {arg1}";
@@ -1569,7 +1557,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string MsgPatchRomMismatch => "补丁目标信息与原始 ROM 不匹配。";
     public override string MsgPatchSpecifyDiscToVerify => "指定原始光盘后将检查是否匹配。";
     public override string MsgPatchSpecifyRomToVerify => "指定原始 ROM 后将检查是否匹配。";
-    public override string MsgPatchTargetNotFound(object? arg0) => $"找不到补丁 '{arg0}' 对应的目标文件。请手动选择要应用的文件。";
     public override string MsgPatchTargetsNotFound(object? arg0) => $"未找到 {arg0} 个补丁文件对应的目标文件。";
     public override string MsgTitleBulkAssignResult => "批量指定结果";
     public override string MsgTitleError => "错误";
@@ -1747,7 +1734,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     // Status
     public override string StatusAnalyzing => "解析中...";
     public override string StatusApplyingPatch => "正在应用补丁";
-    public override string StatusApplyingPatchAndCompressing => "正在应用补丁并压缩";
     public override string StatusCancelled => "已取消";
     public override string StatusConverting => "转换中";
     public override string StatusConvertingToAt3 => "正在转换为 AT3...";

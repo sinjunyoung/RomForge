@@ -30,7 +30,6 @@ public sealed class Japanese : LocalizedStrings
     public override string ButtonLater => "後で";
     public override string ButtonLink => "関連付け";
     public override string ButtonLoadGameList => "ゲーム一覧を読み込む";
-    public override string ButtonLoadPatchCsv => "CSVを読み込む";
     public override string ButtonOk => "OK";
     public override string ButtonRecoverTitleDb => "title.dbを復旧";
     public override string ButtonRemoveSelected => "選択削除";
@@ -47,7 +46,6 @@ public sealed class Japanese : LocalizedStrings
     public override string ButtonUncheckAll => "選択解除";
     public override string ButtonUnlink => "関連付け解除";
     public override string ButtonUnpack => "アンパック";
-    public override string ButtonUnpackAndRepackFull => "アンパック + リパック (Full)";
     public override string ButtonUnpackAndRepackStreaming => "アンパック + リパック (ストリーミング基準)";
     public override string ButtonUpdate => "アップデート";
 
@@ -615,8 +613,6 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrVitaSourceAccessorMissing => "ソースのaccessorがありません。";
     public override string ErrVitaTitleIdFromContentId(object? arg0) => $"content_idからtitle idを抽出できません: {arg0}";
     public override string ErrVitaTitleWithoutApp => "Appがないタイトルがあります。";
-    public override string ErrVitaUnpackedEntryReaddSource => "アンパックフォルダーの項目です。PS Vitaのファイル (pkg, zip) / フォルダーを追加し直してください。";
-    public override string ErrVitaUnpackedFolderRepackOnly(object? arg0) => $"アンパックされたフォルダーはリパック (フォルダーベース) でのみ使用できます: {arg0}";
     public override string ErrVitaUnsupportedPkgContentType(object? arg0) => $"サポートされていないPKG content type: 0x{arg0}";
     public override string ErrVitaUnsupportedPkgKeyType(object? arg0) => $"サポートされていないPKG key_type: {arg0}";
     public override string ErrVitaUnsupportedSourceType(object? arg0) => $"サポートされていないソース形式です: {arg0} (フォルダー / zipのみ対応)";
@@ -938,7 +934,6 @@ public sealed class Japanese : LocalizedStrings
     public override string HeaderBundleEntryCount => "ファイル数";
     public override string HeaderCompressionRatio => "圧縮率";
     public override string HeaderConvert => "変換";
-    public override string HeaderDate => "日付";
     public override string HeaderFileName => "ファイル名";
     public override string HeaderFileNameCompare => "ファイル名の比較 (現在/変更後)";
     public override string HeaderFilePath => "パス";
@@ -950,12 +945,9 @@ public sealed class Japanese : LocalizedStrings
     public override string HeaderOutput => "出力";
     public override string HeaderPatch => "パッチ";
     public override string HeaderProductCode => "製品コード";
-    public override string HeaderRegion => "地域";
-    public override string HeaderRequiredUpdate => "必要バージョン";
     public override string HeaderResult => "結果";
     public override string HeaderSize => "サイズ";
     public override string HeaderTitle => "タイトル";
-    public override string HeaderTitleId => "タイトルID";
     public override string HeaderVersion => "バージョン";
 
     // Hint
@@ -1419,7 +1411,6 @@ public sealed class Japanese : LocalizedStrings
     public override string LogStatusCopying => "コピー中...";
     public override string LogStatusDecompressing => "解凍中...";
     public override string LogStatusDone => "完了";
-    public override string LogStatusUnpacking => "アンパック中...";
     public override string LogStatusValidating => "検証中...";
     public override string LogStreamingConvertStart => "ストリーミング変換を開始...";
     public override string LogStreamingRepackStart => "ストリーミング方式のリパックを開始...";
@@ -1452,7 +1443,6 @@ public sealed class Japanese : LocalizedStrings
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] トリミング完了: {arg1} -> {arg2}";
     public override string LogTryingPatchOnArchive => "圧縮された元ファイルに直接パッチを試みます...";
     public override string LogUnpackDone => "アンパック完了";
-    public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"アンパック完了: {arg0}ファイル -> {arg1}";
     public override string LogUnpackDoneTime(object? arg0) => $"アンパック完了 ({arg0})";
     public override string LogUnpackFolderInfoReadFailed(object? arg0) => $"アンパックフォルダー情報を読み取れません: {arg0}";
     public override string LogUnpackFolderItemRemoved => "アンパックフォルダーの項目を一覧から削除しました。";
@@ -1475,7 +1465,6 @@ public sealed class Japanese : LocalizedStrings
     public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}個のファイルを復号化 -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: ファイル一覧の確認に失敗 - {arg2}";
     public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0}個のファイルの処理に失敗したため、結果を破棄しました。";
-    public override string LogVitaFolderRepacking(object? arg0) => $"{arg0}用のフォルダーベースリパック中...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 処理失敗 - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"{arg0}用のゲーム+パッチをマージ中...";
     public override string LogVitaOnlyPkgAddable(object? arg0) => $"{arg0}: PKGファイルのみ追加できます。";
@@ -1496,7 +1485,6 @@ public sealed class Japanese : LocalizedStrings
     public override string LogVitaRollbackDeleted(object? arg0) => $"インストール失敗: 書き込み済みのファイル {arg0} 個を削除しました";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: Appのキーを共有して変換します";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 元ファイルの読み込み失敗 - {arg2}";
-    public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: {arg2}個のファイルをアンパック完了";
     public override string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1) => $"{arg0} {arg1}: work.binなし、スキップ";
     public override string LogWorkCancelled(object? arg0, object? arg1) => $"{arg0}をキャンセル: {arg1}";
     public override string LogWorkDone(object? arg0, object? arg1) => $"{arg0}完了: {arg1}";
@@ -1569,7 +1557,6 @@ public sealed class Japanese : LocalizedStrings
     public override string MsgPatchRomMismatch => "元のROMとパッチの対象情報が一致しません。";
     public override string MsgPatchSpecifyDiscToVerify => "元のディスクを指定すると一致するか確認します。";
     public override string MsgPatchSpecifyRomToVerify => "元のROMを指定すると一致するか確認します。";
-    public override string MsgPatchTargetNotFound(object? arg0) => $"パッチ '{arg0}' の対象ファイルが見つかりません。適用するファイルを選択してください。";
     public override string MsgPatchTargetsNotFound(object? arg0) => $"{arg0} 個のパッチファイルに対応する対象ファイルが見つかりません。";
     public override string MsgTitleBulkAssignResult => "一括指定の結果";
     public override string MsgTitleError => "エラー";
@@ -1747,7 +1734,6 @@ public sealed class Japanese : LocalizedStrings
     // Status
     public override string StatusAnalyzing => "解析中...";
     public override string StatusApplyingPatch => "パッチ適用中";
-    public override string StatusApplyingPatchAndCompressing => "パッチ適用と圧縮中";
     public override string StatusCancelled => "キャンセル";
     public override string StatusConverting => "変換中";
     public override string StatusConvertingToAt3 => "AT3に変換中...";

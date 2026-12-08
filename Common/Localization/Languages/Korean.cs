@@ -30,7 +30,6 @@ public sealed class Korean : LocalizedStrings
     public override string ButtonLater => "나중에";
     public override string ButtonLink => "연결";
     public override string ButtonLoadGameList => "게임목록 불러오기";
-    public override string ButtonLoadPatchCsv => "CSV 불러오기";
     public override string ButtonOk => "확인";
     public override string ButtonRecoverTitleDb => "title.db 복구";
     public override string ButtonRemoveSelected => "선택 삭제";
@@ -47,7 +46,6 @@ public sealed class Korean : LocalizedStrings
     public override string ButtonUncheckAll => "선택 해제";
     public override string ButtonUnlink => "연결 해제";
     public override string ButtonUnpack => "언팩";
-    public override string ButtonUnpackAndRepackFull => "언팩 + 리팩 (Full)";
     public override string ButtonUnpackAndRepackStreaming => "언팩 + 리팩 (스트리밍 기반)";
     public override string ButtonUpdate => "업데이트";
 
@@ -615,8 +613,6 @@ public sealed class Korean : LocalizedStrings
     public override string ErrVitaSourceAccessorMissing => "소스 accessor가 없습니다.";
     public override string ErrVitaTitleIdFromContentId(object? arg0) => $"content_id에서 title id를 추출할 수 없습니다: {arg0}";
     public override string ErrVitaTitleWithoutApp => "App이 없는 타이틀이 있습니다.";
-    public override string ErrVitaUnpackedEntryReaddSource => "언팩 폴더 항목입니다. PS Vita 파일(pkg, zip)/폴더를 다시 추가하세요.";
-    public override string ErrVitaUnpackedFolderRepackOnly(object? arg0) => $"언팩된 폴더는 리팩(폴더 기반)에서만 사용할 수 있습니다: {arg0}";
     public override string ErrVitaUnsupportedPkgContentType(object? arg0) => $"지원하지 않는 PKG content type: 0x{arg0}";
     public override string ErrVitaUnsupportedPkgKeyType(object? arg0) => $"지원하지 않는 PKG key_type: {arg0}";
     public override string ErrVitaUnsupportedSourceType(object? arg0) => $"지원하지 않는 소스 형식입니다: {arg0} (폴더 / zip만 지원)";
@@ -938,7 +934,6 @@ public sealed class Korean : LocalizedStrings
     public override string HeaderBundleEntryCount => "파일 수";
     public override string HeaderCompressionRatio => "압축률";
     public override string HeaderConvert => "변환";
-    public override string HeaderDate => "날짜";
     public override string HeaderFileName => "파일명";
     public override string HeaderFileNameCompare => "파일명 비교 (현재/변경)";
     public override string HeaderFilePath => "경로";
@@ -950,12 +945,9 @@ public sealed class Korean : LocalizedStrings
     public override string HeaderOutput => "출력";
     public override string HeaderPatch => "패치";
     public override string HeaderProductCode => "제품 코드";
-    public override string HeaderRegion => "지역";
-    public override string HeaderRequiredUpdate => "필요 버전";
     public override string HeaderResult => "결과";
     public override string HeaderSize => "용량";
     public override string HeaderTitle => "타이틀";
-    public override string HeaderTitleId => "타이틀 ID";
     public override string HeaderVersion => "버전";
 
     // Hint
@@ -1419,7 +1411,6 @@ public sealed class Korean : LocalizedStrings
     public override string LogStatusCopying => "복사 중...";
     public override string LogStatusDecompressing => "해제 중...";
     public override string LogStatusDone => "완료";
-    public override string LogStatusUnpacking => "언팩 중...";
     public override string LogStatusValidating => "검증 중...";
     public override string LogStreamingConvertStart => "스트리밍 변환 시작...";
     public override string LogStreamingRepackStart => "스트리밍 기반 리팩 시작...";
@@ -1452,7 +1443,6 @@ public sealed class Korean : LocalizedStrings
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 트림 완료: {arg1} -> {arg2}";
     public override string LogTryingPatchOnArchive => "압축된 원본에 바로 패치를 시도합니다...";
     public override string LogUnpackDone => "언팩 완료";
-    public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"언팩 완료: {arg0}개 파일 -> {arg1}";
     public override string LogUnpackDoneTime(object? arg0) => $"언팩 완료 ({arg0})";
     public override string LogUnpackFolderInfoReadFailed(object? arg0) => $"언팩 폴더 정보를 읽을 수 없습니다: {arg0}";
     public override string LogUnpackFolderItemRemoved => "언팩 폴더 항목을 목록에서 제거했습니다.";
@@ -1475,7 +1465,6 @@ public sealed class Korean : LocalizedStrings
     public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 복호화 {arg1}개 파일 -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: 파일 목록 확인 실패 - {arg2}";
     public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0}개 파일 처리에 실패하여 결과를 폐기했습니다.";
-    public override string LogVitaFolderRepacking(object? arg0) => $"{arg0}용 폴더 기반 리팩 중...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 처리 실패 - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"{arg0}용 게임+패치 병합 중...";
     public override string LogVitaOnlyPkgAddable(object? arg0) => $"{arg0}: PKG 파일만 추가할 수 있습니다.";
@@ -1496,7 +1485,6 @@ public sealed class Korean : LocalizedStrings
     public override string LogVitaRollbackDeleted(object? arg0) => $"설치 실패: 쓰던 파일 {arg0}개를 삭제했습니다";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: App의 키를 공유해서 변환합니다";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 원본 읽기 실패 - {arg2}";
-    public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: {arg2}개 파일 언팩 완료";
     public override string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1) => $"{arg0} {arg1}: work.bin 없음, 건너뜀";
     public override string LogWorkCancelled(object? arg0, object? arg1) => $"{arg0} 취소됨: {arg1}";
     public override string LogWorkDone(object? arg0, object? arg1) => $"{arg0} 완료: {arg1}";
@@ -1569,7 +1557,6 @@ public sealed class Korean : LocalizedStrings
     public override string MsgPatchRomMismatch => "원본 롬과 패치 대상 정보가 맞지 않습니다.";
     public override string MsgPatchSpecifyDiscToVerify => "원본 디스크를 지정하면 일치 여부를 확인합니다.";
     public override string MsgPatchSpecifyRomToVerify => "원본 롬을 지정하면 일치 여부를 확인합니다.";
-    public override string MsgPatchTargetNotFound(object? arg0) => $"패치 파일 '{arg0}'에 해당하는 대상 파일을 찾을 수 없습니다. 적용할 파일을 직접 선택하세요.";
     public override string MsgPatchTargetsNotFound(object? arg0) => $"패치 파일 {arg0}개에 해당하는 대상 파일을 찾을 수 없습니다.";
     public override string MsgTitleBulkAssignResult => "일괄 지정 결과";
     public override string MsgTitleError => "오류";
@@ -1747,7 +1734,6 @@ public sealed class Korean : LocalizedStrings
     // Status
     public override string StatusAnalyzing => "분석 중...";
     public override string StatusApplyingPatch => "패치 적용 중";
-    public override string StatusApplyingPatchAndCompressing => "패치 적용 및 압축 중";
     public override string StatusCancelled => "취소";
     public override string StatusConverting => "변환 중";
     public override string StatusConvertingToAt3 => "AT3로 변환 중...";

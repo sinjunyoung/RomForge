@@ -30,7 +30,6 @@ public sealed class French : LocalizedStrings
     public override string ButtonLater => "Plus tard";
     public override string ButtonLink => "Lier";
     public override string ButtonLoadGameList => "Charger la liste des jeux";
-    public override string ButtonLoadPatchCsv => "Charger le CSV";
     public override string ButtonOk => "OK";
     public override string ButtonRecoverTitleDb => "Récupérer title.db";
     public override string ButtonRemoveSelected => "Supprimer la sélection";
@@ -47,7 +46,6 @@ public sealed class French : LocalizedStrings
     public override string ButtonUncheckAll => "Tout désélectionner";
     public override string ButtonUnlink => "Délier";
     public override string ButtonUnpack => "Extraire";
-    public override string ButtonUnpackAndRepackFull => "Extraire + Repack (Full)";
     public override string ButtonUnpackAndRepackStreaming => "Extraire + Repack (basé sur le streaming)";
     public override string ButtonUpdate => "Mettre à jour";
 
@@ -615,8 +613,6 @@ public sealed class French : LocalizedStrings
     public override string ErrVitaSourceAccessorMissing => "Il n’y a pas d’accessor source.";
     public override string ErrVitaTitleIdFromContentId(object? arg0) => $"Impossible d’extraire le title id du content_id : {arg0}";
     public override string ErrVitaTitleWithoutApp => "Certains titres n’ont pas d’App.";
-    public override string ErrVitaUnpackedEntryReaddSource => "Il s’agit d’une entrée du dossier d’extraction. Ajoutez à nouveau le fichier PS Vita (pkg, zip) ou le dossier.";
-    public override string ErrVitaUnpackedFolderRepackOnly(object? arg0) => $"Un dossier extrait ne peut être utilisé que dans le repack (basé sur dossier) : {arg0}";
     public override string ErrVitaUnsupportedPkgContentType(object? arg0) => $"content type PKG non pris en charge : 0x{arg0}";
     public override string ErrVitaUnsupportedPkgKeyType(object? arg0) => $"key_type PKG non pris en charge : {arg0}";
     public override string ErrVitaUnsupportedSourceType(object? arg0) => $"Type de source non pris en charge : {arg0} (seuls les dossiers / zip sont pris en charge)";
@@ -938,7 +934,6 @@ public sealed class French : LocalizedStrings
     public override string HeaderBundleEntryCount => "Fichiers";
     public override string HeaderCompressionRatio => "Taux de compression";
     public override string HeaderConvert => "Conversion";
-    public override string HeaderDate => "Date";
     public override string HeaderFileName => "Nom du fichier";
     public override string HeaderFileNameCompare => "Comparaison des noms de fichier (actuel/nouveau)";
     public override string HeaderFilePath => "Chemin";
@@ -950,12 +945,9 @@ public sealed class French : LocalizedStrings
     public override string HeaderOutput => "Sortie";
     public override string HeaderPatch => "Patch";
     public override string HeaderProductCode => "Code produit";
-    public override string HeaderRegion => "Région";
-    public override string HeaderRequiredUpdate => "Version requise";
     public override string HeaderResult => "Résultat";
     public override string HeaderSize => "Taille";
     public override string HeaderTitle => "Titre";
-    public override string HeaderTitleId => "ID du titre";
     public override string HeaderVersion => "Version";
 
     // Hint
@@ -1419,7 +1411,6 @@ public sealed class French : LocalizedStrings
     public override string LogStatusCopying => "Copie en cours...";
     public override string LogStatusDecompressing => "Décompression...";
     public override string LogStatusDone => "Terminé";
-    public override string LogStatusUnpacking => "Extraction en cours...";
     public override string LogStatusValidating => "Validation...";
     public override string LogStreamingConvertStart => "Début de la conversion en streaming...";
     public override string LogStreamingRepackStart => "Début du repack en streaming...";
@@ -1452,7 +1443,6 @@ public sealed class French : LocalizedStrings
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Rogné : {arg1} -> {arg2}";
     public override string LogTryingPatchOnArchive => "Tentative de patch direct sur la source compressée...";
     public override string LogUnpackDone => "Extraction terminée";
-    public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Extraction terminée : {arg0} fichiers -> {arg1}";
     public override string LogUnpackDoneTime(object? arg0) => $"Extraction terminée ({arg0})";
     public override string LogUnpackFolderInfoReadFailed(object? arg0) => $"Impossible de lire les informations du dossier d’extraction : {arg0}";
     public override string LogUnpackFolderItemRemoved => "L’élément du dossier d’extraction a été retiré de la liste.";
@@ -1475,7 +1465,6 @@ public sealed class French : LocalizedStrings
     public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} fichiers déchiffrés -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1} : Échec de la vérification de la liste des fichiers - {arg2}";
     public override string LogVitaFilesFailedDiscarded(object? arg0) => $"Échec du traitement de {arg0} fichier(s) ; le résultat a été supprimé.";
-    public override string LogVitaFolderRepacking(object? arg0) => $"Repack basé sur dossier pour {arg0}...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} : Échec du traitement - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"Fusion du jeu + patch pour {arg0}...";
     public override string LogVitaOnlyPkgAddable(object? arg0) => $"{arg0} : Seuls les fichiers PKG peuvent être ajoutés.";
@@ -1496,7 +1485,6 @@ public sealed class French : LocalizedStrings
     public override string LogVitaRollbackDeleted(object? arg0) => $"Échec de l’installation : {arg0} fichier(s) écrit(s) supprimé(s)";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1} : Conversion avec la clé partagée de l’App";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} : Échec de la lecture de la source - {arg2}";
-    public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1} : {arg2} fichiers extraits";
     public override string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1) => $"{arg0} {arg1} : work.bin absent, ignoré";
     public override string LogWorkCancelled(object? arg0, object? arg1) => $"{arg0} annulée : {arg1}";
     public override string LogWorkDone(object? arg0, object? arg1) => $"{arg0} terminée : {arg1}";
@@ -1569,7 +1557,6 @@ public sealed class French : LocalizedStrings
     public override string MsgPatchRomMismatch => "La cible du patch ne correspond pas à la ROM source.";
     public override string MsgPatchSpecifyDiscToVerify => "Indiquez le disque source pour vérifier la correspondance.";
     public override string MsgPatchSpecifyRomToVerify => "Indiquez la ROM source pour vérifier la correspondance.";
-    public override string MsgPatchTargetNotFound(object? arg0) => $"Aucun fichier cible trouvé pour le patch '{arg0}'. Sélectionnez le fichier auquel l'appliquer.";
     public override string MsgPatchTargetsNotFound(object? arg0) => $"Aucun fichier cible trouvé pour {arg0} fichier(s) de patch.";
     public override string MsgTitleBulkAssignResult => "Résultat de l’attribution groupée";
     public override string MsgTitleError => "Erreur";
@@ -1747,7 +1734,6 @@ public sealed class French : LocalizedStrings
     // Status
     public override string StatusAnalyzing => "Analyse en cours...";
     public override string StatusApplyingPatch => "Application du patch";
-    public override string StatusApplyingPatchAndCompressing => "Application du patch et compression";
     public override string StatusCancelled => "Annulé";
     public override string StatusConverting => "Conversion";
     public override string StatusConvertingToAt3 => "Conversion en AT3...";

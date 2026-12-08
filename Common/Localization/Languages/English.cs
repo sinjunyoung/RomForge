@@ -30,7 +30,6 @@ public sealed class English : LocalizedStrings
     public override string ButtonLater => "Later";
     public override string ButtonLink => "Link";
     public override string ButtonLoadGameList => "Load game list";
-    public override string ButtonLoadPatchCsv => "Load CSV";
     public override string ButtonOk => "OK";
     public override string ButtonRecoverTitleDb => "Recover title.db";
     public override string ButtonRemoveSelected => "Delete selected";
@@ -47,7 +46,6 @@ public sealed class English : LocalizedStrings
     public override string ButtonUncheckAll => "Deselect All";
     public override string ButtonUnlink => "Unlink";
     public override string ButtonUnpack => "Unpack";
-    public override string ButtonUnpackAndRepackFull => "Unpack + Repack (Full)";
     public override string ButtonUnpackAndRepackStreaming => "Unpack + Repack (streaming-based)";
     public override string ButtonUpdate => "Update";
 
@@ -615,8 +613,6 @@ public sealed class English : LocalizedStrings
     public override string ErrVitaSourceAccessorMissing => "There is no source accessor.";
     public override string ErrVitaTitleIdFromContentId(object? arg0) => $"Cannot extract the title id from the content_id: {arg0}";
     public override string ErrVitaTitleWithoutApp => "Some titles have no App.";
-    public override string ErrVitaUnpackedEntryReaddSource => "This is an unpack folder entry. Add the PS Vita file (pkg, zip) or folder again.";
-    public override string ErrVitaUnpackedFolderRepackOnly(object? arg0) => $"An unpacked folder can only be used in Repack (folder-based): {arg0}";
     public override string ErrVitaUnsupportedPkgContentType(object? arg0) => $"Unsupported PKG content type: 0x{arg0}";
     public override string ErrVitaUnsupportedPkgKeyType(object? arg0) => $"Unsupported PKG key_type: {arg0}";
     public override string ErrVitaUnsupportedSourceType(object? arg0) => $"Unsupported source type: {arg0} (only folders / zip are supported)";
@@ -938,7 +934,6 @@ public sealed class English : LocalizedStrings
     public override string HeaderBundleEntryCount => "Files";
     public override string HeaderCompressionRatio => "Compression Ratio";
     public override string HeaderConvert => "Conversion";
-    public override string HeaderDate => "Date";
     public override string HeaderFileName => "File Name";
     public override string HeaderFileNameCompare => "File name comparison (current/new)";
     public override string HeaderFilePath => "Path";
@@ -950,12 +945,9 @@ public sealed class English : LocalizedStrings
     public override string HeaderOutput => "Output";
     public override string HeaderPatch => "Patch";
     public override string HeaderProductCode => "Product code";
-    public override string HeaderRegion => "Region";
-    public override string HeaderRequiredUpdate => "Required Ver";
     public override string HeaderResult => "Result";
     public override string HeaderSize => "Size";
     public override string HeaderTitle => "Title";
-    public override string HeaderTitleId => "Title ID";
     public override string HeaderVersion => "Version";
 
     // Hint
@@ -1419,7 +1411,6 @@ public sealed class English : LocalizedStrings
     public override string LogStatusCopying => "Copying...";
     public override string LogStatusDecompressing => "Decompressing...";
     public override string LogStatusDone => "Done";
-    public override string LogStatusUnpacking => "Unpacking...";
     public override string LogStatusValidating => "Validating...";
     public override string LogStreamingConvertStart => "Starting streaming conversion...";
     public override string LogStreamingRepackStart => "Starting streaming-based repack...";
@@ -1452,7 +1443,6 @@ public sealed class English : LocalizedStrings
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Trimmed: {arg1} -> {arg2}";
     public override string LogTryingPatchOnArchive => "Trying to patch the compressed source directly...";
     public override string LogUnpackDone => "Unpack complete";
-    public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"Unpack complete: {arg0} files -> {arg1}";
     public override string LogUnpackDoneTime(object? arg0) => $"Unpack complete ({arg0})";
     public override string LogUnpackFolderInfoReadFailed(object? arg0) => $"Cannot read the unpack folder info: {arg0}";
     public override string LogUnpackFolderItemRemoved => "Removed the unpack folder item from the list.";
@@ -1475,7 +1465,6 @@ public sealed class English : LocalizedStrings
     public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] Decrypted {arg1} files -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: Failed to check the file list - {arg2}";
     public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0} file(s) failed to process; the result was discarded.";
-    public override string LogVitaFolderRepacking(object? arg0) => $"Folder-based repacking for {arg0}...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: Processing failed - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"Merging game + patch for {arg0}...";
     public override string LogVitaOnlyPkgAddable(object? arg0) => $"{arg0}: Only PKG files can be added.";
@@ -1496,7 +1485,6 @@ public sealed class English : LocalizedStrings
     public override string LogVitaRollbackDeleted(object? arg0) => $"Installation failed: deleted {arg0} written file(s)";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: Converting with the key shared from the App";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: Failed to read the source - {arg2}";
-    public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: Unpacked {arg2} files";
     public override string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1) => $"{arg0} {arg1}: No work.bin, skipped";
     public override string LogWorkCancelled(object? arg0, object? arg1) => $"{arg0} cancelled: {arg1}";
     public override string LogWorkDone(object? arg0, object? arg1) => $"{arg0} complete: {arg1}";
@@ -1569,7 +1557,6 @@ public sealed class English : LocalizedStrings
     public override string MsgPatchRomMismatch => "The patch target does not match the source ROM.";
     public override string MsgPatchSpecifyDiscToVerify => "Specify the source disc to check for a match.";
     public override string MsgPatchSpecifyRomToVerify => "Specify the source ROM to check for a match.";
-    public override string MsgPatchTargetNotFound(object? arg0) => $"No target file was found for patch '{arg0}'. Select the file to apply it to.";
     public override string MsgPatchTargetsNotFound(object? arg0) => $"No target file was found for {arg0} patch file(s).";
     public override string MsgTitleBulkAssignResult => "Bulk assignment result";
     public override string MsgTitleError => "Error";
@@ -1747,7 +1734,6 @@ public sealed class English : LocalizedStrings
     // Status
     public override string StatusAnalyzing => "Analyzing...";
     public override string StatusApplyingPatch => "Applying patch";
-    public override string StatusApplyingPatchAndCompressing => "Applying patch and compressing";
     public override string StatusCancelled => "Cancelled";
     public override string StatusConverting => "Converting";
     public override string StatusConvertingToAt3 => "Converting to AT3...";

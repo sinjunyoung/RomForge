@@ -30,7 +30,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ButtonLater => "稍後";
     public override string ButtonLink => "關聯";
     public override string ButtonLoadGameList => "載入遊戲清單";
-    public override string ButtonLoadPatchCsv => "載入 CSV";
     public override string ButtonOk => "確定";
     public override string ButtonRecoverTitleDb => "還原 title.db";
     public override string ButtonRemoveSelected => "刪除選取";
@@ -47,7 +46,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ButtonUncheckAll => "取消選擇";
     public override string ButtonUnlink => "取消關聯";
     public override string ButtonUnpack => "解包";
-    public override string ButtonUnpackAndRepackFull => "解包 + 重新打包 (Full)";
     public override string ButtonUnpackAndRepackStreaming => "解包 + 重新打包 (以串流為基礎)";
     public override string ButtonUpdate => "更新";
 
@@ -615,8 +613,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrVitaSourceAccessorMissing => "沒有來源 accessor。";
     public override string ErrVitaTitleIdFromContentId(object? arg0) => $"無法從 content_id 提取 title id: {arg0}";
     public override string ErrVitaTitleWithoutApp => "有標題缺少 App。";
-    public override string ErrVitaUnpackedEntryReaddSource => "這是解包資料夾項目。請重新新增 PS Vita 檔案 (pkg, zip) / 資料夾。";
-    public override string ErrVitaUnpackedFolderRepackOnly(object? arg0) => $"已解包的資料夾只能用於重新打包 (以資料夾為基礎): {arg0}";
     public override string ErrVitaUnsupportedPkgContentType(object? arg0) => $"不支援的 PKG content type: 0x{arg0}";
     public override string ErrVitaUnsupportedPkgKeyType(object? arg0) => $"不支援的 PKG key_type: {arg0}";
     public override string ErrVitaUnsupportedSourceType(object? arg0) => $"不支援的來源格式: {arg0} (僅支援資料夾 / zip)";
@@ -938,7 +934,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HeaderBundleEntryCount => "檔案數";
     public override string HeaderCompressionRatio => "壓縮率";
     public override string HeaderConvert => "轉換";
-    public override string HeaderDate => "日期";
     public override string HeaderFileName => "檔案名稱";
     public override string HeaderFileNameCompare => "檔名比較 (目前/變更後)";
     public override string HeaderFilePath => "路徑";
@@ -950,12 +945,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string HeaderOutput => "輸出";
     public override string HeaderPatch => "修補檔";
     public override string HeaderProductCode => "產品代碼";
-    public override string HeaderRegion => "地區";
-    public override string HeaderRequiredUpdate => "所需版本";
     public override string HeaderResult => "結果";
     public override string HeaderSize => "大小";
     public override string HeaderTitle => "標題";
-    public override string HeaderTitleId => "標題 ID";
     public override string HeaderVersion => "版本";
 
     // Hint
@@ -1419,7 +1411,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogStatusCopying => "複製中...";
     public override string LogStatusDecompressing => "解壓中...";
     public override string LogStatusDone => "完成";
-    public override string LogStatusUnpacking => "正在解包...";
     public override string LogStatusValidating => "驗證中...";
     public override string LogStreamingConvertStart => "開始串流轉換...";
     public override string LogStreamingRepackStart => "開始以串流為基礎的重新打包...";
@@ -1452,7 +1443,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogTrimResult(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 裁剪完成: {arg1} -> {arg2}";
     public override string LogTryingPatchOnArchive => "正在嘗試直接對壓縮的原始檔案修補...";
     public override string LogUnpackDone => "解包完成";
-    public override string LogUnpackDoneFilesTo(object? arg0, object? arg1) => $"解包完成: {arg0} 個檔案 -> {arg1}";
     public override string LogUnpackDoneTime(object? arg0) => $"解包完成 ({arg0})";
     public override string LogUnpackFolderInfoReadFailed(object? arg0) => $"無法讀取解包資料夾資訊: {arg0}";
     public override string LogUnpackFolderItemRemoved => "已從清單中移除解包資料夾項目。";
@@ -1475,7 +1465,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogVitaDecryptGroupOutput(object? arg0, object? arg1, object? arg2) => $"[{arg0}] 已解密 {arg1} 個檔案 -> {arg2}";
     public override string LogVitaFileListCheckFailed(object? arg0, object? arg1, object? arg2) => $"{arg0} {arg1}: 檢查檔案清單失敗 - {arg2}";
     public override string LogVitaFilesFailedDiscarded(object? arg0) => $"{arg0} 個檔案處理失敗，已捨棄結果。";
-    public override string LogVitaFolderRepacking(object? arg0) => $"正在為{arg0}進行以資料夾為基礎的重新打包...";
     public override string LogVitaItemProcessFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 處理失敗 - {arg2}";
     public override string LogVitaMergingGamePatch(object? arg0) => $"正在為{arg0}合併遊戲+修補檔...";
     public override string LogVitaOnlyPkgAddable(object? arg0) => $"{arg0}: 只能新增 PKG 檔案。";
@@ -1496,7 +1485,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogVitaRollbackDeleted(object? arg0) => $"安裝失敗: 已刪除 {arg0} 個已寫入的檔案";
     public override string LogVitaSharingAppKey(object? arg0, object? arg1) => $"[{arg0}] {arg1}: 共用 App 的金鑰進行轉換";
     public override string LogVitaSourceReadFailed(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 讀取原檔案失敗 - {arg2}";
-    public override string LogVitaUnpackGroupDone(object? arg0, object? arg1, object? arg2) => $"[{arg0}] {arg1}: 已解包 {arg2} 個檔案";
     public override string LogVitaWorkBinMissingSkipped(object? arg0, object? arg1) => $"{arg0} {arg1}: 沒有 work.bin，已略過";
     public override string LogWorkCancelled(object? arg0, object? arg1) => $"{arg0}已取消: {arg1}";
     public override string LogWorkDone(object? arg0, object? arg1) => $"{arg0}完成: {arg1}";
@@ -1569,7 +1557,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string MsgPatchRomMismatch => "修補檔目標資訊與原始 ROM 不相符。";
     public override string MsgPatchSpecifyDiscToVerify => "指定原始光碟後將檢查是否相符。";
     public override string MsgPatchSpecifyRomToVerify => "指定原始 ROM 後將檢查是否相符。";
-    public override string MsgPatchTargetNotFound(object? arg0) => $"找不到修補 '{arg0}' 對應的目標檔案。請手動選擇要套用的檔案。";
     public override string MsgPatchTargetsNotFound(object? arg0) => $"找不到 {arg0} 個修補檔對應的目標檔案。";
     public override string MsgTitleBulkAssignResult => "批次指定結果";
     public override string MsgTitleError => "錯誤";
@@ -1747,7 +1734,6 @@ public sealed class ChineseTraditional : LocalizedStrings
     // Status
     public override string StatusAnalyzing => "正在解析...";
     public override string StatusApplyingPatch => "正在套用修補檔";
-    public override string StatusApplyingPatchAndCompressing => "正在套用修補檔並壓縮";
     public override string StatusCancelled => "已取消";
     public override string StatusConverting => "轉換中";
     public override string StatusConvertingToAt3 => "正在轉換為 AT3...";
