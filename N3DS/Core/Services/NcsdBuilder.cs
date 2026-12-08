@@ -8,6 +8,8 @@ public class NcsdBuilder
 {
     private const int MediaUnit = 0x200;
     private const int NcsdHeadSize = 0x4000;
+    private const int FillBufferSize = 1024 * 1024;
+    private const byte FillByte = 0xFF;
 
     public static async Task BuildAsync(INcsdSource ctx, Stream output, Action<long, long>? progress = null, CancellationToken ct = default)
     {
@@ -24,6 +26,8 @@ public class NcsdBuilder
             partitions.Add((chunk.ContentIndex, ncchHeader, chunk.ContentSize));
         }
 
+        var card = NcsdCardInfo.From(ctx);
+
         try
         {
             var partitionMap = new (uint offset, uint size)[8];
@@ -37,14 +41,16 @@ public class NcsdBuilder
                 currentOffset += sizeInUnits;
             }
 
-            uint totalSizeInUnits = currentOffset;
-            byte[] ncsdHeader = BuildNcsdHeader(partitions, partitionMap, totalSizeInUnits);
+            long partitionsEnd = (long)currentOffset * MediaUnit;
+            long saveRegionSize = GetSaveRegionSize(card);
+            long mediaSize = NcsdMediaInfo.SelectMediaSize(partitionsEnd + saveRegionSize, card.IsCard2, card.MediaSize);
+            byte[] ncsdHeader = BuildNcsdHeader(partitions, partitionMap, (uint)(mediaSize / MediaUnit), card.IsCard2);
 
             await output.WriteAsync(ncsdHeader, ct);
 
-            byte[] cardInfo = BuildCardInfoHeader(partitions, partitionMap);
+            byte[] cardInfoHeader = BuildCardInfoHeader(card.IsCard2, partitionsEnd);
 
-            await output.WriteAsync(cardInfo, ct);
+            await output.WriteAsync(cardInfoHeader, ct);
 
             long totalBytes = partitions.Sum(p => p.size);
             long globalWritten = 0;
@@ -69,15 +75,40 @@ public class NcsdBuilder
 
                 globalWritten += size;
             }
+
+            if (saveRegionSize > 0)
+                await WriteFillAsync(output, saveRegionSize, ct);
         }
         finally { }
     }
 
     public static long CalculateOutputSize(INcsdSource ctx) => NcsdHeadSize + ctx.Contents
         .Where(c => c.ContentIndex <= 7)
-        .Sum(c => AlignUp(c.ContentSize, MediaUnit));
+        .Sum(c => AlignUp(c.ContentSize, MediaUnit)) + GetSaveRegionSize(NcsdCardInfo.From(ctx));
 
-    private static byte[] BuildNcsdHeader(List<(int index, NcchHeader header, long size)> partitions, (uint offset, uint size)[] partitionMap, uint totalSizeInUnits)
+    private static long GetSaveRegionSize(NcsdCardInfo card) => card.IsCard2 ? AlignUp(card.SaveSize, MediaUnit) : 0;
+
+    private static async Task WriteFillAsync(Stream output, long length, CancellationToken ct)
+    {
+        byte[] buffer = new byte[(int)Math.Min(FillBufferSize, length)];
+
+        Array.Fill(buffer, FillByte);
+
+        long remaining = length;
+
+        while (remaining > 0)
+        {
+            ct.ThrowIfCancellationRequested();
+
+            int count = (int)Math.Min(buffer.Length, remaining);
+
+            await output.WriteAsync(buffer.AsMemory(0, count), ct);
+
+            remaining -= count;
+        }
+    }
+
+    private static byte[] BuildNcsdHeader(List<(int index, NcchHeader header, long size)> partitions, (uint offset, uint size)[] partitionMap, uint mediaSizeInUnits, bool isCard2)
     {
         byte[] buf = new byte[0x200];
 
@@ -86,7 +117,7 @@ public class NcsdBuilder
         buf[0x102] = (byte)'S';
         buf[0x103] = (byte)'D';
 
-        BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(0x104), totalSizeInUnits);
+        BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(0x104), mediaSizeInUnits);
 
         var part0 = partitions.FirstOrDefault(p => p.index == 0);
 
@@ -108,7 +139,7 @@ public class NcsdBuilder
         BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(0x184), 0x00);
 
         buf[0x188 + 4] = 0x01;
-        buf[0x188 + 5] = 0x01;
+        buf[0x188 + 5] = isCard2 ? (byte)0x02 : (byte)0x01;
 
         foreach (var (index, header, _) in partitions)
         {
@@ -120,19 +151,14 @@ public class NcsdBuilder
         return buf;
     }
 
-    private static byte[] BuildCardInfoHeader(List<(int index, NcchHeader header, long size)> partitions, (uint offset, uint size)[] partitionMap)
+    private static byte[] BuildCardInfoHeader(bool isCard2, long partitionsEnd)
     {
         byte[] buf = new byte[0x3E00];
+        uint writableRegion = isCard2 ? (uint)(partitionsEnd / MediaUnit) : 0xFFFFFFFF;
 
-        BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(0x00), 0xFFFFFFFF);
+        BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(0x00), writableRegion);
+        BinaryPrimitives.WriteUInt64LittleEndian(buf.AsSpan(0x100), (ulong)partitionsEnd);
 
-        uint filledSize = 0;
-
-        foreach (var (index, _, _) in partitions)
-            filledSize = Math.Max(filledSize, partitionMap[index].offset + partitionMap[index].size);
-
-        BinaryPrimitives.WriteUInt32LittleEndian(buf.AsSpan(0x100), filledSize);
-        
         return buf;
     }
 

@@ -1,22 +1,13 @@
 ﻿using System.Buffers.Binary;
 using Common.Localization;
+using N3DS.Core.Models;
 
 namespace N3DS.Core.Services;
 
 public static class NcsdTrimmer
 {
-    private const byte MediaTypeCard2 = 2;
     private const int BufferSize = 1024 * 1024;
     private const int WritableRegionOffset = 0x200;
-
-    private static readonly Dictionary<long, long> Card2UnusedSizes = new()
-    {
-        [512L * 1024 * 1024] = 37224448,
-        [1L << 30] = 73924608,
-        [2L << 30] = 147324928,
-        [4L << 30] = 294649856,
-        [8L << 30] = 587202560,
-    };
 
     private readonly record struct Layout(long PartitionsEnd, long WritableStart, long SaveSize, long BlockSize, bool IsCard2)
     {
@@ -86,15 +77,14 @@ public static class NcsdTrimmer
         if (partitionsEnd == 0)
             throw new InvalidDataException(Loc.S.ErrNcsdMagicMismatch);
 
-        if (header[0x18D] != MediaTypeCard2)
+        var card = NcsdCardInfo.FromNcsdHeader(header.AsSpan(0x100), long.MaxValue);
+
+        if (!card.IsCard2)
             return new Layout(partitionsEnd, 0, 0, blockSize, false);
 
-        long mediaSize = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(0x104)) * blockSize;
-        long writableStart = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(WritableRegionOffset)) * blockSize;
-        long available = Math.Max(0, stream.Length - writableStart);
-        long saveSize = Card2UnusedSizes.TryGetValue(mediaSize, out long unusedSize) ? mediaSize - unusedSize - writableStart : available;
+        long available = Math.Max(0, stream.Length - card.WritableStart);
 
-        return new Layout(partitionsEnd, writableStart, Math.Clamp(saveSize, 0, available), blockSize, true);
+        return new Layout(partitionsEnd, card.WritableStart, Math.Clamp(card.SaveSize, 0, available), blockSize, true);
     }
 
     private static async Task CopyRangeAsync(Stream input, Stream output, long start, long length, byte[] buffer, Action<long> onCopied, CancellationToken ct)

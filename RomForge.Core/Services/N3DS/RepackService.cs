@@ -222,7 +222,7 @@ public class RepackService(Action<string, LogLevel> log, Func<string?> getPatchP
         string fileName = string.IsNullOrEmpty(safeFileName) ? "output" : safeFileName;
         string namePart = string.IsNullOrEmpty(titleId) ? fileName : $"{fileName} [{titleId.ToUpperInvariant()}]";
         string outputBasePath = Path.Combine(outputPath, namePart + "_Repack");
-        var repackedSource = await RepackedNcsdSource.CreateAsync(repackedNcchs, contentsList, log, ct);
+        var repackedSource = await RepackedNcsdSource.CreateAsync(repackedNcchs, contentsList, log, ct: ct);
         string outputFilePath = await _outputBuilder.BuildOutputAsync(repackedSource, outputBasePath, keyStore, format, exHeaderPart0, exefsBlockPart0, reporter, stageProgress, onOutputPathKnown, ct);
 
         if (patchDirSpecified && exefsPatchedCount == 0 && (romfsPatchSource == null || romfsPatchSource.AppliedCount == 0))
@@ -321,7 +321,7 @@ public class RepackService(Action<string, LogLevel> log, Func<string?> getPatchP
             repackedNcchs[idx] = (unpack, exefsBlock, ncchStream, unpack.RomFs, patchSource);
         }
 
-        var repackedSource = await RepackedNcsdSource.CreateAsync(repackedNcchs, source.Contents, log, ct);
+        var repackedSource = await RepackedNcsdSource.CreateAsync(repackedNcchs, source.Contents, log, NcsdCardInfo.From(source), ct);
         string outputFilePath = await _outputBuilder.BuildOutputAsync(repackedSource, outputBasePath, keyStore, format, exHeaderPart0, exefsBlockPart0, reporter, stageProgress, onOutputPathKnown, ct);
 
         if (patchDirSpecified && exefsPatchedCount == 0 && (romfsPatchSource == null || romfsPatchSource.AppliedCount == 0))

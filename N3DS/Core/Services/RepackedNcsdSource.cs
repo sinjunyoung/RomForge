@@ -1,6 +1,7 @@
 ﻿using Common.Models;
 using N3DS.Core.Interfaces;
 using N3DS.Core.Models;
+using System.Buffers.Binary;
 
 namespace N3DS.Core.Services;
 
@@ -8,14 +9,22 @@ public class RepackedNcsdSource : INcsdSource
 {
     private readonly Dictionary<int, (NcchUnpackResult unpack, byte[] exefsBlock, Stream ncchSource, RomFsUnpackResult? romFs, IRomFsFileSource? patchSource, long ncchSize)> _ncchs;
 
-    private RepackedNcsdSource(Dictionary<int, (NcchUnpackResult unpack, byte[] exefsBlock, Stream ncchSource, RomFsUnpackResult? romFs, IRomFsFileSource? patchSource, long ncchSize)> ncchs, IReadOnlyList<Contents> contents)
+    private RepackedNcsdSource(Dictionary<int, (NcchUnpackResult unpack, byte[] exefsBlock, Stream ncchSource, RomFsUnpackResult? romFs, IRomFsFileSource? patchSource, long ncchSize)> ncchs, IReadOnlyList<Contents> contents, NcsdCardInfo cardInfo)
     {
         _ncchs = ncchs;
         Contents = contents;
+        CardInfo = cardInfo;
     }
 
-    public static async Task<RepackedNcsdSource> CreateAsync(Dictionary<int, (NcchUnpackResult unpack, byte[] exefsBlock, Stream ncchSource, RomFsUnpackResult? romFs, IRomFsFileSource? patchSource)> ncchs, IReadOnlyList<Contents> contents, Action<string, LogLevel>? log = null, CancellationToken ct = default)
+    public static async Task<RepackedNcsdSource> CreateAsync(Dictionary<int, (NcchUnpackResult unpack, byte[] exefsBlock, Stream ncchSource, RomFsUnpackResult? romFs, IRomFsFileSource? patchSource)> ncchs, IReadOnlyList<Contents> contents, Action<string, LogLevel>? log = null, NcsdCardInfo? cardInfo = null, CancellationToken ct = default)
     {
+        if (cardInfo is null)
+        {
+            byte[]? exHeader = ncchs.TryGetValue(0, out var part0) ? part0.unpack.ExHeader : null;
+
+            cardInfo = NcsdCardInfo.FromSaveSize(exHeader is { Length: >= 0x1C4 } ? BinaryPrimitives.ReadUInt32LittleEndian(exHeader.AsSpan(0x1C0)) : 0);
+        }
+
         var resolved = new Dictionary<int, (NcchUnpackResult, byte[], Stream, RomFsUnpackResult?, IRomFsFileSource?, long)>();
         var updatedContents = new List<Contents>();
 
@@ -39,10 +48,12 @@ public class RepackedNcsdSource : INcsdSource
                 updatedContents.Add(chunk);
         }
 
-        return new RepackedNcsdSource(resolved, updatedContents);
+        return new RepackedNcsdSource(resolved, updatedContents, cardInfo);
     }
 
     public IReadOnlyList<Contents> Contents { get; }
+
+    public NcsdCardInfo? CardInfo { get; }
 
     public Action<string, LogLevel>? Log { get; init; }
 

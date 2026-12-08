@@ -29,6 +29,8 @@ public class CciSource : IInstallSource
 
     public Action<string, LogLevel>? Log { get; init; }
 
+    public NcsdCardInfo? CardInfo { get; init; }
+
     public static Task<CciSource> OpenAsync(string path, KeyStore keyStore, Action<string, LogLevel>? log = null, CancellationToken ct = default) => OpenAsync(File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read), keyStore, log, ct);
 
     public static async Task<CciSource> OpenAsync(Stream stream, KeyStore keyStore, Action<string, LogLevel>? log = null, CancellationToken ct = default)
@@ -141,6 +143,7 @@ public class CciSource : IInstallSource
                 Contents = contentsList,
                 TmdHeader = tmdHeader,
                 TmdRaw = tmdRaw,
+                CardInfo = NcsdCardInfo.FromNcsdHeader(ncsdBuf, saveSize),
                 Log = log,
             };
         }

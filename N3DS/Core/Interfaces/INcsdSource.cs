@@ -16,4 +16,6 @@ public interface INcsdSource : IAsyncDisposable
     Action<string, LogLevel>? Log { get; init; }
 
     bool IsContentPresent(int contentIndex) => true;
+
+    NcsdCardInfo? CardInfo => null;
 }
