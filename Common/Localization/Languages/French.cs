@@ -774,6 +774,8 @@ public sealed class French : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "Ce sont les trois fichiers de clés 3DS. aes_keys.txt et boot9.bin sont nécessaires pour traiter les titres 3DS chiffrés, et seeddb.bin n’est nécessaire que pour certains titres. Le fonctionnement est le même que pour l’onglet Switch : si une zone est vide, le fichier du même nom dans le dossier du programme est utilisé.";
     public override string GuideSettingsKeysSwitch => "C’est le fichier de clés Switch (prod.keys). Si la zone est vide, le prod.keys du dossier du programme RomForge est utilisé. Pour utiliser un fichier situé ailleurs, déposez-le sur la zone ou choisissez-le avec le bouton de fichier à droite. S’il ne s’agit pas d’un fichier de clés valide, une erreur s’affiche et le réglage précédent est conservé. Le bouton ✕ efface votre choix et revient à l’emplacement par défaut. Le texte à côté du titre indique l’état actuel, et le vert signifie que le fichier a été trouvé.";
     public override string GuideSettingsKeysWiiU => "C’est le fichier de clés Wii U (keys.txt). Il n’est nécessaire que lorsque la source est un WUD/WUX. Si la zone est vide, le keys.txt du dossier du programme est utilisé, et un fichier situé ailleurs peut être déposé sur la zone ou choisi avec le bouton de fichier à droite. Le bouton ✕ efface votre choix et revient à l’emplacement par défaut.";
+    public override string GuideSettingsLayoutRestart => "Les onglets désactivés ne sont pas du tout chargés au démarrage du programme, qui s’ouvre donc plus légèrement. Votre choix est enregistré immédiatement, mais la liste des onglets ne change qu’après le redémarrage du programme.";
+    public override string GuideSettingsLayoutTabs => "Activez ou désactivez le commutateur à côté de chaque onglet pour choisir ceux qui apparaissent sur l’écran principal. L’onglet Paramètres est toujours conservé : même si vous désactivez tous les autres onglets, vous pouvez les réactiver ici.";
     public override string GuideSettingsPatchAutoCompress => "C’est une option de l’onglet de patch normal. Activée, le résultat du patch est compressé automatiquement selon le format d’origine : BIN/IMG/ISO devient CHD, 3DS/CCI/CIA devient ZCCI, GCM/Wii/WBFS devient RVZ, et les autres formats deviennent ZIP. La méthode de compression suit les valeurs de l’onglet des réglages de compression, et le nom du fichier résultat affiché dans l’écran de patch change à l’avance pour correspondre au format compressé.";
     public override string GuideSettingsPatchOutputFolder => "Permet de choisir le dossier où sont enregistrés les résultats du patch normal. Désactivé, les résultats vont dans le dossier output situé dans le dossier de la ROM d’origine. Activé, la zone du chemin apparaît, et si elle est vide la première fois que vous l’activez, le dossier output du dossier du programme y est inscrit automatiquement.";
     public override string GuideSettingsPatchOutputPath => "C’est le dossier où sont enregistrés les résultats du patch. Déposez un dossier sur la zone, choisissez-en un avec le bouton de dossier à droite, ou saisissez le chemin. Si vous laissez la zone vide, l’emplacement par défaut (le dossier output dans le dossier de la ROM d’origine) est utilisé.";
@@ -1057,6 +1059,8 @@ public sealed class French : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "Utilisation du fichier spécifié";
     public override string LabelKoreanPatch => "Patch coréen";
     public override string LabelLanguage => "Langue";
+    public override string LabelLayoutDescription => "Choisissez les onglets à afficher. Les onglets désactivés ne sont pas chargés.";
+    public override string LabelLayoutRestartRequired => "Les modifications seront appliquées après le redémarrage du programme.";
     public override string LabelLocaleEnglish => "Anglais";
     public override string LabelLocaleNone => "Non sélectionné";
     public override string LabelLocalePortuguese => "Portugais";
@@ -1824,6 +1828,7 @@ public sealed class French : LocalizedStrings
     public override string TabInstallNewGame => "Installer un nouveau jeu";
     public override string TabInstalledGames => "Jeux installés";
     public override string TabKeyFile => "Fichier de clés";
+    public override string TabLayout => "Disposition";
     public override string TabLz4Compression => "Compression Lz4";
     public override string TabMerge => "Fusion";
     public override string TabNoNpDrmConvert => "Conversion NoNpDrm";

@@ -1,4 +1,5 @@
 using Common.Models;
+using RomForge.Core.Models;
 using RomForge.Core.Services;
 using RomForge.Core.Services.Switch;
 using RomForge.Core.ViewModels;
@@ -178,6 +179,61 @@ public class KeyFilesConfig : ViewModelBase
     public string? N3dsSeedDbPath { get; set { SetProperty(ref field, value); } }
 }
 
+public class LayoutConfig : ViewModelBase
+{
+    public bool ShowPatch { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowCompress { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowConvert { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowSwitch { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowWiiU { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowWii { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowN3DS { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowPSVita { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowPSP { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool ShowUtil { get; set { SetProperty(ref field, value); } } = true;
+
+    public bool IsVisible(MainTabKey key) => key switch
+    {
+        MainTabKey.Patch => ShowPatch,
+        MainTabKey.Compress => ShowCompress,
+        MainTabKey.Convert => ShowConvert,
+        MainTabKey.Switch => ShowSwitch,
+        MainTabKey.WiiU => ShowWiiU,
+        MainTabKey.Wii => ShowWii,
+        MainTabKey.N3DS => ShowN3DS,
+        MainTabKey.PSVita => ShowPSVita,
+        MainTabKey.PSP => ShowPSP,
+        MainTabKey.Util => ShowUtil,
+        _ => true
+    };
+
+    public void SetVisible(MainTabKey key, bool value)
+    {
+        switch (key)
+        {
+            case MainTabKey.Patch: ShowPatch = value; break;
+            case MainTabKey.Compress: ShowCompress = value; break;
+            case MainTabKey.Convert: ShowConvert = value; break;
+            case MainTabKey.Switch: ShowSwitch = value; break;
+            case MainTabKey.WiiU: ShowWiiU = value; break;
+            case MainTabKey.Wii: ShowWii = value; break;
+            case MainTabKey.N3DS: ShowN3DS = value; break;
+            case MainTabKey.PSVita: ShowPSVita = value; break;
+            case MainTabKey.PSP: ShowPSP = value; break;
+            case MainTabKey.Util: ShowUtil = value; break;
+        }
+    }
+}
+
 public class AppConfig : ViewModelBase
 {
     private static readonly string DefaultFilePath = Path.ChangeExtension(Environment.ProcessPath!, "config.json");
@@ -212,6 +268,8 @@ public class AppConfig : ViewModelBase
 
     public KeyFilesConfig KeyFiles { get; set { SetProperty(ref field, value); } } = new();
 
+    public LayoutConfig Layout { get; set { SetProperty(ref field, value); } } = new();
+
     [JsonConstructor]
     private AppConfig() { }
 
@@ -244,6 +302,7 @@ public class AppConfig : ViewModelBase
                 VitaPatch = loaded.VitaPatch ?? new();
                 VitaDownload = loaded.VitaDownload ?? new();
                 KeyFiles = loaded.KeyFiles ?? new();
+                Layout = loaded.Layout ?? new();
             }
         }
         catch
@@ -271,6 +330,7 @@ public class AppConfig : ViewModelBase
         OutputFolders.PropertyChanged += AutoSave;
         VitaPatch.PropertyChanged += AutoSave;
         VitaDownload.PropertyChanged += AutoSave;
+        Layout.PropertyChanged += AutoSave;
         KeyFiles.PropertyChanged += AutoSave;
         KeyFiles.PropertyChanged += (_, _) => KeyFileService.Apply(KeyFiles);
 

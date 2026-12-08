@@ -774,6 +774,8 @@ public sealed class Japanese : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "3DS のキーファイル 3 種類です。aes_keys.txt と boot9.bin は暗号化された 3DS タイトルを扱うときに必要で、seeddb.bin は一部のタイトルにのみ必要です。使い方は Switch タブと同じで、欄が空の場合は実行ファイルのフォルダーにある同名のファイルを使います。";
     public override string GuideSettingsKeysSwitch => "Switch のキーファイル（prod.keys）です。欄が空の場合は、RomForge の実行ファイルがあるフォルダーの prod.keys を使います。別の場所のファイルを使うには、欄にファイルをドラッグ＆ドロップするか、右のファイルボタンで選んでください。正しいキーファイルでない場合はエラーになり、以前の設定が維持されます。右の ✕ ボタンは指定を消して既定の場所に戻します。タイトルの横の文字は現在の状態で、緑色ならファイルが見つかっています。";
     public override string GuideSettingsKeysWiiU => "Wii U のキーファイル（keys.txt）です。元ファイルが WUD/WUX の場合にのみ必要です。欄が空の場合は実行ファイルのフォルダーの keys.txt を使い、別の場所のファイルは欄にドラッグ＆ドロップするか右のファイルボタンで選べます。✕ ボタンは指定を消して既定の場所に戻します。";
+    public override string GuideSettingsLayoutRestart => "オフにしたタブはプログラム起動時にまったく読み込まれないので、より軽く起動します。選択はすぐに保存されますが、タブの一覧はプログラムを再起動すると変わります。";
+    public override string GuideSettingsLayoutTabs => "各タブの横にあるスイッチをオン/オフして、メイン画面に表示するタブを選びます。設定タブは常に残るため、ほかのタブをすべてオフにしても、ここから再びオンにできます。";
     public override string GuideSettingsPatchAutoCompress => "通常パッチタブのオプションです。オンにすると、パッチが終わった結果物を元の形式に合わせて自動で圧縮します。BIN/IMG/ISO は CHD、3DS/CCI/CIA は ZCCI、GCM/Wii/WBFS は RVZ、それ以外の形式は ZIP になります。圧縮方式は圧縮設定タブの値に従い、パッチ画面の結果ファイル名も圧縮形式に合わせて事前に変わって表示されます。";
     public override string GuideSettingsPatchOutputFolder => "通常パッチの結果を保存するフォルダーを自分で決めます。オフの場合は、元の ROM があるフォルダー内の output フォルダーに保存します。オンにするとパス欄が表示され、欄が空のまま初めてオンにすると、プログラムのフォルダーにある output フォルダーが自動で入力されます。";
     public override string GuideSettingsPatchOutputPath => "パッチ結果を保存するフォルダーです。フォルダーを欄にドラッグ＆ドロップするか、右のフォルダーボタンで選ぶか、直接入力できます。欄を空にした場合は既定の場所（元の ROM フォルダー内の output フォルダー）を使います。";
@@ -1057,6 +1059,8 @@ public sealed class Japanese : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "指定したファイルを使用中";
     public override string LabelKoreanPatch => "韓国語パッチ";
     public override string LabelLanguage => "言語";
+    public override string LabelLayoutDescription => "表示するタブを選択してください。オフにしたタブは読み込まれません。";
+    public override string LabelLayoutRestartRequired => "変更はプログラムの再起動後に反映されます。";
     public override string LabelLocaleEnglish => "英語";
     public override string LabelLocaleNone => "未選択";
     public override string LabelLocalePortuguese => "ポルトガル語";
@@ -1824,6 +1828,7 @@ public sealed class Japanese : LocalizedStrings
     public override string TabInstallNewGame => "新規ゲームをインストール";
     public override string TabInstalledGames => "インストール済みゲーム一覧";
     public override string TabKeyFile => "キーファイル";
+    public override string TabLayout => "レイアウト";
     public override string TabLz4Compression => "Lz4圧縮";
     public override string TabMerge => "マージ";
     public override string TabNoNpDrmConvert => "NoNpDrm変換";

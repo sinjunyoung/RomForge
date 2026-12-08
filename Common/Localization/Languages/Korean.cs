@@ -774,6 +774,8 @@ public sealed class Korean : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "3DS 키 파일 세 가지예요. aes_keys.txt와 boot9.bin은 암호화된 3DS 타이틀을 다룰 때 필요하고, seeddb.bin은 일부 타이틀에만 필요해요. 사용법은 Switch 탭과 같아요. 칸이 비어 있으면 실행 파일 폴더의 같은 이름 파일을 써요.";
     public override string GuideSettingsKeysSwitch => "Switch 키 파일(prod.keys)이에요. 칸이 비어 있으면 RomForge 실행 파일 폴더의 prod.keys를 써요. 다른 위치의 파일을 쓰려면 칸에 파일을 끌어다 놓거나 오른쪽 파일 버튼으로 고르세요. 올바른 키 파일이 아니면 오류가 나고 이전 설정이 유지돼요. 오른쪽 ✕ 버튼은 지정을 지우고 기본 위치로 되돌려요. 제목 옆 글자는 현재 상태이고, 초록색이면 파일을 찾은 거예요.";
     public override string GuideSettingsKeysWiiU => "Wii U 키 파일(keys.txt)이에요. 원본이 WUD/WUX일 때만 필요해요. 칸이 비어 있으면 실행 파일 폴더의 keys.txt를 쓰고, 다른 위치의 파일은 끌어다 놓거나 오른쪽 파일 버튼으로 고르면 돼요. ✕ 버튼은 지정을 지우고 기본 위치로 되돌려요.";
+    public override string GuideSettingsLayoutRestart => "꺼 둔 탭은 프로그램을 시작할 때 아예 불러오지 않아서 더 가볍게 열려요. 선택은 바로 저장되지만, 탭 목록은 프로그램을 다시 시작해야 바뀌어요.";
+    public override string GuideSettingsLayoutTabs => "탭 이름 옆 스위치를 켜고 꺼서 메인 화면에 보일 탭을 골라요. 설정 탭은 항상 남아 있어서, 다른 탭을 전부 꺼도 여기서 다시 켤 수 있어요.";
     public override string GuideSettingsPatchAutoCompress => "일반 패치 탭의 옵션이에요. 켜면 패치가 끝난 결과물을 원본 형식에 맞춰 자동으로 압축해요. BIN/IMG/ISO는 CHD로, 3DS/CCI/CIA는 ZCCI로, GCM/Wii/WBFS는 RVZ로, 그 밖의 형식은 ZIP으로 만들어요. 압축 방식은 압축 설정 탭의 값을 따르고, 패치 화면의 결과 파일 이름도 압축 형식에 맞게 미리 바뀌어 보여요.";
     public override string GuideSettingsPatchOutputFolder => "일반 패치 결과를 저장할 폴더를 직접 정해요. 끄면 원본 ROM이 있는 폴더 안의 output 폴더에 저장해요. 켜면 경로 칸이 나타나고, 칸이 비어 있는 상태로 처음 켜면 프로그램 폴더의 output 폴더가 자동으로 들어가요.";
     public override string GuideSettingsPatchOutputPath => "패치 결과를 저장할 폴더예요. 폴더를 칸에 끌어다 놓거나 오른쪽 폴더 버튼으로 고르거나 직접 입력해도 돼요. 칸을 비워 두면 기본 위치(원본 ROM 폴더 안의 output 폴더)를 써요.";
@@ -1057,6 +1059,8 @@ public sealed class Korean : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "지정한 파일 사용 중";
     public override string LabelKoreanPatch => "한글패치";
     public override string LabelLanguage => "언어";
+    public override string LabelLayoutDescription => "표시할 탭을 선택하세요. 꺼진 탭은 로드되지 않습니다.";
+    public override string LabelLayoutRestartRequired => "변경 사항은 프로그램을 다시 시작하면 적용됩니다.";
     public override string LabelLocaleEnglish => "영어";
     public override string LabelLocaleNone => "미선택";
     public override string LabelLocalePortuguese => "포르투갈어";
@@ -1824,6 +1828,7 @@ public sealed class Korean : LocalizedStrings
     public override string TabInstallNewGame => "신규 게임 설치";
     public override string TabInstalledGames => "설치된 게임목록";
     public override string TabKeyFile => "키 파일";
+    public override string TabLayout => "레이아웃";
     public override string TabLz4Compression => "Lz4 압축";
     public override string TabMerge => "병합";
     public override string TabNoNpDrmConvert => "NoNpDrm 변환";

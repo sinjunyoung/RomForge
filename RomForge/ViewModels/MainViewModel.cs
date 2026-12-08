@@ -56,25 +56,27 @@ public class MainViewModel : ToolTabViewModel
 
     public static double LogBoxHeight { get => AppConfig.Instance.Common.LogBoxHeight; set { AppConfig.Instance.Common.LogBoxHeight = value; } }
 
-    public Patch.PatchMainViewModel PatchVM { get; }
+    public IReadOnlyList<MainTabKey> TabKeys { get; }
 
-    public CompressMainViewModel CompressVM { get; } = new();
+    public Patch.PatchMainViewModel PatchVM => field ??= new Patch.PatchMainViewModel(async (file) => await MapsToHashAndProcess(file));
 
-    public ConvertMainViewModel UnifiedConvertVM { get; } = new();
+    public CompressMainViewModel CompressVM => field ??= CreateCompressVM();
 
-    public SwitchMainViewModel SwitchMainVM { get; } = new();    
+    public ConvertMainViewModel UnifiedConvertVM => field ??= CreateConvertVM();
 
-    public WiiUMainViewModel WiiUMainVM { get; } = new();
+    public SwitchMainViewModel SwitchMainVM => field ??= new();
 
-    public WiiMainViewModel WiiMainVM { get; } = new();
+    public WiiUMainViewModel WiiUMainVM => field ??= new();
 
-    public N3DSMainViewModel Main3DsVM { get; } = new();
+    public WiiMainViewModel WiiMainVM => field ??= new();
 
-    public PSVitaMainViewModel PSVitaMainVM { get; } = new();
+    public N3DSMainViewModel Main3DsVM => field ??= CreateN3DSVM();
 
-    public PSPMainViewModel PSPMainVM { get; } = new();    
+    public PSVitaMainViewModel PSVitaMainVM => field ??= new();
 
-    public UtilMainViewModel UtilMainVM { get; } = new();
+    public PSPMainViewModel PSPMainVM => field ??= CreatePSPVM();
+
+    public UtilMainViewModel UtilMainVM => field ??= new();
 
     public SettingsMainViewModel Settings { get; } = new();
 
@@ -83,17 +85,24 @@ public class MainViewModel : ToolTabViewModel
         get;
         set
         {
+            if (value < 0 || value >= TabKeys.Count)
+                return;
+
             SetProperty(ref field, value);
             OnPropertyChanged(nameof(ActiveLogEntries));
 
-            var selected = Tools[field];
-
-            if (selected == SwitchMainVM)
-                SwitchMainVM?.RefreshKeysStatus();
-            else if (selected == WiiUMainVM)
-                WiiUMainVM?.RefreshKeysStatus();
-            else if (selected == Main3DsVM)
-                Main3DsVM?.RefreshKeysStatus();
+            switch (Tools[field])
+            {
+                case SwitchMainViewModel switchVM:
+                    switchVM.RefreshKeysStatus();
+                    break;
+                case WiiUMainViewModel wiiUVM:
+                    wiiUVM.RefreshKeysStatus();
+                    break;
+                case N3DSMainViewModel n3dsVM:
+                    n3dsVM.RefreshKeysStatus();
+                    break;
+            }
         }
     }
 
@@ -109,23 +118,10 @@ public class MainViewModel : ToolTabViewModel
         }
     }
 
-    public ObservableCollection<LogEntry> ActiveLogEntries => SelectedTabIndex switch
-    {
-        0 => PatchVM.LogEntries,
-        1 => CompressVM.LogEntries,
-        2 => UnifiedConvertVM.LogEntries,
-        3 => SwitchMainVM.LogEntries,
-        4 => WiiUMainVM.LogEntries,
-        5 => WiiMainVM.LogEntries,
-        6 => Main3DsVM.LogEntries,
-        7 => PSVitaMainVM.LogEntries,
-        8 => PSPMainVM.LogEntries,
-        9 => UtilMainVM.LogEntries,
-        _ => PatchVM.LogEntries
-    };
+    public ObservableCollection<LogEntry> ActiveLogEntries => SelectedViewModel.LogEntries;
 
     public static string AppVersion => $"{AppDomain.CurrentDomain.FriendlyName} - Ver {Utils.ToAppVersionString()}";
-        
+
     public double TaskbarProgressValue { get; set => SetProperty(ref field, value); }
 
     public TaskbarItemProgressState TaskbarProgressState { get; set => SetProperty(ref field, value); } = TaskbarItemProgressState.None;
@@ -137,30 +133,76 @@ public class MainViewModel : ToolTabViewModel
     public MainViewModel()
     {
         Current = this;
-        PatchVM = new Patch.PatchMainViewModel(async (file) => await MapsToHashAndProcess(file));
-        CompressVM.RunNavigatePackingSettings += CompressVM_RunNavigatePackingSettings;
-        Main3DsVM.RunNavigateCerts += MainVM_RunNavigateCerts;
-        UnifiedConvertVM.RunNavigateCerts += MainVM_RunNavigateCerts;
-        PSPMainVM.RunNavigatePackingSettings += PS1MainVM_RunNavigatePackingSettings;        
 
-        Tools.Add(PatchVM);
-        Tools.Add(CompressVM);
-        Tools.Add(UnifiedConvertVM);
-        Tools.Add(SwitchMainVM);
-        Tools.Add(WiiUMainVM);
-        Tools.Add(WiiMainVM);
-        Tools.Add(Main3DsVM);
-        Tools.Add(PSVitaMainVM);
-        Tools.Add(PSPMainVM);
-        Tools.Add(UtilMainVM);
-        Tools.Add(Settings);
+        var layout = AppConfig.Instance.Layout;
+
+        TabKeys = [.. MainTabInfo.All.Select(i => i.Key).Where(layout.IsVisible)];
+
+        foreach (var key in TabKeys)
+            Tools.Add(GetTool(key));
 
         foreach (var tool in Tools)
             RegisterChild(tool);
     }
 
+    public ToolTabViewModel GetTool(MainTabKey key) => key switch
+    {
+        MainTabKey.Patch => PatchVM,
+        MainTabKey.Compress => CompressVM,
+        MainTabKey.Convert => UnifiedConvertVM,
+        MainTabKey.Switch => SwitchMainVM,
+        MainTabKey.WiiU => WiiUMainVM,
+        MainTabKey.Wii => WiiMainVM,
+        MainTabKey.N3DS => Main3DsVM,
+        MainTabKey.PSVita => PSVitaMainVM,
+        MainTabKey.PSP => PSPMainVM,
+        MainTabKey.Util => UtilMainVM,
+        MainTabKey.Settings => Settings,
+        _ => throw new ArgumentOutOfRangeException(nameof(key))
+    };
+
+    private CompressMainViewModel CreateCompressVM()
+    {
+        var vm = new CompressMainViewModel();
+        vm.RunNavigatePackingSettings += CompressVM_RunNavigatePackingSettings;
+        return vm;
+    }
+
+    private ConvertMainViewModel CreateConvertVM()
+    {
+        var vm = new ConvertMainViewModel();
+        vm.RunNavigateCerts += MainVM_RunNavigateCerts;
+        return vm;
+    }
+
+    private N3DSMainViewModel CreateN3DSVM()
+    {
+        var vm = new N3DSMainViewModel();
+        vm.RunNavigateCerts += MainVM_RunNavigateCerts;
+        return vm;
+    }
+
+    private PSPMainViewModel CreatePSPVM()
+    {
+        var vm = new PSPMainViewModel();
+        vm.RunNavigatePackingSettings += PS1MainVM_RunNavigatePackingSettings;
+        return vm;
+    }
+
+    private void EnsureTracked(ToolTabViewModel vm)
+    {
+        if (Tools.Contains(vm))
+            return;
+
+        Tools.Add(vm);
+        RegisterChild(vm);
+        OnPropertyChanged(nameof(IsIdle));
+    }
+
     public async Task MapsToHashAndProcess(string fileName)
-    {        
+    {
+        EnsureTracked(UtilMainVM);
+
         var tab = new HashTab();
 
         await UtilMainVM.HashVM.AddPaths([fileName]);
@@ -183,6 +225,8 @@ public class MainViewModel : ToolTabViewModel
 
     private void MainVM_RunNavigateCerts(object? sender, EventArgs e)
     {
+        EnsureTracked(UtilMainVM);
+
         var tab = new CertsTab();
         var window = new BaseToolWindow(UtilMainVM.CertsVM, tab, "CertsVM");
 

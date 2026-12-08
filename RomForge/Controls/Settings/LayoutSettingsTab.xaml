@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="RomForge.Controls.Settings.LayoutSettingsTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
+             xmlns:l="clr-namespace:Common.Localization;assembly=Common">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock guide:GuideTarget.Key="Settings.Layout.Restart" Text="{Binding Path=Current.LabelLayoutDescription, Source={x:Static l:Loc.Instance}}" Foreground="#888888" TextWrapping="Wrap" Margin="2,0,0,6"/>
+            <TextBlock Text="{Binding Path=Current.LabelLayoutRestartRequired, Source={x:Static l:Loc.Instance}}" Foreground="#FFB74D" FontWeight="SemiBold" TextWrapping="Wrap" Margin="2,0,0,6" Visibility="{Binding IsRestartRequired, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+            <ItemsControl guide:GuideTarget.Key="Settings.Layout.Tabs" ItemsSource="{Binding Items}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ToggleButton Style="{StaticResource SlideToggleStyle}" IsChecked="{Binding IsVisible}" Margin="0,0,0,6">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Width="24" Margin="0,0,10,0" Source="{Binding Icon}"/>
+                                <TextBlock Text="{Binding Title}" Style="{StaticResource SettingTextStyle}"/>
+                            </StackPanel>
+                        </ToggleButton>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

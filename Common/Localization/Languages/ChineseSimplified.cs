@@ -774,6 +774,8 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "这是 3DS 的三个密钥文件。处理加密的 3DS 游戏时需要 aes_keys.txt 和 boot9.bin，seeddb.bin 仅部分游戏需要。用法与 Switch 选项卡相同：输入框为空时，会使用程序文件夹中同名的文件。";
     public override string GuideSettingsKeysSwitch => "这是 Switch 密钥文件（prod.keys）。输入框为空时，会使用 RomForge 程序所在文件夹中的 prod.keys。要使用其他位置的文件，请把文件拖到输入框，或用右侧的文件按钮选择。如果不是有效的密钥文件，会提示错误并保留之前的设置。右侧的 ✕ 按钮会清除指定并恢复默认位置。标题旁边的文字是当前状态，绿色表示已找到文件。";
     public override string GuideSettingsKeysWiiU => "这是 Wii U 密钥文件（keys.txt）。只有源文件是 WUD/WUX 时才需要。输入框为空时，会使用程序文件夹中的 keys.txt，其他位置的文件可以拖到输入框或用右侧的文件按钮选择。✕ 按钮会清除指定并恢复默认位置。";
+    public override string GuideSettingsLayoutRestart => "关闭的标签页在程序启动时完全不会被加载，因此启动更轻快。选择会立即保存，但标签页列表需要重新启动程序后才会变化。";
+    public override string GuideSettingsLayoutTabs => "打开或关闭各标签页旁边的开关，选择主界面显示哪些标签页。设置标签页始终保留，因此即使关闭其他所有标签页，也可以在这里重新打开。";
     public override string GuideSettingsPatchAutoCompress => "这是普通补丁选项卡的选项。开启后，补丁完成的结果会按原始格式自动压缩：BIN/IMG/ISO 压缩为 CHD，3DS/CCI/CIA 压缩为 ZCCI，GCM/Wii/WBFS 压缩为 RVZ，其他格式压缩为 ZIP。压缩方式遵循压缩设置选项卡中的值，补丁界面显示的结果文件名也会提前按压缩格式变化。";
     public override string GuideSettingsPatchOutputFolder => "可以自行指定普通补丁结果的保存文件夹。关闭时，结果保存到原始 ROM 所在文件夹内的 output 文件夹。开启后会出现路径输入框，如果输入框为空时首次开启，会自动填入程序文件夹中的 output 文件夹。";
     public override string GuideSettingsPatchOutputPath => "这是保存补丁结果的文件夹。可以把文件夹拖到输入框，用右侧的文件夹按钮选择，也可以直接输入。如果留空，则使用默认位置（原始 ROM 文件夹内的 output 文件夹）。";
@@ -1057,6 +1059,8 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "正在使用指定的文件";
     public override string LabelKoreanPatch => "韩文补丁";
     public override string LabelLanguage => "语言";
+    public override string LabelLayoutDescription => "选择要显示的标签页。已关闭的标签页不会被加载。";
+    public override string LabelLayoutRestartRequired => "更改将在重新启动程序后生效。";
     public override string LabelLocaleEnglish => "英语";
     public override string LabelLocaleNone => "未选择";
     public override string LabelLocalePortuguese => "葡萄牙语";
@@ -1824,6 +1828,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string TabInstallNewGame => "安装新游戏";
     public override string TabInstalledGames => "已安装的游戏列表";
     public override string TabKeyFile => "密钥文件";
+    public override string TabLayout => "布局";
     public override string TabLz4Compression => "Lz4 压缩";
     public override string TabMerge => "合并";
     public override string TabNoNpDrmConvert => "NoNpDrm 转换";

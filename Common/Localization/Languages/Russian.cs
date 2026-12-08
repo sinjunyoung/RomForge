@@ -774,6 +774,8 @@ public sealed class Russian : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "Это три файла ключей 3DS. aes_keys.txt и boot9.bin нужны для работы с зашифрованными играми 3DS, а seeddb.bin — только для некоторых игр. Они работают так же, как во вкладке Switch: если поле пустое, используется файл с тем же именем из папки программы.";
     public override string GuideSettingsKeysSwitch => "Это файл ключей Switch (prod.keys). Если поле пустое, используется prod.keys из папки программы RomForge. Чтобы использовать файл из другого места, перетащите его в поле или выберите кнопкой файла справа. Если это не подходящий файл ключей, появится ошибка, а прежняя настройка сохранится. Кнопка ✕ очищает ваш выбор и возвращает расположение по умолчанию. Текст рядом с заголовком показывает текущее состояние, а зелёный цвет означает, что файл найден.";
     public override string GuideSettingsKeysWiiU => "Это файл ключей Wii U (keys.txt). Он нужен только если исходный файл — WUD/WUX. Если поле пустое, используется keys.txt из папки программы, а файл из другого места можно перетащить в поле или выбрать кнопкой файла справа. Кнопка ✕ очищает ваш выбор и возвращает расположение по умолчанию.";
+    public override string GuideSettingsLayoutRestart => "Выключенные вкладки вообще не загружаются при запуске программы, поэтому она открывается легче. Выбор сохраняется сразу, но список вкладок изменится только после перезапуска программы.";
+    public override string GuideSettingsLayoutTabs => "Включайте и выключайте переключатель рядом с каждой вкладкой, чтобы выбрать, какие вкладки показывать на главном экране. Вкладка «Настройки» остаётся всегда, поэтому даже если выключить все остальные вкладки, их можно снова включить здесь.";
     public override string GuideSettingsPatchAutoCompress => "Это опция вкладки обычного патча. Если она включена, результат патча автоматически сжимается в соответствии с исходным форматом: BIN/IMG/ISO — в CHD, 3DS/CCI/CIA — в ZCCI, GCM/Wii/WBFS — в RVZ, остальные форматы — в ZIP. Способ сжатия берётся из значений во вкладке настроек сжатия, а имя файла результата на экране патча заранее меняется в соответствии со сжатым форматом.";
     public override string GuideSettingsPatchOutputFolder => "Позволяет выбрать папку, в которую сохраняются результаты обычного патча. Если выключено, результаты попадают в папку output внутри папки исходного ROM. Если включено, появляется поле пути, а если при первом включении оно пустое, туда автоматически подставляется папка output в папке программы.";
     public override string GuideSettingsPatchOutputPath => "Это папка, в которую сохраняются результаты патча. Перетащите папку в поле, выберите её кнопкой папки справа или введите путь вручную. Если оставить поле пустым, используется расположение по умолчанию (папка output внутри папки исходного ROM).";
@@ -1057,6 +1059,8 @@ public sealed class Russian : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "Используется указанный файл";
     public override string LabelKoreanPatch => "Корейский патч";
     public override string LabelLanguage => "Язык";
+    public override string LabelLayoutDescription => "Выберите вкладки для отображения. Отключённые вкладки не загружаются.";
+    public override string LabelLayoutRestartRequired => "Изменения вступят в силу после перезапуска программы.";
     public override string LabelLocaleEnglish => "Английский";
     public override string LabelLocaleNone => "Не выбрано";
     public override string LabelLocalePortuguese => "Португальский";
@@ -1824,6 +1828,7 @@ public sealed class Russian : LocalizedStrings
     public override string TabInstallNewGame => "Установить новую игру";
     public override string TabInstalledGames => "Установленные игры";
     public override string TabKeyFile => "Файл ключей";
+    public override string TabLayout => "Макет";
     public override string TabLz4Compression => "Сжатие Lz4";
     public override string TabMerge => "Объединение";
     public override string TabNoNpDrmConvert => "Конвертация NoNpDrm";

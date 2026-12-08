@@ -774,6 +774,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "這是 3DS 的三個金鑰檔案。處理加密的 3DS 遊戲時需要 aes_keys.txt 和 boot9.bin，seeddb.bin 僅部分遊戲需要。用法與 Switch 分頁相同：輸入框為空時，會使用程式資料夾中同名的檔案。";
     public override string GuideSettingsKeysSwitch => "這是 Switch 金鑰檔案（prod.keys）。輸入框為空時，會使用 RomForge 程式所在資料夾中的 prod.keys。要使用其他位置的檔案，請把檔案拖到輸入框，或用右側的檔案按鈕選擇。如果不是有效的金鑰檔案，會提示錯誤並保留之前的設定。右側的 ✕ 按鈕會清除指定並恢復預設位置。標題旁邊的文字是目前狀態，綠色表示已找到檔案。";
     public override string GuideSettingsKeysWiiU => "這是 Wii U 金鑰檔案（keys.txt）。只有來源檔案是 WUD/WUX 時才需要。輸入框為空時，會使用程式資料夾中的 keys.txt，其他位置的檔案可以拖到輸入框或用右側的檔案按鈕選擇。✕ 按鈕會清除指定並恢復預設位置。";
+    public override string GuideSettingsLayoutRestart => "關閉的分頁在程式啟動時完全不會被載入，因此啟動更輕快。選擇會立即儲存，但分頁清單需要重新啟動程式後才會改變。";
+    public override string GuideSettingsLayoutTabs => "開啟或關閉各分頁旁邊的開關，選擇主畫面要顯示哪些分頁。設定分頁會一律保留，因此即使關閉其他所有分頁，也能在這裡重新開啟。";
     public override string GuideSettingsPatchAutoCompress => "這是一般修補分頁的選項。開啟後，修補完成的結果會依原始格式自動壓縮：BIN/IMG/ISO 壓縮為 CHD，3DS/CCI/CIA 壓縮為 ZCCI，GCM/Wii/WBFS 壓縮為 RVZ，其他格式壓縮為 ZIP。壓縮方式遵循壓縮設定分頁中的值，修補畫面顯示的結果檔名也會事先依壓縮格式變化。";
     public override string GuideSettingsPatchOutputFolder => "可以自行指定一般修補結果的儲存資料夾。關閉時，結果儲存到原始 ROM 所在資料夾內的 output 資料夾。開啟後會出現路徑輸入框，如果輸入框為空時首次開啟，會自動填入程式資料夾中的 output 資料夾。";
     public override string GuideSettingsPatchOutputPath => "這是儲存修補結果的資料夾。可以把資料夾拖到輸入框，用右側的資料夾按鈕選擇，也可以直接輸入。如果留空，則使用預設位置（原始 ROM 資料夾內的 output 資料夾）。";
@@ -1057,6 +1059,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "正在使用指定的檔案";
     public override string LabelKoreanPatch => "韓文修補檔";
     public override string LabelLanguage => "語言";
+    public override string LabelLayoutDescription => "選擇要顯示的分頁。已關閉的分頁不會被載入。";
+    public override string LabelLayoutRestartRequired => "變更將在重新啟動程式後生效。";
     public override string LabelLocaleEnglish => "英語";
     public override string LabelLocaleNone => "未選擇";
     public override string LabelLocalePortuguese => "葡萄牙語";
@@ -1824,6 +1828,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string TabInstallNewGame => "安裝新遊戲";
     public override string TabInstalledGames => "已安裝的遊戲清單";
     public override string TabKeyFile => "金鑰檔案";
+    public override string TabLayout => "版面配置";
     public override string TabLz4Compression => "Lz4 壓縮";
     public override string TabMerge => "合併";
     public override string TabNoNpDrmConvert => "NoNpDrm 轉換";

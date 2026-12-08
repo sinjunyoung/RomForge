@@ -774,6 +774,8 @@ public sealed class English : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "These are the three 3DS key files. aes_keys.txt and boot9.bin are needed to handle encrypted 3DS titles, and seeddb.bin is needed only for some titles. They work like the Switch tab: if a box is empty, the file with the same name in the program folder is used.";
     public override string GuideSettingsKeysSwitch => "This is the Switch key file (prod.keys). If the box is empty, the prod.keys in the RomForge program folder is used. To use a file from another place, drop it onto the box or choose it with the file button on the right. If it is not a valid key file, an error is shown and the previous setting is kept. The ✕ button clears your choice and returns to the default location. The text next to the title shows the current status, and green means the file was found.";
     public override string GuideSettingsKeysWiiU => "This is the Wii U key file (keys.txt). It is needed only when the source is WUD/WUX. If the box is empty, the keys.txt in the program folder is used, and a file from another place can be dropped onto the box or chosen with the file button on the right. The ✕ button clears your choice and returns to the default location.";
+    public override string GuideSettingsLayoutRestart => "Tabs you turn off are not loaded at all when the program starts, so it opens lighter. Your choice is saved right away, but the tab list only changes after you restart the program.";
+    public override string GuideSettingsLayoutTabs => "Turn the switch next to each tab on or off to choose which tabs appear on the main screen. The Settings tab is always kept, so even if you turn every other tab off, you can turn them back on here.";
     public override string GuideSettingsPatchAutoCompress => "This is an option of the normal patch tab. When on, the patched result is compressed automatically to match the source format: BIN/IMG/ISO becomes CHD, 3DS/CCI/CIA becomes ZCCI, GCM/Wii/WBFS becomes RVZ, and other formats become ZIP. The compression method follows the values in the compression settings, and the result file name shown on the patch screen changes in advance to match the compressed format.";
     public override string GuideSettingsPatchOutputFolder => "Lets you choose the folder where normal patch results are saved. When off, results go to the output folder inside the folder of the original ROM. When on, the path box appears, and if the box is empty the first time you turn it on, the output folder in the program folder is filled in automatically.";
     public override string GuideSettingsPatchOutputPath => "This is the folder where patch results are saved. Drop a folder onto the box, choose one with the folder button on the right, or type the path. If you leave the box empty, the default location (the output folder inside the original ROM folder) is used.";
@@ -1057,6 +1059,8 @@ public sealed class English : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "Using the specified file";
     public override string LabelKoreanPatch => "Korean patch";
     public override string LabelLanguage => "Language";
+    public override string LabelLayoutDescription => "Choose which tabs to show. Disabled tabs are not loaded.";
+    public override string LabelLayoutRestartRequired => "Changes take effect after restarting the program.";
     public override string LabelLocaleEnglish => "English";
     public override string LabelLocaleNone => "Not selected";
     public override string LabelLocalePortuguese => "Portuguese";
@@ -1824,6 +1828,7 @@ public sealed class English : LocalizedStrings
     public override string TabInstallNewGame => "Install new game";
     public override string TabInstalledGames => "Installed games";
     public override string TabKeyFile => "Key file";
+    public override string TabLayout => "Layout";
     public override string TabLz4Compression => "Lz4 compression";
     public override string TabMerge => "Merge";
     public override string TabNoNpDrmConvert => "NoNpDrm conversion";

@@ -23,6 +23,8 @@ public partial class MainWindow : Window
 
         InitializeComponent();
 
+        MainTabBuilder.Populate(MainTabControl, ViewModel);
+
         Closing += MainWindow_Closing;
         Loaded += MainWindow_Loaded;
 

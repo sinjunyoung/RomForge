@@ -774,6 +774,8 @@ public abstract class LocalizedStrings
     public abstract string GuideSettingsKeysN3ds { get; }
     public abstract string GuideSettingsKeysSwitch { get; }
     public abstract string GuideSettingsKeysWiiU { get; }
+    public abstract string GuideSettingsLayoutRestart { get; }
+    public abstract string GuideSettingsLayoutTabs { get; }
     public abstract string GuideSettingsPatchAutoCompress { get; }
     public abstract string GuideSettingsPatchOutputFolder { get; }
     public abstract string GuideSettingsPatchOutputPath { get; }
@@ -1057,6 +1059,8 @@ public abstract class LocalizedStrings
     public abstract string LabelKeyFileUsingSpecified { get; }
     public abstract string LabelKoreanPatch { get; }
     public abstract string LabelLanguage { get; }
+    public abstract string LabelLayoutDescription { get; }
+    public abstract string LabelLayoutRestartRequired { get; }
     public abstract string LabelLocaleEnglish { get; }
     public abstract string LabelLocaleNone { get; }
     public abstract string LabelLocalePortuguese { get; }
@@ -1824,6 +1828,7 @@ public abstract class LocalizedStrings
     public abstract string TabInstallNewGame { get; }
     public abstract string TabInstalledGames { get; }
     public abstract string TabKeyFile { get; }
+    public abstract string TabLayout { get; }
     public abstract string TabLz4Compression { get; }
     public abstract string TabMerge { get; }
     public abstract string TabNoNpDrmConvert { get; }

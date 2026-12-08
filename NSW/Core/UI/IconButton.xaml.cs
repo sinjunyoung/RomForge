@@ -15,35 +15,15 @@ public partial class IconButton : UserControl
 
     public static readonly DependencyProperty CancelIconProperty = DependencyProperty.Register(nameof(CancelIcon), typeof(string), typeof(IconButton), new PropertyMetadata(string.Empty));
 
-    public bool IsRunning
-    {
-        get => (bool)GetValue(IsRunningProperty);
-        set => SetValue(IsRunningProperty, value);
-    }
+    public bool IsRunning { get => (bool)GetValue(IsRunningProperty); set => SetValue(IsRunningProperty, value); }
 
-    public string DefaultText
-    {
-        get => (string)GetValue(DefaultTextProperty);
-        set => SetValue(DefaultTextProperty, value);
-    }
+    public string DefaultText { get => (string)GetValue(DefaultTextProperty); set => SetValue(DefaultTextProperty, value); }
 
-    public string CancelText
-    {
-        get => (string)GetValue(CancelTextProperty);
-        set => SetValue(CancelTextProperty, value);
-    }
+    public string CancelText { get => (string)GetValue(CancelTextProperty); set => SetValue(CancelTextProperty, value); }
 
-    public string DefaultIcon
-    {
-        get => (string)GetValue(DefaultIconProperty);
-        set => SetValue(DefaultIconProperty, value);
-    }
+    public string DefaultIcon { get => (string)GetValue(DefaultIconProperty); set => SetValue(DefaultIconProperty, value); }
 
-    public string CancelIcon
-    {
-        get => (string)GetValue(CancelIconProperty);
-        set => SetValue(CancelIconProperty, value);
-    }
+    public string CancelIcon { get => (string)GetValue(CancelIconProperty); set => SetValue(CancelIconProperty, value); }
 
     public event RoutedEventHandler? Click;
 

@@ -774,6 +774,8 @@ public sealed class German : LocalizedStrings
     public override string GuideSettingsKeysN3ds => "Dies sind die drei 3DS-Schlüsseldateien. aes_keys.txt und boot9.bin werden für verschlüsselte 3DS-Titel benötigt, seeddb.bin nur für einige Titel. Sie funktionieren wie im Switch-Reiter: Ist ein Feld leer, wird die gleichnamige Datei im Programmordner verwendet.";
     public override string GuideSettingsKeysSwitch => "Dies ist die Switch-Schlüsseldatei (prod.keys). Ist das Feld leer, wird die prod.keys im Ordner des RomForge-Programms verwendet. Um eine Datei von einem anderen Ort zu nutzen, legen Sie sie auf dem Feld ab oder wählen Sie sie mit der Datei-Schaltfläche rechts. Ist es keine gültige Schlüsseldatei, erscheint ein Fehler und die bisherige Einstellung bleibt erhalten. Die ✕-Schaltfläche löscht Ihre Auswahl und kehrt zum Standardort zurück. Der Text neben dem Titel zeigt den aktuellen Status, und Grün bedeutet, dass die Datei gefunden wurde.";
     public override string GuideSettingsKeysWiiU => "Dies ist die Wii-U-Schlüsseldatei (keys.txt). Sie wird nur benötigt, wenn die Quelle eine WUD/WUX ist. Ist das Feld leer, wird die keys.txt im Programmordner verwendet; eine Datei von einem anderen Ort können Sie auf dem Feld ablegen oder mit der Datei-Schaltfläche rechts wählen. Die ✕-Schaltfläche löscht Ihre Auswahl und kehrt zum Standardort zurück.";
+    public override string GuideSettingsLayoutRestart => "Ausgeschaltete Tabs werden beim Start des Programms gar nicht erst geladen, sodass es schlanker startet. Ihre Auswahl wird sofort gespeichert, die Tab-Liste ändert sich aber erst nach einem Neustart des Programms.";
+    public override string GuideSettingsLayoutTabs => "Schalten Sie den Schalter neben jedem Tab ein oder aus, um festzulegen, welche Tabs im Hauptfenster erscheinen. Der Tab „Einstellungen“ bleibt immer erhalten, sodass Sie hier alle anderen Tabs wieder einschalten können, auch wenn Sie sie alle ausgeschaltet haben.";
     public override string GuideSettingsPatchAutoCompress => "Dies ist eine Option des Reiters für normale Patches. Ist sie an, wird das gepatchte Ergebnis automatisch passend zum Quellformat komprimiert: BIN/IMG/ISO wird zu CHD, 3DS/CCI/CIA zu ZCCI, GCM/Wii/WBFS zu RVZ und andere Formate zu ZIP. Die Komprimierungsmethode folgt den Werten im Reiter der Komprimierungseinstellungen, und der auf dem Patch-Bildschirm angezeigte Name der Ergebnisdatei ändert sich vorab passend zum komprimierten Format.";
     public override string GuideSettingsPatchOutputFolder => "Hier legen Sie den Ordner fest, in dem die Ergebnisse normaler Patches gespeichert werden. Ist die Option aus, landen die Ergebnisse im Ordner output innerhalb des Ordners der Original-ROM. Ist sie an, erscheint das Pfadfeld, und ist das Feld beim ersten Einschalten leer, wird der Ordner output im Programmordner automatisch eingetragen.";
     public override string GuideSettingsPatchOutputPath => "Dies ist der Ordner, in dem Patch-Ergebnisse gespeichert werden. Legen Sie einen Ordner auf dem Feld ab, wählen Sie einen mit der Ordner-Schaltfläche rechts oder geben Sie den Pfad ein. Bleibt das Feld leer, wird der Standardort (der Ordner output im Ordner der Original-ROM) verwendet.";
@@ -1057,6 +1059,8 @@ public sealed class German : LocalizedStrings
     public override string LabelKeyFileUsingSpecified => "Die angegebene Datei wird verwendet";
     public override string LabelKoreanPatch => "Koreanischer Patch";
     public override string LabelLanguage => "Sprache";
+    public override string LabelLayoutDescription => "Wählen Sie die anzuzeigenden Tabs aus. Deaktivierte Tabs werden nicht geladen.";
+    public override string LabelLayoutRestartRequired => "Änderungen werden nach einem Neustart des Programms übernommen.";
     public override string LabelLocaleEnglish => "Englisch";
     public override string LabelLocaleNone => "Nicht ausgewählt";
     public override string LabelLocalePortuguese => "Portugiesisch";
@@ -1824,6 +1828,7 @@ public sealed class German : LocalizedStrings
     public override string TabInstallNewGame => "Neues Spiel installieren";
     public override string TabInstalledGames => "Installierte Spiele";
     public override string TabKeyFile => "Schlüsseldatei";
+    public override string TabLayout => "Layout";
     public override string TabLz4Compression => "Lz4-Komprimierung";
     public override string TabMerge => "Zusammenführen";
     public override string TabNoNpDrmConvert => "NoNpDrm-Konvertierung";
