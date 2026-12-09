@@ -72,7 +72,7 @@ public sealed class NpsCatalogService
         if (!string.IsNullOrWhiteSpace(name))
         {
             string keyword = name.Trim();
-            string compactKeyword = Compact(keyword);
+            string compactKeyword = NpsCatalogText.Compact(keyword);
 
             query = query.Where(g => MatchesName(g.Game, keyword, compactKeyword));
         }
@@ -191,37 +191,24 @@ public sealed class NpsCatalogService
 
     private static bool MatchesName(NpsCatalogItem item, string keyword, string compactKeyword)
     {
-        if (Contains(item.Name, keyword, compactKeyword) || Contains(item.OriginalName, keyword, compactKeyword))
+        if (NpsCatalogText.Contains(item.Name, keyword, compactKeyword) || NpsCatalogText.Contains(item.OriginalName, keyword, compactKeyword))
             return true;
 
         foreach (string koreanName in item.KoreanNames)
         {
-            if (Contains(koreanName, keyword, compactKeyword))
+            if (NpsCatalogText.Contains(koreanName, keyword, compactKeyword))
                 return true;
         }
 
         return false;
     }
 
-    private static bool Contains(string source, string keyword, string compactKeyword)
-    {
-        if (string.IsNullOrEmpty(source))
-            return false;
-
-        if (source.Contains(keyword, StringComparison.OrdinalIgnoreCase))
-            return true;
-
-        return compactKeyword.Length > 0 && Compact(source).Contains(compactKeyword, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static string Compact(string value) => string.Concat(value.Where(char.IsLetterOrDigit));
-
     private static NpsCatalogItem? CreateItem(NpsTsvRow row, NpsEntryKind kind)
     {
         string titleId = row["Title ID"];
         string url = row["PKG direct link"];
 
-        if (string.IsNullOrEmpty(titleId) || !IsDownloadableUrl(url))
+        if (string.IsNullOrEmpty(titleId) || !NpsCatalogText.IsDownloadableUrl(url))
             return null;
 
         string zRif = row["zRIF"];
@@ -244,8 +231,6 @@ public sealed class NpsCatalogService
             Sha256 = row["SHA256"]
         };
     }
-
-    private static bool IsDownloadableUrl(string url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
 
     public static int CompareVersion(string? a, string? b)
     {

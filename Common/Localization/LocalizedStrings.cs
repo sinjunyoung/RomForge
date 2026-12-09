@@ -749,10 +749,16 @@ public abstract class LocalizedStrings
     public abstract string GuidePs3BrowserContent { get; }
     public abstract string GuidePs3BrowserList { get; }
     public abstract string GuidePs3BrowserNav { get; }
+    public abstract string GuidePs3BrowserRap { get; }
     public abstract string GuidePs3BrowserSaveAll { get; }
     public abstract string GuidePs3BrowserSaveChecked { get; }
     public abstract string GuidePs3BrowserSaveMode { get; }
     public abstract string GuidePs3BrowserUncheck { get; }
+    public abstract string GuidePs3DownloadButtons { get; }
+    public abstract string GuidePs3DownloadList { get; }
+    public abstract string GuidePs3DownloadPath { get; }
+    public abstract string GuidePs3DownloadSearch { get; }
+    public abstract string GuidePs3DownloadStart { get; }
     public abstract string GuidePspButtons { get; }
     public abstract string GuidePspConverterList { get; }
     public abstract string GuidePspConverterStart { get; }
@@ -1894,6 +1900,7 @@ public abstract class LocalizedStrings
     public abstract string ToolTipOpenReleasePage { get; }
     public abstract string ToolTipOpenWorkSpace { get; }
     public abstract string ToolTipPlayPause { get; }
+    public abstract string ToolTipPs3RapPath { get; }
     public abstract string ToolTipPublisherMax63 { get; }
     public abstract string ToolTipRecoverTitleDb { get; }
     public abstract string ToolTipRemoveSelected { get; }

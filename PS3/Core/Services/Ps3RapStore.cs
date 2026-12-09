@@ -8,12 +8,20 @@ public static class Ps3RapStore
 
     private const string ArchiveName = "raps.zip";
 
-    public static byte[]? Find(string pkgPath, string contentId)
+    public static byte[]? Find(string pkgPath, string contentId, string? rapPath = null)
     {
         if (string.IsNullOrWhiteSpace(contentId))
             return null;
 
         string rapName = contentId + ".rap";
+
+        if (!string.IsNullOrWhiteSpace(rapPath))
+        {
+            var specified = FindSpecified(rapPath.Trim().Trim('"'), rapName);
+
+            if (specified is not null)
+                return specified;
+        }
         string? folder = Path.GetDirectoryName(Path.GetFullPath(pkgPath));
 
         if (folder is not null)
@@ -24,7 +32,37 @@ public static class Ps3RapStore
                 return rap;
         }
 
-        return FindInArchive(Path.Combine(AppContext.BaseDirectory, ArchiveName), rapName);
+        return FindBundled(contentId);
+    }
+
+    public static byte[]? FindBundled(string contentId) => string.IsNullOrWhiteSpace(contentId) ? null : FindInArchive(Path.Combine(AppContext.BaseDirectory, ArchiveName), contentId + ".rap");
+
+    private static byte[]? FindSpecified(string path, string rapName)
+    {
+        if (Directory.Exists(path))
+            return FindInFolder(path, rapName) ?? FindInArchive(Path.Combine(path, ArchiveName), rapName);
+
+        if (!File.Exists(path))
+            return null;
+
+        if (path.EndsWith(".rap", StringComparison.OrdinalIgnoreCase))
+            return ReadRapFile(path);
+
+        return FindInArchive(path, rapName);
+    }
+
+    private static byte[]? ReadRapFile(string path)
+    {
+        try
+        {
+            var bytes = File.ReadAllBytes(path);
+
+            return bytes.Length == RapSize ? bytes : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     private static byte[]? FindInFolder(string folder, string rapName)

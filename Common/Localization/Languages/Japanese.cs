@@ -749,10 +749,16 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePs3BrowserContent => "PS3 ISO/PKGファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
     public override string GuidePs3BrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
     public override string GuidePs3BrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
+    public override string GuidePs3BrowserRap => "任意です。.rap ファイル、raps.zip、またはフォルダーをこのボックスにドラッグ（またはパスを貼り付け）すると、RAP ファイルの場所を指定できます。自動検索（PKG と同じ場所の <コンテンツ ID>.rap、PKG と同じ場所の raps.zip、プログラムと同じ場所の raps.zip）より先に確認します。空欄の場合は自動で探します。";
     public override string GuidePs3BrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
     public override string GuidePs3BrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
     public override string GuidePs3BrowserSaveMode => "保存方法を選びます。開いた鍵は復号して保存（初期設定）、閉じた鍵はPKGに入っているそのまま保存します。EDATファイルの復号にはRAPファイルが必要で、PKGと同じフォルダの<コンテンツID>.rapを先に探し、なければraps.zipから探します。オリジナルで保存する場合はRAPは不要です。";
     public override string GuidePs3BrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
+    public override string GuidePs3DownloadButtons => "上のボタンはチェックした項目だけを表示します（チェックがあるときのみ押せます）。下のボタンはチェックをすべて外します。";
+    public override string GuidePs3DownloadList => "検索結果の一覧です。▶ ボタンを押すか行をダブルクリックすると、そのゲームのDLCが展開されます。ゲームとDLCはそれぞれチェックでき、ヘッダーのチェックボックスで表示中の行をまとめて選択・解除できます。ゲームが一覧にないDLCは単独で表示されます。";
+    public override string GuidePs3DownloadPath => "PKGを保存する出力フォルダを指定します。フォルダをドラッグするか、右のボタンで選んでください。PKGは<コンテンツID>.pkgで保存され、RAPがある場合は同じ名前の.rapも隣に保存されます。";
+    public override string GuidePs3DownloadSearch => "タイトルIDまたはゲーム名でPS3の一覧を検索し、中央のコンボボックスで地域を選びます。Enterキーまたは「検索」ボタンで検索し、地域を変えるとすぐに再検索されます。一覧の読み込み中は検索できない場合があります。";
+    public override string GuidePs3DownloadStart => "開始を押すと、チェックした項目を元のPKGのままダウンロードします。チェックがない、またはフォルダが未指定の場合は開始せず、ログでお知らせします。完了するとチェックがすべて外れ、出力フォルダが開きます。";
     public override string GuidePspButtons => "ファイルを追加・フォルダーを追加ボタンでもリストに追加できます。選択削除は選んだ行だけを、クリアはリスト全体を消します。行を右クリックすると、ファイルのあるフォルダーを開けます。";
     public override string GuidePspConverterList => "ISO、CSO、ZSO、CHD のファイルやフォルダーをここにドラッグしてください。各行で、現在の形式以外から変換先の形式を選べます。";
     public override string GuidePspConverterStart => "開始を押すとリストを順に変換します。結果は元ファイルと同じフォルダーに拡張子だけを変えた名前で保存され、同じ名前がすでにある場合は新しい名前になります。失敗したファイルはログに残り、キャンセルで止めると作成中のファイルは削除されます。";
@@ -1894,6 +1900,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ToolTipOpenReleasePage => "リリースページを開く";
     public override string ToolTipOpenWorkSpace => "出力フォルダーを開く";
     public override string ToolTipPlayPause => "再生/一時停止";
+    public override string ToolTipPs3RapPath => "RAP ファイル/raps.zip/フォルダーのパス (任意)";
     public override string ToolTipPublisherMax63 => "パブリッシャー (最大63文字)";
     public override string ToolTipRecoverTitleDb => "3DS実機でtitle.dbのエラーによりインストールしたゲームがHOMEメニューに表示されない、または認識されない場合に使用します。\n\nSDカードにインストールされているタイトルを基準にtitle.dbとimport.dbを新しく作成します。\n既存のtitle.db/import.dbは削除されますが、ゲームファイルは変更されません。\n正常に認識されている場合は押す必要はありません。";
     public override string ToolTipRemoveSelected => "選択削除";

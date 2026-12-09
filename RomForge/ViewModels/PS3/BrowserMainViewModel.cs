@@ -4,6 +4,7 @@ using Common.Services;
 using PS3.Core.Services;
 using RomForge.Core.UI.Guide;
 using System.IO;
+using System.Windows;
 
 namespace RomForge.ViewModels.PS3;
 
@@ -17,6 +18,7 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
         new GuideStep("Browser.Content", () => Loc.S.GuidePs3BrowserContent, this, () => SourcePath != null),
         new GuideStep("Browser.Nav", () => Loc.S.GuidePs3BrowserNav),
         new GuideStep("Browser.List", () => Loc.S.GuidePs3BrowserList),
+        new GuideStep("PS3.Browser.Rap", () => Loc.S.GuidePs3BrowserRap),
         new GuideStep("PS3.Browser.SaveMode", () => Loc.S.GuidePs3BrowserSaveMode),
         new GuideStep("Browser.Add", () => Loc.S.GuidePs3BrowserAdd),
         new GuideStep("Browser.Clear", () => Loc.S.GuidePs3BrowserClear),
@@ -41,6 +43,18 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
         set => SaveDecrypted = !value;
     }
 
+    public string? RapPath
+    {
+        get;
+        set
+        {
+            SetProperty(ref field, value);
+            OnPropertyChanged(nameof(RapHintVisibility));
+        }
+    }
+
+    public Visibility RapHintVisibility => string.IsNullOrWhiteSpace(RapPath) ? Visibility.Visible : Visibility.Collapsed;
+
     protected override string FormatName => "PS3 ISO/PKG";
 
     protected override string OpenFileFilter => "PS3 ISO/PKG (*.iso;*.pkg)|*.iso;*.pkg";
@@ -59,5 +73,13 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
         return isIso ? (IBrowserSession)Ps3IsoBrowserSession.Open(path) : Ps3PkgBrowserSession.Open(path);
     });
 
-    protected override string? PrepareSave(IBrowserSession session, IReadOnlyList<BrowserFile> files, bool decrypted) => decrypted && session is Ps3PkgBrowserSession pkg ? pkg.FindDecryptBlocker(files) : null;
+    protected override string? PrepareSave(IBrowserSession session, IReadOnlyList<BrowserFile> files, bool decrypted)
+    {
+        if (session is not Ps3PkgBrowserSession pkg)
+            return null;
+
+        pkg.RapPath = RapPath;
+
+        return decrypted ? pkg.FindDecryptBlocker(files) : null;
+    }
 }

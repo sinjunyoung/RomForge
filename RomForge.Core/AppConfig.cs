@@ -129,6 +129,8 @@ public class OutputFoldersConfig : ViewModelBase
 
     public string? VitaDecryptOutputPath { get; set { SetProperty(ref field, value); } }
 
+    public string? Ps3DownloadOutputPath { get; set { SetProperty(ref field, value); } }
+
     public string? VitaDownloadOutputPath { get; set { SetProperty(ref field, value); } }
 
     public string? VitaPatchEmuRootPath { get; set { SetProperty(ref field, value); } }

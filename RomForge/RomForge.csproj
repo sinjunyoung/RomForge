@@ -215,6 +215,9 @@
     <Resource Include="Assets\Sounds\error.mp3" />
   </ItemGroup>
   <ItemGroup>
+    <None Update="PS3_NAMES_KO.tsv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="PSV_NAMES_KO.tsv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

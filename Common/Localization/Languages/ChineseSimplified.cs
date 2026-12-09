@@ -749,10 +749,16 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePs3BrowserContent => "请把 PS3 ISO/PKG 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
     public override string GuidePs3BrowserList => "双击文件夹或按 Enter 打开。用最前面的复选框选择要保存的项目，最上方的复选框会全选或取消当前文件夹中的所有项目。右键点击项目可以另存为。";
     public override string GuidePs3BrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
+    public override string GuidePs3BrowserRap => "可选项。将 .rap 文件、raps.zip 或文件夹拖到此框中（或粘贴路径），即可指定 RAP 文件的位置。程序会先检查这里，再进行自动查找（PKG 同目录下的 <内容 ID>.rap、PKG 同目录下的 raps.zip、程序同目录下的 raps.zip）。留空则自动查找。";
     public override string GuidePs3BrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
     public override string GuidePs3BrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
     public override string GuidePs3BrowserSaveMode => "选择保存方式。打开的锁表示解密后保存（默认），关闭的锁表示按 PKG 中的原样保存。解密 EDAT 文件需要对应的 RAP 文件：先查找与 PKG 同一文件夹中的 <内容 ID>.rap，找不到再查找 raps.zip。以原始方式保存时不需要 RAP。";
     public override string GuidePs3BrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
+    public override string GuidePs3DownloadButtons => "上方按钮只显示已勾选的项目（有勾选项时才能点击）。下方按钮会取消所有勾选。";
+    public override string GuidePs3DownloadList => "这是搜索结果列表。点击 ▶ 按钮或双击某一行即可展开该游戏的 DLC。游戏和 DLC 可分别勾选，表头的复选框可全选或取消当前显示的所有行。游戏不在列表中的 DLC 会单独显示。";
+    public override string GuidePs3DownloadPath => "指定保存 PKG 的输出文件夹。可以拖入文件夹，或用右侧按钮选择。PKG 会保存为 <内容 ID>.pkg，如果有 RAP，同名的 .rap 会一并保存在旁边。";
+    public override string GuidePs3DownloadSearch => "按标题 ID 或游戏名称搜索 PS3 列表，并在中间的下拉框选择地区。按 Enter 键或“搜索”按钮即可搜索，更换地区会立即重新搜索。列表加载期间可能无法搜索。";
+    public override string GuidePs3DownloadStart => "点击开始后，会按原始 PKG 下载所有已勾选的项目。如果没有勾选项目或未指定文件夹，则不会开始，并在日志中提示。完成后会取消所有勾选并打开输出文件夹。";
     public override string GuidePspButtons => "也可以用添加文件、添加文件夹按钮把文件加入列表。删除选中只删除选中的行，清空会清空整个列表。右键点击某一行可以打开文件所在的文件夹。";
     public override string GuidePspConverterList => "把 ISO、CSO、ZSO、CHD 文件或文件夹拖到这里。在每一行中，可以从当前格式以外的格式里选择要转换成的格式。";
     public override string GuidePspConverterStart => "点击开始后会依次转换列表。结果保存在源文件所在的文件夹中，只更改扩展名，如果已有同名文件则使用新名称。失败的文件会记录在日志中，用取消中止时会删除正在生成的文件。";
@@ -1894,6 +1900,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ToolTipOpenReleasePage => "打开发布页面";
     public override string ToolTipOpenWorkSpace => "打开输出文件夹";
     public override string ToolTipPlayPause => "播放/暂停";
+    public override string ToolTipPs3RapPath => "RAP 文件/raps.zip/文件夹路径（可选）";
     public override string ToolTipPublisherMax63 => "发行商 (最多 63 个字符)";
     public override string ToolTipRecoverTitleDb => "当 3DS 实机因 title.db 错误导致已安装的游戏未显示在 HOME 菜单或无法识别时使用。\n\n以 SD 卡中已安装的游戏为准，重新创建 title.db 和 import.db。\n原有的 title.db/import.db 将被删除，游戏文件不会被修改。\n如果游戏已被正常识别，则无需点击。";
     public override string ToolTipRemoveSelected => "删除选中";

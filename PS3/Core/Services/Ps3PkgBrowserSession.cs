@@ -22,6 +22,19 @@ public sealed class Ps3PkgBrowserSession : IBrowserSession
 
     public string ContentId => _reader.Header.ContentId;
 
+    public string? RapPath
+    {
+        get;
+        set
+        {
+            if (string.Equals(field, value, StringComparison.Ordinal))
+                return;
+
+            field = value;
+            _raps.Clear();
+        }
+    }
+
     public IReadOnlyList<BrowserFile> Files { get; }
 
     private Ps3PkgBrowserSession(string pkgPath, Ps3PkgReader reader)
@@ -125,7 +138,7 @@ public sealed class Ps3PkgBrowserSession : IBrowserSession
         if (_raps.TryGetValue(contentId, out var cached))
             return cached;
 
-        var rap = Ps3RapStore.Find(PkgPath, contentId);
+        var rap = Ps3RapStore.Find(PkgPath, contentId, RapPath);
 
         if (rap is not null)
             _raps[contentId] = rap;
