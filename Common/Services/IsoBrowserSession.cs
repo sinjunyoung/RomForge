@@ -1,13 +1,11 @@
 using Common.Models;
-using Common.Services;
-using PS3.Core.Models;
 
-namespace PS3.Core.Services;
+namespace Common.Services;
 
-public sealed class Ps3IsoBrowserSession : IBrowserSession
+public sealed class IsoBrowserSession : IBrowserSession
 {
-    private readonly Ps3IsoReader _reader;
-    private readonly Dictionary<string, Ps3IsoEntry> _entries = new(StringComparer.OrdinalIgnoreCase);
+    private readonly IsoReader _reader;
+    private readonly Dictionary<string, IsoEntry> _entries = new(StringComparer.OrdinalIgnoreCase);
 
     public string IsoPath { get; }
 
@@ -15,7 +13,7 @@ public sealed class Ps3IsoBrowserSession : IBrowserSession
 
     public IReadOnlyList<BrowserFile> Files { get; }
 
-    private Ps3IsoBrowserSession(string isoPath, Ps3IsoReader reader)
+    private IsoBrowserSession(string isoPath, IsoReader reader)
     {
         IsoPath = isoPath;
         _reader = reader;
@@ -29,13 +27,15 @@ public sealed class Ps3IsoBrowserSession : IBrowserSession
             .Select(e => new BrowserFile(e.Path, e.Size, e.Size, false))];
     }
 
-    public static Ps3IsoBrowserSession Open(string isoPath)
+    public static IsoBrowserSession Open(string isoPath, string formatName) => Open(new FileStream(isoPath, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16, FileOptions.RandomAccess), isoPath, formatName);
+
+    public static IsoBrowserSession Open(Stream stream, string isoPath, string formatName)
     {
-        var reader = Ps3IsoReader.Open(isoPath);
+        var reader = IsoReader.Open(stream, formatName);
 
         try
         {
-            return new Ps3IsoBrowserSession(isoPath, reader);
+            return new IsoBrowserSession(isoPath, reader);
         }
         catch
         {

@@ -166,7 +166,6 @@ public sealed class Russian : LocalizedStrings
     public override string ErrBitstreamTooShort => "Битовый поток короче ожидаемого.";
     public override string ErrBlockDecompressFailed(object? arg0) => $"Не удалось распаковать блок {arg0}";
     public override string ErrBlockLz4DecodeFailed(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5, object? arg6, object? arg7) => $"Ошибка декодирования LZ4 блока {arg0}/{arg1}: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}, UncompressedSize={arg6}, BlockSize={arg7}";
-    public override string ErrBlockLz4DecodeFailedShort(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"Ошибка декодирования LZ4 блока {arg0}/{arg1}: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}";
     public override string ErrBootBinSize => "Недопустимый размер boot.bin (должен быть 0x440 байт).";
     public override string ErrBpsCommandLengthOutOfRange => "Длина команды патча выходит за пределы целевого файла. Файл патча повреждён или исходный файл не подходит.";
     public override string ErrBpsMetadataSizeInvalid => "Недопустимый размер метаданных BPS.";
@@ -759,6 +758,14 @@ public sealed class Russian : LocalizedStrings
     public override string GuidePs3DownloadPath => "Укажите папку для сохранения PKG. Перетащите папку сюда или выберите её кнопкой справа. Каждый PKG сохраняется как <Content ID>.pkg, а рядом, если он есть, сохраняется одноимённый файл .rap.";
     public override string GuidePs3DownloadSearch => "Ищите в каталоге PS3 по ID названия или имени игры и выберите регион в среднем списке. Поиск запускается клавишей Enter или кнопкой «Поиск»; при смене региона поиск выполняется заново. Пока список загружается, поиск может быть недоступен.";
     public override string GuidePs3DownloadStart => "Кнопка «Старт» скачивает все отмеченные элементы как оригинальные PKG. Если ничего не отмечено или папка не задана, загрузка не начнётся, и об этом сообщит журнал. По завершении отметки снимаются, а папка вывода открывается.";
+    public override string GuidePspBrowserAdd => "«Добавить файл» открывает окно выбора, где можно выбрать один файл PSP ISO, CSO, ZSO или CHD. При открытии нового файла ранее открытый закрывается.";
+    public override string GuidePspBrowserClear => "«Очистить» закрывает открытый файл и очищает дерево папок и список. Доступно только при открытом файле.";
+    public override string GuidePspBrowserContent => "Перетащите сюда файл PSP ISO, CSO, ZSO или CHD либо откройте его кнопкой «Добавить файл» ниже. Одновременно можно открыть только один файл. После открытия слева появляется дерево папок, а справа — файлы выбранной папки.";
+    public override string GuidePspBrowserList => "Папку открывают двойным щелчком или клавишей Enter. Флажок в начале строки выбирает элементы для сохранения, а верхний флажок выбирает или снимает все элементы текущей папки. Щелчок правой кнопкой по элементу позволяет сохранить его под другим именем.";
+    public override string GuidePspBrowserNav => "Кнопками «Назад», «Вперёд» и «Вверх» переходите между папками; посередине показан текущий путь. Ввод в поле поиска справа ищет по списку, а число отмеченных элементов отображается в самом правом углу. В списке можно перемещаться и с помощью Alt+←/→/↑ или Backspace.";
+    public override string GuidePspBrowserSaveAll => "«Сохранить всё» сохраняет все файлы внутри открытого файла. После выбора папки назначения ход выполнения виден на полосе ниже. Доступно только при открытом файле.";
+    public override string GuidePspBrowserSaveChecked => "«Сохранить выбранные» сохраняет только отмеченные элементы. Если отмечен один файл, запрашиваются имя и расположение; если отмечено несколько элементов или папка, выбирается папка назначения. Доступно только при наличии отмеченных элементов.";
+    public override string GuidePspBrowserUncheck => "«Снять выбор» снимает все отметки. Доступно только при наличии отмеченных элементов.";
     public override string GuidePspButtons => "Заполнить список можно и кнопками «Добавить файл» и «Добавить папку». Кнопка «Удалить выбранное» убирает только выбранные строки, а «Очистить» очищает весь список. Щёлкните строку правой кнопкой, чтобы открыть папку с файлом.";
     public override string GuidePspConverterList => "Перетащите сюда файлы ISO, CSO, ZSO или CHD либо папки. В каждой строке можно выбрать формат, в который нужно конвертировать, из форматов, отличных от текущего формата файла.";
     public override string GuidePspConverterStart => "Нажмите «Начать», чтобы по очереди сконвертировать список. Каждый результат сохраняется в папке исходного файла с изменённым только расширением, а если такое имя уже есть, используется новое. Ошибки записываются в журнал, а если остановить кнопкой «Отмена», создаваемый файл удаляется.";
@@ -994,6 +1001,7 @@ public sealed class Russian : LocalizedStrings
     public override string HintDropPatchFile => "Перетащите файл патча";
     public override string HintDropPkgFile => "Перетащите PKG-файл сюда";
     public override string HintDropPs3BrowserFile => "Перетащите сюда файл PS3 ISO/PKG";
+    public override string HintDropPspBrowserFile => "Перетащите сюда файл PSP ISO, CSO, ZSO или CHD";
     public override string HintDropSourceNsp => "Перетащите исходный файл NSP/NSZ";
     public override string HintDropSwitchBrowserFile => "Перетащите сюда вместе файлы игры, обновления и DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Перетащите файлы (pkg, zip)/папки PS Vita сюда";

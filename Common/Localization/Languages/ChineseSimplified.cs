@@ -166,7 +166,6 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrBitstreamTooShort => "比特流比预期短。";
     public override string ErrBlockDecompressFailed(object? arg0) => $"块 {arg0} 解压失败";
     public override string ErrBlockLz4DecodeFailed(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5, object? arg6, object? arg7) => $"块 {arg0}/{arg1} LZ4 解码失败: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}, UncompressedSize={arg6}, BlockSize={arg7}";
-    public override string ErrBlockLz4DecodeFailedShort(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"块 {arg0}/{arg1} LZ4 解码失败: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}";
     public override string ErrBootBinSize => "boot.bin 大小无效 (必须为 0x440 字节)。";
     public override string ErrBpsCommandLengthOutOfRange => "补丁命令的长度超出了目标文件范围。补丁文件已损坏，或原始文件不匹配。";
     public override string ErrBpsMetadataSizeInvalid => "BPS 元数据大小无效。";
@@ -759,6 +758,14 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePs3DownloadPath => "指定保存 PKG 的输出文件夹。可以拖入文件夹，或用右侧按钮选择。PKG 会保存为 <内容 ID>.pkg，如果有 RAP，同名的 .rap 会一并保存在旁边。";
     public override string GuidePs3DownloadSearch => "按标题 ID 或游戏名称搜索 PS3 列表，并在中间的下拉框选择地区。按 Enter 键或“搜索”按钮即可搜索，更换地区会立即重新搜索。列表加载期间可能无法搜索。";
     public override string GuidePs3DownloadStart => "点击开始后，会按原始 PKG 下载所有已勾选的项目。如果没有勾选项目或未指定文件夹，则不会开始，并在日志中提示。完成后会取消所有勾选并打开输出文件夹。";
+    public override string GuidePspBrowserAdd => "点击添加文件会打开文件选择窗口，可以选择一个 PSP ISO、CSO、ZSO 或 CHD 文件。打开新文件时，原来打开的文件会被关闭。";
+    public override string GuidePspBrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
+    public override string GuidePspBrowserContent => "请把 PSP ISO、CSO、ZSO 或 CHD 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
+    public override string GuidePspBrowserList => "双击文件夹或按 Enter 打开。用最前面的复选框选择要保存的项目，最上方的复选框会全选或取消当前文件夹中的所有项目。右键点击项目可以另存为。";
+    public override string GuidePspBrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
+    public override string GuidePspBrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
+    public override string GuidePspBrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
+    public override string GuidePspBrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
     public override string GuidePspButtons => "也可以用添加文件、添加文件夹按钮把文件加入列表。删除选中只删除选中的行，清空会清空整个列表。右键点击某一行可以打开文件所在的文件夹。";
     public override string GuidePspConverterList => "把 ISO、CSO、ZSO、CHD 文件或文件夹拖到这里。在每一行中，可以从当前格式以外的格式里选择要转换成的格式。";
     public override string GuidePspConverterStart => "点击开始后会依次转换列表。结果保存在源文件所在的文件夹中，只更改扩展名，如果已有同名文件则使用新名称。失败的文件会记录在日志中，用取消中止时会删除正在生成的文件。";
@@ -994,6 +1001,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDropPatchFile => "请拖放补丁文件";
     public override string HintDropPkgFile => "请将 PKG 文件拖放到此处";
     public override string HintDropPs3BrowserFile => "请将 PS3 ISO/PKG 文件拖放到此处";
+    public override string HintDropPspBrowserFile => "请将 PSP ISO、CSO、ZSO 或 CHD 文件拖放到此处";
     public override string HintDropSourceNsp => "请拖放原始 NSP/NSZ 文件";
     public override string HintDropSwitchBrowserFile => "请将本体、更新和 DLC(NSP、NSZ、XCI、XCZ)文件一起拖放到此处";
     public override string HintDropVitaFiles => "请将 PS Vita 文件 (pkg, zip)/文件夹拖放到此处";

@@ -166,7 +166,6 @@ public abstract class LocalizedStrings
     public abstract string ErrBitstreamTooShort { get; }
     public abstract string ErrBlockDecompressFailed(object? arg0);
     public abstract string ErrBlockLz4DecodeFailed(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5, object? arg6, object? arg7);
-    public abstract string ErrBlockLz4DecodeFailedShort(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5);
     public abstract string ErrBootBinSize { get; }
     public abstract string ErrBpsCommandLengthOutOfRange { get; }
     public abstract string ErrBpsMetadataSizeInvalid { get; }
@@ -759,6 +758,14 @@ public abstract class LocalizedStrings
     public abstract string GuidePs3DownloadPath { get; }
     public abstract string GuidePs3DownloadSearch { get; }
     public abstract string GuidePs3DownloadStart { get; }
+    public abstract string GuidePspBrowserAdd { get; }
+    public abstract string GuidePspBrowserClear { get; }
+    public abstract string GuidePspBrowserContent { get; }
+    public abstract string GuidePspBrowserList { get; }
+    public abstract string GuidePspBrowserNav { get; }
+    public abstract string GuidePspBrowserSaveAll { get; }
+    public abstract string GuidePspBrowserSaveChecked { get; }
+    public abstract string GuidePspBrowserUncheck { get; }
     public abstract string GuidePspButtons { get; }
     public abstract string GuidePspConverterList { get; }
     public abstract string GuidePspConverterStart { get; }
@@ -994,6 +1001,7 @@ public abstract class LocalizedStrings
     public abstract string HintDropPatchFile { get; }
     public abstract string HintDropPkgFile { get; }
     public abstract string HintDropPs3BrowserFile { get; }
+    public abstract string HintDropPspBrowserFile { get; }
     public abstract string HintDropSourceNsp { get; }
     public abstract string HintDropSwitchBrowserFile { get; }
     public abstract string HintDropVitaFiles { get; }

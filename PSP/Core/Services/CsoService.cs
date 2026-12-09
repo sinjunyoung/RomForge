@@ -1,6 +1,4 @@
-﻿using CHD.Core.Interop;
-using Common.Localization;
-using CHD.Core.Interop.Enums;
+﻿using Common.Localization;
 using CHD.Core.Models;
 using CHD.Core.Services;
 using Common.Models;
@@ -8,7 +6,6 @@ using Common.Services;
 using K4os.Compression.LZ4;
 using LibDeflate;
 using PSP.Core.Models;
-using System.Buffers;
 using System.Buffers.Binary;
 using System.Diagnostics;
 
@@ -24,108 +21,20 @@ public class CsoService
     public static Task DecompressAsync(Stream input, Stream output, IProgress<ProgressInfo>? progress = null, CancellationToken ct = default) =>
         Task.Run(() =>
         {
-            var bin = new BufferedStream(input, IoBufferSize);
+            using var reader = CsoReader.Open(input, true);
             var bout = new BufferedStream(output, IoBufferSize);
-            var magic = new byte[4];
-
-            bin.ReadExactly(magic);
-
-            bool isZso = magic.SequenceEqual(CsoHeader.MagicZSO);
-
-            if (!isZso && !magic.SequenceEqual(CsoHeader.MagicCSO))
-                throw new InvalidDataException(Loc.S.ErrCsoMagicMismatch);
-
-            var headerBytes = new byte[HeaderSize - 4];
-
-            bin.ReadExactly(headerBytes);
-
-            var header = new CsoHeader
-            {
-                HeaderSize = BinaryPrimitives.ReadUInt32LittleEndian(headerBytes.AsSpan()[0..]),
-                UncompressedSize = BinaryPrimitives.ReadUInt64LittleEndian(headerBytes.AsSpan()[4..]),
-                BlockSize = BinaryPrimitives.ReadUInt32LittleEndian(headerBytes.AsSpan()[12..]),
-                Version = headerBytes[16],
-                IndexShift = headerBytes[17],
-            };
-            int blockCount = (int)Math.Ceiling((double)header.UncompressedSize / header.BlockSize);
-            var indexTable = new uint[blockCount + 1];
-            var indexBytes = new byte[(blockCount + 1) * 4];
-            uint decodeAlign = 1u << header.IndexShift;
-
-            bin.ReadExactly(indexBytes);
-
-            for (int i = 0; i <= blockCount; i++)
-                indexTable[i] = BinaryPrimitives.ReadUInt32LittleEndian(indexBytes.AsSpan(i * 4));
-
-            var compressed = new byte[header.BlockSize * 2];
-            var blockBuf = new byte[header.BlockSize * 2];
+            var block = new byte[reader.BlockSize];
+            int blockCount = reader.BlockCount;
             var reporter = progress is null ? null : new ProgressReporter(Loc.S.StatusUnzipping, string.Empty, blockCount, progress);
             var report = reporter?.CreateAction();
-            using var deflateDecompressor = new DeflateDecompressor();
-            long expectedPos = -1;
 
             for (int i = 0; i < blockCount; i++)
             {
                 ct.ThrowIfCancellationRequested();
 
-                uint entry = indexTable[i];
-                uint nextEntry = indexTable[i + 1];
-                bool uncompressed = (entry & 0x80000000u) != 0;
-                long offset = (long)(entry & 0x7FFFFFFFu) << header.IndexShift;
-                long nextOffset = (long)(nextEntry & 0x7FFFFFFFu) << header.IndexShift;
-                int blockLen = (int)(nextOffset - offset);
+                int length = reader.ReadBlock(i, block);
 
-                if (offset != expectedPos)
-                    bin.Seek(offset, SeekOrigin.Begin);
-
-                bin.ReadExactly(compressed.AsSpan(0, blockLen));
-
-                expectedPos = offset + blockLen;
-
-                if (uncompressed)
-                {
-                    int rawSize = (int)Math.Min(header.BlockSize, header.UncompressedSize - (ulong)i * header.BlockSize);
-
-                    bout.Write(compressed.AsSpan(0, rawSize));
-                }
-                else if (header.Version == 2 || isZso)
-                {
-                    int decoded = -1;
-                    int maxTrim = (int)Math.Min(decodeAlign > 0 ? decodeAlign - 1 : 0, (uint)blockLen);
-
-                    for (int trim = 0; trim <= maxTrim; trim++)
-                    {
-                        decoded = LZ4Codec.Decode(compressed, 0, blockLen - trim, blockBuf, 0, (int)header.BlockSize);
-
-                        if (decoded >= 0)
-                            break;
-                    }
-
-                    if (decoded < 0)
-                        throw new InvalidDataException(Loc.S.ErrBlockLz4DecodeFailed(i, blockCount, blockLen, offset, nextOffset, header.IndexShift, header.UncompressedSize, header.BlockSize));
-
-                    bout.Write(blockBuf.AsSpan(0, decoded));
-                }
-                else
-                {
-                    OperationStatus status = OperationStatus.InvalidData;
-                    IMemoryOwner<byte>? owned = null;
-                    int maxTrim = (int)Math.Min(decodeAlign > 0 ? decodeAlign - 1 : 0, (uint)blockLen);
-
-                    for (int trim = 0; trim <= maxTrim; trim++)
-                    {
-                        status = deflateDecompressor.Decompress(compressed.AsSpan(0, blockLen - trim), (int)header.BlockSize, out owned);
-
-                        if (status == OperationStatus.Done && owned is not null)
-                            break;
-                    }
-
-                    if (status != OperationStatus.Done || owned is null)
-                        throw new InvalidDataException(Loc.S.ErrBlockDecompressFailed(i));
-
-                    using (owned)
-                        bout.Write(owned.Memory.Span);
-                }
+                bout.Write(block.AsSpan(0, length));
 
                 report?.Invoke(i + 1, blockCount);
             }
@@ -235,38 +144,10 @@ public class CsoService
     public static Task TranscodeAsync(Stream input, Stream output, byte[]? targetMagic = null, bool targetIsLz4 = false, byte targetVersion = 1, IProgress<ProgressInfo>? progress = null, CancellationToken ct = default) =>
         Task.Run(() =>
         {
-            var bin = new BufferedStream(input, IoBufferSize);
+            using var reader = CsoReader.Open(input, true);
             var bout = new BufferedStream(output, IoBufferSize);
-            var magic = new byte[4];
-
-            bin.ReadExactly(magic);
-
-            bool isZso = magic.SequenceEqual(CsoHeader.MagicZSO);
-
-            if (!isZso && !magic.SequenceEqual(CsoHeader.MagicCSO))
-                throw new InvalidDataException(Loc.S.ErrCsoMagicMismatch);
-
-            var headerBytes = new byte[HeaderSize - 4];
-
-            bin.ReadExactly(headerBytes);
-
-            var header = new CsoHeader
-            {
-                HeaderSize = BinaryPrimitives.ReadUInt32LittleEndian(headerBytes.AsSpan()[0..]),
-                UncompressedSize = BinaryPrimitives.ReadUInt64LittleEndian(headerBytes.AsSpan()[4..]),
-                BlockSize = BinaryPrimitives.ReadUInt32LittleEndian(headerBytes.AsSpan()[12..]),
-                Version = headerBytes[16],
-                IndexShift = headerBytes[17],
-            };
-
-            int blockCount = (int)Math.Ceiling((double)header.UncompressedSize / header.BlockSize);
-            var srcIndex = new uint[blockCount + 1];
-            var srcIndexBytes = new byte[(blockCount + 1) * 4];
-
-            bin.ReadExactly(srcIndexBytes);
-
-            for (int i = 0; i <= blockCount; i++)
-                srcIndex[i] = BinaryPrimitives.ReadUInt32LittleEndian(srcIndexBytes.AsSpan(i * 4));
+            var header = reader.Header;
+            int blockCount = reader.BlockCount;
 
             targetMagic ??= CsoHeader.MagicCSO;
             targetIsLz4 = targetIsLz4 || targetVersion == 2;
@@ -294,88 +175,17 @@ public class CsoService
 
             AlignPad(bout, dstAlign);
 
-            var compressed = new byte[header.BlockSize * 2];
             var rawBuf = new byte[header.BlockSize];
             var compBuf = new byte[header.BlockSize * 2];
             var reporter = progress is null ? null : new ProgressReporter(Loc.S.StatusConverting, string.Empty, blockCount, progress);
             var report = reporter?.CreateAction();
-            bool srcIsOldDeflate = header.Version != 2 && !isZso;
-            bool dstIsOldDeflate = !targetIsLz4;
-            using var deflateDecompressor = srcIsOldDeflate ? new DeflateDecompressor() : null;
-            using var deflateCompressor = dstIsOldDeflate ? new DeflateCompressor(1) : null;
-            long expectedPos = -1;
+            using var deflateCompressor = targetIsLz4 ? null : new DeflateCompressor(1);
 
             for (int i = 0; i < blockCount; i++)
             {
                 ct.ThrowIfCancellationRequested();
 
-                uint entry = srcIndex[i];
-                uint nextEntry = srcIndex[i + 1];
-                bool srcUncompressed = (entry & 0x80000000u) != 0;
-                long offset = (long)(entry & 0x7FFFFFFFu) << header.IndexShift;
-                long nextOffset = (long)(nextEntry & 0x7FFFFFFFu) << header.IndexShift;
-                int blockLen = (int)(nextOffset - offset);
-
-                if (offset != expectedPos)
-                    bin.Seek(offset, SeekOrigin.Begin);
-
-                bin.ReadExactly(compressed.AsSpan(0, blockLen));
-
-                expectedPos = offset + blockLen;
-
-                int rawLen;
-
-                if (srcUncompressed)
-                {
-                    int rawSize = (int)Math.Min(header.BlockSize, header.UncompressedSize - (ulong)i * header.BlockSize);
-
-                    compressed.AsSpan(0, rawSize).CopyTo(rawBuf);
-                    rawLen = rawSize;
-                }
-                else if (header.Version == 2 || isZso)
-                {
-                    uint srcAlign = 1u << header.IndexShift;
-                    int maxTrim = (int)Math.Min(srcAlign > 0 ? srcAlign - 1 : 0, (uint)blockLen);
-
-                    rawLen = -1;
-
-                    for (int trim = 0; trim <= maxTrim; trim++)
-                    {
-                        rawLen = LZ4Codec.Decode(compressed, 0, blockLen - trim, rawBuf, 0, (int)header.BlockSize);
-
-                        if (rawLen >= 0)
-                            break;
-                    }
-
-                    if (rawLen < 0)
-                        throw new InvalidDataException(
-                            Loc.S.ErrBlockLz4DecodeFailedShort(i, blockCount, blockLen, offset, nextOffset, header.IndexShift));
-                }
-                else
-                {
-                    uint srcAlign = 1u << header.IndexShift;
-                    int maxTrim = (int)Math.Min(srcAlign > 0 ? srcAlign - 1 : 0, (uint)blockLen);
-
-                    OperationStatus status = OperationStatus.InvalidData;
-                    IMemoryOwner<byte>? owned = null;
-
-                    for (int trim = 0; trim <= maxTrim; trim++)
-                    {
-                        status = deflateDecompressor!.Decompress(compressed.AsSpan(0, blockLen - trim), (int)header.BlockSize, out owned);
-
-                        if (status == OperationStatus.Done && owned is not null)
-                            break;
-                    }
-
-                    if (status != OperationStatus.Done || owned is null)
-                        throw new InvalidDataException(Loc.S.ErrBlockDecompressFailed(i));
-
-                    using (owned)
-                    {
-                        rawLen = owned.Memory.Length;
-                        owned.Memory.Span.CopyTo(rawBuf);
-                    }
-                }
+                int rawLen = reader.ReadBlock(i, rawBuf);
 
                 long dstBlockOffset = bout.Position;
                 long dstShiftedOffset = dstBlockOffset >> dstIndexShift;
@@ -462,32 +272,9 @@ public class CsoService
     public static async Task CompressFromChdAsync(string chdPath, Stream output, byte[]? magic = null, byte version = 1, bool isLz4 = false, IProgress<ProgressInfo>? progress = null, CancellationToken ct = default)
     {
         var info = ChdInfoReader.ReadChdInfo(chdPath);
-        using var wrapper = new LibChdrWrapper();
-        var err = wrapper.Open(chdPath);
+        using var chdStream = ChdIsoStreamFactory.TryOpen(chdPath, info) ?? throw new NotSupportedException(Loc.S.ErrChdNotConvertibleToCso(info.SourceType, info.TrackCount, info.Tracks?.FirstOrDefault()?.TrackType ?? Loc.S.LabelUnknown));
 
-        if (err != ChdrError.CHDERR_NONE)
-            throw new InvalidDataException(Loc.S.ErrChdOpenFailed(LibChdrWrapper.GetErrorString(err)));
-
-        if (info.SourceType == ChdSourceType.DVD)
-        {
-            long totalLength = (long)info.LogicalBytes;
-            using var chdStream = new ChdReadStream(wrapper, totalLength);
-
-            await CompressAsync(chdStream, output, magic: magic, version: version, isLz4: isLz4, progress: progress, ct: ct);
-        }
-        else if (info.SourceType == ChdSourceType.ISO)
-        {
-            long totalLength = (long)(info?.Tracks?[0]?.Frames ?? 0) * 2048;
-            using var chdStream = new ChdCdReadStream(wrapper, totalLength, info?.Tracks?[0]?.TrackType ?? default);
-
-            await CompressAsync(chdStream, output, magic: magic, version: version, isLz4: isLz4, progress: progress, ct: ct);
-        }
-        else
-        {
-            string trackType = info?.Tracks?[0]?.TrackType ?? Loc.S.LabelUnknown;
-
-            throw new NotSupportedException(Loc.S.ErrChdNotConvertibleToCso(info?.SourceType, info?.TrackCount, trackType));
-        }
+        await CompressAsync(chdStream, output, magic: magic, version: version, isLz4: isLz4, progress: progress, ct: ct);
     }
 
     public async Task<bool> CompressToChdAsync(string isoPath, string chdPath, string compression = "zlib", IProgress<ProgressInfo>? progress = null, CancellationToken ct = default)
@@ -531,14 +318,8 @@ public class CsoService
             await _chdman.ExtractRawAsync(chdPath, isoPath, progress, ct);
         else if (info.SourceType == ChdSourceType.ISO)
         {
-            using var wrapper = new LibChdrWrapper();
-            var err = wrapper.Open(chdPath);
-
-            if (err != ChdrError.CHDERR_NONE)
-                throw new InvalidDataException(Loc.S.ErrChdOpenFailed(LibChdrWrapper.GetErrorString(err)));
-
-            long totalLength = (long)(info?.Tracks?[0]?.Frames ?? 0) * 2048;
-            using var chdStream = new ChdCdReadStream(wrapper, totalLength, info?.Tracks?[0]?.TrackType ?? string.Empty);
+            using var chdStream = ChdIsoStreamFactory.TryOpen(chdPath, info)!;
+            long totalLength = chdStream.Length;
             await using var outputStream = File.Create(isoPath);
             var buffer = new byte[1 << 20];
             long written = 0;

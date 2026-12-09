@@ -12,6 +12,7 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
 {
     private const string IsoExtension = ".iso";
     private const string PkgExtension = ".pkg";
+    private const string IsoFormatName = "PS3 ISO";
 
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
@@ -70,7 +71,7 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
     protected override Task<IBrowserSession> OpenSessionAsync(string path) => Task.Run(() =>
     {
         bool isIso = Path.GetExtension(path).Equals(IsoExtension, StringComparison.OrdinalIgnoreCase);
-        return isIso ? (IBrowserSession)Ps3IsoBrowserSession.Open(path) : Ps3PkgBrowserSession.Open(path);
+        return isIso ? (IBrowserSession)IsoBrowserSession.Open(path, IsoFormatName) : Ps3PkgBrowserSession.Open(path);
     });
 
     protected override string? PrepareSave(IBrowserSession session, IReadOnlyList<BrowserFile> files, bool decrypted)

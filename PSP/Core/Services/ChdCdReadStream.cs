@@ -2,7 +2,7 @@
 
 namespace PSP.Core.Services;
 
-public class ChdCdReadStream(LibChdrWrapper wrapper, long totalLength, string? trackType = null) : Stream
+public class ChdCdReadStream(LibChdrWrapper wrapper, long totalLength, string? trackType = null, bool ownsWrapper = false) : Stream
 {
     private const int PhysicalFrameSize = 2448;
     private const int LogicalSectorSize = 2048;
@@ -70,7 +70,12 @@ public class ChdCdReadStream(LibChdrWrapper wrapper, long totalLength, string? t
     protected override void Dispose(bool disposing)
     {
         if (disposing)
+        {
             _currentHunk = null;
+
+            if (ownsWrapper)
+                wrapper.Dispose();
+        }
 
         base.Dispose(disposing);
     }

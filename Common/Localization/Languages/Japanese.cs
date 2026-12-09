@@ -166,7 +166,6 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrBitstreamTooShort => "ビットストリームが想定より短いです。";
     public override string ErrBlockDecompressFailed(object? arg0) => $"ブロック {arg0} の解凍に失敗";
     public override string ErrBlockLz4DecodeFailed(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5, object? arg6, object? arg7) => $"ブロック {arg0}/{arg1} のLZ4デコードに失敗: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}, UncompressedSize={arg6}, BlockSize={arg7}";
-    public override string ErrBlockLz4DecodeFailedShort(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"ブロック {arg0}/{arg1} のLZ4デコードに失敗: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}";
     public override string ErrBootBinSize => "boot.binのサイズが正しくありません (0x440バイトである必要があります)。";
     public override string ErrBpsCommandLengthOutOfRange => "パッチコマンドの長さが対象ファイルの範囲を超えています。パッチファイルが破損しているか、元ファイルが一致しません。";
     public override string ErrBpsMetadataSizeInvalid => "BPSメタデータのサイズが無効です。";
@@ -759,6 +758,14 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePs3DownloadPath => "PKGを保存する出力フォルダを指定します。フォルダをドラッグするか、右のボタンで選んでください。PKGは<コンテンツID>.pkgで保存され、RAPがある場合は同じ名前の.rapも隣に保存されます。";
     public override string GuidePs3DownloadSearch => "タイトルIDまたはゲーム名でPS3の一覧を検索し、中央のコンボボックスで地域を選びます。Enterキーまたは「検索」ボタンで検索し、地域を変えるとすぐに再検索されます。一覧の読み込み中は検索できない場合があります。";
     public override string GuidePs3DownloadStart => "開始を押すと、チェックした項目を元のPKGのままダウンロードします。チェックがない、またはフォルダが未指定の場合は開始せず、ログでお知らせします。完了するとチェックがすべて外れ、出力フォルダが開きます。";
+    public override string GuidePspBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、PSPのISO、CSO、ZSO、CHDファイルを1つ選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
+    public override string GuidePspBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
+    public override string GuidePspBrowserContent => "PSPのISO、CSO、ZSO、CHDファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
+    public override string GuidePspBrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
+    public override string GuidePspBrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
+    public override string GuidePspBrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
+    public override string GuidePspBrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
+    public override string GuidePspBrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
     public override string GuidePspButtons => "ファイルを追加・フォルダーを追加ボタンでもリストに追加できます。選択削除は選んだ行だけを、クリアはリスト全体を消します。行を右クリックすると、ファイルのあるフォルダーを開けます。";
     public override string GuidePspConverterList => "ISO、CSO、ZSO、CHD のファイルやフォルダーをここにドラッグしてください。各行で、現在の形式以外から変換先の形式を選べます。";
     public override string GuidePspConverterStart => "開始を押すとリストを順に変換します。結果は元ファイルと同じフォルダーに拡張子だけを変えた名前で保存され、同じ名前がすでにある場合は新しい名前になります。失敗したファイルはログに残り、キャンセルで止めると作成中のファイルは削除されます。";
@@ -994,6 +1001,7 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropPatchFile => "パッチファイルをドラッグ&ドロップしてください";
     public override string HintDropPkgFile => "PKGファイルをここにドラッグ&ドロップしてください";
     public override string HintDropPs3BrowserFile => "PS3 ISO/PKGファイルをここにドラッグ&ドロップしてください";
+    public override string HintDropPspBrowserFile => "PSP の ISO、CSO、ZSO、CHD ファイルをここにドラッグ&ドロップしてください";
     public override string HintDropSourceNsp => "元のNSP/NSZファイルをドラッグ&ドロップしてください";
     public override string HintDropSwitchBrowserFile => "本編・アップデート・DLC(NSP、NSZ、XCI、XCZ)ファイルをまとめてここにドラッグ&ドロップしてください";
     public override string HintDropVitaFiles => "PS Vitaファイル (pkg, zip)/フォルダーをここにドラッグ&ドロップしてください";

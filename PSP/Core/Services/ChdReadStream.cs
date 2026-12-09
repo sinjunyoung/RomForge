@@ -2,7 +2,7 @@
 
 namespace PSP.Core.Services;
 
-public class ChdReadStream(LibChdrWrapper wrapper, long totalLength) : Stream
+public class ChdReadStream(LibChdrWrapper wrapper, long totalLength, bool ownsWrapper = false) : Stream
 {
     private byte[]? _currentHunk;
     private uint _cachedHunkIndex = uint.MaxValue;
@@ -59,7 +59,12 @@ public class ChdReadStream(LibChdrWrapper wrapper, long totalLength) : Stream
     protected override void Dispose(bool disposing)
     {
         if (disposing)
+        {
             _currentHunk = null;
+
+            if (ownsWrapper)
+                wrapper.Dispose();
+        }
 
         base.Dispose(disposing);
     }

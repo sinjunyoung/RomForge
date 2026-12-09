@@ -10,6 +10,8 @@ public class PSPMainViewModel : MultiToolTabViewModel
 
     public ConverterViewModel ConverterVM { get; } = new();
 
+    public BrowserMainViewModel BrowserVM { get; } = new();
+
 
     public event EventHandler? RunNavigatePackingSettings;
 
@@ -20,6 +22,7 @@ public class PSPMainViewModel : MultiToolTabViewModel
         Tools.Add(PackingVM);
         Tools.Add(UnPackingVM);
         Tools.Add(ConverterVM);
+        Tools.Add(BrowserVM);
 
         InitializeMultiTools();
     }

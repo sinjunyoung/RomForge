@@ -1,16 +1,15 @@
 using Common.Localization;
-using PS3.Core.Models;
+using Common.Models;
 using System.Buffers;
 using System.Buffers.Binary;
 using System.Text;
 
-namespace PS3.Core.Services;
+namespace Common.Services;
 
-public sealed class Ps3IsoReader : IDisposable
+public sealed class IsoReader : IDisposable
 {
     public const int SectorSize = 2048;
 
-    private const string FormatName = "PS3 ISO";
     private const long DescriptorOffset = 16L * SectorSize;
     private const int MaxDepth = 64;
     private const int MaxEntries = 1_000_000;
@@ -20,51 +19,49 @@ public sealed class Ps3IsoReader : IDisposable
     private const byte DirectoryFlag = 0x02;
     private const byte MultiExtentFlag = 0x80;
 
-    private readonly FileStream _file;
+    private readonly Stream _stream;
     private readonly Lock _sync = new();
 
-    public IReadOnlyList<Ps3IsoEntry> Entries { get; }
+    public IReadOnlyList<IsoEntry> Entries { get; }
 
-    private Ps3IsoReader(FileStream file, IReadOnlyList<Ps3IsoEntry> entries)
+    private IsoReader(Stream stream, IReadOnlyList<IsoEntry> entries)
     {
-        _file = file;
+        _stream = stream;
         Entries = entries;
     }
 
-    public static Ps3IsoReader Open(string path)
+    public static IsoReader Open(Stream stream, string formatName)
     {
-        var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16, FileOptions.RandomAccess);
-
         try
         {
             var descriptor = new byte[SectorSize];
 
-            if (file.Length < DescriptorOffset + SectorSize)
-                throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+            if (stream.Length < DescriptorOffset + SectorSize)
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
-            file.Position = DescriptorOffset;
-            file.ReadExactly(descriptor);
+            stream.Position = DescriptorOffset;
+            stream.ReadExactly(descriptor);
 
             if (descriptor[0] != 1 || !descriptor.AsSpan(1, 5).SequenceEqual("CD001"u8) || BinaryPrimitives.ReadUInt16LittleEndian(descriptor.AsSpan(128)) != SectorSize)
-                throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
             var root = descriptor.AsSpan(156, MinRecordSize);
             uint rootLba = BinaryPrimitives.ReadUInt32LittleEndian(root[2..]);
             uint rootSize = BinaryPrimitives.ReadUInt32LittleEndian(root[10..]);
-            var entries = new List<Ps3IsoEntry>();
+            var entries = new List<IsoEntry>();
 
-            ReadDirectory(file, rootLba, rootSize, string.Empty, 0, entries);
+            ReadDirectory(stream, rootLba, rootSize, string.Empty, 0, entries, formatName);
 
-            return new Ps3IsoReader(file, entries);
+            return new IsoReader(stream, entries);
         }
         catch
         {
-            file.Dispose();
+            stream.Dispose();
             throw;
         }
     }
 
-    public void CopyTo(Ps3IsoEntry entry, Stream destination, Action<long>? onProgress)
+    public void CopyTo(IsoEntry entry, Stream destination, Action<long>? onProgress)
     {
         var buffer = ArrayPool<byte>.Shared.Rent(CopyChunkSize);
 
@@ -74,13 +71,13 @@ public sealed class Ps3IsoReader : IDisposable
             {
                 foreach (var extent in entry.Extents)
                 {
-                    _file.Position = extent.Offset;
+                    _stream.Position = extent.Offset;
 
                     long remaining = extent.Length;
 
                     while (remaining > 0)
                     {
-                        int read = _file.Read(buffer, 0, (int)Math.Min(CopyChunkSize, remaining));
+                        int read = _stream.Read(buffer, 0, (int)Math.Min(CopyChunkSize, remaining));
 
                         if (read <= 0)
                             throw new EndOfStreamException();
@@ -98,24 +95,24 @@ public sealed class Ps3IsoReader : IDisposable
         }
     }
 
-    public void Dispose() => _file.Dispose();
+    public void Dispose() => _stream.Dispose();
 
-    private static void ReadDirectory(FileStream file, uint lba, uint size, string prefix, int depth, List<Ps3IsoEntry> entries)
+    private static void ReadDirectory(Stream stream, uint lba, uint size, string prefix, int depth, List<IsoEntry> entries, string formatName)
     {
         long offset = lba * (long)SectorSize;
 
         if (size == 0)
             return;
 
-        if (size > MaxDirectorySize || offset + size > file.Length)
-            throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+        if (size > MaxDirectorySize || offset + size > stream.Length)
+            throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
         var data = new byte[size];
 
-        file.Position = offset;
-        file.ReadExactly(data);
+        stream.Position = offset;
+        stream.ReadExactly(data);
 
-        List<Ps3IsoExtent>? pending = null;
+        List<IsoExtent>? pending = null;
         string? pendingPath = null;
         int position = 0;
 
@@ -130,7 +127,7 @@ public sealed class Ps3IsoReader : IDisposable
             }
 
             if (recordLength < MinRecordSize || position + recordLength > data.Length)
-                throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
             var record = data.AsSpan(position, recordLength);
 
@@ -139,7 +136,7 @@ public sealed class Ps3IsoReader : IDisposable
             int nameLength = record[32];
 
             if (33 + nameLength > recordLength)
-                throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
             if (nameLength == 1 && record[33] <= 1)
                 continue;
@@ -163,9 +160,9 @@ public sealed class Ps3IsoReader : IDisposable
             if ((flags & DirectoryFlag) != 0)
             {
                 if (depth >= MaxDepth)
-                    throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+                    throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
-                ReadDirectory(file, extentLba, extentSize, path, depth + 1, entries);
+                ReadDirectory(stream, extentLba, extentSize, path, depth + 1, entries, formatName);
                 continue;
             }
 
@@ -175,15 +172,15 @@ public sealed class Ps3IsoReader : IDisposable
                 pendingPath = path;
             }
 
-            pending.Add(new Ps3IsoExtent(extentLba * (long)SectorSize, extentSize));
+            pending.Add(new IsoExtent(extentLba * (long)SectorSize, extentSize));
 
             if ((flags & MultiExtentFlag) != 0)
                 continue;
 
             if (entries.Count >= MaxEntries)
-                throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
-            entries.Add(new Ps3IsoEntry(path, pending.Sum(e => e.Length), pending));
+            entries.Add(new IsoEntry(path, pending.Sum(e => e.Length), pending));
 
             pending = null;
             pendingPath = null;

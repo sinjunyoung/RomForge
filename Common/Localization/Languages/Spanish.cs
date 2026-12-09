@@ -166,7 +166,6 @@ public sealed class Spanish : LocalizedStrings
     public override string ErrBitstreamTooShort => "El flujo de bits es más corto de lo esperado.";
     public override string ErrBlockDecompressFailed(object? arg0) => $"Error al descomprimir el bloque {arg0}";
     public override string ErrBlockLz4DecodeFailed(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5, object? arg6, object? arg7) => $"Error de decodificación LZ4 del bloque {arg0}/{arg1}: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}, UncompressedSize={arg6}, BlockSize={arg7}";
-    public override string ErrBlockLz4DecodeFailedShort(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"Error de decodificación LZ4 del bloque {arg0}/{arg1}: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}";
     public override string ErrBootBinSize => "El tamaño de boot.bin no es válido (debe ser de 0x440 bytes).";
     public override string ErrBpsCommandLengthOutOfRange => "La longitud de un comando del parche está fuera del rango del archivo de destino. El archivo de parche está dañado o el archivo original no coincide.";
     public override string ErrBpsMetadataSizeInvalid => "El tamaño de los metadatos BPS no es válido.";
@@ -759,6 +758,14 @@ public sealed class Spanish : LocalizedStrings
     public override string GuidePs3DownloadPath => "Indica la carpeta donde se guardan los PKG. Arrastra una carpeta aquí o elígela con el botón de la derecha. Cada PKG se guarda como <ID de contenido>.pkg, y si hay un RAP se guarda a su lado un .rap con el mismo nombre.";
     public override string GuidePs3DownloadSearch => "Busca en el catálogo de PS3 por ID de título o nombre del juego y elige una región en la lista central. Pulsa Intro o el botón Buscar para buscar; al cambiar la región se vuelve a buscar. Puede que la búsqueda no funcione mientras se carga la lista.";
     public override string GuidePs3DownloadStart => "Iniciar descarga todos los elementos marcados como PKG original. Si no hay nada marcado o no se ha indicado la carpeta, no se inicia y el registro te lo avisa. Al terminar se desmarca todo y se abre la carpeta de salida.";
+    public override string GuidePspBrowserAdd => "Añadir archivo abre un selector donde puedes elegir un archivo PSP ISO, CSO, ZSO o CHD. Al abrir un archivo nuevo, se cierra el que estaba abierto.";
+    public override string GuidePspBrowserClear => "Vaciar cierra el archivo abierto y vacía el árbol de carpetas y la lista. Solo se puede usar con un archivo abierto.";
+    public override string GuidePspBrowserContent => "Arrastra aquí un archivo PSP ISO, CSO, ZSO o CHD, o ábrelo con el botón Añadir archivo de abajo. Solo se puede abrir un archivo a la vez. Al abrirlo, a la izquierda aparece el árbol de carpetas y a la derecha los archivos de la carpeta seleccionada.";
+    public override string GuidePspBrowserList => "Abre una carpeta con doble clic o con Enter. La casilla del principio elige los elementos que guardar, y la de arriba marca o desmarca todos los elementos de la carpeta actual. Con clic derecho sobre un elemento puedes guardarlo con otro nombre.";
+    public override string GuidePspBrowserNav => "Usa los botones Atrás, Adelante y Subir para moverte entre carpetas; en el centro se muestra la ruta actual. Escribe en el cuadro de búsqueda de la derecha para buscar en la lista, y el número de elementos marcados aparece en el extremo derecho. En la lista también puedes moverte con Alt+←/→/↑ o Retroceso.";
+    public override string GuidePspBrowserSaveAll => "Guardar todo guarda todos los archivos del archivo abierto. Elige una carpeta de destino y el progreso aparece en la barra de abajo. Solo se puede usar con un archivo abierto.";
+    public override string GuidePspBrowserSaveChecked => "Guardar seleccionados guarda solo los elementos marcados. Si marcaste un único archivo, se pide nombre y ubicación; si marcaste varios elementos o una carpeta, eliges una carpeta de destino. Solo se puede usar cuando hay elementos marcados.";
+    public override string GuidePspBrowserUncheck => "Desmarcar todo quita todas las marcas. Solo se puede usar cuando hay elementos marcados.";
     public override string GuidePspButtons => "También puede usar Añadir archivo y Añadir carpeta para llenar la lista. Eliminar selección quita solo las filas seleccionadas y Vaciar vacía toda la lista. Haga clic derecho en una fila para abrir la carpeta que contiene el archivo.";
     public override string GuidePspConverterList => "Arrastre aquí archivos ISO, CSO, ZSO o CHD, o carpetas. En cada fila puede elegir el formato al que convertir entre los formatos distintos del actual del archivo.";
     public override string GuidePspConverterStart => "Pulse Iniciar para convertir la lista por orden. Cada resultado se guarda en la carpeta del archivo de origen cambiando solo la extensión, y si ese nombre ya existe se usa uno nuevo. Los fallos quedan registrados en el registro, y si detiene con Cancelar, el archivo que se estaba creando se elimina.";
@@ -994,6 +1001,7 @@ public sealed class Spanish : LocalizedStrings
     public override string HintDropPatchFile => "Arrastra y suelta un archivo de parche";
     public override string HintDropPkgFile => "Arrastra y suelta un archivo PKG aquí";
     public override string HintDropPs3BrowserFile => "Arrastra y suelta un archivo PS3 ISO/PKG aquí";
+    public override string HintDropPspBrowserFile => "Arrastra y suelta aquí un archivo PSP ISO, CSO, ZSO o CHD";
     public override string HintDropSourceNsp => "Arrastra y suelta el archivo NSP/NSZ de origen";
     public override string HintDropSwitchBrowserFile => "Arrastra y suelta aquí juntos el juego base, la actualización y los DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Arrastra y suelta archivos (pkg, zip)/carpetas de PS Vita aquí";

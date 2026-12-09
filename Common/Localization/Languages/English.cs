@@ -166,7 +166,6 @@ public sealed class English : LocalizedStrings
     public override string ErrBitstreamTooShort => "The bitstream is shorter than expected.";
     public override string ErrBlockDecompressFailed(object? arg0) => $"Failed to decompress block {arg0}";
     public override string ErrBlockLz4DecodeFailed(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5, object? arg6, object? arg7) => $"Block {arg0}/{arg1} LZ4 decode failed: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}, UncompressedSize={arg6}, BlockSize={arg7}";
-    public override string ErrBlockLz4DecodeFailedShort(object? arg0, object? arg1, object? arg2, object? arg3, object? arg4, object? arg5) => $"Block {arg0}/{arg1} LZ4 decode failed: blockLen={arg2}, offset={arg3}, nextOffset={arg4}, IndexShift={arg5}";
     public override string ErrBootBinSize => "The boot.bin size is invalid (it must be 0x440 bytes).";
     public override string ErrBpsCommandLengthOutOfRange => "The length of a patch command is outside the target file range. The patch file is corrupted or the source file does not match.";
     public override string ErrBpsMetadataSizeInvalid => "The BPS metadata size is invalid.";
@@ -759,6 +758,14 @@ public sealed class English : LocalizedStrings
     public override string GuidePs3DownloadPath => "Set the folder where the PKG files are saved. Drag a folder here or pick one with the button on the right. Each PKG is saved as <Content ID>.pkg, and a .rap with the same name is saved next to it when one is available.";
     public override string GuidePs3DownloadSearch => "Search the PS3 catalog by title ID or game name, and pick a region in the middle box. Press Enter or the Search button to search; changing the region searches again. Searching may not work while the list is still loading.";
     public override string GuidePs3DownloadStart => "Start downloads every checked item as the original PKG. If nothing is checked or the folder is not set, it does not start and tells you in the log. When it finishes the checks are cleared and the output folder opens.";
+    public override string GuidePspBrowserAdd => "Add file opens a file picker where you choose one PSP ISO, CSO, ZSO or CHD file. Opening a new file closes the one that was open.";
+    public override string GuidePspBrowserClear => "Clear closes the open file and empties the folder tree and the list. It can only be used while a file is open.";
+    public override string GuidePspBrowserContent => "Drag a PSP ISO, CSO, ZSO or CHD file here, or open it with the Add file button below. Only one file can be opened at a time. Once opened, the folder tree appears on the left and the files of the selected folder on the right.";
+    public override string GuidePspBrowserList => "Open a folder by double-clicking it or pressing Enter. Use the checkbox at the front to pick items to save, and the top checkbox selects or clears every item in the current folder. Right-click an item to save it under another name.";
+    public override string GuidePspBrowserNav => "Use the back, forward and up buttons to move between folders; the current path is shown in the middle. Type in the search box on the right to search the list, and the number of checked items appears at the far right. In the list you can also move with Alt+←/→/↑ or Backspace.";
+    public override string GuidePspBrowserSaveAll => "Save all saves every file inside the opened file. Pick a destination folder and the progress appears on the bar below. It can only be used while a file is open.";
+    public override string GuidePspBrowserSaveChecked => "Save checked saves only the checked items. If you checked just one file, it asks for a name and location; if you checked several items or a folder, you pick a destination folder. It can only be used when something is checked.";
+    public override string GuidePspBrowserUncheck => "Uncheck all clears every checked item. It can only be used when something is checked.";
     public override string GuidePspButtons => "You can also use Add File and Add Folder to fill the list. Delete selected removes only the selected rows and Clear empties the whole list. Right-click a row to open the folder that contains the file.";
     public override string GuidePspConverterList => "Drag ISO, CSO, ZSO or CHD files, or folders, here. In each row you can pick the format to convert to from the formats other than the file's current one.";
     public override string GuidePspConverterStart => "Press Start to convert the list in order. Each result is saved in the source file's folder with only the extension changed, and a new name is used if that name already exists. Failures are recorded in the log, and if you stop with Cancel, the file being created is deleted.";
@@ -994,6 +1001,7 @@ public sealed class English : LocalizedStrings
     public override string HintDropPatchFile => "Drag and drop a patch file";
     public override string HintDropPkgFile => "Drag & drop a PKG file here";
     public override string HintDropPs3BrowserFile => "Drag & drop a PS3 ISO/PKG file here";
+    public override string HintDropPspBrowserFile => "Drag & drop a PSP ISO, CSO, ZSO or CHD file here";
     public override string HintDropSourceNsp => "Drag and drop the source NSP/NSZ file";
     public override string HintDropSwitchBrowserFile => "Drag & drop the base game, update and DLC files (NSP, NSZ, XCI, XCZ) together here";
     public override string HintDropVitaFiles => "Drag and drop PS Vita files (pkg, zip)/folders here";
