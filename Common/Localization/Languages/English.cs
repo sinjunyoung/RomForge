@@ -741,6 +741,14 @@ public sealed class English : LocalizedStrings
     public override string GuidePc98Patch => "Select the patch. Drag a folder or a ZIP/IPS file here, or click to choose from the menu.";
     public override string GuidePc98Source => "Select the source disk image. Drag an HDI, NHD or THD file here, or click to browse.";
     public override string GuidePc98Start => "Press Start to create the patched image in an output folder next to the source file. The folder opens when it finishes.";
+    public override string GuidePs3BrowserAdd => "Add file opens a file picker where you choose one PS3 ISO/PKG file. Opening a new file closes the one that was open.";
+    public override string GuidePs3BrowserClear => "Clear closes the open file and empties the folder tree and the list. It can only be used while a file is open.";
+    public override string GuidePs3BrowserContent => "Drag a PS3 ISO/PKG file here, or open it with the Add file button below. Only one file can be opened at a time. Once opened, the folder tree appears on the left and the files of the selected folder on the right.";
+    public override string GuidePs3BrowserList => "Open a folder by double-clicking it or pressing Enter. Use the checkbox at the front to pick items to save, and the top checkbox selects or clears every item in the current folder. Right-click an item to save it under another name.";
+    public override string GuidePs3BrowserNav => "Use the back, forward and up buttons to move between folders; the current path is shown in the middle. Type in the search box on the right to search the list, and the number of checked items appears at the far right. In the list you can also move with Alt+←/→/↑ or Backspace.";
+    public override string GuidePs3BrowserSaveAll => "Save all saves every file inside the opened file. Pick a destination folder and the progress appears on the bar below. It can only be used while a file is open.";
+    public override string GuidePs3BrowserSaveChecked => "Save checked saves only the checked items. If you checked just one file, it asks for a name and location; if you checked several items or a folder, you pick a destination folder. It can only be used when something is checked.";
+    public override string GuidePs3BrowserUncheck => "Uncheck all clears every checked item. It can only be used when something is checked.";
     public override string GuidePspButtons => "You can also use Add File and Add Folder to fill the list. Delete selected removes only the selected rows and Clear empties the whole list. Right-click a row to open the folder that contains the file.";
     public override string GuidePspConverterList => "Drag ISO, CSO, ZSO or CHD files, or folders, here. In each row you can pick the format to convert to from the formats other than the file's current one.";
     public override string GuidePspConverterStart => "Press Start to convert the list in order. Each result is saved in the source file's folder with only the extension changed, and a new name is used if that name already exists. Failures are recorded in the log, and if you stop with Cancel, the file being created is deleted.";
@@ -975,6 +983,7 @@ public sealed class English : LocalizedStrings
     public override string HintDropOrClickAudio => "Drag and drop or click to select an audio file";
     public override string HintDropPatchFile => "Drag and drop a patch file";
     public override string HintDropPkgFile => "Drag & drop a PKG file here";
+    public override string HintDropPs3BrowserFile => "Drag & drop a PS3 ISO/PKG file here";
     public override string HintDropSourceNsp => "Drag and drop the source NSP/NSZ file";
     public override string HintDropSwitchBrowserFile => "Drag & drop the base game, update and DLC files (NSP, NSZ, XCI, XCZ) together here";
     public override string HintDropVitaFiles => "Drag and drop PS Vita files (pkg, zip)/folders here";

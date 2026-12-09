@@ -195,6 +195,8 @@ public class LayoutConfig : ViewModelBase
 
     public bool ShowN3DS { get; set { SetProperty(ref field, value); } } = true;
 
+    public bool ShowPS3 { get; set { SetProperty(ref field, value); } } = true;
+
     public bool ShowPSVita { get; set { SetProperty(ref field, value); } } = true;
 
     public bool ShowPSP { get; set { SetProperty(ref field, value); } } = true;
@@ -210,6 +212,7 @@ public class LayoutConfig : ViewModelBase
         MainTabKey.WiiU => ShowWiiU,
         MainTabKey.Wii => ShowWii,
         MainTabKey.N3DS => ShowN3DS,
+        MainTabKey.PS3 => ShowPS3,
         MainTabKey.PSVita => ShowPSVita,
         MainTabKey.PSP => ShowPSP,
         MainTabKey.Util => ShowUtil,
@@ -227,6 +230,7 @@ public class LayoutConfig : ViewModelBase
             case MainTabKey.WiiU: ShowWiiU = value; break;
             case MainTabKey.Wii: ShowWii = value; break;
             case MainTabKey.N3DS: ShowN3DS = value; break;
+            case MainTabKey.PS3: ShowPS3 = value; break;
             case MainTabKey.PSVita: ShowPSVita = value; break;
             case MainTabKey.PSP: ShowPSP = value; break;
             case MainTabKey.Util: ShowUtil = value; break;

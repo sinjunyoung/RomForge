@@ -741,6 +741,14 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePc98Patch => "请指定补丁。可拖入文件夹或 ZIP/IPS 文件，也可点击后在弹出的菜单中选择。";
     public override string GuidePc98Source => "请指定原始磁盘映像。可拖入 HDI、NHD、THD 文件，或点击选择。";
     public override string GuidePc98Start => "点击开始后，会在原始文件所在文件夹的 output 文件夹中生成已打补丁的映像，完成后会自动打开该文件夹。";
+    public override string GuidePs3BrowserAdd => "点击添加文件会打开文件选择窗口，可以选择一个 PS3 ISO/PKG 文件。打开新文件时，原来打开的文件会被关闭。";
+    public override string GuidePs3BrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
+    public override string GuidePs3BrowserContent => "请把 PS3 ISO/PKG 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
+    public override string GuidePs3BrowserList => "双击文件夹或按 Enter 打开。用最前面的复选框选择要保存的项目，最上方的复选框会全选或取消当前文件夹中的所有项目。右键点击项目可以另存为。";
+    public override string GuidePs3BrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
+    public override string GuidePs3BrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
+    public override string GuidePs3BrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
+    public override string GuidePs3BrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
     public override string GuidePspButtons => "也可以用添加文件、添加文件夹按钮把文件加入列表。删除选中只删除选中的行，清空会清空整个列表。右键点击某一行可以打开文件所在的文件夹。";
     public override string GuidePspConverterList => "把 ISO、CSO、ZSO、CHD 文件或文件夹拖到这里。在每一行中，可以从当前格式以外的格式里选择要转换成的格式。";
     public override string GuidePspConverterStart => "点击开始后会依次转换列表。结果保存在源文件所在的文件夹中，只更改扩展名，如果已有同名文件则使用新名称。失败的文件会记录在日志中，用取消中止时会删除正在生成的文件。";
@@ -975,6 +983,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDropOrClickAudio => "请拖放或点击选择音频文件";
     public override string HintDropPatchFile => "请拖放补丁文件";
     public override string HintDropPkgFile => "请将 PKG 文件拖放到此处";
+    public override string HintDropPs3BrowserFile => "请将 PS3 ISO/PKG 文件拖放到此处";
     public override string HintDropSourceNsp => "请拖放原始 NSP/NSZ 文件";
     public override string HintDropSwitchBrowserFile => "请将本体、更新和 DLC(NSP、NSZ、XCI、XCZ)文件一起拖放到此处";
     public override string HintDropVitaFiles => "请将 PS Vita 文件 (pkg, zip)/文件夹拖放到此处";

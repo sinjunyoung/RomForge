@@ -172,6 +172,7 @@
     <ProjectReference Include="..\CD\CD.csproj" />
     <ProjectReference Include="..\NSW\NSW.csproj" />
     <ProjectReference Include="..\Patch\Patch.csproj" />
+    <ProjectReference Include="..\PS3\PS3.csproj" />
     <ProjectReference Include="..\PSP\PSP.csproj" />
     <ProjectReference Include="..\RomForge.Core\RomForge.Core.csproj" />
     <ProjectReference Include="..\Vita\Vita.csproj" />

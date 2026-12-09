@@ -741,6 +741,14 @@ public abstract class LocalizedStrings
     public abstract string GuidePc98Patch { get; }
     public abstract string GuidePc98Source { get; }
     public abstract string GuidePc98Start { get; }
+    public abstract string GuidePs3BrowserAdd { get; }
+    public abstract string GuidePs3BrowserClear { get; }
+    public abstract string GuidePs3BrowserContent { get; }
+    public abstract string GuidePs3BrowserList { get; }
+    public abstract string GuidePs3BrowserNav { get; }
+    public abstract string GuidePs3BrowserSaveAll { get; }
+    public abstract string GuidePs3BrowserSaveChecked { get; }
+    public abstract string GuidePs3BrowserUncheck { get; }
     public abstract string GuidePspButtons { get; }
     public abstract string GuidePspConverterList { get; }
     public abstract string GuidePspConverterStart { get; }
@@ -975,6 +983,7 @@ public abstract class LocalizedStrings
     public abstract string HintDropOrClickAudio { get; }
     public abstract string HintDropPatchFile { get; }
     public abstract string HintDropPkgFile { get; }
+    public abstract string HintDropPs3BrowserFile { get; }
     public abstract string HintDropSourceNsp { get; }
     public abstract string HintDropSwitchBrowserFile { get; }
     public abstract string HintDropVitaFiles { get; }

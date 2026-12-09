@@ -9,6 +9,7 @@ using CompressTab = RomForge.Controls.CompressTab;
 using ConvertTab = RomForge.Controls.ConvertTab;
 using N3DSTab = RomForge.Controls.N3DS.MainTab;
 using PatchTab = RomForge.Controls.Patch.MainTab;
+using PS3Tab = RomForge.Controls.PS3.MainTab;
 using PSPTab = RomForge.Controls.PSP.MainTab;
 using PSVitaTab = RomForge.Controls.PSVita.MainTab;
 using SettingsTab = RomForge.Controls.Settings.MainTab;
@@ -32,7 +33,6 @@ public static class MainTabBuilder
             };
 
             tab.SetBinding(UIElement.IsEnabledProperty, new Binding(nameof(MainViewModel.IsIdle)) { Source = viewModel });
-
             tabControl.Items.Add(tab);
         }
 
@@ -67,6 +67,7 @@ public static class MainTabBuilder
             text.Text = info.Title;
 
         var panel = new StackPanel { Orientation = Orientation.Horizontal };
+
         panel.Children.Add(icon);
         panel.Children.Add(text);
 
@@ -82,6 +83,7 @@ public static class MainTabBuilder
         MainTabKey.WiiU => new WiiUTab { DataContext = viewModel.GetTool(key) },
         MainTabKey.Wii => new WiiTab { DataContext = viewModel.GetTool(key) },
         MainTabKey.N3DS => new N3DSTab { DataContext = viewModel.GetTool(key) },
+        MainTabKey.PS3 => new PS3Tab { DataContext = viewModel.GetTool(key) },
         MainTabKey.PSVita => new PSVitaTab { DataContext = viewModel.GetTool(key) },
         MainTabKey.PSP => new PSPTab { DataContext = viewModel.GetTool(key) },
         MainTabKey.Util => new UtilTab { DataContext = viewModel.GetTool(key) },

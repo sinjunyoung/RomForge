@@ -741,6 +741,14 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePc98Patch => "パッチを指定してください。フォルダまたはZIP/IPSファイルをドラッグするか、クリックして表示されるメニューから選択できます。";
     public override string GuidePc98Source => "元のディスクイメージを指定してください。HDI、NHD、THDファイルをドラッグするか、クリックして選択します。";
     public override string GuidePc98Start => "開始を押すと、元ファイルのあるフォルダ内のoutputフォルダにパッチ済みイメージが作成され、完了するとそのフォルダが開きます。";
+    public override string GuidePs3BrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、PS3 ISO/PKGファイルを1つ選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
+    public override string GuidePs3BrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
+    public override string GuidePs3BrowserContent => "PS3 ISO/PKGファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
+    public override string GuidePs3BrowserList => "フォルダーはダブルクリックまたはEnterで開きます。先頭のチェックボックスで保存する項目を選び、一番上のチェックボックスは現在のフォルダーの項目をすべて選択・解除します。項目を右クリックすると名前を付けて保存できます。";
+    public override string GuidePs3BrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
+    public override string GuidePs3BrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
+    public override string GuidePs3BrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
+    public override string GuidePs3BrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
     public override string GuidePspButtons => "ファイルを追加・フォルダーを追加ボタンでもリストに追加できます。選択削除は選んだ行だけを、クリアはリスト全体を消します。行を右クリックすると、ファイルのあるフォルダーを開けます。";
     public override string GuidePspConverterList => "ISO、CSO、ZSO、CHD のファイルやフォルダーをここにドラッグしてください。各行で、現在の形式以外から変換先の形式を選べます。";
     public override string GuidePspConverterStart => "開始を押すとリストを順に変換します。結果は元ファイルと同じフォルダーに拡張子だけを変えた名前で保存され、同じ名前がすでにある場合は新しい名前になります。失敗したファイルはログに残り、キャンセルで止めると作成中のファイルは削除されます。";
@@ -975,6 +983,7 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropOrClickAudio => "音声ファイルをドラッグ&ドロップするかクリックしてください";
     public override string HintDropPatchFile => "パッチファイルをドラッグ&ドロップしてください";
     public override string HintDropPkgFile => "PKGファイルをここにドラッグ&ドロップしてください";
+    public override string HintDropPs3BrowserFile => "PS3 ISO/PKGファイルをここにドラッグ&ドロップしてください";
     public override string HintDropSourceNsp => "元のNSP/NSZファイルをドラッグ&ドロップしてください";
     public override string HintDropSwitchBrowserFile => "本編・アップデート・DLC(NSP、NSZ、XCI、XCZ)ファイルをまとめてここにドラッグ&ドロップしてください";
     public override string HintDropVitaFiles => "PS Vitaファイル (pkg, zip)/フォルダーをここにドラッグ&ドロップしてください";

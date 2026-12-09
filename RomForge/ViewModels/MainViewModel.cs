@@ -8,6 +8,7 @@ using RomForge.Core.UI.Guide;
 using RomForge.Core.UI.Helpers;
 using RomForge.Core.ViewModels;
 using RomForge.ViewModels.N3DS;
+using RomForge.ViewModels.PS3;
 using RomForge.ViewModels.PSP;
 using RomForge.ViewModels.PSVita;
 using RomForge.ViewModels.Settings;
@@ -71,6 +72,8 @@ public class MainViewModel : ToolTabViewModel
     public WiiMainViewModel WiiMainVM => field ??= new();
 
     public N3DSMainViewModel Main3DsVM => field ??= CreateN3DSVM();
+
+    public PS3MainViewModel PS3MainVM => field ??= new();
 
     public PSVitaMainViewModel PSVitaMainVM => field ??= new();
 
@@ -154,6 +157,7 @@ public class MainViewModel : ToolTabViewModel
         MainTabKey.WiiU => WiiUMainVM,
         MainTabKey.Wii => WiiMainVM,
         MainTabKey.N3DS => Main3DsVM,
+        MainTabKey.PS3 => PS3MainVM,
         MainTabKey.PSVita => PSVitaMainVM,
         MainTabKey.PSP => PSPMainVM,
         MainTabKey.Util => UtilMainVM,
@@ -260,9 +264,11 @@ public class MainViewModel : ToolTabViewModel
 
     public static void SetTaskbarProgress(double value, TaskbarItemProgressState state = TaskbarItemProgressState.Normal)
     {
-        if (Current == null) return;
+        if (Current == null) 
+            return;
 
         var dispatcher = Application.Current?.Dispatcher;
+
         if (dispatcher != null && !dispatcher.CheckAccess())
         {
             dispatcher.Invoke(() => SetTaskbarProgress(value, state));

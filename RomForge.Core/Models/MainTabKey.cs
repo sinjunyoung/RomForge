@@ -9,6 +9,7 @@ public enum MainTabKey
     WiiU,
     Wii,
     N3DS,
+    PS3,
     PSVita,
     PSP,
     Util,

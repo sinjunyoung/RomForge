@@ -16,6 +16,7 @@ public sealed class MainTabInfo(MainTabKey key, string iconPath, Func<string> ti
         new(MainTabKey.WiiU, "/Assets/Images/WiiU.png", () => "WiiU"),
         new(MainTabKey.Wii, "/Assets/Images/Wii.png", () => "Wii"),
         new(MainTabKey.N3DS, "/Assets/Images/3DS.png", () => "3DS"),
+        new(MainTabKey.PS3, "/Assets/Images/PS3.png", () => "PS3"),
         new(MainTabKey.PSVita, "/Assets/Images/Vita.png", () => "PS Vita"),
         new(MainTabKey.PSP, "/Assets/Images/PSP.png", () => "PSP"),
         new(MainTabKey.Util, "/Assets/Images/Utility.png", () => Loc.S.TabUtil, nameof(LocalizedStrings.TabUtil)),

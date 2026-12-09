@@ -741,6 +741,14 @@ public sealed class French : LocalizedStrings
     public override string GuidePc98Patch => "Sélectionnez le patch. Glissez un dossier ou un fichier ZIP/IPS, ou cliquez pour choisir dans le menu.";
     public override string GuidePc98Source => "Sélectionnez l’image disque source. Glissez un fichier HDI, NHD ou THD, ou cliquez pour parcourir.";
     public override string GuidePc98Start => "Appuyez sur le bouton de démarrage pour créer l’image patchée dans un dossier output à côté du fichier source ; il s’ouvre à la fin.";
+    public override string GuidePs3BrowserAdd => "Ajouter un fichier ouvre une fenêtre de sélection où vous pouvez choisir un fichier PS3 ISO/PKG. Ouvrir un nouveau fichier ferme celui qui était ouvert.";
+    public override string GuidePs3BrowserClear => "Vider ferme le fichier ouvert et vide l'arborescence et la liste. Utilisable uniquement lorsqu'un fichier est ouvert.";
+    public override string GuidePs3BrowserContent => "Faites glisser ici un fichier PS3 ISO/PKG, ou ouvrez-le avec le bouton Ajouter un fichier ci-dessous. Un seul fichier peut être ouvert à la fois. Une fois ouvert, l'arborescence des dossiers apparaît à gauche et les fichiers du dossier sélectionné à droite.";
+    public override string GuidePs3BrowserList => "Ouvrez un dossier par double-clic ou avec Entrée. La case au début de la ligne sélectionne les éléments à enregistrer, et celle du haut coche ou décoche tous les éléments du dossier actuel. Un clic droit sur un élément permet de l'enregistrer sous un autre nom.";
+    public override string GuidePs3BrowserNav => "Les boutons Précédent, Suivant et Dossier parent permettent de naviguer entre les dossiers ; le chemin actuel s'affiche au milieu. Saisissez du texte dans la zone de recherche à droite pour chercher dans la liste ; le nombre d'éléments cochés s'affiche tout à droite. Dans la liste, vous pouvez aussi naviguer avec Alt+←/→/↑ ou Retour arrière.";
+    public override string GuidePs3BrowserSaveAll => "Tout enregistrer enregistre tous les fichiers du fichier ouvert. Choisissez un dossier de destination et la progression s'affiche sur la barre ci-dessous. Utilisable uniquement lorsqu'un fichier est ouvert.";
+    public override string GuidePs3BrowserSaveChecked => "Enregistrer la sélection n'enregistre que les éléments cochés. Si un seul fichier est coché, le nom et l'emplacement sont demandés ; si plusieurs éléments ou un dossier sont cochés, vous choisissez un dossier de destination. Utilisable uniquement lorsque des éléments sont cochés.";
+    public override string GuidePs3BrowserUncheck => "Tout décocher retire toutes les coches. Utilisable uniquement lorsque des éléments sont cochés.";
     public override string GuidePspButtons => "Vous pouvez aussi utiliser Ajouter un fichier et Ajouter un dossier pour remplir la liste. Supprimer la sélection retire uniquement les lignes sélectionnées et Vider vide toute la liste. Faites un clic droit sur une ligne pour ouvrir le dossier qui contient le fichier.";
     public override string GuidePspConverterList => "Faites glisser ici des fichiers ISO, CSO, ZSO ou CHD, ou des dossiers. Sur chaque ligne, vous pouvez choisir le format de conversion parmi les formats autres que le format actuel du fichier.";
     public override string GuidePspConverterStart => "Appuyez sur Démarrer pour convertir la liste dans l’ordre. Chaque résultat est enregistré dans le dossier du fichier source avec seulement l’extension modifiée, et un nouveau nom est utilisé si ce nom existe déjà. Les échecs sont consignés dans le journal, et si vous arrêtez avec Annuler, le fichier en cours de création est supprimé.";
@@ -975,6 +983,7 @@ public sealed class French : LocalizedStrings
     public override string HintDropOrClickAudio => "Glissez-déposez ou cliquez pour choisir un fichier audio";
     public override string HintDropPatchFile => "Glissez-déposez un fichier de patch";
     public override string HintDropPkgFile => "Glissez-déposez un fichier PKG ici";
+    public override string HintDropPs3BrowserFile => "Glissez-déposez un fichier PS3 ISO/PKG ici";
     public override string HintDropSourceNsp => "Glissez-déposez le fichier NSP/NSZ source";
     public override string HintDropSwitchBrowserFile => "Glissez-déposez ici ensemble le jeu de base, la mise à jour et les DLC (NSP, NSZ, XCI, XCZ)";
     public override string HintDropVitaFiles => "Glissez-déposez des fichiers (pkg, zip)/dossiers PS Vita ici";

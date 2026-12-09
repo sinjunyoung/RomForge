@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CD", "CD\CD.csproj", "{4368
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vita", "Vita\Vita.csproj", "{1C5A962B-E04A-4B37-ABFE-864DE0F0664C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PS3", "PS3\PS3.csproj", "{CE0A7266-436B-41D3-9A69-B911CC20C986}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -87,6 +89,10 @@ Global
 		{1C5A962B-E04A-4B37-ABFE-864DE0F0664C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C5A962B-E04A-4B37-ABFE-864DE0F0664C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1C5A962B-E04A-4B37-ABFE-864DE0F0664C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE0A7266-436B-41D3-9A69-B911CC20C986}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE0A7266-436B-41D3-9A69-B911CC20C986}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE0A7266-436B-41D3-9A69-B911CC20C986}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE0A7266-436B-41D3-9A69-B911CC20C986}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

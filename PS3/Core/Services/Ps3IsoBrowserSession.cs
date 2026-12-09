@@ -1,0 +1,56 @@
+using Common.Models;
+using Common.Services;
+using PS3.Core.Models;
+
+namespace PS3.Core.Services;
+
+public sealed class Ps3IsoBrowserSession : IBrowserSession
+{
+    private readonly Ps3IsoReader _reader;
+    private readonly Dictionary<string, Ps3IsoEntry> _entries = new(StringComparer.OrdinalIgnoreCase);
+
+    public string IsoPath { get; }
+
+    public string? RootName { get; }
+
+    public IReadOnlyList<BrowserFile> Files { get; }
+
+    private Ps3IsoBrowserSession(string isoPath, Ps3IsoReader reader)
+    {
+        IsoPath = isoPath;
+        _reader = reader;
+        RootName = Path.GetFileNameWithoutExtension(isoPath);
+
+        foreach (var entry in reader.Entries)
+            _entries[entry.Path] = entry;
+
+        Files = [.. _entries.Values
+            .OrderBy(e => e.Path, StringComparer.OrdinalIgnoreCase)
+            .Select(e => new BrowserFile(e.Path, e.Size, e.Size, false))];
+    }
+
+    public static Ps3IsoBrowserSession Open(string isoPath)
+    {
+        var reader = Ps3IsoReader.Open(isoPath);
+
+        try
+        {
+            return new Ps3IsoBrowserSession(isoPath, reader);
+        }
+        catch
+        {
+            reader.Dispose();
+            throw;
+        }
+    }
+
+    public void Save(BrowserFile file, Stream destination, bool decrypted, Action<long>? onProgress)
+    {
+        if (!_entries.TryGetValue(file.Path, out var entry))
+            throw new FileNotFoundException(file.Path);
+
+        _reader.CopyTo(entry, destination, onProgress);
+    }
+
+    public void Dispose() => _reader.Dispose();
+}

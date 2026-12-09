@@ -741,6 +741,14 @@ public sealed class German : LocalizedStrings
     public override string GuidePc98Patch => "Wählen Sie den Patch aus. Ziehen Sie einen Ordner oder eine ZIP/IPS-Datei hierher oder klicken Sie und wählen Sie im Menü.";
     public override string GuidePc98Source => "Wählen Sie das Quell-Abbild aus. Ziehen Sie eine HDI-, NHD- oder THD-Datei hierher oder klicken Sie zum Durchsuchen.";
     public override string GuidePc98Start => "Mit dem Start-Button wird das gepatchte Abbild in einem Ordner output neben der Quelldatei erstellt; der Ordner öffnet sich danach.";
+    public override string GuidePs3BrowserAdd => "Datei hinzufügen öffnet einen Auswahldialog, in dem sich eine PS3-ISO- oder PKG-Datei wählen lässt. Beim Öffnen einer neuen Datei wird die bisherige geschlossen.";
+    public override string GuidePs3BrowserClear => "Leeren schließt die geöffnete Datei und leert Ordnerbaum und Liste. Nur nutzbar, solange eine Datei geöffnet ist.";
+    public override string GuidePs3BrowserContent => "Ziehen Sie eine PS3-ISO- oder PKG-Datei hierher oder öffnen Sie sie mit der Schaltfläche Datei hinzufügen unten. Es kann immer nur eine Datei geöffnet sein. Nach dem Öffnen erscheint links der Ordnerbaum und rechts die Dateien des gewählten Ordners.";
+    public override string GuidePs3BrowserList => "Ordner öffnen Sie per Doppelklick oder Enter. Das Kontrollkästchen am Zeilenanfang wählt Elemente zum Speichern aus, das obere wählt alle Elemente des aktuellen Ordners aus oder ab. Ein Rechtsklick auf ein Element ermöglicht Speichern unter einem anderen Namen.";
+    public override string GuidePs3BrowserNav => "Mit den Schaltflächen Zurück, Vor und Nach oben wechseln Sie zwischen Ordnern; in der Mitte steht der aktuelle Pfad. Eine Eingabe im Suchfeld rechts durchsucht die Liste, und die Anzahl der markierten Elemente erscheint ganz rechts. In der Liste geht es auch mit Alt+←/→/↑ oder Rücktaste.";
+    public override string GuidePs3BrowserSaveAll => "Alle speichern sichert alle Dateien in der geöffneten Datei. Wählen Sie einen Zielordner, der Fortschritt erscheint im Balken darunter. Nur nutzbar, solange eine Datei geöffnet ist.";
+    public override string GuidePs3BrowserSaveChecked => "Ausgewählte speichern sichert nur die angehakten Elemente. Ist nur eine Datei angehakt, werden Name und Ort abgefragt; bei mehreren Elementen oder einem Ordner wählen Sie einen Zielordner. Nur nutzbar, wenn etwas angehakt ist.";
+    public override string GuidePs3BrowserUncheck => "Auswahl aufheben entfernt alle Häkchen. Nur nutzbar, wenn etwas angehakt ist.";
     public override string GuidePspButtons => "Mit Datei hinzufügen und Ordner hinzufügen können Sie die Liste ebenfalls füllen. Auswahl löschen entfernt nur die ausgewählten Zeilen, Leeren leert die ganze Liste. Mit einem Rechtsklick auf eine Zeile öffnen Sie den Ordner, der die Datei enthält.";
     public override string GuidePspConverterList => "Ziehen Sie ISO-, CSO-, ZSO- oder CHD-Dateien oder Ordner hierher. In jeder Zeile können Sie das Zielformat aus den Formaten wählen, die nicht dem aktuellen Format der Datei entsprechen.";
     public override string GuidePspConverterStart => "Mit Starten wird die Liste der Reihe nach konvertiert. Jedes Ergebnis wird im Ordner der Quelldatei gespeichert, nur mit geänderter Dateiendung; existiert der Name bereits, wird ein neuer Name verwendet. Fehler werden im Protokoll festgehalten, und wenn Sie mit Abbrechen stoppen, wird die gerade erstellte Datei gelöscht.";
@@ -975,6 +983,7 @@ public sealed class German : LocalizedStrings
     public override string HintDropOrClickAudio => "Audiodatei ziehen und ablegen oder anklicken";
     public override string HintDropPatchFile => "Patch-Datei hierher ziehen und ablegen";
     public override string HintDropPkgFile => "PKG-Datei hierher ziehen und ablegen";
+    public override string HintDropPs3BrowserFile => "PS3-ISO- oder PKG-Datei hierher ziehen und ablegen";
     public override string HintDropSourceNsp => "Original-NSP/NSZ-Datei hierher ziehen und ablegen";
     public override string HintDropSwitchBrowserFile => "Basisspiel, Update und DLC (NSP, NSZ, XCI, XCZ) gemeinsam hierher ziehen und ablegen";
     public override string HintDropVitaFiles => "PS-Vita-Dateien (pkg, zip)/-Ordner hierher ziehen und ablegen";
