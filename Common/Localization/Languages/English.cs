@@ -444,6 +444,9 @@ public sealed class English : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "The source file is too short to perform the blockcheck.";
     public override string ErrProgramRomfsNotFound => "The program romfs was not found.";
     public override string ErrPs1GamesOnly => "Only PS1 games are supported.";
+    public override string ErrPs3EdatCorrupt => "Failed to decrypt the EDAT. The RAP file may not match, or the file may be corrupted.";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"A RAP file is required to decrypt: {arg0}.rap (put it in the PKG's folder or in raps.zip)";
+    public override string ErrPs3EdatUnsupported => "Compressed or SDAT EDAT files cannot be decrypted yet. Switch the save mode to Original.";
     public override string ErrPsvPatchDriveBlocked => "Google Drive blocked the download (quota exceeded or no access).";
     public override string ErrPsvPatchDriveEmptyFolder => "No files found in the Google Drive folder.";
     public override string ErrPsvPatchEmuPathRequired => "Specify the Vita3K root or the ux0 folder";
@@ -748,6 +751,7 @@ public sealed class English : LocalizedStrings
     public override string GuidePs3BrowserNav => "Use the back, forward and up buttons to move between folders; the current path is shown in the middle. Type in the search box on the right to search the list, and the number of checked items appears at the far right. In the list you can also move with Alt+←/→/↑ or Backspace.";
     public override string GuidePs3BrowserSaveAll => "Save all saves every file inside the opened file. Pick a destination folder and the progress appears on the bar below. It can only be used while a file is open.";
     public override string GuidePs3BrowserSaveChecked => "Save checked saves only the checked items. If you checked just one file, it asks for a name and location; if you checked several items or a folder, you pick a destination folder. It can only be used when something is checked.";
+    public override string GuidePs3BrowserSaveMode => "Choose how files are saved. The open padlock saves them decrypted (the default) and the closed padlock saves them exactly as stored in the PKG. Decrypting an EDAT file needs its RAP file: the <Content ID>.rap in the same folder as the PKG is used first, then raps.zip. Saving the original needs no RAP.";
     public override string GuidePs3BrowserUncheck => "Uncheck all clears every checked item. It can only be used when something is checked.";
     public override string GuidePspButtons => "You can also use Add File and Add Folder to fill the list. Delete selected removes only the selected rows and Clear empties the whole list. Right-click a row to open the folder that contains the file.";
     public override string GuidePspConverterList => "Drag ISO, CSO, ZSO or CHD files, or folders, here. In each row you can pick the format to convert to from the formats other than the file's current one.";

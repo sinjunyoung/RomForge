@@ -444,6 +444,9 @@ public sealed class Russian : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "Исходный файл слишком короткий для выполнения blockcheck.";
     public override string ErrProgramRomfsNotFound => "romfs программы не найден.";
     public override string ErrPs1GamesOnly => "Поддерживаются только игры PS1.";
+    public override string ErrPs3EdatCorrupt => "Не удалось расшифровать EDAT. Возможно, файл RAP не подходит или файл повреждён.";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"Для расшифровки нужен файл RAP: {arg0}.rap (поместите его в папку с PKG или в raps.zip)";
+    public override string ErrPs3EdatUnsupported => "Сжатые EDAT и SDAT пока нельзя расшифровать. Переключите режим сохранения на «Оригинал».";
     public override string ErrPsvPatchDriveBlocked => "Google Диск заблокировал загрузку (превышена квота или нет доступа).";
     public override string ErrPsvPatchDriveEmptyFolder => "В папке Google Диска файлы не найдены.";
     public override string ErrPsvPatchEmuPathRequired => "Укажите корень Vita3K или папку ux0";
@@ -748,6 +751,7 @@ public sealed class Russian : LocalizedStrings
     public override string GuidePs3BrowserNav => "Кнопками «Назад», «Вперёд» и «Вверх» переходите между папками; посередине показан текущий путь. Ввод в поле поиска справа ищет по списку, а число отмеченных элементов отображается в самом правом углу. В списке можно перемещаться и с помощью Alt+←/→/↑ или Backspace.";
     public override string GuidePs3BrowserSaveAll => "«Сохранить всё» сохраняет все файлы внутри открытого файла. После выбора папки назначения ход выполнения виден на полосе ниже. Доступно только при открытом файле.";
     public override string GuidePs3BrowserSaveChecked => "«Сохранить выбранные» сохраняет только отмеченные элементы. Если отмечен один файл, запрашиваются имя и расположение; если отмечено несколько элементов или папка, выбирается папка назначения. Доступно только при наличии отмеченных элементов.";
+    public override string GuidePs3BrowserSaveMode => "Выберите способ сохранения. Открытый замок сохраняет файлы расшифрованными (по умолчанию), закрытый — в том виде, в каком они лежат в PKG. Для расшифровки файла EDAT нужен его файл RAP: сначала ищется <Content ID>.rap в той же папке, что и PKG, затем raps.zip. При сохранении оригинала RAP не нужен.";
     public override string GuidePs3BrowserUncheck => "«Снять выбор» снимает все отметки. Доступно только при наличии отмеченных элементов.";
     public override string GuidePspButtons => "Заполнить список можно и кнопками «Добавить файл» и «Добавить папку». Кнопка «Удалить выбранное» убирает только выбранные строки, а «Очистить» очищает весь список. Щёлкните строку правой кнопкой, чтобы открыть папку с файлом.";
     public override string GuidePspConverterList => "Перетащите сюда файлы ISO, CSO, ZSO или CHD либо папки. В каждой строке можно выбрать формат, в который нужно конвертировать, из форматов, отличных от текущего формата файла.";

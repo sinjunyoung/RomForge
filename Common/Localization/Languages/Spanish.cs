@@ -444,6 +444,9 @@ public sealed class Spanish : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "El archivo de origen es demasiado corto para realizar el blockcheck.";
     public override string ErrProgramRomfsNotFound => "No se encontró el romfs del programa.";
     public override string ErrPs1GamesOnly => "Solo se admiten juegos de PS1.";
+    public override string ErrPs3EdatCorrupt => "No se pudo descifrar el EDAT. Puede que el archivo RAP no coincida o que el archivo esté dañado.";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"Se necesita un archivo RAP para descifrar: {arg0}.rap (colócalo en la carpeta del PKG o en raps.zip)";
+    public override string ErrPs3EdatUnsupported => "Los EDAT comprimidos o SDAT aún no se pueden descifrar. Cambia el modo de guardado a Original.";
     public override string ErrPsvPatchDriveBlocked => "Google Drive bloqueó la descarga (cuota excedida o sin acceso).";
     public override string ErrPsvPatchDriveEmptyFolder => "No se encontraron archivos en la carpeta de Google Drive.";
     public override string ErrPsvPatchEmuPathRequired => "Indique la raíz de Vita3K o la carpeta ux0";
@@ -748,6 +751,7 @@ public sealed class Spanish : LocalizedStrings
     public override string GuidePs3BrowserNav => "Usa los botones Atrás, Adelante y Subir para moverte entre carpetas; en el centro se muestra la ruta actual. Escribe en el cuadro de búsqueda de la derecha para buscar en la lista, y el número de elementos marcados aparece en el extremo derecho. En la lista también puedes moverte con Alt+←/→/↑ o Retroceso.";
     public override string GuidePs3BrowserSaveAll => "Guardar todo guarda todos los archivos del archivo abierto. Elige una carpeta de destino y el progreso aparece en la barra de abajo. Solo se puede usar con un archivo abierto.";
     public override string GuidePs3BrowserSaveChecked => "Guardar seleccionados guarda solo los elementos marcados. Si marcaste un único archivo, se pide nombre y ubicación; si marcaste varios elementos o una carpeta, eliges una carpeta de destino. Solo se puede usar cuando hay elementos marcados.";
+    public override string GuidePs3BrowserSaveMode => "Elige cómo se guardan los archivos. El candado abierto los guarda descifrados (por defecto) y el cerrado los guarda tal como están en el PKG. Descifrar un archivo EDAT requiere su archivo RAP: primero se usa el <ID de contenido>.rap de la misma carpeta que el PKG y después raps.zip. Guardar el original no necesita RAP.";
     public override string GuidePs3BrowserUncheck => "Desmarcar todo quita todas las marcas. Solo se puede usar cuando hay elementos marcados.";
     public override string GuidePspButtons => "También puede usar Añadir archivo y Añadir carpeta para llenar la lista. Eliminar selección quita solo las filas seleccionadas y Vaciar vacía toda la lista. Haga clic derecho en una fila para abrir la carpeta que contiene el archivo.";
     public override string GuidePspConverterList => "Arrastre aquí archivos ISO, CSO, ZSO o CHD, o carpetas. En cada fila puede elegir el formato al que convertir entre los formatos distintos del actual del archivo.";

@@ -1,9 +1,11 @@
+using System.Numerics;
+
 namespace PS3.Core.IO;
 
 public sealed class Ps3PkgDecryptStream(Stream source, long dataOffset, long length, IPs3PkgKeystream keystream, bool leaveOpen = false) : Stream
 {
     private const int BlockSize = 16;
-    private const int MaxChunk = 64 * 1024;
+    private const int MaxChunk = 1024 * 1024;
     private readonly byte[] _buffer = new byte[MaxChunk + BlockSize];
 
     private long _position;
@@ -90,9 +92,24 @@ public sealed class Ps3PkgDecryptStream(Stream source, long dataOffset, long len
         int skip = (int)(position % BlockSize);
         int blocks = (skip + data.Length + BlockSize - 1) / BlockSize;
 
-        keystream.Generate(firstBlock, blocks, _buffer.AsSpan(0, blocks * BlockSize));
+        keystream.Generate(firstBlock, blocks, _buffer.AsMemory(0, blocks * BlockSize));
 
-        for (int i = 0; i < data.Length; i++)
-            data[i] ^= _buffer[skip + i];
+        Xor(data, _buffer.AsSpan(skip, data.Length));
+    }
+
+    private static void Xor(Span<byte> data, ReadOnlySpan<byte> key)
+    {
+        int i = 0;
+
+        if (Vector.IsHardwareAccelerated)
+        {
+            int width = Vector<byte>.Count;
+
+            for (; i <= data.Length - width; i += width)
+                (new Vector<byte>(data[i..]) ^ new Vector<byte>(key[i..])).CopyTo(data[i..]);
+        }
+
+        for (; i < data.Length; i++)
+            data[i] ^= key[i];
     }
 }

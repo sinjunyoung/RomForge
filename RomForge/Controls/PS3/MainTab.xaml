@@ -6,6 +6,7 @@
              xmlns:d="http://schemas.expression/blend/2008" 
              xmlns:local="clr-namespace:RomForge.Controls.PS3"
              xmlns:controls="clr-namespace:RomForge.Controls"
+             xmlns:guide="clr-namespace:RomForge.Core.UI.Guide;assembly=RomForge.Core"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="1000">
     <Grid>
@@ -17,7 +18,23 @@
                         <TextBlock Text="{Binding Path=Current.TabFileBrowser, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </TabItem.Header>
-                <controls:FileBrowserControl DataContext="{Binding BrowserVM}" DropHint="{Binding Path=Current.HintDropPs3BrowserFile, Source={x:Static l:Loc.Instance}}" ShowLockColumn="False"/>
+                <controls:FileBrowserControl DataContext="{Binding BrowserVM}" DropHint="{Binding Path=Current.HintDropPs3BrowserFile, Source={x:Static l:Loc.Instance}}">
+                    <controls:FileBrowserControl.OptionsContent>
+                        <Grid Margin="5,0,5,5">
+                            <Border guide:GuideTarget.Key="PS3.Browser.SaveMode" HorizontalAlignment="Right" Background="#12FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="6" Height="36" IsEnabled="{Binding IsIdle}" Padding="10,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="White" Margin="0,0,10,0" Text="{Binding Path=Current.LabelPkgBrowserSaveMode, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
+                                    <RadioButton GroupName="Ps3BrowserSaveModeGroup" IsChecked="{Binding SaveDecrypted}" Margin="0,0,15,0" VerticalAlignment="Center" ToolTip="{Binding Path=Current.RadioPkgBrowserSaveDecrypted, Source={x:Static l:Loc.Instance}}">
+                                        <Image Source="/RomForge.Core;component/Assets/Images/Unlock.png" Width="20" Height="20"/>
+                                    </RadioButton>
+                                    <RadioButton GroupName="Ps3BrowserSaveModeGroup" IsChecked="{Binding SaveRaw}" VerticalAlignment="Center" ToolTip="{Binding Path=Current.RadioPkgBrowserSaveRaw, Source={x:Static l:Loc.Instance}}">
+                                        <Image Source="/RomForge.Core;component/Assets/Images/Lock.png" Width="20" Height="20"/>
+                                    </RadioButton>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </controls:FileBrowserControl.OptionsContent>
+                </controls:FileBrowserControl>
             </TabItem>
         </TabControl>
     </Grid>

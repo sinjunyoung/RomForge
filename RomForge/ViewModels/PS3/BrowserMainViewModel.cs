@@ -1,4 +1,5 @@
 using Common.Localization;
+using Common.Models;
 using Common.Services;
 using PS3.Core.Services;
 using RomForge.Core.UI.Guide;
@@ -16,6 +17,7 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
         new GuideStep("Browser.Content", () => Loc.S.GuidePs3BrowserContent, this, () => SourcePath != null),
         new GuideStep("Browser.Nav", () => Loc.S.GuidePs3BrowserNav),
         new GuideStep("Browser.List", () => Loc.S.GuidePs3BrowserList),
+        new GuideStep("PS3.Browser.SaveMode", () => Loc.S.GuidePs3BrowserSaveMode),
         new GuideStep("Browser.Add", () => Loc.S.GuidePs3BrowserAdd),
         new GuideStep("Browser.Clear", () => Loc.S.GuidePs3BrowserClear),
         new GuideStep("Browser.Uncheck", () => Loc.S.GuidePs3BrowserUncheck),
@@ -23,9 +25,27 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
         new GuideStep("Browser.SaveAll", () => Loc.S.GuidePs3BrowserSaveAll)
     ];
 
+    public bool SaveDecrypted
+    {
+        get;
+        set
+        {
+            if (SetProperty(ref field, value))
+                OnPropertyChanged(nameof(SaveRaw));
+        }
+    } = true;
+
+    public bool SaveRaw
+    {
+        get => !SaveDecrypted;
+        set => SaveDecrypted = !value;
+    }
+
     protected override string FormatName => "PS3 ISO/PKG";
 
     protected override string OpenFileFilter => "PS3 ISO/PKG (*.iso;*.pkg)|*.iso;*.pkg";
+
+    protected override bool DecryptOnSave => SaveDecrypted;
 
     protected override bool IsSupported(string path)
     {
@@ -38,4 +58,6 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
         bool isIso = Path.GetExtension(path).Equals(IsoExtension, StringComparison.OrdinalIgnoreCase);
         return isIso ? (IBrowserSession)Ps3IsoBrowserSession.Open(path) : Ps3PkgBrowserSession.Open(path);
     });
+
+    protected override string? PrepareSave(IBrowserSession session, IReadOnlyList<BrowserFile> files, bool decrypted) => decrypted && session is Ps3PkgBrowserSession pkg ? pkg.FindDecryptBlocker(files) : null;
 }

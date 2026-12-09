@@ -123,6 +123,23 @@ public sealed class Ps3PkgReader : IDisposable
         }
     }
 
+    public int ReadAt(Ps3PkgEntry entry, long position, byte[] buffer, int offset, int count)
+    {
+        if (position >= entry.Size)
+            return 0;
+
+        int length = (int)Math.Min(count, entry.Size - position);
+
+        lock (_sync)
+        {
+            var data = _pspData is not null && entry.UsesPspKey ? _pspData : _ps3Data;
+
+            data.Position = entry.DataOffset + position;
+
+            return data.Read(buffer, offset, length);
+        }
+    }
+
     public void Dispose()
     {
         _pspData?.Dispose();

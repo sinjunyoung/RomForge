@@ -1,38 +1,62 @@
 using System.Buffers.Binary;
-using System.Security.Cryptography;
 
 namespace PS3.Core.IO;
 
 public sealed class Ps3PkgDebugKeystream : IPs3PkgKeystream
 {
     private const int BlockSize = 16;
-    private const int InputSize = 64;
-    private const int HashSize = 20;
-    private const int CounterOffset = 56;
+    private const int ParallelThreshold = 8192;
+    private const int MinBlocksPerPartition = 4096;
 
-    private readonly byte[] _input = new byte[InputSize];
-    private readonly byte[] _hash = new byte[HashSize];
+    private readonly uint[] _prefix = new uint[8];
 
     public Ps3PkgDebugKeystream(ReadOnlySpan<byte> qaDigest)
     {
-        var first = qaDigest[..8];
-        var second = qaDigest.Slice(8, 8);
+        uint first = BinaryPrimitives.ReadUInt32BigEndian(qaDigest);
+        uint second = BinaryPrimitives.ReadUInt32BigEndian(qaDigest[4..]);
+        uint third = BinaryPrimitives.ReadUInt32BigEndian(qaDigest[8..]);
+        uint fourth = BinaryPrimitives.ReadUInt32BigEndian(qaDigest[12..]);
 
-        first.CopyTo(_input.AsSpan(0));
-        first.CopyTo(_input.AsSpan(8));
-        second.CopyTo(_input.AsSpan(16));
-        second.CopyTo(_input.AsSpan(24));
+        _prefix[0] = first;
+        _prefix[1] = second;
+        _prefix[2] = first;
+        _prefix[3] = second;
+        _prefix[4] = third;
+        _prefix[5] = fourth;
+        _prefix[6] = third;
+        _prefix[7] = fourth;
     }
 
-    public void Generate(long firstBlock, int blockCount, Span<byte> destination)
+    public void Generate(long firstBlock, int blockCount, Memory<byte> destination)
     {
-        for (int i = 0; i < blockCount; i++)
+        int partitions = blockCount < ParallelThreshold ? 1 : Math.Min(Environment.ProcessorCount, blockCount / MinBlocksPerPartition);
+
+        if (partitions <= 1)
         {
-            BinaryPrimitives.WriteUInt64BigEndian(_input.AsSpan(CounterOffset), (ulong)(firstBlock + i));
-            SHA1.HashData(_input, _hash);
-            _hash.AsSpan(0, BlockSize).CopyTo(destination.Slice(i * BlockSize, BlockSize));
+            Fill(firstBlock, 0, blockCount, destination.Span);
+
+            return;
         }
+
+        int perPartition = (blockCount + partitions - 1) / partitions;
+
+        Parallel.For(0, partitions, partition =>
+        {
+            int start = partition * perPartition;
+            int count = Math.Min(perPartition, blockCount - start);
+
+            if (count > 0)
+                Fill(firstBlock, start, count, destination.Span);
+        });
     }
 
     public void Dispose() { }
+
+    private void Fill(long firstBlock, int start, int count, Span<byte> destination)
+    {
+        Span<uint> schedule = stackalloc uint[Ps3PkgSha1.ScheduleSize];
+
+        for (int i = start; i < start + count; i++)
+            Ps3PkgSha1.WriteKeystreamBlock(_prefix, (ulong)(firstBlock + i), schedule, destination.Slice(i * BlockSize, BlockSize));
+    }
 }

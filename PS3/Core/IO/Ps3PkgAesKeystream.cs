@@ -19,7 +19,7 @@ public sealed class Ps3PkgAesKeystream : IPs3PkgKeystream
         _aes.Key = key;
     }
 
-    public void Generate(long firstBlock, int blockCount, Span<byte> destination)
+    public void Generate(long firstBlock, int blockCount, Memory<byte> destination)
     {
         int bytes = blockCount * BlockSize;
 
@@ -31,7 +31,7 @@ public sealed class Ps3PkgAesKeystream : IPs3PkgKeystream
         for (int i = 0; i < blockCount; i++)
             BinaryPrimitives.WriteUInt128BigEndian(_counters.AsSpan(i * BlockSize, BlockSize), counter + (UInt128)i);
 
-        _aes.EncryptEcb(_counters.AsSpan(0, bytes), destination[..bytes], PaddingMode.None);
+        _aes.EncryptEcb(_counters.AsSpan(0, bytes), destination.Span[..bytes], PaddingMode.None);
     }
 
     public void Dispose() => _aes.Dispose();

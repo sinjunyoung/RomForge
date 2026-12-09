@@ -444,6 +444,9 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "ソースファイルが短すぎるため、blockcheckを実行できません。";
     public override string ErrProgramRomfsNotFound => "プログラムのromfsが見つかりません。";
     public override string ErrPs1GamesOnly => "PS1ゲームのみ対応しています。";
+    public override string ErrPs3EdatCorrupt => "EDATの復号に失敗しました。RAPファイルが合っていないか、ファイルが破損している可能性があります。";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"復号にはRAPファイルが必要です: {arg0}.rap（PKGと同じフォルダかraps.zipに入れてください）";
+    public override string ErrPs3EdatUnsupported => "圧縮されたEDATやSDATはまだ復号できません。保存方法を「オリジナル」に切り替えてください。";
     public override string ErrPsvPatchDriveBlocked => "Google ドライブがダウンロードをブロックしました (クォータ超過またはアクセス不可)。";
     public override string ErrPsvPatchDriveEmptyFolder => "Google ドライブのフォルダーにファイルが見つかりません。";
     public override string ErrPsvPatchEmuPathRequired => "Vita3K ルートまたは ux0 フォルダーを指定してください";
@@ -748,6 +751,7 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePs3BrowserNav => "戻る・進む・上へボタンでフォルダー間を移動でき、中央には現在のパスが表示されます。右の検索欄に入力すると一覧を検索でき、チェックした項目があれば件数が一番右に表示されます。一覧ではAlt+←/→/↑やBackspaceでも移動できます。";
     public override string GuidePs3BrowserSaveAll => "すべて保存は、開いているファイル内のすべてのファイルを保存します。保存先フォルダーを選ぶと、進行状況が下のバーに表示されます。ファイルが開いているときだけ使えます。";
     public override string GuidePs3BrowserSaveChecked => "選択ファイル保存は、チェックした項目だけを保存します。ファイルを1つだけチェックした場合は名前と場所を、複数の項目やフォルダーをチェックした場合は保存先フォルダーを選びます。チェックした項目があるときだけ使えます。";
+    public override string GuidePs3BrowserSaveMode => "保存方法を選びます。開いた鍵は復号して保存（初期設定）、閉じた鍵はPKGに入っているそのまま保存します。EDATファイルの復号にはRAPファイルが必要で、PKGと同じフォルダの<コンテンツID>.rapを先に探し、なければraps.zipから探します。オリジナルで保存する場合はRAPは不要です。";
     public override string GuidePs3BrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
     public override string GuidePspButtons => "ファイルを追加・フォルダーを追加ボタンでもリストに追加できます。選択削除は選んだ行だけを、クリアはリスト全体を消します。行を右クリックすると、ファイルのあるフォルダーを開けます。";
     public override string GuidePspConverterList => "ISO、CSO、ZSO、CHD のファイルやフォルダーをここにドラッグしてください。各行で、現在の形式以外から変換先の形式を選べます。";

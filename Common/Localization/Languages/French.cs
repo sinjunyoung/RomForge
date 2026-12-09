@@ -444,6 +444,9 @@ public sealed class French : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "Le fichier source est trop court pour effectuer le blockcheck.";
     public override string ErrProgramRomfsNotFound => "Le romfs du programme est introuvable.";
     public override string ErrPs1GamesOnly => "Seuls les jeux PS1 sont pris en charge.";
+    public override string ErrPs3EdatCorrupt => "Échec du déchiffrement de l'EDAT. Le fichier RAP ne correspond peut-être pas, ou le fichier est corrompu.";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"Un fichier RAP est requis pour déchiffrer : {arg0}.rap (placez-le dans le dossier du PKG ou dans raps.zip)";
+    public override string ErrPs3EdatUnsupported => "Les EDAT compressés ou SDAT ne peuvent pas encore être déchiffrés. Passez le mode d'enregistrement sur Original.";
     public override string ErrPsvPatchDriveBlocked => "Google Drive a bloqué le téléchargement (quota dépassé ou accès refusé).";
     public override string ErrPsvPatchDriveEmptyFolder => "Aucun fichier trouvé dans le dossier Google Drive.";
     public override string ErrPsvPatchEmuPathRequired => "Indiquez la racine de Vita3K ou le dossier ux0";
@@ -748,6 +751,7 @@ public sealed class French : LocalizedStrings
     public override string GuidePs3BrowserNav => "Les boutons Précédent, Suivant et Dossier parent permettent de naviguer entre les dossiers ; le chemin actuel s'affiche au milieu. Saisissez du texte dans la zone de recherche à droite pour chercher dans la liste ; le nombre d'éléments cochés s'affiche tout à droite. Dans la liste, vous pouvez aussi naviguer avec Alt+←/→/↑ ou Retour arrière.";
     public override string GuidePs3BrowserSaveAll => "Tout enregistrer enregistre tous les fichiers du fichier ouvert. Choisissez un dossier de destination et la progression s'affiche sur la barre ci-dessous. Utilisable uniquement lorsqu'un fichier est ouvert.";
     public override string GuidePs3BrowserSaveChecked => "Enregistrer la sélection n'enregistre que les éléments cochés. Si un seul fichier est coché, le nom et l'emplacement sont demandés ; si plusieurs éléments ou un dossier sont cochés, vous choisissez un dossier de destination. Utilisable uniquement lorsque des éléments sont cochés.";
+    public override string GuidePs3BrowserSaveMode => "Choisissez le mode d'enregistrement. Le cadenas ouvert enregistre les fichiers déchiffrés (par défaut) et le cadenas fermé les enregistre tels qu'ils sont stockés dans le PKG. Déchiffrer un fichier EDAT nécessite son fichier RAP : le <ID de contenu>.rap situé dans le même dossier que le PKG est utilisé en premier, puis raps.zip. L'enregistrement en Original n'a pas besoin de RAP.";
     public override string GuidePs3BrowserUncheck => "Tout décocher retire toutes les coches. Utilisable uniquement lorsque des éléments sont cochés.";
     public override string GuidePspButtons => "Vous pouvez aussi utiliser Ajouter un fichier et Ajouter un dossier pour remplir la liste. Supprimer la sélection retire uniquement les lignes sélectionnées et Vider vide toute la liste. Faites un clic droit sur une ligne pour ouvrir le dossier qui contient le fichier.";
     public override string GuidePspConverterList => "Faites glisser ici des fichiers ISO, CSO, ZSO ou CHD, ou des dossiers. Sur chaque ligne, vous pouvez choisir le format de conversion parmi les formats autres que le format actuel du fichier.";

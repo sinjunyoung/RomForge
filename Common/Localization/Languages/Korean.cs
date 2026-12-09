@@ -444,6 +444,9 @@ public sealed class Korean : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "소스 파일이 너무 짧아 blockcheck를 수행할 수 없습니다.";
     public override string ErrProgramRomfsNotFound => "프로그램 romfs를 찾을 수 없습니다.";
     public override string ErrPs1GamesOnly => "PS1 게임만 지원합니다.";
+    public override string ErrPs3EdatCorrupt => "EDAT 복호화에 실패했어요. RAP 파일이 맞지 않거나 파일이 손상됐을 수 있어요.";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"복호화하려면 RAP 파일이 필요해요: {arg0}.rap (PKG와 같은 폴더나 raps.zip에 넣어 주세요)";
+    public override string ErrPs3EdatUnsupported => "압축되었거나 SDAT인 EDAT은 아직 복호화할 수 없어요. 저장 방식을 원본으로 바꿔 주세요.";
     public override string ErrPsvPatchDriveBlocked => "구글 드라이브가 다운로드를 막았습니다 (쿼터 초과 또는 접근 불가).";
     public override string ErrPsvPatchDriveEmptyFolder => "구글 드라이브 폴더에서 파일을 찾지 못했습니다.";
     public override string ErrPsvPatchEmuPathRequired => "Vita3K 루트 또는 ux0 폴더를 지정하세요";
@@ -748,6 +751,7 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePs3BrowserNav => "뒤로·앞으로·위로 버튼으로 폴더를 오가고, 가운데에는 현재 경로가 표시돼요. 오른쪽 검색 칸에 입력하면 목록을 검색할 수 있고, 체크한 항목이 있으면 개수가 맨 오른쪽에 나와요. 목록에서는 Alt+←/→/↑나 Backspace로도 이동할 수 있어요.";
     public override string GuidePs3BrowserSaveAll => "전체 저장은 열린 파일 안의 모든 파일을 저장해요. 저장할 폴더를 고르면 진행 상황이 아래 막대에 표시돼요. 파일이 열려 있을 때만 쓸 수 있어요.";
     public override string GuidePs3BrowserSaveChecked => "선택 파일 저장은 체크한 항목만 저장해요. 파일 하나만 체크했으면 이름과 위치를 묻고, 여러 개거나 폴더를 체크했으면 저장할 폴더를 골라요. 체크한 항목이 있을 때만 쓸 수 있어요.";
+    public override string GuidePs3BrowserSaveMode => "저장 방식을 고르세요. 열린 자물쇠는 복호화해서 저장(기본값)이고, 닫힌 자물쇠는 PKG 안에 들어 있는 그대로 저장해요. EDAT 파일을 복호화하려면 RAP 파일이 필요해요. PKG와 같은 폴더의 <콘텐츠 ID>.rap을 먼저 찾고, 없으면 raps.zip에서 찾아요. 원본으로 저장할 때는 RAP이 필요 없어요.";
     public override string GuidePs3BrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
     public override string GuidePspButtons => "파일 추가·폴더 추가 버튼으로도 목록에 넣을 수 있어요. 선택 삭제는 고른 줄만, 비우기는 목록 전체를 지워요. 줄을 우클릭하면 파일이 있는 폴더를 열 수 있어요.";
     public override string GuidePspConverterList => "ISO, CSO, ZSO, CHD 파일이나 폴더를 여기로 드래그하세요. 각 줄에서 현재 포맷을 뺀 나머지 포맷 중 변환할 포맷을 고를 수 있어요.";

@@ -444,6 +444,9 @@ public sealed class German : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "Die Quelldatei ist zu kurz, um den Blockcheck durchzuführen.";
     public override string ErrProgramRomfsNotFound => "Das Programm-romfs wurde nicht gefunden.";
     public override string ErrPs1GamesOnly => "Es werden nur PS1-Spiele unterstützt.";
+    public override string ErrPs3EdatCorrupt => "Die EDAT konnte nicht entschlüsselt werden. Die RAP-Datei passt möglicherweise nicht oder die Datei ist beschädigt.";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"Zum Entschlüsseln wird eine RAP-Datei benötigt: {arg0}.rap (im Ordner der PKG oder in raps.zip ablegen)";
+    public override string ErrPs3EdatUnsupported => "Komprimierte oder SDAT-EDAT-Dateien können noch nicht entschlüsselt werden. Stelle den Speichermodus auf Original um.";
     public override string ErrPsvPatchDriveBlocked => "Google Drive hat den Download blockiert (Kontingent überschritten oder kein Zugriff).";
     public override string ErrPsvPatchDriveEmptyFolder => "Im Google-Drive-Ordner wurden keine Dateien gefunden.";
     public override string ErrPsvPatchEmuPathRequired => "Geben Sie den Vita3K-Stammordner oder den ux0-Ordner an";
@@ -748,6 +751,7 @@ public sealed class German : LocalizedStrings
     public override string GuidePs3BrowserNav => "Mit den Schaltflächen Zurück, Vor und Nach oben wechseln Sie zwischen Ordnern; in der Mitte steht der aktuelle Pfad. Eine Eingabe im Suchfeld rechts durchsucht die Liste, und die Anzahl der markierten Elemente erscheint ganz rechts. In der Liste geht es auch mit Alt+←/→/↑ oder Rücktaste.";
     public override string GuidePs3BrowserSaveAll => "Alle speichern sichert alle Dateien in der geöffneten Datei. Wählen Sie einen Zielordner, der Fortschritt erscheint im Balken darunter. Nur nutzbar, solange eine Datei geöffnet ist.";
     public override string GuidePs3BrowserSaveChecked => "Ausgewählte speichern sichert nur die angehakten Elemente. Ist nur eine Datei angehakt, werden Name und Ort abgefragt; bei mehreren Elementen oder einem Ordner wählen Sie einen Zielordner. Nur nutzbar, wenn etwas angehakt ist.";
+    public override string GuidePs3BrowserSaveMode => "Wähle, wie Dateien gespeichert werden. Das offene Schloss speichert sie entschlüsselt (Standard), das geschlossene Schloss genau so, wie sie in der PKG liegen. Zum Entschlüsseln einer EDAT-Datei wird ihre RAP-Datei benötigt: zuerst wird die <Content-ID>.rap im selben Ordner wie die PKG verwendet, danach raps.zip. Beim Speichern im Originalzustand ist keine RAP nötig.";
     public override string GuidePs3BrowserUncheck => "Auswahl aufheben entfernt alle Häkchen. Nur nutzbar, wenn etwas angehakt ist.";
     public override string GuidePspButtons => "Mit Datei hinzufügen und Ordner hinzufügen können Sie die Liste ebenfalls füllen. Auswahl löschen entfernt nur die ausgewählten Zeilen, Leeren leert die ganze Liste. Mit einem Rechtsklick auf eine Zeile öffnen Sie den Ordner, der die Datei enthält.";
     public override string GuidePspConverterList => "Ziehen Sie ISO-, CSO-, ZSO- oder CHD-Dateien oder Ordner hierher. In jeder Zeile können Sie das Zielformat aus den Formaten wählen, die nicht dem aktuellen Format der Datei entsprechen.";

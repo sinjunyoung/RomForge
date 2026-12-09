@@ -444,6 +444,9 @@ public abstract class LocalizedStrings
     public abstract string ErrPpfSourceTooShortBlockcheck { get; }
     public abstract string ErrProgramRomfsNotFound { get; }
     public abstract string ErrPs1GamesOnly { get; }
+    public abstract string ErrPs3EdatCorrupt { get; }
+    public abstract string ErrPs3EdatRapRequired(object? arg0);
+    public abstract string ErrPs3EdatUnsupported { get; }
     public abstract string ErrPsvPatchDriveBlocked { get; }
     public abstract string ErrPsvPatchDriveEmptyFolder { get; }
     public abstract string ErrPsvPatchEmuPathRequired { get; }
@@ -748,6 +751,7 @@ public abstract class LocalizedStrings
     public abstract string GuidePs3BrowserNav { get; }
     public abstract string GuidePs3BrowserSaveAll { get; }
     public abstract string GuidePs3BrowserSaveChecked { get; }
+    public abstract string GuidePs3BrowserSaveMode { get; }
     public abstract string GuidePs3BrowserUncheck { get; }
     public abstract string GuidePspButtons { get; }
     public abstract string GuidePspConverterList { get; }

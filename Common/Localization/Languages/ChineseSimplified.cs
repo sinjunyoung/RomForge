@@ -444,6 +444,9 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrPpfSourceTooShortBlockcheck => "源文件太短，无法执行 blockcheck。";
     public override string ErrProgramRomfsNotFound => "找不到程序 romfs。";
     public override string ErrPs1GamesOnly => "仅支持 PS1 游戏。";
+    public override string ErrPs3EdatCorrupt => "EDAT 解密失败。RAP 文件可能不匹配，或文件已损坏。";
+    public override string ErrPs3EdatRapRequired(object? arg0) => $"解密需要 RAP 文件：{arg0}.rap（请放在 PKG 所在文件夹或 raps.zip 中）";
+    public override string ErrPs3EdatUnsupported => "暂不支持解密已压缩或 SDAT 的 EDAT。请将保存方式切换为“原始”。";
     public override string ErrPsvPatchDriveBlocked => "Google 云端硬盘阻止了下载（超出配额或无权访问）。";
     public override string ErrPsvPatchDriveEmptyFolder => "在 Google 云端硬盘文件夹中未找到文件。";
     public override string ErrPsvPatchEmuPathRequired => "请指定 Vita3K 根目录或 ux0 文件夹";
@@ -748,6 +751,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePs3BrowserNav => "用后退、前进、向上按钮在文件夹之间移动，中间显示当前路径。在右侧搜索框中输入可搜索列表，有勾选项目时数量会显示在最右侧。在列表中也可以用 Alt+←/→/↑ 或 Backspace 移动。";
     public override string GuidePs3BrowserSaveAll => "全部保存会保存打开的文件中的所有文件。选择目标文件夹后，进度会显示在下方的进度条中。只有在打开了文件时才能使用。";
     public override string GuidePs3BrowserSaveChecked => "保存所选文件只会保存已勾选的项目。只勾选了一个文件时会询问名称和位置，勾选了多个项目或文件夹时则选择目标文件夹。只有在有勾选项目时才能使用。";
+    public override string GuidePs3BrowserSaveMode => "选择保存方式。打开的锁表示解密后保存（默认），关闭的锁表示按 PKG 中的原样保存。解密 EDAT 文件需要对应的 RAP 文件：先查找与 PKG 同一文件夹中的 <内容 ID>.rap，找不到再查找 raps.zip。以原始方式保存时不需要 RAP。";
     public override string GuidePs3BrowserUncheck => "取消选择会取消所有已勾选的项目。只有在有勾选项目时才能使用。";
     public override string GuidePspButtons => "也可以用添加文件、添加文件夹按钮把文件加入列表。删除选中只删除选中的行，清空会清空整个列表。右键点击某一行可以打开文件所在的文件夹。";
     public override string GuidePspConverterList => "把 ISO、CSO、ZSO、CHD 文件或文件夹拖到这里。在每一行中，可以从当前格式以外的格式里选择要转换成的格式。";
