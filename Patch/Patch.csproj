@@ -28,11 +28,4 @@
     <PackageReference Include="SharpCompress" Version="0.50.10" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="xdelta3.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <ExcludeFromSingleFile>false</ExcludeFromSingleFile>
-    </None>
-  </ItemGroup>
-
 </Project>

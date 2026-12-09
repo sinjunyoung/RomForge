@@ -1,69 +1,26 @@
-﻿using Common.Models;
 using Common.Localization;
+using Common.Models;
 using Common.Services;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
+using Patch.Core.Formats.Xdelta.Models;
+using Patch.Core.Formats.Xdelta.Services;
 
 namespace Patch.Core.Formats;
 
-public static partial class Xdelta3
+public static class Xdelta3
 {
-    private const string DllName = "xdelta3";
-
-    private enum Xd3StreamStatus
-    {
-        Ok = 0,
-
-        NeedInput = 1,
-
-        Finished = 2,
-
-        Error = -1
-    }
-
-    [LibraryImport(DllName)]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial IntPtr xd3_get_last_error();
-
-    [LibraryImport(DllName)]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial int xd3_get_last_error_code();
-
-    [LibraryImport(DllName, EntryPoint = "xd3_stream_open_decode_buf")]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial IntPtr xd3_stream_open_decode_buf(IntPtr sourceBuf, long sourceSize);
-
-    [LibraryImport(DllName, EntryPoint = "xd3_stream_feed")]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial int xd3_stream_feed(IntPtr handle, [In] byte[] patchChunk, nuint len, int isLastChunk);
-
-    [LibraryImport(DllName, EntryPoint = "xd3_stream_read_output")]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial int xd3_stream_read_output(IntPtr handle, [Out] byte[] outBuf, nuint outBufCapacity, out nuint written);
-
-    [LibraryImport(DllName, EntryPoint = "xd3_stream_finish")]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial int xd3_stream_finish(IntPtr handle);
-
-    [LibraryImport(DllName, EntryPoint = "xd3_stream_close")]
-    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-    private static partial void xd3_stream_close(IntPtr handle);
-
     private const int StreamChunkSize = 4 * 1024 * 1024;
-
-    private static string GetLastError() => Marshal.PtrToStringAnsi(xd3_get_last_error()) ?? "unknown error";
 
     public static Stream OpenDecoder(Func<Stream> openSource, long sourceLength, Func<Stream> openPatch, long patchLength, IProgress<ProgressInfo>? progress = null, CancellationToken ct = default)
     {
-        var source = SourceBuffer.Load(openSource, sourceLength, progress, ct);
+        var source = OpenSource(openSource, sourceLength, progress, ct);
 
         try
         {
-            return new DecodeStream(source, true, openPatch, patchLength, sourceLength, progress, ct);
+            return new DecodeStream(source, (IDisposable)source, openPatch, patchLength, sourceLength, progress, ct);
         }
         catch
         {
-            source.Dispose();
+            ((IDisposable)source).Dispose();
             throw;
         }
     }
@@ -86,8 +43,7 @@ public static partial class Xdelta3
         if (patchData.Length == 0)
             throw new InvalidOperationException(Loc.S.ErrPatchDataEmpty);
 
-        using var source = SourceBuffer.Pin(sourceData);
-        using var decoder = new DecodeStream(source, false, () => new MemoryStream(patchData, false), patchData.Length, sourceData.Length, progress, ct);
+        using var decoder = new DecodeStream(new Xd3MemorySource(sourceData), null, () => new MemoryStream(patchData, false), patchData.Length, sourceData.Length, progress, ct);
         using var outStream = new MemoryStream(sourceData.Length);
 
         decoder.CopyTo(outStream, StreamChunkSize);
@@ -97,137 +53,130 @@ public static partial class Xdelta3
 
     private static FileStream OpenSequential(string path) => new(path, FileMode.Open, FileAccess.Read, FileShare.Read, StreamChunkSize, FileOptions.SequentialScan);
 
-    private sealed class SourceBuffer : IDisposable
+    private static IXd3Source OpenSource(Func<Stream> openSource, long sourceLength, IProgress<ProgressInfo>? progress, CancellationToken ct)
     {
-        private GCHandle? _pinned;
+        var stream = openSource();
 
-        private bool _owned;
-
-        private SourceBuffer(IntPtr pointer, long size)
+        try
         {
-            Pointer = pointer;
-            Size = size;
+            if (stream is FileStream file && file.CanSeek && file.Position == 0 && file.Length == sourceLength)
+                return new Xd3MappedFileSource(file);
+
+            using (stream)
+                return LoadSource(stream, sourceLength, progress, ct);
         }
-
-        public IntPtr Pointer { get; private set; }
-
-        public long Size { get; }
-
-        public static SourceBuffer Load(Func<Stream> openSource, long size, IProgress<ProgressInfo>? progress, CancellationToken ct)
+        catch
         {
-            IntPtr pointer = size > 0 ? Marshal.AllocHGlobal((nint)size) : IntPtr.Zero;
-            var buffer = new SourceBuffer(pointer, size) { _owned = pointer != IntPtr.Zero };
-
-            try
-            {
-                ProgressReporter? loadReporter = progress is null || size <= 0 ? null : new ProgressReporter(Loc.S.StatusLoadingSource, string.Empty, size, progress);
-                Action<long, long>? loadReport = loadReporter?.CreateAction();
-
-                using var sourceStream = openSource();
-
-                var chunk = new byte[StreamChunkSize];
-                long offset = 0;
-
-                while (offset < size)
-                {
-                    ct.ThrowIfCancellationRequested();
-
-                    int n = sourceStream.Read(chunk, 0, (int)Math.Min(chunk.Length, size - offset));
-
-                    if (n <= 0)
-                        throw new InvalidOperationException(Loc.S.ErrSourceFileReadError);
-
-                    Marshal.Copy(chunk, 0, pointer + (nint)offset, n);
-
-                    offset += n;
-
-                    loadReport?.Invoke(offset, size);
-                }
-
-                return buffer;
-            }
-            catch
-            {
-                buffer.Dispose();
-                throw;
-            }
+            stream.Dispose();
+            throw;
         }
+    }
 
-        public static SourceBuffer Pin(byte[] data)
+    private static Xd3NativeBufferSource LoadSource(Stream stream, long size, IProgress<ProgressInfo>? progress, CancellationToken ct)
+    {
+        var buffer = new Xd3NativeBufferSource(size);
+
+        try
         {
-            if (data.Length == 0)
-                return new SourceBuffer(IntPtr.Zero, 0);
+            Action<long, long>? report = progress is null || size <= 0 ? null : new ProgressReporter(Loc.S.StatusLoadingSource, string.Empty, size, progress).CreateAction();
+            long offset = 0;
 
-            var handle = GCHandle.Alloc(data, GCHandleType.Pinned);
-
-            return new SourceBuffer(handle.AddrOfPinnedObject(), data.Length) { _pinned = handle };
-        }
-
-        public void Dispose()
-        {
-            if (_pinned.HasValue)
+            while (offset < size)
             {
-                _pinned.Value.Free();
-                _pinned = null;
+                ct.ThrowIfCancellationRequested();
+
+                int chunk = (int)Math.Min(StreamChunkSize, size - offset);
+                int n = stream.Read(buffer.GetWritableSpan(offset, chunk));
+
+                if (n <= 0)
+                    throw new InvalidOperationException(Loc.S.ErrSourceFileReadError);
+
+                offset += n;
+
+                report?.Invoke(offset, size);
             }
 
-            if (_owned && Pointer != IntPtr.Zero)
-                Marshal.FreeHGlobal(Pointer);
-
-            _owned = false;
-            Pointer = IntPtr.Zero;
+            return buffer;
         }
+        catch
+        {
+            buffer.Dispose();
+            throw;
+        }
+    }
+
+    private static InvalidOperationException Translate(Xd3Exception ex)
+    {
+        if (ex.Message.Contains("checksum mismatch", StringComparison.OrdinalIgnoreCase))
+            return new InvalidOperationException(Loc.S.ErrPatchApplyError(Loc.S.ErrXd3InvalidInput), ex);
+
+        if (ex.Message.Contains("not supported", StringComparison.OrdinalIgnoreCase) || ex.Message.Contains("not implemented", StringComparison.OrdinalIgnoreCase))
+            return new InvalidOperationException(Loc.S.ErrPatchApplyError(Loc.S.ErrXd3Unimplemented), ex);
+
+        return new InvalidOperationException(Loc.S.ErrPatchApplyError(ex.Message), ex);
+    }
+
+    private static void ValidateInputFiles(params string[] paths)
+    {
+        foreach (var path in paths)
+            if (!File.Exists(path))
+                throw new FileNotFoundException(Loc.S.ErrFileNotFoundName(path));
     }
 
     private sealed class DecodeStream : Stream
     {
-        private readonly SourceBuffer _source;
-        private readonly bool _ownsSource;
-        private readonly IntPtr _handle;
+        private readonly IDisposable? _ownedSource;
         private readonly Stream _patch;
-        private readonly long _patchTotal;
-        private readonly long _estimatedTotal;
+        private readonly Xd3Decoder _decoder;
         private readonly Action<long, long>? _report;
-        private readonly byte[] _readBuf;
-        private readonly byte[] _outBuf;
+        private readonly long _total;
+        private readonly bool _exactTotal;
         private readonly CancellationToken _ct;
 
-        private long _patchConsumed;
-        private long _totalWritten;
-        private int _outPos;
-        private int _outCount;
-        private bool _patchFedLast;
+        private Task<(byte[] Buffer, int Length)?>? _next;
+        private byte[] _current = [];
+        private int _pos;
+        private int _count;
+        private long _written;
         private bool _finished;
         private bool _disposed;
 
-        public DecodeStream(SourceBuffer source, bool ownsSource, Func<Stream> openPatch, long patchLength, long sourceLength, IProgress<ProgressInfo>? progress, CancellationToken ct)
+        public DecodeStream(IXd3Source source, IDisposable? ownedSource, Func<Stream> openPatch, long patchLength, long sourceLength, IProgress<ProgressInfo>? progress, CancellationToken ct)
         {
             if (patchLength <= 0)
                 throw new InvalidOperationException(Loc.S.ErrPatchFileEmpty);
 
-            _source = source;
-            _ownsSource = ownsSource;
-            _patchTotal = patchLength;
-            _estimatedTotal = Math.Max(sourceLength, 1);
+            _ownedSource = ownedSource;
             _ct = ct;
-            _handle = xd3_stream_open_decode_buf(source.Pointer, source.Size);
-
-            if (_handle == IntPtr.Zero)
-                throw new InvalidOperationException(Loc.S.ErrSourceBufferOpenFailed(GetLastError()));
+            _patch = openPatch();
 
             try
             {
-                _patch = openPatch();
-                _report = progress is null ? null : new ProgressReporter(Loc.S.StatusApplyingPatch, string.Empty, _estimatedTotal, progress).CreateAction();
-                _readBuf = GC.AllocateArray<byte>(StreamChunkSize, pinned: true);
-                _outBuf = GC.AllocateArray<byte>(StreamChunkSize, pinned: true);
+                if (_patch.CanSeek)
+                {
+                    _total = Math.Max(Xd3Decoder.MeasureTargetLength(_patch), 1);
+                    _exactTotal = true;
+                }
+                else
+                {
+                    _total = Math.Max(sourceLength, 1);
+                }
+
+                _decoder = new Xd3Decoder(_patch, source);
+            }
+            catch (Xd3Exception ex)
+            {
+                _patch.Dispose();
+                throw Translate(ex);
             }
             catch
             {
-                xd3_stream_close(_handle);
-                _patch?.Dispose();
+                _patch.Dispose();
                 throw;
             }
+
+            _report = progress is null ? null : new ProgressReporter(Loc.S.StatusApplyingPatch, string.Empty, _total, progress).CreateAction();
+            _next = StartNext();
         }
 
         public override bool CanRead => true;
@@ -256,14 +205,14 @@ public static partial class Xdelta3
 
             while (total < buffer.Length)
             {
-                if (_outPos >= _outCount && !Fill())
+                if (_pos >= _count && !Fill())
                     break;
 
-                int copy = Math.Min(buffer.Length - total, _outCount - _outPos);
+                int copy = Math.Min(buffer.Length - total, _count - _pos);
 
-                _outBuf.AsSpan(_outPos, copy).CopyTo(buffer[total..]);
+                _current.AsSpan(_pos, copy).CopyTo(buffer[total..]);
 
-                _outPos += copy;
+                _pos += copy;
                 total += copy;
             }
 
@@ -282,119 +231,75 @@ public static partial class Xdelta3
             {
                 _disposed = true;
 
-                xd3_stream_close(_handle);
-                _patch.Dispose();
+                try
+                {
+                    _next?.Wait();
+                }
+                catch
+                {
+                }
 
-                if (_ownsSource)
-                    _source.Dispose();
+                _next = null;
+                _patch.Dispose();
+                _ownedSource?.Dispose();
             }
 
             base.Dispose(disposing);
         }
 
+        private Task<(byte[] Buffer, int Length)?> StartNext() => Task.Run<(byte[] Buffer, int Length)?>(() =>
+        {
+            _ct.ThrowIfCancellationRequested();
+
+            return _decoder.DecodeNext(out byte[] buffer, out int length) ? (buffer, length) : null;
+        });
+
         private bool Fill()
         {
-            while (true)
+            if (_finished)
+                return false;
+
+            _ct.ThrowIfCancellationRequested();
+
+            var task = _next!;
+
+            _next = null;
+
+            (byte[] Buffer, int Length)? window;
+
+            try
             {
-                _ct.ThrowIfCancellationRequested();
-
-                if (_finished)
-                    return false;
-
-                int status = xd3_stream_read_output(_handle, _outBuf, (nuint)_outBuf.Length, out nuint written);
-
-                if (status == (int)Xd3StreamStatus.Error)
-                    ThrowLastError();
-
-                if (written > 0)
-                {
-                    _outPos = 0;
-                    _outCount = (int)written;
-                    _totalWritten += (int)written;
-
-                    _report?.Invoke(Math.Min(_totalWritten, _estimatedTotal - 1), _estimatedTotal);
-
-                    return true;
-                }
-
-                bool drained = status == (int)Xd3StreamStatus.Finished || status == (int)Xd3StreamStatus.NeedInput && _patchFedLast;
-
-                if (drained)
-                {
-                    FinishStream(_handle);
-
-                    _report?.Invoke(_estimatedTotal, _estimatedTotal);
-                    _finished = true;
-
-                    return false;
-                }
-
-                if (status == (int)Xd3StreamStatus.NeedInput)
-                    FeedNext();
+                window = task.GetAwaiter().GetResult();
             }
-        }
-
-        private void FeedNext()
-        {
-            int n = _patch.Read(_readBuf, 0, _readBuf.Length);
-
-            if (n <= 0)
+            catch (Xd3Exception ex)
             {
-                if (xd3_stream_feed(_handle, _readBuf, 0, 1) != 0)
-                    ThrowLastError();
-
-                _patchFedLast = true;
-
-                return;
+                _finished = true;
+                throw Translate(ex);
+            }
+            catch
+            {
+                _finished = true;
+                throw;
             }
 
-            _patchConsumed += n;
+            if (window is null)
+            {
+                _finished = true;
+                _report?.Invoke(_total, _total);
 
-            bool isLastChunk = _patchConsumed >= _patchTotal;
+                return false;
+            }
 
-            if (xd3_stream_feed(_handle, _readBuf, (nuint)n, isLastChunk ? 1 : 0) != 0)
-                ThrowLastError();
+            _current = window.Value.Buffer;
+            _count = window.Value.Length;
+            _pos = 0;
+            _written += _count;
 
-            _patchFedLast = isLastChunk;
+            _report?.Invoke(_exactTotal ? Math.Min(_written, _total) : Math.Min(_written, _total - 1), _total);
+
+            _next = StartNext();
+
+            return true;
         }
-    }
-
-    private static void ValidateInputFiles(params string[] paths)
-    {
-        foreach (var path in paths)
-            if (!File.Exists(path))
-                throw new FileNotFoundException(Loc.S.ErrFileNotFoundName(path));
-    }
-
-    private static void FinishStream(IntPtr handle)
-    {
-        if (xd3_stream_finish(handle) != 0)
-            ThrowLastError();
-    }
-
-    private static void ThrowLastError() => throw new InvalidOperationException(Loc.S.ErrPatchApplyError(DescribeError(xd3_get_last_error_code())));
-
-    private static string DescribeError(int code)
-    {
-        int absCode = Math.Abs(code);
-
-        return absCode switch
-        {
-            17710 => Loc.S.ErrXd3Internal(GetLastError()),
-            17711 => Loc.S.ErrXd3Invalid,
-            17712 => Loc.S.ErrXd3InvalidInput,
-            17713 => Loc.S.ErrXd3NoSecond,
-            17714 => Loc.S.ErrXd3Unimplemented,
-
-            17703 => Loc.S.ErrXd3Input,
-            17704 => Loc.S.ErrXd3Output,
-            17705 => Loc.S.ErrXd3GetSrcBlk,
-
-            2 => Loc.S.ErrErrnoEnoent,
-            13 => Loc.S.ErrErrnoEacces,
-            28 => Loc.S.ErrErrnoEnospc,
-
-            _ => GetLastError()
-        };
     }
 }
