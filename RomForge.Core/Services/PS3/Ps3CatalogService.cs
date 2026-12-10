@@ -30,8 +30,7 @@ public sealed class Ps3CatalogService
         get
         {
             string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-
-            return File.Exists(Path.Combine(baseDir, GamesFileName)) || File.Exists(Path.Combine(baseDir, DlcsFileName));
+            return File.Exists(Path.Combine(baseDir, GamesFileName)) && File.Exists(Path.Combine(baseDir, DlcsFileName));
         }
     }
 
@@ -82,43 +81,40 @@ public sealed class Ps3CatalogService
         string gamesPath = Path.Combine(baseDir, GamesFileName);
         string dlcsPath = Path.Combine(baseDir, DlcsFileName);
 
-        if (!File.Exists(gamesPath) && !File.Exists(dlcsPath))
+        if (!File.Exists(gamesPath))
             throw new FileNotFoundException(Loc.S.ErrNpsTsvNotFound(GamesFileName), gamesPath);
+
+        if (!File.Exists(dlcsPath))
+            throw new FileNotFoundException(Loc.S.ErrNpsTsvNotFound(DlcsFileName), dlcsPath);
 
         var groups = new List<Ps3CatalogGroup>();
         var primary = new Dictionary<string, Ps3CatalogGroup>(StringComparer.OrdinalIgnoreCase);
         var seenUrls = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        if (File.Exists(gamesPath))
+        foreach (var row in NpsTsvReader.Read(gamesPath, "Title ID", "PKG direct link"))
         {
-            foreach (var row in NpsTsvReader.Read(gamesPath, "Title ID", "PKG direct link"))
-            {
-                var item = CreateItem(row, NpsEntryKind.Game);
+            var item = CreateItem(row, NpsEntryKind.Game);
 
-                if (item is null || !seenUrls.Add(item.Url))
-                    continue;
+            if (item is null || !seenUrls.Add(item.Url))
+                continue;
 
-                var group = new Ps3CatalogGroup(item);
+            var group = new Ps3CatalogGroup(item);
 
-                groups.Add(group);
-                primary.TryAdd(item.TitleId, group);
-            }
+            groups.Add(group);
+            primary.TryAdd(item.TitleId, group);
         }
 
-        if (File.Exists(dlcsPath))
+        foreach (var row in NpsTsvReader.Read(dlcsPath, "Title ID", "PKG direct link"))
         {
-            foreach (var row in NpsTsvReader.Read(dlcsPath, "Title ID", "PKG direct link"))
-            {
-                var item = CreateItem(row, NpsEntryKind.Dlc);
+            var item = CreateItem(row, NpsEntryKind.Dlc);
 
-                if (item is null || !seenUrls.Add(item.Url))
-                    continue;
+            if (item is null || !seenUrls.Add(item.Url))
+                continue;
 
-                if (primary.TryGetValue(item.TitleId, out var parent))
-                    parent.Dlcs.Add(item);
-                else
-                    groups.Add(new Ps3CatalogGroup(item));
-            }
+            if (primary.TryGetValue(item.TitleId, out var parent))
+                parent.Dlcs.Add(item);
+            else
+                groups.Add(new Ps3CatalogGroup(item));
         }
 
         string koreanNamesPath = Path.Combine(baseDir, KoreanNamesFileName);
