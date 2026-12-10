@@ -53,7 +53,7 @@ public sealed class WuaReader : IDisposable
 
         stream.Position = fileSize - FooterSize;
 
-        if (stream.Read(footer, 0, FooterSize) != FooterSize)
+        if (stream.ReadAtLeast(footer.AsSpan(0, FooterSize), FooterSize, throwOnEndOfStream: false) != FooterSize)
             throw new InvalidDataException("Could not read footer.");
 
         var sections = new (ulong Offset, ulong Size)[6];
@@ -99,7 +99,7 @@ public sealed class WuaReader : IDisposable
         {
             var buf = new byte[40];
 
-            if (stream.Read(buf, 0, 40) != 40) 
+            if (stream.ReadAtLeast(buf.AsSpan(0, 40), 40, throwOnEndOfStream: false) != 40) 
                 throw new InvalidDataException("Could not read offset records.");
 
             var rec = new OffsetRecord { BaseOffset = BinaryPrimitives.ReadUInt64BigEndian(buf.AsSpan(0, 8)) };
@@ -118,7 +118,7 @@ public sealed class WuaReader : IDisposable
         reader._nameTable = new byte[nameSize];
         stream.Position = (long)nameOffset;
 
-        if (stream.Read(reader._nameTable, 0, (int)nameSize) != (int)nameSize)
+        if (stream.ReadAtLeast(reader._nameTable.AsSpan(0, (int)nameSize), (int)nameSize, throwOnEndOfStream: false) != (int)nameSize)
             throw new InvalidDataException("Could not read name table.");
 
         var (treeOffset, treeSize) = sections[3];
@@ -137,7 +137,7 @@ public sealed class WuaReader : IDisposable
         {
             var buf = new byte[FileDirectoryEntrySize];
 
-            if (stream.Read(buf, 0, FileDirectoryEntrySize) != FileDirectoryEntrySize)
+            if (stream.ReadAtLeast(buf.AsSpan(0, FileDirectoryEntrySize), FileDirectoryEntrySize, throwOnEndOfStream: false) != FileDirectoryEntrySize)
                 throw new InvalidDataException("Could not read file tree.");
 
             uint field0 = BinaryPrimitives.ReadUInt32BigEndian(buf.AsSpan(0, 4));
@@ -331,7 +331,7 @@ public sealed class WuaReader : IDisposable
 
         if (compressedSize == CompressedBlockSize)
         {
-            if (_stream.Read(output, 0, CompressedBlockSize) != CompressedBlockSize)
+            if (_stream.ReadAtLeast(output.AsSpan(0, CompressedBlockSize), CompressedBlockSize, throwOnEndOfStream: false) != CompressedBlockSize)
                 throw new InvalidDataException("Failed to read raw block.");
 
             return output;
@@ -339,7 +339,7 @@ public sealed class WuaReader : IDisposable
 
         var compressed = new byte[compressedSize];
 
-        if (_stream.Read(compressed, 0, (int)compressedSize) != compressedSize)
+        if (_stream.ReadAtLeast(compressed.AsSpan(0, (int)compressedSize), (int)compressedSize, throwOnEndOfStream: false) != compressedSize)
             throw new InvalidDataException("Failed to read compressed block.");
 
         var decompressed = _zstd.Unwrap(compressed);
