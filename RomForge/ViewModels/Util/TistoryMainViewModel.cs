@@ -50,6 +50,18 @@ public class TistoryMainViewModel : BatchToolTabViewModel
         }
     } = AppConfig.Instance.Tistory.AutoExtractAfterDownload;
 
+    public bool IsAllSelected
+    {
+        get => FileItems.All(i => i.IsSelected);
+        set
+        {
+            foreach (var item in FileItems)
+                item.IsSelected = value;
+
+            OnPropertyChanged();
+        }
+    }
+
     public override IReadOnlyList<GuideStep>? BuildGuide() =>
     [
         new GuideStep("Util.Tistory.Url", () => Loc.S.GuideUtilTistoryUrl),
@@ -81,6 +93,7 @@ public class TistoryMainViewModel : BatchToolTabViewModel
 
         Renumber();
         OnPropertyChanged(nameof(HintVisibility));
+        OnPropertyChanged(nameof(IsAllSelected));
         CommandManager.InvalidateRequerySuggested();
     }
 
@@ -88,6 +101,7 @@ public class TistoryMainViewModel : BatchToolTabViewModel
     {
         FileItems.Clear();
         OnPropertyChanged(nameof(HintVisibility));
+        OnPropertyChanged(nameof(IsAllSelected));
         CommandManager.InvalidateRequerySuggested();
     }
 
@@ -144,13 +158,17 @@ public class TistoryMainViewModel : BatchToolTabViewModel
                     var item = new TistoryDownloadItem(url)
                     {
                         FileName = fileName,
-                        FileSizeBytes = fileSize
+                        FileSizeBytes = fileSize,
+                        IsSelected = true
                     };
 
                     item.PropertyChanged += (s, e) =>
                     {
                         if (e.PropertyName == nameof(TistoryDownloadItem.IsSelected))
+                        {
+                            OnPropertyChanged(nameof(IsAllSelected));
                             CommandManager.InvalidateRequerySuggested();
+                        }
                     };
 
                     FileItems.Add(item);

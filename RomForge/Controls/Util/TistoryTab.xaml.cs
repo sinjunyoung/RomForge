@@ -129,15 +129,4 @@ public partial class TistoryTab : UserControl
     }
 
     private void GridViewColumnHeader_Click(object sender, RoutedEventArgs e) => _sorter.HandleHeaderClick(e, lvFiles);
-
-    private void HeaderCheckBox_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is CheckBox headerCheckBox && lvFiles.ItemsSource is IEnumerable<TistoryDownloadItem> items)
-        {
-            bool isChecked = headerCheckBox.IsChecked == true;
-
-            foreach (var item in items)
-                item.IsSelected = isChecked;
-        }
-    }
 }
