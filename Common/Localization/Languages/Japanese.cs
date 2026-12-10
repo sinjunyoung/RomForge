@@ -763,9 +763,9 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePs3BrowserSaveMode => "保存方法を選びます。開いた鍵は復号して保存（初期設定）、閉じた鍵はPKGに入っているそのまま保存します。EDATファイルの復号にはRAPファイルが必要で、PKGと同じフォルダの<コンテンツID>.rapを先に探し、なければraps.zipから探します。オリジナルで保存する場合はRAPは不要です。";
     public override string GuidePs3BrowserUncheck => "選択解除は、チェックした項目をすべて外します。チェックした項目があるときだけ使えます。";
     public override string GuidePs3DownloadButtons => "上のボタンはチェックした項目だけを表示します（チェックがあるときのみ押せます）。下のボタンはチェックをすべて外します。";
-    public override string GuidePs3DownloadList => "検索結果の一覧です。▶ ボタンを押すか行をダブルクリックすると、そのゲームのDLCが展開されます。ゲームとDLCはそれぞれチェックでき、ヘッダーのチェックボックスで表示中の行をまとめて選択・解除できます。ゲームが一覧にないDLCは単独で表示されます。";
+    public override string GuidePs3DownloadList => "検索結果の一覧です。タイトルIDの下にアップデートとDLCの数（例: 1 UPD, 1 DLC）が表示されます。▶ ボタンを押すか行をダブルクリックすると、そのゲームのアップデートとDLCが展開されます。ゲーム、アップデート、DLCはそれぞれチェックでき、ヘッダーのチェックボックスで表示中の行をまとめて選択・解除できます。ゲームが一覧にないDLCは表示されません。";
     public override string GuidePs3DownloadPath => "PKGを保存する出力フォルダを指定します。フォルダをドラッグするか、右のボタンで選んでください。PKGは<コンテンツID>.pkgで保存され、RAPがある場合は同じ名前の.rapも隣に保存されます。";
-    public override string GuidePs3DownloadSearch => "タイトルIDまたはゲーム名でPS3の一覧を検索し、中央のコンボボックスで地域を選びます。Enterキーまたは「検索」ボタンで検索し、地域を変えるとすぐに再検索されます。一覧の読み込み中は検索できない場合があります。";
+    public override string GuidePs3DownloadSearch => "タイトルIDまたはゲーム名でPS3の一覧を検索し、中央のコンボボックスで地域を選びます。Enterキーまたは「検索」ボタンで検索し、地域を変えるとすぐに再検索されます。ゲーム名を空にしてタイトルIDを正確に入力すると、一覧にないゲームでもそのタイトルのアップデートを探して表示します。一覧の読み込み中は検索できない場合があります。";
     public override string GuidePs3DownloadStart => "開始を押すと、チェックした項目を元のPKGのままダウンロードします。チェックがない、またはフォルダが未指定の場合は開始せず、ログでお知らせします。完了するとチェックがすべて外れ、出力フォルダが開きます。";
     public override string GuidePs3RepackList => "PS3 の ISO または PKG ファイルをここにドラッグして追加します。ISO は ISO、PKG は PKG と、同じ形式のまま処理します。2 つの形式は相互に変換できません。";
     public override string GuidePs3RepackListButtons => "選択した項目を削除するか、リスト全体をクリアします。";

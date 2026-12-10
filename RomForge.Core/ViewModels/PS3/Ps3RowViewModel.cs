@@ -21,11 +21,25 @@ public class Ps3RowViewModel(Ps3CatalogItem item, Ps3CatalogGroup? group, bool i
 
     public bool IsChecked { get => isChecked(Item); set { setChecked(Item, value); OnPropertyChanged(); } }
 
-    public string Category => Item.Kind == NpsEntryKind.Game ? "Game" : "DLC";
+    public string Category => Item.Kind switch
+    {
+        NpsEntryKind.Game => "Game",
+        NpsEntryKind.Update => "Update",
+        _ => "DLC",
+    };
 
-    public SolidColorBrush CategoryBadgeColor => Item.Kind == NpsEntryKind.Game ? new SolidColorBrush(Color.FromRgb(0x3B, 0x82, 0xF6)) : new SolidColorBrush(Color.FromRgb(0x8B, 0x5C, 0xF6));
+    public SolidColorBrush CategoryBadgeColor => Item.Kind switch
+    {
+        NpsEntryKind.Game => new SolidColorBrush(Color.FromRgb(0x3B, 0x82, 0xF6)),
+        NpsEntryKind.Update => new SolidColorBrush(Color.FromRgb(0x10, 0xB9, 0x81)),
+        _ => new SolidColorBrush(Color.FromRgb(0x8B, 0x5C, 0xF6)),
+    };
 
     public string TitleId => Item.TitleId;
+
+    public string ChildSummary => IsChild || Group is null ? string.Empty : CatalogChildSummary.Format(Group.Updates.Count, Group.Dlcs.Count);
+
+    public bool HasChildSummary => ChildSummary.Length > 0;
 
     public string Region => Item.Region;
 
@@ -38,4 +52,12 @@ public class Ps3RowViewModel(Ps3CatalogItem item, Ps3CatalogGroup? group, bool i
     public string Size => Item.Size > 0 ? FileSize.FormatSize(Item.Size) : string.Empty;
 
     public void RefreshChecked() => OnPropertyChanged(nameof(IsChecked));
+
+    public void RefreshChildren()
+    {
+        OnPropertyChanged(nameof(HasChildren));
+        OnPropertyChanged(nameof(ExpandGlyph));
+        OnPropertyChanged(nameof(ChildSummary));
+        OnPropertyChanged(nameof(HasChildSummary));
+    }
 }

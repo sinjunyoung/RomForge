@@ -5,6 +5,7 @@ using PS3.Core.Services;
 using RomForge.Core.Models.PS3;
 using RomForge.Core.Services.PSVita;
 using System.IO;
+using System.Security.Cryptography;
 using Vita.Core.Services;
 
 namespace RomForge.Core.Services.PS3;
@@ -12,6 +13,7 @@ namespace RomForge.Core.Services.PS3;
 public static class Ps3PkgDownloadService
 {
     private const string RapExtension = ".rap";
+    private const int PkgHashTrailerSize = 0x20;
 
     public static async Task<List<string>> RunAsync(IReadOnlyList<Ps3CatalogItem> items, string outputRoot, Action<string, LogLevel> log, IProgress<ProgressInfo>? progress, CancellationToken ct)
     {
@@ -49,6 +51,9 @@ public static class Ps3PkgDownloadService
                 if (!string.IsNullOrEmpty(item.Sha256) && !hash.Equals(item.Sha256, StringComparison.OrdinalIgnoreCase))
                     log(Loc.S.LogNpsHashMismatch(item.Name), LogLevel.Error);
 
+                if (!string.IsNullOrEmpty(item.Sha1) && !(await ComputeSha1Async(partPath, ct)).Equals(item.Sha1, StringComparison.OrdinalIgnoreCase))
+                    log(Loc.S.LogNpsHashMismatch(item.Name), LogLevel.Error);
+
                 File.Move(partPath, finalPath);
 
                 WriteRap(item, finalPath);
@@ -75,6 +80,28 @@ public static class Ps3PkgDownloadService
             name = $"{item.TitleId}_{item.Kind}.pkg";
 
         return Sanitize(name);
+    }
+
+    private static async Task<string> ComputeSha1Async(string path, CancellationToken ct)
+    {
+        await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20, FileOptions.SequentialScan | FileOptions.Asynchronous);
+        using var sha1 = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
+
+        long remaining = Math.Max(0, stream.Length - PkgHashTrailerSize);
+        byte[] buffer = new byte[1 << 20];
+
+        while (remaining > 0)
+        {
+            int read = await stream.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, remaining)), ct);
+
+            if (read == 0)
+                break;
+
+            sha1.AppendData(buffer, 0, read);
+            remaining -= read;
+        }
+
+        return Convert.ToHexString(sha1.GetHashAndReset());
     }
 
     private static void WriteRap(Ps3CatalogItem item, string pkgPath)

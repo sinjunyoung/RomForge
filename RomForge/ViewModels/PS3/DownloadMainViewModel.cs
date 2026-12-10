@@ -22,7 +22,11 @@ public class DownloadMainViewModel : ProgressToolTabViewModel
 {
     private readonly Stopwatch _totalSw = new();
     private readonly HashSet<Ps3CatalogItem> _checkedItems = [];
+    private const int MaxUpdateLookups = 100;
+    private const int UpdateLookupConcurrency = 6;
+
     private List<Ps3CatalogGroup> _searchResults = [];
+    private CancellationTokenSource? _updateLookup;
     private int _resultCount;
 
     public ObservableCollection<Ps3RowViewModel> Rows { get; private set { SetProperty(ref field, value); } } = [];
@@ -144,6 +148,109 @@ public class DownloadMainViewModel : ProgressToolTabViewModel
             ShowCheckedOnly = false;
         else
             RebuildRows();
+
+        string? standaloneTitleId = GetStandaloneTitleId();
+
+        _ = LookupUpdatesAsync(_searchResults, standaloneTitleId);
+    }
+
+    private string? GetStandaloneTitleId()
+    {
+        string? titleId = SearchTitleId?.Trim();
+
+        if (!string.IsNullOrWhiteSpace(SearchName) || !Ps3UpdateService.IsTitleId(titleId))
+            return null;
+
+        return _searchResults.Any(g => string.Equals(g.Item.TitleId, titleId, StringComparison.OrdinalIgnoreCase)) ? null : titleId!.ToUpperInvariant();
+    }
+
+    private async Task LookupUpdatesAsync(IReadOnlyList<Ps3CatalogGroup> groups, string? standaloneTitleId)
+    {
+        _updateLookup?.Cancel();
+        _updateLookup?.Dispose();
+
+        var cts = new CancellationTokenSource();
+        var ct = cts.Token;
+        var targets = groups.Where(g => g.Item.Kind == NpsEntryKind.Game && g.Updates.Count == 0).Take(MaxUpdateLookups).ToList();
+        using var gate = new SemaphoreSlim(UpdateLookupConcurrency);
+        string? failure = null;
+
+        _updateLookup = cts;
+
+        if (standaloneTitleId is not null)
+        {
+            try
+            {
+                var updates = await Ps3UpdateService.GetUpdatesAsync(standaloneTitleId, Ps3UpdateService.GetRegion(standaloneTitleId), null, ct).ConfigureAwait(false);
+
+                if (updates.Count > 0)
+                    Application.Current.Dispatcher.Invoke(() => AddStandaloneUpdates(groups, updates));
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            catch (Exception ex)
+            {
+                failure = ex.Message;
+            }
+        }
+
+        await Task.WhenAll(targets.Select(async group =>
+        {
+            await gate.WaitAsync(ct).ConfigureAwait(false);
+
+            try
+            {
+                var updates = await Ps3UpdateService.GetUpdatesAsync(group.Item, ct).ConfigureAwait(false);
+
+                if (updates.Count > 0)
+                    Application.Current.Dispatcher.Invoke(() => AttachUpdates(group, updates));
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            catch (Exception ex)
+            {
+                failure ??= ex.Message;
+            }
+            finally
+            {
+                gate.Release();
+            }
+        }));
+
+        if (failure is not null && !ct.IsCancellationRequested)
+            AppendLog(Loc.S.LogError(failure), LogLevel.Warning);
+    }
+
+    private void AddStandaloneUpdates(IReadOnlyList<Ps3CatalogGroup> groups, IReadOnlyList<Ps3CatalogItem> updates)
+    {
+        if (!ReferenceEquals(groups, _searchResults))
+            return;
+
+        var added = updates.Select(u => new Ps3CatalogGroup(u)).ToList();
+
+        _searchResults.AddRange(added);
+        _resultCount = _searchResults.Count;
+
+        if (!ShowCheckedOnly)
+        {
+            foreach (var group in added)
+                Rows.Add(CreateRow(group.Item, group, isChild: false));
+        }
+
+        NotifyCheckedChanged();
+    }
+
+    private void AttachUpdates(Ps3CatalogGroup group, IReadOnlyList<Ps3CatalogItem> updates)
+    {
+        if (group.Updates.Count > 0)
+            return;
+
+        group.Updates.AddRange(updates);
+
+        foreach (var row in Rows.Where(r => !r.IsChild && r.Group == group))
+            row.RefreshChildren();
     }
 
     private void RebuildRows()
@@ -271,7 +378,7 @@ public class DownloadMainViewModel : ProgressToolTabViewModel
 
         int insertAt = index + 1;
 
-        foreach (var child in row.Group.Dlcs)
+        foreach (var child in row.Group.Updates.Concat(row.Group.Dlcs))
             Rows.Insert(insertAt++, CreateRow(child, null, isChild: true));
 
         row.IsExpanded = true;

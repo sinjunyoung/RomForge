@@ -22,6 +22,10 @@ public sealed class Ps3CatalogItem
 
     public string Sha256 { get; init; } = string.Empty;
 
+    public string Sha1 { get; init; } = string.Empty;
+
+    public string Version { get; init; } = string.Empty;
+
     public IReadOnlyList<string> KoreanNames { get; set; } = [];
 
     public string KoreanName => KoreanNames.Count > 0 ? KoreanNames[0] : string.Empty;

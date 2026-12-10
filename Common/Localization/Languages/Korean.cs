@@ -763,9 +763,9 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePs3BrowserSaveMode => "저장 방식을 고르세요. 열린 자물쇠는 복호화해서 저장(기본값)이고, 닫힌 자물쇠는 PKG 안에 들어 있는 그대로 저장해요. EDAT 파일을 복호화하려면 RAP 파일이 필요해요. PKG와 같은 폴더의 <콘텐츠 ID>.rap을 먼저 찾고, 없으면 raps.zip에서 찾아요. 원본으로 저장할 때는 RAP이 필요 없어요.";
     public override string GuidePs3BrowserUncheck => "선택 해제는 체크한 항목을 모두 풀어요. 체크한 항목이 있을 때만 쓸 수 있어요.";
     public override string GuidePs3DownloadButtons => "위쪽 버튼은 체크한 항목만 모아 보여줘요(체크한 항목이 있을 때만 눌려요). 아래쪽 버튼은 체크를 모두 해제해요.";
-    public override string GuidePs3DownloadList => "검색된 목록이에요. ▶ 버튼을 누르거나 줄을 더블클릭하면 그 게임의 DLC가 펼쳐져요. 게임과 DLC를 각각 체크할 수 있고, 머리글 체크박스로 보이는 줄을 모두 선택하거나 해제해요. 게임이 목록에 없는 DLC는 따로 나와요.";
+    public override string GuidePs3DownloadList => "검색된 목록이에요. 타이틀 ID 아래에 업데이트·DLC 개수(예: 1 UPD, 1 DLC)가 표시돼요. ▶ 버튼을 누르거나 줄을 더블클릭하면 그 게임의 업데이트와 DLC가 펼쳐져요. 게임, 업데이트, DLC를 각각 체크할 수 있고, 머리글 체크박스로 보이는 줄을 모두 선택하거나 해제해요. 게임이 목록에 없는 DLC는 표시되지 않아요.";
     public override string GuidePs3DownloadPath => "PKG를 저장할 출력 폴더를 지정해요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. PKG는 <콘텐츠 ID>.pkg로 저장되고, RAP이 있으면 같은 이름의 .rap도 옆에 같이 저장돼요.";
-    public override string GuidePs3DownloadSearch => "타이틀 ID나 게임 이름으로 PS3 목록을 검색하고, 가운데 콤보박스로 지역을 골라요. Enter 키나 “검색” 버튼을 누르면 검색되고, 지역을 바꾸면 바로 다시 검색돼요. 목록을 불러오는 중에는 검색이 안 될 수 있어요.";
+    public override string GuidePs3DownloadSearch => "타이틀 ID나 게임 이름으로 PS3 목록을 검색하고, 가운데 콤보박스로 지역을 골라요. Enter 키나 “검색” 버튼을 누르면 검색되고, 지역을 바꾸면 바로 다시 검색돼요. 게임 이름을 비우고 타이틀 ID를 정확히 입력하면, 목록에 없는 게임이라도 그 타이틀의 업데이트를 찾아서 보여줘요. 목록을 불러오는 중에는 검색이 안 될 수 있어요.";
     public override string GuidePs3DownloadStart => "시작을 누르면 체크한 항목을 원본 PKG 그대로 내려받아요. 체크한 항목이 없거나 폴더가 지정되지 않으면 시작하지 않고 로그로 알려줘요. 끝나면 체크가 모두 풀리고 출력 폴더가 열려요.";
     public override string GuidePs3RepackList => "PS3 ISO 또는 PKG 파일을 여기에 드래그해서 추가하세요. ISO는 ISO로, PKG는 PKG로 같은 형식으로만 처리해요. 두 형식은 서로 변환할 수 없어요.";
     public override string GuidePs3RepackListButtons => "선택한 항목을 삭제하거나 목록 전체를 비워요.";

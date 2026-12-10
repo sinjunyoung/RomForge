@@ -108,13 +108,10 @@ public sealed class Ps3CatalogService
         {
             var item = CreateItem(row, NpsEntryKind.Dlc);
 
-            if (item is null || !seenUrls.Add(item.Url))
+            if (item is null || !primary.TryGetValue(item.TitleId, out var parent) || !seenUrls.Add(item.Url))
                 continue;
 
-            if (primary.TryGetValue(item.TitleId, out var parent))
-                parent.Dlcs.Add(item);
-            else
-                groups.Add(new Ps3CatalogGroup(item));
+            parent.Dlcs.Add(item);
         }
 
         string koreanNamesPath = Path.Combine(baseDir, KoreanNamesFileName);

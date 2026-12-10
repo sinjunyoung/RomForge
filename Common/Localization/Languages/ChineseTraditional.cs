@@ -763,9 +763,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string GuidePs3BrowserSaveMode => "選擇儲存方式。打開的鎖表示解密後儲存（預設），關閉的鎖表示依 PKG 中的原樣儲存。解密 EDAT 檔案需要對應的 RAP 檔案：會先尋找與 PKG 同一資料夾中的 <內容 ID>.rap，找不到再尋找 raps.zip。以原始方式儲存時不需要 RAP。";
     public override string GuidePs3BrowserUncheck => "取消選取會取消所有已勾選的項目。只有在有勾選項目時才能使用。";
     public override string GuidePs3DownloadButtons => "上方按鈕只顯示已勾選的項目（有勾選項目時才能點擊）。下方按鈕會取消所有勾選。";
-    public override string GuidePs3DownloadList => "這是搜尋結果清單。點擊 ▶ 按鈕或雙擊某一列即可展開該遊戲的 DLC。遊戲與 DLC 可分別勾選，表頭的核取方塊可全選或取消目前顯示的所有列。遊戲不在清單中的 DLC 會單獨顯示。";
+    public override string GuidePs3DownloadList => "這是搜尋結果清單。標題 ID 下方會顯示更新與 DLC 的數量（例如 1 UPD, 1 DLC）。點擊 ▶ 按鈕或雙擊某一列即可展開該遊戲的更新與 DLC。遊戲、更新與 DLC 可分別勾選，表頭的核取方塊可全選或取消目前顯示的所有列。遊戲不在清單中的 DLC 不會顯示。";
     public override string GuidePs3DownloadPath => "指定儲存 PKG 的輸出資料夾。可以拖入資料夾，或用右側按鈕選擇。PKG 會儲存為 <內容 ID>.pkg，如果有 RAP，同名的 .rap 會一併儲存在旁邊。";
-    public override string GuidePs3DownloadSearch => "依標題 ID 或遊戲名稱搜尋 PS3 清單，並在中間的下拉選單選擇地區。按 Enter 鍵或「搜尋」按鈕即可搜尋，更換地區會立即重新搜尋。清單載入期間可能無法搜尋。";
+    public override string GuidePs3DownloadSearch => "依標題 ID 或遊戲名稱搜尋 PS3 清單，並在中間的下拉選單選擇地區。按 Enter 鍵或「搜尋」按鈕即可搜尋，更換地區會立即重新搜尋。遊戲名稱留空並準確輸入標題 ID 時，即使遊戲不在清單中，也會查詢並顯示該標題的更新。清單載入期間可能無法搜尋。";
     public override string GuidePs3DownloadStart => "點擊開始後，會以原始 PKG 下載所有已勾選的項目。如果沒有勾選項目或未指定資料夾，則不會開始，並在記錄中提示。完成後會取消所有勾選並開啟輸出資料夾。";
     public override string GuidePs3RepackList => "將 PS3 的 ISO 或 PKG 檔案拖曳到這裡即可新增。每個檔案都依原格式處理：ISO 仍為 ISO，PKG 仍為 PKG，因為這兩種格式無法互相轉換。";
     public override string GuidePs3RepackListButtons => "刪除選取的項目，或清空整個清單。";

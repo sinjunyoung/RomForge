@@ -151,7 +151,7 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Width="Auto">
+                            <GridViewColumn Width="80">
                                 <GridViewColumn.Header>
                                     <GridViewColumnHeader Tag="Category">
                                         <Image Height="24" Margin="0,0,4,0" Source="/RomForge.Core;component/Assets/Images/Categories.png" Width="24"/>
@@ -166,15 +166,29 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Width="Auto">
+                            <GridViewColumn Width="80">
                                 <GridViewColumn.Header>
                                     <GridViewColumnHeader Tag="TitleId">
-                                        <Image Source="/Assets/Images/PS3.png" Width="24" Height="24" Margin="0,0,4,0"/>
+                                        <Image Source="/Assets/Images/Blu-ray.png" Width="24" Height="24" Margin="0,0,4,0"/>
                                     </GridViewColumnHeader>
                                 </GridViewColumn.Header>
                                 <GridViewColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock FontSize="12" Foreground="#E8E8F0" Text="{Binding TitleId}" VerticalAlignment="Center"/>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock FontSize="12" Foreground="#E8E8F0" Text="{Binding TitleId}"/>
+                                            <TextBlock FontSize="10" Foreground="#8888A8" Margin="0,2,0,0" Text="{Binding ChildSummary}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding HasChildSummary}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
@@ -192,11 +206,11 @@
                                 </GridViewColumn.CellTemplate>
                             </GridViewColumn>
 
-                            <GridViewColumn Width="350">
+                            <GridViewColumn Width="450">
                                 <GridViewColumn.Header>
                                     <GridViewColumnHeader Tag="Name">
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                            <Image Source="/Assets/Images/PS3.png" Width="24" Height="24" Margin="0,0,4,0"/>
+                                            <Image Source="/Assets/Images/Blu-ray.png" Width="24" Height="24" Margin="0,0,4,0"/>
                                             <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#BBBBBB" Text="{Binding Path=Current.HeaderTitle, Source={x:Static l:Loc.Instance}}" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </GridViewColumnHeader>

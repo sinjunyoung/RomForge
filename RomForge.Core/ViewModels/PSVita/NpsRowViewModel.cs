@@ -37,6 +37,10 @@ public class NpsRowViewModel(NpsCatalogItem item, NpsCatalogGame? game, bool isC
 
     public string TitleId => Item.TitleId;
 
+    public string ChildSummary => IsChild || Game is null ? string.Empty : CatalogChildSummary.Format(Game.Updates.Count, Game.Dlcs.Count);
+
+    public bool HasChildSummary => ChildSummary.Length > 0;
+
     public string Region => Item.Region;
 
     public string Name => Item.Name;
