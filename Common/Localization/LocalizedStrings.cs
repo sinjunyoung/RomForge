@@ -445,6 +445,7 @@ public abstract class LocalizedStrings
     public abstract string ErrProgramRomfsNotFound { get; }
     public abstract string ErrPs1GamesOnly { get; }
     public abstract string ErrPs3EdatCorrupt { get; }
+    public abstract string ErrPs3EdatKlicRequired(object? arg0);
     public abstract string ErrPs3EdatRapRequired(object? arg0);
     public abstract string ErrPs3EdatUnsupported { get; }
     public abstract string ErrPs3IsoNameTooLong(object? arg0);

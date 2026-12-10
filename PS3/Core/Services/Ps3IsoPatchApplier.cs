@@ -12,7 +12,7 @@ public sealed class Ps3IsoPatchApplier : IDisposable
 
     private Ps3IsoPatchApplier(PatchSource source) => _source = source;
 
-    public static Ps3IsoPatchApplier? Apply(Ps3IsoNode root, IPs3IsoSource source, string? patchPath, Action<string, LogLevel>? log, CancellationToken ct)
+    public static Ps3IsoPatchApplier? Apply(Ps3IsoNode root, IPs3IsoSource source, string? patchPath, Ps3PatchSourceCache cache, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
         if (string.IsNullOrEmpty(patchPath))
             return null;
@@ -21,7 +21,7 @@ public sealed class Ps3IsoPatchApplier : IDisposable
 
         try
         {
-            applier.Run(root, source, log, ct);
+            applier.Run(root, source, cache, progress, log, ct);
             return applier;
         }
         catch
@@ -33,7 +33,7 @@ public sealed class Ps3IsoPatchApplier : IDisposable
 
     public void Dispose() => _source.Dispose();
 
-    private void Run(Ps3IsoNode root, IPs3IsoSource source, Action<string, LogLevel>? log, CancellationToken ct)
+    private void Run(Ps3IsoNode root, IPs3IsoSource source, Ps3PatchSourceCache cache, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
         var plan = Ps3IsoPatchPlanner.Build(_source.Index, root);
 
@@ -53,7 +53,7 @@ public sealed class Ps3IsoPatchApplier : IDisposable
             if (!plan.Patches.TryGetValue(key, out var patches))
                 continue;
 
-            ApplyPatches(key, node, patches, source, log, ct);
+            ApplyPatches(key, node, patches, source, cache, progress, log, ct);
         }
 
         foreach (var (path, file) in plan.Additions)
@@ -64,16 +64,16 @@ public sealed class Ps3IsoPatchApplier : IDisposable
         }
     }
 
-    private static void ApplyPatches(string key, Ps3IsoNode node, IReadOnlyList<PlannedPatch> patches, IPs3IsoSource source, Action<string, LogLevel>? log, CancellationToken ct)
+    private static void ApplyPatches(string key, Ps3IsoNode node, IReadOnlyList<PlannedPatch> patches, IPs3IsoSource source, Ps3PatchSourceCache cache, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
-        var openSource = Ps3IsoNodeContent.OpenerOf(node, source);
+        var openSource = cache.Prepare(Ps3IsoNodeContent.OpenerOf(node, source), node.Size, progress, ct);
         long sourceLength = node.Size;
 
         foreach (var patch in patches)
         {
             ct.ThrowIfCancellationRequested();
 
-            var patched = PatchStreamApplier.ApplyAsync(openSource, sourceLength, patch, key, null, log, ct).GetAwaiter().GetResult();
+            var patched = PatchStreamApplier.ApplyAsync(openSource, sourceLength, patch, key, progress, log, ct).GetAwaiter().GetResult();
 
             if (patched is null)
                 continue;

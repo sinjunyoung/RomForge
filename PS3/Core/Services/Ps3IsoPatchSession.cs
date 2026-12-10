@@ -8,12 +8,15 @@ public sealed class Ps3IsoPatchSession : IDisposable
     private const string PackageExtension = ".pkg";
 
     private readonly List<IDisposable> _parts = [];
+    private readonly Ps3PatchSourceCache _cache;
+
+    private Ps3IsoPatchSession(string tempRoot) => _cache = new Ps3PatchSourceCache(tempRoot);
 
     public static bool IsPackage(string path) => Path.GetExtension(path).Equals(PackageExtension, StringComparison.OrdinalIgnoreCase);
 
-    public static Ps3IsoPatchSession Apply(Ps3IsoNode root, IPs3IsoSource source, IReadOnlyList<string> patchPaths, Action<string, LogLevel>? log, CancellationToken ct)
+    public static Ps3IsoPatchSession Apply(Ps3IsoNode root, IPs3IsoSource source, IReadOnlyList<string> patchPaths, string tempRoot, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
-        var session = new Ps3IsoPatchSession();
+        var session = new Ps3IsoPatchSession(tempRoot);
 
         try
         {
@@ -21,7 +24,7 @@ public sealed class Ps3IsoPatchSession : IDisposable
             {
                 ct.ThrowIfCancellationRequested();
 
-                IDisposable? part = IsPackage(path) ? Ps3PkgOverlayApplier.Apply(root, source, path, log, ct) : Ps3IsoPatchApplier.Apply(root, source, path, log, ct);
+                IDisposable? part = IsPackage(path) ? Ps3PkgOverlayApplier.Apply(root, source, path, log, ct) : Ps3IsoPatchApplier.Apply(root, source, path, session._cache, progress, log, ct);
 
                 if (part is not null)
                     session._parts.Add(part);
@@ -40,5 +43,7 @@ public sealed class Ps3IsoPatchSession : IDisposable
     {
         foreach (var part in _parts)
             part.Dispose();
+
+        _cache.Dispose();
     }
 }

@@ -445,6 +445,7 @@ public sealed class English : LocalizedStrings
     public override string ErrProgramRomfsNotFound => "The program romfs was not found.";
     public override string ErrPs1GamesOnly => "Only PS1 games are supported.";
     public override string ErrPs3EdatCorrupt => "Failed to decrypt the EDAT. The RAP file may not match, or the file may be corrupted.";
+    public override string ErrPs3EdatKlicRequired(object? arg0) => $"This EDAT needs the game-specific klicensee in dev_klics.txt next to the executable: {arg0}";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"A RAP file is required to decrypt: {arg0}.rap (put it in the PKG's folder or in raps.zip)";
     public override string ErrPs3EdatUnsupported => "Compressed or SDAT EDAT files cannot be decrypted yet. Switch the save mode to Original.";
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"The file name is too long for an ISO: {arg0}";

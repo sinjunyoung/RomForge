@@ -164,7 +164,7 @@ public static class Ps3RepackService
 
             string isoPath = OutputFilePath(outputPath, name, IsoExtension);
 
-            Ps3IsoBuilder.Build(folder, isoPath, FindPatches(name, entries), reporter.AddProgress, log, ct);
+            Ps3IsoBuilder.Build(folder, isoPath, FindPatches(name, entries), reporter.AddProgress, progress, log, ct);
         }
 
         foreach (var (folder, manifest, items) in pkgFolders)
@@ -189,7 +189,7 @@ public static class Ps3RepackService
                 chain = MergedPatchChain(FindPkgEntry(updateName, entries), source);
             }
 
-            using var patches = Ps3PkgPatchSession.Apply(buildItems, chain, source?.FilePath ?? folder, log, ct);
+            using var patches = Ps3PkgPatchSession.Apply(buildItems, chain, source?.FilePath ?? folder, outputPath, progress, log, ct);
 
             Ps3PkgBuilder.Build(manifest, patches.Items, OutputFilePath(outputPath, name, PkgExtension), reporter.AddProgress, ct);
         }
@@ -235,7 +235,7 @@ public static class Ps3RepackService
 
             string isoPath = OutputFilePath(outputPath, name, IsoExtension);
 
-            Ps3IsoBuilder.BuildFromIso(entry.FilePath, isoPath, BuildPatchChain(entry, entries), reporter.AddProgress, log, ct);
+            Ps3IsoBuilder.BuildFromIso(entry.FilePath, isoPath, BuildPatchChain(entry, entries), reporter.AddProgress, progress, log, ct);
         }
 
         foreach (var entry in pkgEntries)
@@ -262,7 +262,7 @@ public static class Ps3RepackService
                 chain = MergedPatchChain(pkgUpdate, entry);
             }
 
-            using var patches = Ps3PkgPatchSession.Apply(items, chain, entry.FilePath, log, ct);
+            using var patches = Ps3PkgPatchSession.Apply(items, chain, entry.FilePath, outputPath, progress, log, ct);
 
             Ps3PkgBuilder.Build(Ps3PkgManifestStore.Create(reader), patches.Items, OutputFilePath(outputPath, name, PkgExtension), reporter.AddProgress, ct);
         }

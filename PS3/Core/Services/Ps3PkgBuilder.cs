@@ -41,9 +41,9 @@ public static class Ps3PkgBuilder
         try
         {
             if (manifest.IsDebug)
-                WriteDebug(manifest, items, outputPath, new PassProgress(onProgress, 2), ct);
+                WriteDebug(manifest, items, outputPath, new PassProgress(onProgress), ct);
             else
-                WriteRetail(manifest, items, outputPath, new PassProgress(onProgress, 1), ct);
+                WriteRetail(manifest, items, outputPath, new PassProgress(onProgress), ct);
         }
         catch
         {
@@ -61,7 +61,7 @@ public static class Ps3PkgBuilder
 
         try
         {
-            var digest = ComputeDigest(items, header, descriptor, buffer, progress, ct);
+            var digest = ComputeDigest(header, descriptor);
 
             WriteContentId(header, manifest.ContentId);
             digest.CopyTo(header, DigestOffset);
@@ -228,15 +228,9 @@ public static class Ps3PkgBuilder
         return trailer;
     }
 
-    private static byte[] ComputeDigest(IReadOnlyList<Ps3PkgBuildItem> items, byte[] header, byte[] descriptor, byte[] buffer, PassProgress progress, CancellationToken ct)
+    private static byte[] ComputeDigest(byte[] header, byte[] descriptor)
     {
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA1);
-
-        foreach (var item in items)
-        {
-            if (!item.IsDirectory)
-                Copy(item, buffer, (data, count) => hash.AppendData(data, 0, count), progress, ct);
-        }
 
         hash.AppendData(header);
         hash.AppendData(descriptor);
@@ -301,7 +295,7 @@ public static class Ps3PkgBuilder
         }
     }
 
-    private sealed class PassProgress(Action<long>? onProgress, int passes)
+    private sealed class PassProgress(Action<long>? onProgress)
     {
         private long _done;
         private long _reported;
@@ -310,13 +304,11 @@ public static class Ps3PkgBuilder
         {
             _done += bytes;
 
-            long current = _done / passes;
-
-            if (current <= _reported)
+            if (_done <= _reported)
                 return;
 
-            onProgress?.Invoke(current - _reported);
-            _reported = current;
+            onProgress?.Invoke(_done - _reported);
+            _reported = _done;
         }
     }
 }

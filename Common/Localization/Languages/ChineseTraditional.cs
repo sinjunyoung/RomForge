@@ -445,6 +445,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrProgramRomfsNotFound => "找不到程式 romfs。";
     public override string ErrPs1GamesOnly => "僅支援 PS1 遊戲。";
     public override string ErrPs3EdatCorrupt => "EDAT 解密失敗。RAP 檔案可能不相符，或檔案已損毀。";
+    public override string ErrPs3EdatKlicRequired(object? arg0) => $"解密此 EDAT 需要在程式所在位置的 dev_klics.txt 中提供遊戲專用金鑰（klicensee）：{arg0}";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"解密需要 RAP 檔案：{arg0}.rap（請放在 PKG 所在資料夾或 raps.zip 中）";
     public override string ErrPs3EdatUnsupported => "目前尚不支援解密已壓縮或 SDAT 的 EDAT。請將儲存方式切換為「原始」。";
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"檔案名稱過長，無法放入 ISO：{arg0}";

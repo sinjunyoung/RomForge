@@ -445,6 +445,7 @@ public sealed class Russian : LocalizedStrings
     public override string ErrProgramRomfsNotFound => "romfs программы не найден.";
     public override string ErrPs1GamesOnly => "Поддерживаются только игры PS1.";
     public override string ErrPs3EdatCorrupt => "Не удалось расшифровать EDAT. Возможно, файл RAP не подходит или файл повреждён.";
+    public override string ErrPs3EdatKlicRequired(object? arg0) => $"Для этого EDAT нужен ключ игры (klicensee) в файле dev_klics.txt рядом с программой: {arg0}";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"Для расшифровки нужен файл RAP: {arg0}.rap (поместите его в папку с PKG или в raps.zip)";
     public override string ErrPs3EdatUnsupported => "Сжатые EDAT и SDAT пока нельзя расшифровать. Переключите режим сохранения на «Оригинал».";
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"Имя файла слишком длинное для ISO: {arg0}";

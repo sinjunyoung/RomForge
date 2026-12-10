@@ -445,6 +445,7 @@ public sealed class Korean : LocalizedStrings
     public override string ErrProgramRomfsNotFound => "프로그램 romfs를 찾을 수 없습니다.";
     public override string ErrPs1GamesOnly => "PS1 게임만 지원합니다.";
     public override string ErrPs3EdatCorrupt => "EDAT 복호화에 실패했어요. RAP 파일이 맞지 않거나 파일이 손상됐을 수 있어요.";
+    public override string ErrPs3EdatKlicRequired(object? arg0) => $"이 EDAT를 풀려면 실행 파일 위치의 dev_klics.txt에 게임 전용 키(klicensee)가 있어야 해요: {arg0}";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"복호화하려면 RAP 파일이 필요해요: {arg0}.rap (PKG와 같은 폴더나 raps.zip에 넣어 주세요)";
     public override string ErrPs3EdatUnsupported => "압축되었거나 SDAT인 EDAT은 아직 복호화할 수 없어요. 저장 방식을 원본으로 바꿔 주세요.";
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"ISO에 넣기에는 파일 이름이 너무 길어요: {arg0}";

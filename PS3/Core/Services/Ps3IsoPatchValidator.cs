@@ -21,7 +21,7 @@ public static class Ps3IsoPatchValidator
             return;
         }
 
-        using var source = PatchSource.Open(patchPath, Ps3IsoPatchPlanner.Anchors, true, ct);
+        using var source = PatchSource.OpenListing(patchPath, Ps3IsoPatchPlanner.Anchors, true, ct);
 
         log?.Invoke(Loc.S.LogPatchInfoRead(source.Index.Entries.Count), LogLevel.Info);
         Ps3IsoPatchPlanner.Build(source.Index, root).LogSummary(log, label);

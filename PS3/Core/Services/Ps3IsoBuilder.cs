@@ -24,9 +24,9 @@ public static class Ps3IsoBuilder
 
     public static long CountBytes(string folder, CancellationToken ct) => Ps3IsoTreeScanner.CountBytes(Ps3IsoTreeScanner.Scan(folder, ct));
 
-    public static void Build(string folder, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, Action<string, LogLevel>? log, CancellationToken ct) => Build(folder, isoPath, patchPaths, onProgress, log, Ps3IsoLayoutPlanner.MaxPartLength, ct);
+    public static void Build(string folder, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct) => Build(folder, isoPath, patchPaths, onProgress, progress, log, Ps3IsoLayoutPlanner.MaxPartLength, ct);
 
-    public static void Build(string folder, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, Action<string, LogLevel>? log, uint maxPartLength, CancellationToken ct)
+    public static void Build(string folder, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, uint maxPartLength, CancellationToken ct)
     {
         string sfoPath = Path.Combine(folder, GameFolderName, ParamSfoName);
 
@@ -36,25 +36,25 @@ public static class Ps3IsoBuilder
         string titleId = Ps3Sfo.ReadString(File.ReadAllBytes(sfoPath), TitleIdKey) ?? string.Empty;
         var root = Ps3IsoTreeScanner.Scan(folder, ct);
 
-        Write(root, titleId, null, DateTime.UtcNow, new Ps3IsoFolderSource(), isoPath, patchPaths, onProgress, log, maxPartLength, ct);
+        Write(root, titleId, null, DateTime.UtcNow, new Ps3IsoFolderSource(), isoPath, patchPaths, onProgress, progress, log, maxPartLength, ct);
     }
 
-    public static void BuildFromIso(string sourceIsoPath, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, Action<string, LogLevel>? log, CancellationToken ct) => BuildFromIso(sourceIsoPath, isoPath, patchPaths, onProgress, log, Ps3IsoLayoutPlanner.MaxPartLength, ct);
+    public static void BuildFromIso(string sourceIsoPath, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct) => BuildFromIso(sourceIsoPath, isoPath, patchPaths, onProgress, progress, log, Ps3IsoLayoutPlanner.MaxPartLength, ct);
 
-    public static void BuildFromIso(string sourceIsoPath, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, Action<string, LogLevel>? log, uint maxPartLength, CancellationToken ct)
+    public static void BuildFromIso(string sourceIsoPath, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, uint maxPartLength, CancellationToken ct)
     {
         using var reader = IsoReader.Open(new FileStream(sourceIsoPath, FileMode.Open, FileAccess.Read, FileShare.Read, CopyChunkSize, FileOptions.RandomAccess), IsoFormatName, true);
         var root = Ps3IsoTreeScanner.ScanImage(reader, ct);
         var systemArea = reader.ReadSectors(0, SystemAreaSectors);
         string titleId = Ps3IsoHeaderWriter.IsUsableSystemArea(systemArea) ? string.Empty : ReadTitleId(reader);
 
-        Write(root, titleId, systemArea, ReadVolumeCreation(reader), new Ps3IsoImageSource(reader), isoPath, patchPaths, onProgress, log, maxPartLength, ct);
+        Write(root, titleId, systemArea, ReadVolumeCreation(reader), new Ps3IsoImageSource(reader), isoPath, patchPaths, onProgress, progress, log, maxPartLength, ct);
     }
 
 
-    private static void Write(Ps3IsoNode root, string titleId, byte[]? systemArea, DateTime creationUtc, IPs3IsoSource source, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, Action<string, LogLevel>? log, uint maxPartLength, CancellationToken ct)
+    private static void Write(Ps3IsoNode root, string titleId, byte[]? systemArea, DateTime creationUtc, IPs3IsoSource source, string isoPath, IReadOnlyList<string> patchPaths, Action<long>? onProgress, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, uint maxPartLength, CancellationToken ct)
     {
-        using var patcher = Ps3IsoPatchSession.Apply(root, source, patchPaths, log, ct);
+        using var patcher = Ps3IsoPatchSession.Apply(root, source, patchPaths, Path.GetDirectoryName(Path.GetFullPath(isoPath))!, progress, log, ct);
         var layout = Ps3IsoLayoutPlanner.Plan(root, maxPartLength);
         var header = Ps3IsoHeaderWriter.Write(layout, titleId, systemArea, creationUtc);
         bool completed = false;

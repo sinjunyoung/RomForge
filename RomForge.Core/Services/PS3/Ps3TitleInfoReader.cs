@@ -1,6 +1,7 @@
 ﻿using Common.Services;
 using PS3.Core.Services;
 using RomForge.Core.Models.PS3;
+using System.Globalization;
 using System.IO;
 
 namespace RomForge.Core.Services.PS3;
@@ -10,6 +11,7 @@ public static class Ps3TitleInfoReader
     private const string ParamSfoName = "PARAM.SFO";
     private const string IconName = "ICON0.PNG";
     private const string UpdateCategory = "GD";
+    private const decimal FirstVersion = 1.00m;
     private const long MaxSfoBytes = 1024 * 1024;
     private const long MaxIconBytes = 4 * 1024 * 1024;
 
@@ -29,7 +31,7 @@ public static class Ps3TitleInfoReader
         if (isIso)
             return Ps3TitleRole.Base;
 
-        if (isPatchPackage)
+        if (isPatchPackage && IsAfterFirstVersion(info.Version))
             return Ps3TitleRole.Update;
 
         if (!info.HasParamSfo)
@@ -37,6 +39,8 @@ public static class Ps3TitleInfoReader
 
         return string.Equals(info.Category, UpdateCategory, StringComparison.OrdinalIgnoreCase) ? Ps3TitleRole.Update : Ps3TitleRole.Base;
     }
+
+    private static bool IsAfterFirstVersion(string? version) => !decimal.TryParse(version, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal value) || value > FirstVersion;
 
     private static byte[]? ReadFile(IBrowserSession session, string name, long maxBytes)
     {

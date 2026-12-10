@@ -445,6 +445,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrProgramRomfsNotFound => "プログラムのromfsが見つかりません。";
     public override string ErrPs1GamesOnly => "PS1ゲームのみ対応しています。";
     public override string ErrPs3EdatCorrupt => "EDATの復号に失敗しました。RAPファイルが合っていないか、ファイルが破損している可能性があります。";
+    public override string ErrPs3EdatKlicRequired(object? arg0) => $"このEDATを復号するには、実行ファイルと同じ場所の dev_klics.txt にゲーム専用のキー(klicensee)が必要です: {arg0}";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"復号にはRAPファイルが必要です: {arg0}.rap（PKGと同じフォルダかraps.zipに入れてください）";
     public override string ErrPs3EdatUnsupported => "圧縮されたEDATやSDATはまだ復号できません。保存方法を「オリジナル」に切り替えてください。";
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"ISOに入れるにはファイル名が長すぎます: {arg0}";

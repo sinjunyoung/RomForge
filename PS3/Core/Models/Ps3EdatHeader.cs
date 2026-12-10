@@ -6,6 +6,7 @@ namespace PS3.Core.Models;
 public sealed record Ps3EdatHeader(int Version, int License, int Type, string ContentId, byte[] Digest, byte[] DevHash, uint Flags, uint BlockSize, long FileSize)
 {
     public const int HeaderSize = 0x100;
+    public const int DevHashInputSize = 0x60;
 
     private const uint Magic = 0x4E504400;
     private const uint CompressedFlag = 0x00000001;
@@ -31,6 +32,8 @@ public sealed record Ps3EdatHeader(int Version, int License, int Type, string Co
     public bool IsSdat => (Flags & SdatFlag) != 0;
 
     public bool IsDebug => (Flags & DebugFlag) != 0;
+
+    public byte[] DevHashInput { get; private init; } = [];
 
     public bool IsFreeLicense => (License & FreeLicense) == FreeLicense;
 
@@ -60,6 +63,9 @@ public sealed record Ps3EdatHeader(int Version, int License, int Type, string Co
             data.Slice(0x60, 16).ToArray(),
             BinaryPrimitives.ReadUInt32BigEndian(data[0x80..]),
             BinaryPrimitives.ReadUInt32BigEndian(data[0x84..]),
-            (long)BinaryPrimitives.ReadUInt64BigEndian(data[0x88..]));
+            (long)BinaryPrimitives.ReadUInt64BigEndian(data[0x88..]))
+        {
+            DevHashInput = data[..DevHashInputSize].ToArray(),
+        };
     }
 }

@@ -80,6 +80,9 @@ public sealed class Ps3PkgBrowserSession : IBrowserSession
 
             if (header.NeedsRap && FindRap(header.ContentId) is null)
                 return Loc.S.ErrPs3EdatRapRequired(header.ContentId);
+
+            if (!header.NeedsRap && Ps3EdatKeyResolver.Resolve(header, null) is null)
+                return Loc.S.ErrPs3EdatKlicRequired(header.ContentId);
         }
 
         return null;
@@ -100,7 +103,7 @@ public sealed class Ps3PkgBrowserSession : IBrowserSession
             throw new NotSupportedException(Loc.S.ErrPs3EdatUnsupported);
 
         var key = Ps3EdatKeyResolver.Resolve(header, header.NeedsRap ? FindRap(header.ContentId) : null)
-            ?? throw new InvalidOperationException(Loc.S.ErrPs3EdatRapRequired(header.ContentId));
+            ?? throw new InvalidOperationException(header.NeedsRap ? Loc.S.ErrPs3EdatRapRequired(header.ContentId) : Loc.S.ErrPs3EdatKlicRequired(header.ContentId));
 
         using var source = new Ps3PkgEntryStream(_reader, entry);
 

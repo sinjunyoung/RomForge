@@ -14,14 +14,18 @@ public sealed class Ps3PkgPatchSession : IDisposable
     private const uint TypeMask = 0xFF;
     private const uint RawFileType = 3;
     private const uint NewFileFlags = 0x80000003;
+    private const long MaxSelfSize = 512L * 1024 * 1024;
 
     private readonly List<IDisposable> _sources = [];
+    private readonly Ps3PatchSourceCache _cache;
+
+    private Ps3PkgPatchSession(string tempRoot) => _cache = new Ps3PatchSourceCache(tempRoot);
 
     public IReadOnlyList<Ps3PkgBuildItem> Items { get; private set; } = [];
 
-    public static Ps3PkgPatchSession Apply(IReadOnlyList<Ps3PkgBuildItem> items, IReadOnlyList<string> patchPaths, string rapSearchPath, Action<string, LogLevel>? log, CancellationToken ct)
+    public static Ps3PkgPatchSession Apply(IReadOnlyList<Ps3PkgBuildItem> items, IReadOnlyList<string> patchPaths, string rapSearchPath, string tempRoot, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
-        var session = new Ps3PkgPatchSession { Items = items };
+        var session = new Ps3PkgPatchSession(tempRoot) { Items = items };
 
         try
         {
@@ -29,7 +33,7 @@ public sealed class Ps3PkgPatchSession : IDisposable
             {
                 ct.ThrowIfCancellationRequested();
 
-                session.Items = session.ApplyOne(session.Items, path, rapSearchPath, log, ct);
+                session.Items = session.ApplyOne(session.Items, path, rapSearchPath, progress, log, ct);
             }
 
             return session;
@@ -43,7 +47,7 @@ public sealed class Ps3PkgPatchSession : IDisposable
 
     public static void Validate(IReadOnlyList<Ps3PkgBuildItem> items, string patchPath, string label, Action<string, LogLevel>? log, CancellationToken ct)
     {
-        using var source = PatchSource.Open(patchPath, Ps3IsoPatchPlanner.Anchors, true, ct);
+        using var source = PatchSource.OpenListing(patchPath, Ps3IsoPatchPlanner.Anchors, true, ct);
 
         log?.Invoke(Loc.S.LogPatchInfoRead(source.Index.Entries.Count), LogLevel.Info);
         Ps3IsoPatchPlanner.Build(source.Index, BuildTree(items, out _)).LogSummary(log, label);
@@ -53,9 +57,11 @@ public sealed class Ps3PkgPatchSession : IDisposable
     {
         foreach (var source in _sources)
             source.Dispose();
+
+        _cache.Dispose();
     }
 
-    private IReadOnlyList<Ps3PkgBuildItem> ApplyOne(IReadOnlyList<Ps3PkgBuildItem> items, string patchPath, string rapSearchPath, Action<string, LogLevel>? log, CancellationToken ct)
+    private IReadOnlyList<Ps3PkgBuildItem> ApplyOne(IReadOnlyList<Ps3PkgBuildItem> items, string patchPath, string rapSearchPath, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
         var source = PatchSource.Open(patchPath, Ps3IsoPatchPlanner.Anchors, true, ct);
 
@@ -83,7 +89,7 @@ public sealed class Ps3PkgPatchSession : IDisposable
                 continue;
             }
 
-            if (plan.Patches.TryGetValue(key, out var patches) && TryPatch(item, patches, rapSearchPath, log, ct) is { } patched)
+            if (plan.Patches.TryGetValue(key, out var patches) && TryPatch(item, patches, rapSearchPath, progress, log, ct) is { } patched)
                 result[index] = patched;
         }
 
@@ -93,29 +99,38 @@ public sealed class Ps3PkgPatchSession : IDisposable
         return result;
     }
 
-    private static Ps3PkgBuildItem? TryPatch(Ps3PkgBuildItem item, IReadOnlyList<PlannedPatch> patches, string rapSearchPath, Action<string, LogLevel>? log, CancellationToken ct)
+    private Ps3PkgBuildItem? TryPatch(Ps3PkgBuildItem item, IReadOnlyList<PlannedPatch> patches, string rapSearchPath, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
-        if (Run(item, item.Open!, item.Size, patches, log, ct) is { } patched)
+        if (OpenDecrypted(item, rapSearchPath) is { } decrypted)
+        {
+            log?.Invoke(Loc.S.LogPs3PkgPatchDecrypted(item.Path), LogLevel.Info);
+
+            try
+            {
+                if (Run(item, decrypted.Open, decrypted.Length, patches, progress, log, ct) is { } patchedPlain)
+                    return item with { Size = patchedPlain.Length, Open = patchedPlain.Open, Flags = AsRaw(item.Flags) };
+            }
+            catch (InvalidDataException ex)
+            {
+                log?.Invoke(Loc.S.LogPatchReadFailed(ex.Message), LogLevel.Warning);
+            }
+        }
+
+        if (Run(item, item.Open!, item.Size, patches, progress, log, ct) is { } patched)
             return item with { Size = patched.Length, Open = patched.Open };
-
-        if (OpenDecrypted(item, rapSearchPath) is not { } decrypted)
-            return null;
-
-        log?.Invoke(Loc.S.LogPs3PkgPatchDecrypted(item.Path), LogLevel.Info);
-
-        if (Run(item, decrypted.Open, decrypted.Length, patches, log, ct) is { } patchedPlain)
-            return item with { Size = patchedPlain.Length, Open = patchedPlain.Open, Flags = AsRaw(item.Flags) };
 
         return null;
     }
 
-    private static PatchedContent? Run(Ps3PkgBuildItem item, Func<Stream> open, long length, IReadOnlyList<PlannedPatch> patches, Action<string, LogLevel>? log, CancellationToken ct)
+    private PatchedContent? Run(Ps3PkgBuildItem item, Func<Stream> open, long length, IReadOnlyList<PlannedPatch> patches, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
+        open = _cache.Prepare(open, length, progress, ct);
+
         foreach (var patch in patches)
         {
             ct.ThrowIfCancellationRequested();
 
-            var patched = PatchStreamApplier.ApplyAsync(open, length, patch, item.Path, null, log, ct).GetAwaiter().GetResult();
+            var patched = PatchStreamApplier.ApplyAsync(open, length, patch, item.Path, progress, log, ct).GetAwaiter().GetResult();
 
             if (patched is null)
                 continue;
@@ -138,6 +153,9 @@ public sealed class Ps3PkgPatchSession : IDisposable
         using (var stream = item.Open!())
             stream.ReadExactly(buffer);
 
+        if (Ps3SelfDecryptor.IsSelf(buffer))
+            return OpenDecryptedSelf(item, rapSearchPath);
+
         if (Ps3EdatHeader.Parse(buffer) is not { } header || !header.IsSupported(item.Size))
             return null;
 
@@ -147,6 +165,25 @@ public sealed class Ps3PkgPatchSession : IDisposable
             return null;
 
         return (() => new Ps3EdatStream(item.Open!(), header, key), header.FileSize);
+    }
+
+    private static (Func<Stream> Open, long Length)? OpenDecryptedSelf(Ps3PkgBuildItem item, string rapSearchPath)
+    {
+        if (item.Size > MaxSelfSize)
+            return null;
+
+        var self = new byte[item.Size];
+
+        using (var stream = item.Open!())
+            stream.ReadExactly(self);
+
+        string? contentId = Ps3SelfDecryptor.ReadContentId(self);
+        var rap = contentId is null ? null : Ps3RapStore.Find(rapSearchPath, contentId);
+
+        if (Ps3SelfDecryptor.Decrypt(self, rap) is not { } elf)
+            return null;
+
+        return (() => new MemoryStream(elf, false), elf.Length);
     }
 
     private static bool IsEncrypted(Func<Stream> open)

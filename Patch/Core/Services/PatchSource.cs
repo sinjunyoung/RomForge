@@ -4,6 +4,8 @@ namespace Patch.Core.Services;
 
 public sealed class PatchSource : IDisposable
 {
+    private const string SevenZipExtension = ".7z";
+
     private readonly IArchivePatchSource? _archive;
 
     public PatchFileIndex Index { get; }
@@ -36,6 +38,25 @@ public sealed class PatchSource : IDisposable
             archive.Dispose();
             throw;
         }
+    }
+
+    public static PatchSource OpenListing(string path, string[] anchors, bool mergeTiedRoots, CancellationToken ct = default)
+    {
+        var (archivePath, scope) = ArchivePatchSourceFactory.SplitScope(path);
+
+        if (scope.Length > 0 || !ArchivePatchSourceFactory.IsArchivePath(path) || !Path.GetExtension(archivePath).Equals(SevenZipExtension, StringComparison.OrdinalIgnoreCase))
+            return Open(path, anchors, mergeTiedRoots, ct);
+
+        List<string> names;
+
+        using (var extractor = CancellableSevenZip.Open(archivePath, null, ct))
+            names = [.. extractor.ArchiveFileData.Where(info => !info.IsDirectory).Select(info => info.FileName.Replace('\\', '/'))];
+
+        string prefix = (mergeTiedRoots ? ArchivePatchFolderResolver.FindMergedPatchRoot(names, anchors) : ArchivePatchFolderResolver.FindPatchRoot(names, anchors)) ?? string.Empty;
+        string normalizedPrefix = prefix.Length == 0 ? string.Empty : prefix.TrimEnd('/') + "/";
+        var relative = names.Where(n => n.StartsWith(normalizedPrefix, StringComparison.OrdinalIgnoreCase) && n.Length > normalizedPrefix.Length).Select(n => n[normalizedPrefix.Length..]);
+
+        return new PatchSource(PatchFileIndex.Build(relative, name => PatchFileRef.FromStream(() => throw new NotSupportedException(name), 0, Path.GetFileName(name))), null);
     }
 
     public void Dispose() => _archive?.Dispose();

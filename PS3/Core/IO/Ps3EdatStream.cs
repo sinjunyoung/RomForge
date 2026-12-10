@@ -10,6 +10,8 @@ public sealed class Ps3EdatStream : Stream
 {
     private const int AesBlock = 16;
     private const int Sha1Size = 20;
+    private const int MaxRunBytes = 2 * 1024 * 1024;
+    private const int MaxRunBlocks = 128;
 
     private readonly Stream _source;
     private readonly Ps3EdatHeader _header;
@@ -23,8 +25,8 @@ public sealed class Ps3EdatStream : Stream
     private readonly Aes _master = Aes.Create();
     private readonly Aes _wrap = Aes.Create();
     private readonly Aes _blockAes = Aes.Create();
-    private readonly byte[] _metaBuffer = new byte[0x20];
-    private readonly byte[] _encrypted;
+    private readonly int _runCapacity;
+    private readonly byte[] _raw;
     private readonly byte[] _plain;
     private readonly byte[] _reference = new byte[Sha1Size];
     private readonly byte[] _counter = new byte[AesBlock];
@@ -32,8 +34,8 @@ public sealed class Ps3EdatStream : Stream
     private readonly byte[] _hashSeed = new byte[AesBlock];
     private readonly byte[] _mac = new byte[Sha1Size];
 
-    private long _cachedIndex = -1;
-    private int _cachedLength;
+    private long _runStart = -1;
+    private int _runCount;
     private long _position;
 
     public Ps3EdatStream(Stream source, Ps3EdatHeader header, byte[] key, bool leaveOpen = false)
@@ -47,8 +49,9 @@ public sealed class Ps3EdatStream : Stream
 
         int padded = (_blockSize + AesBlock - 1) & ~(AesBlock - 1);
 
-        _encrypted = new byte[padded];
-        _plain = new byte[padded];
+        _runCapacity = (int)Math.Clamp(MaxRunBytes / Math.Max(1, padded + _metaSize), 1, MaxRunBlocks);
+        _raw = new byte[_runCapacity * (padded + _metaSize)];
+        _plain = new byte[_runCapacity * padded];
         _iv = header.Version <= 1 ? new byte[AesBlock] : header.Digest;
         _seedPrefix = header.Version <= 1 ? new byte[12] : header.DevHash.AsSpan(0, 12).ToArray();
         _master.Key = key;
@@ -85,9 +88,10 @@ public sealed class Ps3EdatStream : Stream
 
             Load(index);
 
-            int count = Math.Min(buffer.Length - done, _cachedLength - offset);
+            int slot = (int)(index - _runStart);
+            int count = Math.Min(buffer.Length - done, LengthOf(index) - offset);
 
-            _plain.AsSpan(offset, count).CopyTo(buffer[done..]);
+            _plain.AsSpan(slot * PaddedBlock + offset, count).CopyTo(buffer[done..]);
 
             done += count;
             _position += count;
@@ -130,42 +134,58 @@ public sealed class Ps3EdatStream : Stream
         base.Dispose(disposing);
     }
 
+    private int PaddedBlock => (_blockSize + AesBlock - 1) & ~(AesBlock - 1);
+
+    private int LengthOf(long index) => index == _totalBlocks - 1 && _header.FileSize % _blockSize != 0 ? (int)(_header.FileSize % _blockSize) : _blockSize;
+
     private void Load(long index)
     {
-        if (index == _cachedIndex)
+        if (_runStart >= 0 && index >= _runStart && index < _runStart + _runCount)
             return;
 
-        int length = _blockSize;
+        int count = (int)Math.Min(_runCapacity, _totalBlocks - index);
+        int lastPadded = (LengthOf(index + count - 1) + AesBlock - 1) & ~(AesBlock - 1);
+        int stride = _header.HasInlineMetadata ? _metaSize + _blockSize : _blockSize;
+        long first = _header.HasInlineMetadata
+            ? Ps3EdatHeader.HeaderSize + index * (long)stride
+            : Ps3EdatHeader.HeaderSize + _totalBlocks * _metaSize + index * (long)_blockSize;
+        int rawLength = (count - 1) * stride + (_header.HasInlineMetadata ? _metaSize : 0) + lastPadded;
 
-        if (index == _totalBlocks - 1 && _header.FileSize % _blockSize != 0)
-            length = (int)(_header.FileSize % _blockSize);
+        ReadExactAt(first, _raw, rawLength);
 
+        for (int i = 0; i < count; i++)
+            DecryptBlock(index + i, i, i * stride);
+
+        _runStart = index;
+        _runCount = count;
+    }
+
+    private void DecryptBlock(long index, int slot, int rawOffset)
+    {
+        int length = LengthOf(index);
         int padded = (length + AesBlock - 1) & ~(AesBlock - 1);
+        var plain = _plain.AsSpan(slot * PaddedBlock, padded);
+        ReadOnlySpan<byte> block;
 
         if (_header.HasInlineMetadata)
         {
-            long position = Ps3EdatHeader.HeaderSize + index * (_metaSize + (long)_blockSize);
-
-            ReadExactAt(position, _metaBuffer, _metaSize);
-            ReadExactAt(position + _metaSize, _encrypted, padded);
+            var meta = _raw.AsSpan(rawOffset, _metaSize);
 
             for (int i = 0; i < AesBlock; i++)
-                _reference[i] = (byte)(_metaBuffer[i] ^ _metaBuffer[i + AesBlock]);
+                _reference[i] = (byte)(meta[i] ^ meta[i + AesBlock]);
 
-            Array.Copy(_metaBuffer, AesBlock, _reference, AesBlock, Sha1Size - AesBlock);
+            meta.Slice(AesBlock, Sha1Size - AesBlock).CopyTo(_reference.AsSpan(AesBlock));
+            block = _raw.AsSpan(rawOffset + _metaSize, padded);
         }
         else
         {
             Array.Copy(_table!, index * _metaSize, _reference, 0, AesBlock);
-            ReadExactAt(Ps3EdatHeader.HeaderSize + _totalBlocks * _metaSize + index * _blockSize, _encrypted, padded);
+            block = _raw.AsSpan(rawOffset, padded);
         }
-
-        var block = _encrypted.AsSpan(0, padded);
 
         if (_header.IsDebug)
         {
-            block[..length].CopyTo(_plain);
-            Cache(index, length);
+            block[..length].CopyTo(plain);
             return;
         }
 
@@ -191,20 +211,14 @@ public sealed class Ps3EdatStream : Stream
             throw new InvalidDataException(Loc.S.ErrPs3EdatCorrupt);
 
         if (_header.IsNoCrypto)
-            block[..length].CopyTo(_plain);
+        {
+            block[..length].CopyTo(plain);
+        }
         else
         {
             _blockAes.Key = dataKey;
-            _blockAes.DecryptCbc(block, _iv, _plain.AsSpan(0, padded), PaddingMode.None);
+            _blockAes.DecryptCbc(block, _iv, plain, PaddingMode.None);
         }
-
-        Cache(index, length);
-    }
-
-    private void Cache(long index, int length)
-    {
-        _cachedIndex = index;
-        _cachedLength = length;
     }
 
     private bool VerifyBlock(byte[] hashKey, ReadOnlySpan<byte> block)

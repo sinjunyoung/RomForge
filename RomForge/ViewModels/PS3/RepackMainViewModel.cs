@@ -89,7 +89,7 @@ public class RepackMainViewModel : ProgressToolTabViewModel
             entry.PropertyChanged += OnEntryPropertyChanged;
 
             if (Ps3EntryListOrganizer.Add(Entries, entry, AppendLog) && entry.Role is Ps3TitleRole.Base or Ps3TitleRole.Update)
-                await RunValidationAsync(() => Ps3RepackService.ValidateUpdateAsync([.. Entries], AppendLog, CancellationToken.None));
+                await RunValidationAsync(ct => Ps3RepackService.ValidateUpdateAsync([.. Entries], AppendLog, ct));
         }
         catch (Exception ex)
         {
@@ -109,12 +109,12 @@ public class RepackMainViewModel : ProgressToolTabViewModel
 
         _currentMode = mode;
 
-        NotifyButtonStates();
-
         try
         {
             using (BeginWork())
             {
+                NotifyButtonStates();
+
                 try
                 {
                     CancellationTokenSource?.Dispose();
@@ -227,26 +227,39 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         if (e.PropertyName != nameof(Ps3RepackEntry.PatchPath) || sender is not Ps3RepackEntry { PatchPath.Length: > 0 } entry)
             return;
 
-        await RunValidationAsync(() => Ps3RepackService.ValidatePatchAsync(entry, [.. Entries], AppendLog, CancellationToken.None));
+        await RunValidationAsync(ct => Ps3RepackService.ValidatePatchAsync(entry, [.. Entries], AppendLog, ct));
     }
 
-    private async Task RunValidationAsync(Func<Task> validation)
+    private async Task RunValidationAsync(Func<CancellationToken, Task> validation)
     {
         if (IsLocked)
             return;
+
+        _currentMode = BuildMode.FullProcess;
 
         try
         {
             using (BeginWork())
             {
+                NotifyButtonStates();
+
                 try
                 {
+                    CancellationTokenSource?.Dispose();
+
+                    CancellationTokenSource = new CancellationTokenSource();
                     ProgressLabel = Loc.S.ProgressAnalyzingPatchInfo;
 
-                    await validation();
+                    await validation(CancellationTokenSource.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    AppendLog(Loc.S.LogJobCancelled, LogLevel.Error);
                 }
                 finally
                 {
+                    _currentMode = null;
+
                     CleanupTask();
                 }
             }

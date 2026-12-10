@@ -10,6 +10,8 @@ public static class Ps3IsoPatchPlanner
 {
     public static readonly string[] Anchors = [Ps3IsoBuilder.GameFolderName, "USRDIR"];
 
+    private static readonly string[] LooseExtensions = [".xdelta", ".xdelta3", ".vcdiff", ".ups", ".bps"];
+
     public static Ps3IsoPatchTargets Build(PatchFileIndex index, Ps3IsoNode root)
     {
         bool keepGameFolder = HasGameFolder(index);
@@ -111,6 +113,11 @@ public static class Ps3IsoPatchPlanner
 
     private static bool AllowsLooseMatch(PatchFileRef file)
     {
+        string extension = Path.GetExtension(file.DisplayName);
+
+        if (PatchFileIndex.PatchExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
+            return LooseExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase);
+
         byte[] header = new byte[8];
 
         using var stream = file.OpenRead();
