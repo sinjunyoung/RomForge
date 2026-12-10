@@ -652,6 +652,8 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrWorkBinNoKlicensee(object? arg0) => $"work.bin 中沒有有效的 klicensee: {arg0}";
     public override string ErrWorkBinTooSmall(object? arg0) => $"work.bin 太小: {arg0}";
     public override string ErrWpfResourceNotFound(object? arg0) => $"找不到 WPF 資源: {arg0}";
+    public override string ErrWupFileNotAssigned(object? arg0) => $"此檔案不符合任何 WUP 內容規則, 無法封裝: {arg0}";
+    public override string ErrWupFileTooLarge(object? arg0) => $"檔案過大, 無法放入 WUP (每個檔案最大 4GB): {arg0}";
     public override string ErrXd3GetSrcBlk => "需要更多來源區塊資料。(XD3_GETSRCBLK)";
     public override string ErrXd3Input => "需要更多輸入資料。(XD3_INPUT)";
     public override string ErrXd3Internal(object? arg0) => $"發生內部程式庫錯誤。(XD3_INTERNAL) {arg0}";

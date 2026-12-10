@@ -652,6 +652,8 @@ public abstract class LocalizedStrings
     public abstract string ErrWorkBinNoKlicensee(object? arg0);
     public abstract string ErrWorkBinTooSmall(object? arg0);
     public abstract string ErrWpfResourceNotFound(object? arg0);
+    public abstract string ErrWupFileNotAssigned(object? arg0);
+    public abstract string ErrWupFileTooLarge(object? arg0);
     public abstract string ErrXd3GetSrcBlk { get; }
     public abstract string ErrXd3Input { get; }
     public abstract string ErrXd3Internal(object? arg0);

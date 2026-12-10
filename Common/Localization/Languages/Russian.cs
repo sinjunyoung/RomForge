@@ -652,6 +652,8 @@ public sealed class Russian : LocalizedStrings
     public override string ErrWorkBinNoKlicensee(object? arg0) => $"В work.bin нет допустимого klicensee: {arg0}";
     public override string ErrWorkBinTooSmall(object? arg0) => $"work.bin слишком мал: {arg0}";
     public override string ErrWpfResourceNotFound(object? arg0) => $"Ресурс WPF не найден: {arg0}";
+    public override string ErrWupFileNotAssigned(object? arg0) => $"Файл не подходит ни под одно правило содержимого WUP, упаковка невозможна: {arg0}";
+    public override string ErrWupFileTooLarge(object? arg0) => $"Файл слишком большой для WUP (не более 4 ГБ на файл): {arg0}";
     public override string ErrXd3GetSrcBlk => "Требуется больше данных исходного блока. (XD3_GETSRCBLK)";
     public override string ErrXd3Input => "Требуется больше входных данных. (XD3_INPUT)";
     public override string ErrXd3Internal(object? arg0) => $"Произошла внутренняя ошибка библиотеки. (XD3_INTERNAL) {arg0}";

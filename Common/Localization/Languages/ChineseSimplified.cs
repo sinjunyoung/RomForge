@@ -652,6 +652,8 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrWorkBinNoKlicensee(object? arg0) => $"work.bin 中没有有效的 klicensee: {arg0}";
     public override string ErrWorkBinTooSmall(object? arg0) => $"work.bin 太小: {arg0}";
     public override string ErrWpfResourceNotFound(object? arg0) => $"找不到 WPF 资源: {arg0}";
+    public override string ErrWupFileNotAssigned(object? arg0) => $"该文件不符合任何 WUP 内容规则, 无法打包: {arg0}";
+    public override string ErrWupFileTooLarge(object? arg0) => $"文件过大, 无法放入 WUP (每个文件最大 4GB): {arg0}";
     public override string ErrXd3GetSrcBlk => "需要更多源块数据。(XD3_GETSRCBLK)";
     public override string ErrXd3Input => "需要更多输入数据。(XD3_INPUT)";
     public override string ErrXd3Internal(object? arg0) => $"发生内部库错误。(XD3_INTERNAL) {arg0}";

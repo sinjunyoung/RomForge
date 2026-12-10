@@ -652,6 +652,8 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrWorkBinNoKlicensee(object? arg0) => $"work.binに有効なklicenseeがありません: {arg0}";
     public override string ErrWorkBinTooSmall(object? arg0) => $"work.binのサイズが小さすぎます: {arg0}";
     public override string ErrWpfResourceNotFound(object? arg0) => $"WPFリソースが見つかりません: {arg0}";
+    public override string ErrWupFileNotAssigned(object? arg0) => $"WUPのコンテンツ規則に該当しないファイルのため、パッキングできません: {arg0}";
+    public override string ErrWupFileTooLarge(object? arg0) => $"WUPに格納するにはファイルが大きすぎます (1ファイル最大4GB): {arg0}";
     public override string ErrXd3GetSrcBlk => "ソースブロックデータがさらに必要です。(XD3_GETSRCBLK)";
     public override string ErrXd3Input => "入力データがさらに必要です。(XD3_INPUT)";
     public override string ErrXd3Internal(object? arg0) => $"内部ライブラリエラーが発生しました。(XD3_INTERNAL) {arg0}";

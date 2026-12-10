@@ -652,6 +652,8 @@ public sealed class German : LocalizedStrings
     public override string ErrWorkBinNoKlicensee(object? arg0) => $"work.bin enthält keinen gültigen klicensee: {arg0}";
     public override string ErrWorkBinTooSmall(object? arg0) => $"Die work.bin ist zu klein: {arg0}";
     public override string ErrWpfResourceNotFound(object? arg0) => $"Die WPF-Ressource wurde nicht gefunden: {arg0}";
+    public override string ErrWupFileNotAssigned(object? arg0) => $"Keine WUP-Inhaltsregel passt zu dieser Datei, daher kann sie nicht gepackt werden: {arg0}";
+    public override string ErrWupFileTooLarge(object? arg0) => $"Die Datei ist für WUP zu groß (max. 4 GB pro Datei): {arg0}";
     public override string ErrXd3GetSrcBlk => "Es werden weitere Quellblockdaten benötigt. (XD3_GETSRCBLK)";
     public override string ErrXd3Input => "Es werden weitere Eingabedaten benötigt. (XD3_INPUT)";
     public override string ErrXd3Internal(object? arg0) => $"Ein interner Bibliotheksfehler ist aufgetreten. (XD3_INTERNAL) {arg0}";

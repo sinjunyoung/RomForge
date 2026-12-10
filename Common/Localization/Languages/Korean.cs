@@ -652,6 +652,8 @@ public sealed class Korean : LocalizedStrings
     public override string ErrWorkBinNoKlicensee(object? arg0) => $"work.bin에 유효한 klicensee가 없습니다: {arg0}";
     public override string ErrWorkBinTooSmall(object? arg0) => $"work.bin 크기가 너무 작습니다: {arg0}";
     public override string ErrWpfResourceNotFound(object? arg0) => $"WPF 리소스를 찾을 수 없습니다: {arg0}";
+    public override string ErrWupFileNotAssigned(object? arg0) => $"WUP 콘텐츠 규칙에 해당하지 않는 파일이라 패킹할 수 없습니다: {arg0}";
+    public override string ErrWupFileTooLarge(object? arg0) => $"WUP에 넣기엔 파일이 너무 큽니다 (파일당 최대 4GB): {arg0}";
     public override string ErrXd3GetSrcBlk => "소스 블록 데이터가 더 필요합니다. (XD3_GETSRCBLK)";
     public override string ErrXd3Input => "입력 데이터가 더 필요합니다. (XD3_INPUT)";
     public override string ErrXd3Internal(object? arg0) => $"내부 라이브러리 오류가 발생했습니다. (XD3_INTERNAL) {arg0}";
