@@ -1416,26 +1416,6 @@
       ]
     },
     {
-      "titleId": "PCSG00841",
-      "region": "JP",
-      "name": "던전 트래블러즈 2-2 타락한 소녀와 시작의 서",
-      "version": "20261202 R5",
-      "requiredUpdateVersion": "1.05",
-      "user": "고양이추장",
-      "releaseLink": "https://healed.tistory.com/entry/%EB%8D%98%EC%A0%84-%ED%8A%B8%EB%9E%98%EB%B8%94%EB%9F%AC%EC%A6%882-2-PS-Vita-%ED%95%9C%EA%B8%80%ED%8C%A8%EC%B9%98%EF%BD%9C%EC%8B%A4%EA%B8%B0%C2%B7Vita3K-%EC%84%A4%EC%B9%98-%EB%B0%A9%EB%B2%95-100%C2%B7105",
-      "date": "2026-12-02",
-      "patchType": "Patch",
-      "installType": "All",
-      "enabled": true,
-      "linkMode": "Individual",
-      "links": [
-        { 
-          "url": "https://drive.google.com/drive/folders/17OYa0xC6xJthS9kLmQCqV_wcCGObKjq5?usp=drive_link",
-	  "fileName": "DT2-2_PS-Vita실기용_1.05기준_한글패치_DLC호환_최종통합_20261202-r8.zip"
-        }
-      ]
-    },
-    {
       "titleId": "PCSG00167",
       "region": "JP",
       "name": "데드 오어 얼라이브 5 플러스",
@@ -1484,6 +1464,77 @@
           "patch": "sprite_ingame_KR.xdelta",
           "target": "sprite_ingame.lnk"
         }
+      ]
+    },
+    {
+      "titleId": "PCSG00841",
+      "region": "JP",
+      "name": "던전 트래블러즈 2-2 타락한 소녀와 시작의 서",
+      "version": "20261204 R11",
+      "requiredUpdateVersion": "1.05",
+      "user": "고양이추장",
+      "releaseLink": "https://healed.tistory.com/entry/%EB%8D%98%EC%A0%84-%ED%8A%B8%EB%9E%98%EB%B8%94%EB%9F%AC%EC%A6%882-2-PS-Vita-%ED%95%9C%EA%B8%80%ED%8C%A8%EC%B9%98%EF%BD%9C%EC%8B%A4%EA%B8%B0%C2%B7Vita3K-%EC%84%A4%EC%B9%98-%EB%B0%A9%EB%B2%95-100%C2%B7105",
+      "date": "2026-12-04",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        {
+          "url": "https://drive.google.com/drive/folders/17OYa0xC6xJthS9kLmQCqV_wcCGObKjq5?usp=drive_link",
+          "fileName": "DT2-2_PS-Vita실기용_1.05기준_한글패치_음차교정_가방100개_통합_r11_20261204.zip"
+        }
+      ]
+    },
+    {
+      "titleId": "PCSG00728",
+      "region": "JP",
+      "name": "종말의 세라프 운명의 시작",
+      "version": "1.0",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1049/",
+      "date": "2026-12-06",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1AjPJSJhm88UM8l33EUNpAe0CMvJroS6L?usp=drive_link" }
+      ]
+    },
+    {
+      "titleId": "PCSE01052",
+      "region": "US",
+      "name": "신석 · 검의 거리의 이방인: 흑의 궁전",
+      "version": "07i",
+      "user": "고양이추장",
+      "releaseLink": "https://healed.tistory.com/entry/PS-Vita-Vita3K-%EC%8B%A0%EC%84%9D-%C2%B7-%EA%B2%80%EC%9D%98-%EA%B1%B0%EB%A6%AC%EC%9D%98-%EC%9D%B4%EB%B0%A9%EC%9D%B8-%ED%9D%91%EC%9D%98-%EA%B6%81%EC%A0%84-%ED%95%9C%EA%B8%80%ED%8C%A8%EC%B9%98-%EB%8B%A4%EC%9A%B4",
+      "date": "2026-12-10",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        {
+          "url": "https://drive.google.com/drive/folders/1msZ7VU1RxrkKHM74OWGC1Rj8N7N0WQVO?usp=drive_link",
+          "fileName": "Revisited_Vita_Korean_07i_rePatch.zip"
+        }
+      ]
+    },
+    {
+      "titleId": "PCSE00022",
+      "region": "US",
+      "name": "디스가이아 3",
+      "version": "0.1.11",
+      "user": "이클립스",
+      "releaseLink": "https://github.com/kimjh-eclipse/disgaea-3-vita-korean-patcher",
+      "date": "2026-12-10",
+      "patchType": "EXE",
+      "installType": "Emulator",
+      "enabled": false,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/kimjh-eclipse/disgaea-3-vita-korean-patcher/releases/download/v0.1.11/Disgaea3_Vita_KR_v0.1.11_Windows_x64.zip" }
       ]
     }
   ]
