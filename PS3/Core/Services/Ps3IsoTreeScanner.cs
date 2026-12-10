@@ -7,6 +7,8 @@ namespace PS3.Core.Services;
 
 public static class Ps3IsoTreeScanner
 {
+    private const string UpdateFolderName = "PS3_UPDATE";
+
     public static Ps3IsoNode Scan(string folder, CancellationToken ct)
     {
         var root = new Ps3IsoNode(string.Empty, folder, true, 0, Directory.GetLastWriteTimeUtc(folder), null);
@@ -35,6 +37,9 @@ public static class Ps3IsoTreeScanner
 
             int slash = entry.Path.LastIndexOf('/');
             var parent = EnsureDirectory(slash < 0 ? string.Empty : entry.Path[..slash], nodes, dates, root);
+
+            if (IsUpdateFolder(parent))
+                continue;
 
             AddNode(parent, new Ps3IsoNode(entry.Path[(slash + 1)..], entry.Path, false, entry.Size, entry.Modified, parent) { SourceEntry = entry });
         }
@@ -80,10 +85,12 @@ public static class Ps3IsoTreeScanner
                 AddNode(directory, node);
                 Fill(node, ct);
             }
-            else if (info is FileInfo file)
+            else if (info is FileInfo file && !IsUpdateFolder(directory))
                 AddNode(directory, new Ps3IsoNode(file.Name, file.FullName, false, file.Length, file.LastWriteTimeUtc, directory));
         }
     }
+
+    private static bool IsUpdateFolder(Ps3IsoNode directory) => directory.Name.Equals(UpdateFolderName, StringComparison.OrdinalIgnoreCase);
 
     private static void AddNode(Ps3IsoNode parent, Ps3IsoNode node)
     {

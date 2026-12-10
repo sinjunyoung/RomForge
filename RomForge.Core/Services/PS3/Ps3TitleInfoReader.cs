@@ -24,10 +24,13 @@ public static class Ps3TitleInfoReader
         return new Ps3TitleInfo(Ps3Sfo.ReadString(sfo, "TITLE_ID"), Ps3Sfo.ReadString(sfo, "TITLE"), Ps3Sfo.ReadString(sfo, "APP_VER") ?? Ps3Sfo.ReadString(sfo, "VERSION"), Ps3Sfo.ReadString(sfo, "CATEGORY"), true, icon);
     }
 
-    public static Ps3TitleRole DetectRole(bool isIso, Ps3TitleInfo info)
+    public static Ps3TitleRole DetectRole(bool isIso, bool isPatchPackage, Ps3TitleInfo info)
     {
         if (isIso)
             return Ps3TitleRole.Base;
+
+        if (isPatchPackage)
+            return Ps3TitleRole.Update;
 
         if (!info.HasParamSfo)
             return Ps3TitleRole.Dlc;

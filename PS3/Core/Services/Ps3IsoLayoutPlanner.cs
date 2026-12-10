@@ -12,17 +12,16 @@ public static class Ps3IsoLayoutPlanner
 
     public static Ps3IsoLayout Plan(Ps3IsoNode root, uint maxPartLength = MaxPartLength)
     {
-        var primaryDirectories = OrderDirectories(root, false);
-        var jolietDirectories = OrderDirectories(root, true);
+        var directories = OrderDirectories(root);
 
-        for (int i = 0; i < primaryDirectories.Count; i++)
-            primaryDirectories[i].PrimaryNumber = i + 1;
+        for (int i = 0; i < directories.Count; i++)
+        {
+            directories[i].PrimaryNumber = i + 1;
+            directories[i].JolietNumber = i + 1;
+        }
 
-        for (int i = 0; i < jolietDirectories.Count; i++)
-            jolietDirectories[i].JolietNumber = i + 1;
-
-        int primaryTableSize = PathTableSize(primaryDirectories, false);
-        int jolietTableSize = PathTableSize(jolietDirectories, true);
+        int primaryTableSize = PathTableSize(directories, false);
+        int jolietTableSize = PathTableSize(directories, true);
 
         long primaryL = FirstTableLba;
         long primaryM = primaryL + SectorsOf(primaryTableSize);
@@ -30,27 +29,62 @@ public static class Ps3IsoLayoutPlanner
         long jolietM = jolietL + SectorsOf(jolietTableSize);
         long next = Math.Max(MinDirectoryLba, jolietM + SectorsOf(jolietTableSize));
 
-        next = AssignDirectories(primaryDirectories, false, maxPartLength, next);
-        next = AssignDirectories(jolietDirectories, true, maxPartLength, next);
+        next = AssignDirectories(directories, false, maxPartLength, next);
+        next = AssignDirectories(directories, true, maxPartLength, next);
 
         long dataStart = next;
         var files = new List<Ps3IsoNode>();
 
         AssignFiles(root, maxPartLength, ref next, files);
 
-        return new Ps3IsoLayout(root, primaryDirectories, jolietDirectories, files, primaryTableSize, jolietTableSize, primaryL, primaryM, jolietL, jolietM, dataStart, next);
+        return new Ps3IsoLayout(root, directories, directories, files, primaryTableSize, jolietTableSize, primaryL, primaryM, jolietL, jolietM, dataStart, next);
     }
 
     private static long SectorsOf(long bytes) => (bytes + Ps3IsoRecords.SectorSize - 1) / Ps3IsoRecords.SectorSize;
 
-    private static List<Ps3IsoNode> OrderDirectories(Ps3IsoNode root, bool joliet)
+    private static List<Ps3IsoNode> OrderDirectories(Ps3IsoNode root)
     {
-        var list = new List<Ps3IsoNode> { root };
+        var directories = new List<Ps3IsoNode>();
+        var parents = new List<int>();
 
-        for (int i = 0; i < list.Count; i++)
-            list.AddRange(Ps3IsoRecords.Ordered(list[i], joliet).Where(c => c.IsDirectory));
+        CollectDirectories(root, 1, directories, parents);
 
-        return list;
+        for (int n = 1; n < directories.Count - 1; n++)
+        {
+            for (int m = n + 1; m < directories.Count; m++)
+            {
+                if (parents[n] <= parents[m])
+                    continue;
+
+                (directories[n], directories[m]) = (directories[m], directories[n]);
+                (parents[n], parents[m]) = (parents[m], parents[n]);
+
+                for (int l = n; l < directories.Count; l++)
+                {
+                    if (parents[l] == n + 1)
+                        parents[l] = m + 1;
+                    else if (parents[l] == m + 1)
+                        parents[l] = n + 1;
+                }
+            }
+        }
+
+        return directories;
+    }
+
+    private static void CollectDirectories(Ps3IsoNode directory, int parent, List<Ps3IsoNode> directories, List<int> parents)
+    {
+        int number = directories.Count + 1;
+
+        directories.Add(directory);
+        parents.Add(parent);
+
+        var children = directory.Children.Where(c => c.IsDirectory).ToList();
+
+        children.Sort(Ps3IsoRecords.CompareNames);
+
+        foreach (var child in children)
+            CollectDirectories(child, number, directories, parents);
     }
 
     private static int PathTableSize(IReadOnlyList<Ps3IsoNode> directories, bool joliet)
@@ -94,7 +128,7 @@ public static class Ps3IsoLayoutPlanner
     {
         int position = Ps3IsoRecords.DotRecordLength * 2;
 
-        foreach (var child in Ps3IsoRecords.Ordered(directory, joliet))
+        foreach (var child in Ps3IsoRecords.Ordered(directory))
         {
             int length = Ps3IsoRecords.RecordLength(child.IdOf(joliet).Length);
             int records = Ps3IsoRecords.RecordsOf(child, maxPartLength);
@@ -111,7 +145,7 @@ public static class Ps3IsoLayoutPlanner
 
     private static void AssignFiles(Ps3IsoNode directory, uint maxPartLength, ref long next, List<Ps3IsoNode> files)
     {
-        var ordered = Ps3IsoRecords.Ordered(directory, false);
+        var ordered = Ps3IsoRecords.Ordered(directory);
 
         foreach (var file in ordered.Where(c => !c.IsDirectory))
         {

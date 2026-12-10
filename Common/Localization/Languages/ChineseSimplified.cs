@@ -450,7 +450,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"文件名过长，无法放入 ISO：{arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"不是 PS3 光盘文件夹（缺少 PS3_GAME/PARAM.SFO）：{arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"补丁PKG的标题ID（{arg0}）与游戏的标题ID（{arg1}）不一致";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"暂不支持生成 PKG：{arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"不支持的 PKG 格式：{arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"不支持的文件：{arg0}（只能添加 PS3 的 ISO 和 PKG 文件）";
     public override string ErrPsvPatchDriveBlocked => "Google 云端硬盘阻止了下载（超出配额或无权访问）。";
     public override string ErrPsvPatchDriveEmptyFolder => "在 Google 云端硬盘文件夹中未找到文件。";
@@ -1393,7 +1393,9 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"开始构建程序 (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"添加 ISO 中不存在的新文件 {arg0} 个";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"更新 PARAM.SFO 版本：{arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"尝试对解密后的文件应用补丁：{arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"正在生成 ISO：{arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"正在生成 PKG：{arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"正在解包：{arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"重复使用已下载的文件: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"补丁压缩包包含 {arg0} 个文件: {arg1}";

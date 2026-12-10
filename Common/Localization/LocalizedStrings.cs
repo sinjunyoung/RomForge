@@ -450,7 +450,7 @@ public abstract class LocalizedStrings
     public abstract string ErrPs3IsoNameTooLong(object? arg0);
     public abstract string ErrPs3IsoNotGameFolder(object? arg0);
     public abstract string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1);
-    public abstract string ErrPs3RepackPkgBuildUnsupported(object? arg0);
+    public abstract string ErrPs3RepackPkgUnsupportedFormat(object? arg0);
     public abstract string ErrPs3RepackUnsupportedInput(object? arg0);
     public abstract string ErrPsvPatchDriveBlocked { get; }
     public abstract string ErrPsvPatchDriveEmptyFolder { get; }
@@ -1393,7 +1393,9 @@ public abstract class LocalizedStrings
     public abstract string LogProgramBuildStart(object? arg0);
     public abstract string LogPs3OverlayAdded(object? arg0);
     public abstract string LogPs3OverlaySfoUpdated(object? arg0, object? arg1);
+    public abstract string LogPs3PkgPatchDecrypted(object? arg0);
     public abstract string LogPs3RepackBuilding(object? arg0);
+    public abstract string LogPs3RepackBuildingPkg(object? arg0);
     public abstract string LogPs3RepackUnpacking(object? arg0);
     public abstract string LogPsvDownloadReused(object? arg0);
     public abstract string LogPsvPatchArchiveContents(object? arg0, object? arg1);

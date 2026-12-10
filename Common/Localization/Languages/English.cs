@@ -450,7 +450,7 @@ public sealed class English : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"The file name is too long for an ISO: {arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"Not a PS3 disc folder (PS3_GAME/PARAM.SFO is missing): {arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"The patch PKG title ID ({arg0}) does not match the game title ID ({arg1})";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"Building PKG files is not supported yet: {arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"Unsupported PKG format: {arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"Unsupported file: {arg0} (only PS3 ISO and PKG files can be added)";
     public override string ErrPsvPatchDriveBlocked => "Google Drive blocked the download (quota exceeded or no access).";
     public override string ErrPsvPatchDriveEmptyFolder => "No files found in the Google Drive folder.";
@@ -1393,7 +1393,9 @@ public sealed class English : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"Starting program build (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"Adding {arg0} new files that are not in the ISO";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"Updating the PARAM.SFO version: {arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"Trying the patch against the decrypted file: {arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"Building ISO: {arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"Building PKG: {arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"Unpacking: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"Reusing previously downloaded file: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"Patch archive contains {arg0} files: {arg1}";

@@ -450,7 +450,7 @@ public sealed class Russian : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"Имя файла слишком длинное для ISO: {arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"Это не папка диска PS3 (отсутствует PS3_GAME/PARAM.SFO): {arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"ID заголовка патч-PKG ({arg0}) не совпадает с ID заголовка игры ({arg1})";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"Создание PKG пока не поддерживается: {arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"Неподдерживаемый формат PKG: {arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"Неподдерживаемый файл: {arg0} (можно добавлять только файлы PS3 ISO и PKG)";
     public override string ErrPsvPatchDriveBlocked => "Google Диск заблокировал загрузку (превышена квота или нет доступа).";
     public override string ErrPsvPatchDriveEmptyFolder => "В папке Google Диска файлы не найдены.";
@@ -1393,7 +1393,9 @@ public sealed class Russian : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"Начало сборки программы (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"Добавлено новых файлов, которых нет в ISO: {arg0}";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"Обновление версии PARAM.SFO: {arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"Пробуем применить патч к расшифрованному файлу: {arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"Создание ISO: {arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"Создание PKG: {arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"Распаковка: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"Используется ранее загруженный файл: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"В архиве патча файлов: {arg0} ({arg1})";

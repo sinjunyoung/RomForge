@@ -18,11 +18,19 @@ public static class Ps3IsoRecords
 
     public static int Fit(int position, int length) => (position % SectorSize) + length > SectorSize ? (position / SectorSize + 1) * SectorSize : position;
 
-    public static IReadOnlyList<Ps3IsoNode> Ordered(Ps3IsoNode directory, bool joliet)
+    public static IReadOnlyList<Ps3IsoNode> Ordered(Ps3IsoNode directory)
     {
-        var list = new List<Ps3IsoNode>(directory.Children);
-        list.Sort((a, b) => a.IdOf(joliet).AsSpan().SequenceCompareTo(b.IdOf(joliet)));
-        return list;
+        var files = directory.Children.Where(c => !c.IsDirectory).ToList();
+
+        files.Sort(CompareNames);
+
+        return [.. files, .. directory.Children.Where(c => c.IsDirectory).OrderBy(c => c.PrimaryNumber)];
+    }
+
+    public static int CompareNames(Ps3IsoNode a, Ps3IsoNode b)
+    {
+        int result = string.CompareOrdinal(a.Name.ToUpperInvariant(), b.Name.ToUpperInvariant());
+        return result != 0 ? result : string.CompareOrdinal(a.Name, b.Name);
     }
 
     public static int RecordsOf(Ps3IsoNode node, uint maxPartLength) => node.IsDirectory || node.Size == 0 ? 1 : (int)((node.Size + maxPartLength - 1) / maxPartLength);

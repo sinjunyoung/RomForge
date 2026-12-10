@@ -194,12 +194,6 @@ public class RepackMainViewModel : ProgressToolTabViewModel
             return false;
         }
 
-        if (mode == BuildMode.FullProcess && Entries.FirstOrDefault(e => !e.IsIso && e.Role != Ps3TitleRole.Update) is { } pkgEntry)
-        {
-            error = Loc.S.ErrPs3RepackPkgBuildUnsupported(pkgEntry.DisplayName);
-            return false;
-        }
-
         if (string.IsNullOrEmpty(OutputPath))
         {
             error = Loc.S.ErrSelectWorkFolder;

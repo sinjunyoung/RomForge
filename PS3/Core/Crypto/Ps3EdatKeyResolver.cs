@@ -6,6 +6,9 @@ public static class Ps3EdatKeyResolver
 {
     public static byte[]? Resolve(Ps3EdatHeader header, byte[]? rap)
     {
+        if (header.IsSdat)
+            return [.. header.DevHash.Zip(Ps3EdatKeys.SdatKey, (a, b) => (byte)(a ^ b))];
+
         if (header.IsDebug)
             return new byte[16];
 

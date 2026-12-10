@@ -56,13 +56,11 @@ public static class Ps3IsoHeaderWriter
         if (systemArea is not null && IsUsableSystemArea(systemArea))
         {
             systemArea.AsSpan(0, Math.Min(systemArea.Length, SystemAreaLength)).CopyTo(data);
-            BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(12), (uint)(layout.TotalSectors - 1));
+            WriteRegionTable(data, layout);
             return;
         }
 
-        data[3] = 1;
-        BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(8), 0);
-        BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(12), (uint)(layout.TotalSectors - 1));
+        WriteRegionTable(data, layout);
 
         Encoding.ASCII.GetBytes(PlayStationMagic).CopyTo(data, PlayStationMagicOffset);
         data.AsSpan(TitleIdOffset, TitleIdFieldLength).Fill(0x20);
@@ -77,6 +75,16 @@ public static class Ps3IsoHeaderWriter
 
         RandomNumberGenerator.Fill(data.AsSpan(RandomAreaOffset, RandomAreaLength));
         RandomNumberGenerator.Fill(data.AsSpan(RandomTailOffset, RandomTailLength));
+    }
+
+    private static void WriteRegionTable(byte[] data, Ps3IsoLayout layout)
+    {
+        var sector = Sector(data, 0);
+
+        sector.Clear();
+        BinaryPrimitives.WriteUInt32BigEndian(sector, 1);
+        BinaryPrimitives.WriteUInt32BigEndian(sector[8..], 0);
+        BinaryPrimitives.WriteUInt32BigEndian(sector[12..], (uint)(layout.TotalSectors - 1));
     }
 
     private static void WriteDescriptor(Span<byte> sector, Ps3IsoLayout layout, bool joliet, DateTime creationUtc)
@@ -181,7 +189,7 @@ public static class Ps3IsoHeaderWriter
 
         position += Ps3IsoRecords.WriteRecord(span[position..], parent.LbaOf(joliet), (uint)(parent.SectorsOf(joliet) * Ps3IsoRecords.SectorSize), parent.Modified, Ps3IsoRecords.DirectoryFlag, [1]);
 
-        foreach (var child in Ps3IsoRecords.Ordered(directory, joliet))
+        foreach (var child in Ps3IsoRecords.Ordered(directory))
         {
             var id = child.IdOf(joliet);
             int length = Ps3IsoRecords.RecordLength(id.Length);

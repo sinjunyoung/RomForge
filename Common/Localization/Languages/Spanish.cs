@@ -450,7 +450,7 @@ public sealed class Spanish : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"El nombre del archivo es demasiado largo para una ISO: {arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"No es una carpeta de disco PS3 (falta PS3_GAME/PARAM.SFO): {arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"El ID de título del PKG del parche ({arg0}) no coincide con el del juego ({arg1})";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"Aún no se admite la creación de PKG: {arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"Formato PKG no compatible: {arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"Archivo no compatible: {arg0} (solo se pueden añadir archivos ISO y PKG de PS3)";
     public override string ErrPsvPatchDriveBlocked => "Google Drive bloqueó la descarga (cuota excedida o sin acceso).";
     public override string ErrPsvPatchDriveEmptyFolder => "No se encontraron archivos en la carpeta de Google Drive.";
@@ -1393,7 +1393,9 @@ public sealed class Spanish : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"Iniciando la construcción del programa (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"Se añaden {arg0} archivos nuevos que no están en la ISO";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"Actualizando la versión de PARAM.SFO: {arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"Probando el parche con el archivo descifrado: {arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"Creando ISO: {arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"Creando PKG: {arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"Desempaquetando: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"Reutilizando el archivo ya descargado: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"El archivo del parche contiene {arg0} archivos: {arg1}";

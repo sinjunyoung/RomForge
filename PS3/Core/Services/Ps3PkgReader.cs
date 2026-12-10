@@ -13,10 +13,16 @@ public sealed class Ps3PkgReader : IDisposable
     private const int EntrySize = 32;
     private const int MaxEntries = 1_000_000;
     private const int MaxNameSize = 0x400;
+    private const int MaxMetadataCount = 0x100;
+    private const int MaxMetadataPacketSize = 0x1000;
+    private const int MetadataPacketHeaderSize = 8;
+    private const int TrailerOffset = 0x80;
+    private const int TrailerLength = 0x40;
+    private const int TailLength = 0x60;
     private const int CopyChunkSize = 1024 * 1024;
     private const uint PspKeyFlag = 0x10000000;
 
-    private static readonly byte[] Ps3Key =
+    internal static readonly byte[] Ps3Key =
     [
         0x2E, 0x7B, 0x71, 0xD7, 0xC9, 0xC9, 0xA1, 0x4E,
         0xA3, 0x22, 0x1F, 0x18, 0x88, 0x28, 0xB8, 0xF8,
@@ -36,12 +42,23 @@ public sealed class Ps3PkgReader : IDisposable
 
     public IReadOnlyList<Ps3PkgEntry> Entries { get; }
 
-    private Ps3PkgReader(Ps3PkgDecryptStream ps3Data, Ps3PkgDecryptStream? pspData, Ps3PkgHeader header, IReadOnlyList<Ps3PkgEntry> entries)
+    public byte[] Metadata { get; }
+
+    public bool IsPatchPackage => Ps3PkgMetadata.IsPatchPackage(Metadata);
+
+    public byte[] HeaderTrailer { get; private init; } = [];
+
+    public byte[] MetadataTrailer { get; private init; } = [];
+
+    public byte[] Tail { get; private init; } = [];
+
+    private Ps3PkgReader(Ps3PkgDecryptStream ps3Data, Ps3PkgDecryptStream? pspData, Ps3PkgHeader header, IReadOnlyList<Ps3PkgEntry> entries, byte[] metadata)
     {
         _ps3Data = ps3Data;
         _pspData = pspData;
         Header = header;
         Entries = entries;
+        Metadata = metadata;
     }
 
     public static Ps3PkgReader Open(string path)
@@ -65,6 +82,7 @@ public sealed class Ps3PkgReader : IDisposable
             if (header.DataOffset < Ps3PkgHeader.Size || header.DataOffset > file.Length)
                 throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
 
+            var metadata = ReadMetadata(file, header);
             long dataSize = Math.Min(header.DataSize, file.Length - header.DataOffset);
             IPs3PkgKeystream primary = header.IsDebug ? new Ps3PkgDebugKeystream(header.Digest) : new Ps3PkgAesKeystream(Ps3Key, header.DataIv);
 
@@ -75,7 +93,12 @@ public sealed class Ps3PkgReader : IDisposable
 
             var entries = ReadEntries(pspData ?? ps3Data, ps3Data, pspData, header.ItemCount, dataSize);
 
-            return new Ps3PkgReader(ps3Data, pspData, header, entries);
+            return new Ps3PkgReader(ps3Data, pspData, header, entries, metadata)
+            {
+                HeaderTrailer = ReadRange(file, TrailerOffset, TrailerLength, header.DataOffset),
+                MetadataTrailer = ReadRange(file, header.MetadataOffset + metadata.Length, TrailerLength, header.DataOffset),
+                Tail = file.Length >= header.DataOffset + header.DataSize + TailLength ? ReadRange(file, file.Length - TailLength, TailLength, file.Length) : [],
+            };
         }
         catch
         {
@@ -112,7 +135,9 @@ public sealed class Ps3PkgReader : IDisposable
                         throw new EndOfStreamException();
 
                     destination.Write(buffer, 0, read);
+
                     remaining -= read;
+
                     onProgress?.Invoke(read);
                 }
             }
@@ -144,6 +169,50 @@ public sealed class Ps3PkgReader : IDisposable
     {
         _pspData?.Dispose();
         _ps3Data.Dispose();
+    }
+
+    private static byte[] ReadRange(FileStream file, long offset, int length, long limit)
+    {
+        if (offset < 0 || offset + length > limit)
+            return [];
+
+        var buffer = new byte[length];
+
+        file.Position = offset;
+        file.ReadExactly(buffer);
+
+        return buffer;
+    }
+
+    private static byte[] ReadMetadata(FileStream file, Ps3PkgHeader header)
+    {
+        if (header.MetadataCount > MaxMetadataCount)
+            throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+
+        using var metadata = new MemoryStream();
+        var packetHeader = new byte[MetadataPacketHeaderSize];
+        long position = header.MetadataOffset;
+
+        for (uint i = 0; i < header.MetadataCount; i++)
+        {
+            file.Position = position;
+            file.ReadExactly(packetHeader);
+
+            uint size = BinaryPrimitives.ReadUInt32BigEndian(packetHeader.AsSpan(4));
+
+            if (size > MaxMetadataPacketSize || position + MetadataPacketHeaderSize + size > header.DataOffset)
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile(FormatName));
+
+            var packet = new byte[size];
+
+            file.ReadExactly(packet);
+            metadata.Write(packetHeader);
+            metadata.Write(packet);
+
+            position += MetadataPacketHeaderSize + size;
+        }
+
+        return metadata.ToArray();
     }
 
     private static List<Ps3PkgEntry> ReadEntries(Ps3PkgDecryptStream tableData, Ps3PkgDecryptStream ps3Data, Ps3PkgDecryptStream? pspData, uint itemCount, long dataSize)
@@ -181,12 +250,13 @@ public sealed class Ps3PkgReader : IDisposable
             nameData.Position = nameOffset;
             nameData.ReadExactly(nameBytes);
 
-            string name = NormalizePath(Encoding.UTF8.GetString(nameBytes).TrimEnd('\0'));
+            string rawName = Encoding.UTF8.GetString(nameBytes).TrimEnd('\0');
+            string name = NormalizePath(rawName);
 
             if (name.Length == 0)
                 continue;
 
-            entries.Add(new Ps3PkgEntry(name, isDirectory ? 0 : (long)dataOffset, isDirectory ? 0 : (long)size, flags));
+            entries.Add(new Ps3PkgEntry(name, rawName, isDirectory ? 0 : (long)dataOffset, isDirectory ? 0 : (long)size, flags));
         }
 
         return entries;

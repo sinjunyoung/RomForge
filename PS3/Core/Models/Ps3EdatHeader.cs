@@ -34,11 +34,11 @@ public sealed record Ps3EdatHeader(int Version, int License, int Type, string Co
 
     public bool IsFreeLicense => (License & FreeLicense) == FreeLicense;
 
-    public bool NeedsRap => !IsDebug && !IsFreeLicense;
+    public bool NeedsRap => !IsDebug && !IsSdat && !IsFreeLicense;
 
     public long TotalBlocks => (FileSize + BlockSize - 1) / BlockSize;
 
-    public bool IsSupported(long rawSize) => !IsCompressed && !IsSdat && BlockSize > 0 && BlockSize <= MaxBlockSize && FileSize >= 0 && FileSize <= rawSize && TotalBlocks * 16 <= rawSize;
+    public bool IsSupported(long rawSize) => !IsCompressed && BlockSize > 0 && BlockSize <= MaxBlockSize && FileSize >= 0 && FileSize <= rawSize && TotalBlocks * 16 <= rawSize;
 
     public static Ps3EdatHeader? Parse(ReadOnlySpan<byte> data)
     {

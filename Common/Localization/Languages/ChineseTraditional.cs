@@ -450,7 +450,7 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"檔案名稱過長，無法放入 ISO：{arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"不是 PS3 光碟資料夾（缺少 PS3_GAME/PARAM.SFO）：{arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"修補PKG的標題ID（{arg0}）與遊戲的標題ID（{arg1}）不一致";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"目前尚不支援產生 PKG：{arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"不支援的 PKG 格式：{arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"不支援的檔案：{arg0}（只能新增 PS3 的 ISO 和 PKG 檔案）";
     public override string ErrPsvPatchDriveBlocked => "Google 雲端硬碟封鎖了下載（超出配額或無法存取）。";
     public override string ErrPsvPatchDriveEmptyFolder => "在 Google 雲端硬碟資料夾中找不到檔案。";
@@ -1393,7 +1393,9 @@ public sealed class ChineseTraditional : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"開始建置程式 (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"新增 ISO 中不存在的新檔案 {arg0} 個";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"更新 PARAM.SFO 版本：{arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"嘗試對解密後的檔案套用修補：{arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"正在產生 ISO：{arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"正在產生 PKG：{arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"正在解包：{arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"重複使用已下載的檔案: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"修補壓縮檔包含 {arg0} 個檔案: {arg1}";

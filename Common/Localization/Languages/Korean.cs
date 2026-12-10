@@ -450,7 +450,7 @@ public sealed class Korean : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"ISO에 넣기에는 파일 이름이 너무 길어요: {arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"PS3 디스크 폴더가 아니에요 (PS3_GAME/PARAM.SFO가 없어요): {arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"패치 PKG의 타이틀 ID({arg0})가 게임의 타이틀 ID({arg1})와 달라요";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"PKG 만들기는 아직 지원하지 않아요: {arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"지원하지 않는 PKG 형식이에요: {arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"지원하지 않는 파일이에요: {arg0} (PS3 ISO, PKG 파일만 추가할 수 있어요)";
     public override string ErrPsvPatchDriveBlocked => "구글 드라이브가 다운로드를 막았습니다 (쿼터 초과 또는 접근 불가).";
     public override string ErrPsvPatchDriveEmptyFolder => "구글 드라이브 폴더에서 파일을 찾지 못했습니다.";
@@ -1393,7 +1393,9 @@ public sealed class Korean : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"프로그램 빌드 시작 (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"ISO에 없는 새 파일 {arg0}개를 추가합니다";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"PARAM.SFO 버전을 갱신합니다: {arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"복호화한 원본으로 패치를 시도해요: {arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"ISO 만드는 중: {arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"PKG 만드는 중: {arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"언팩 중: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"이미 받은 파일을 재사용합니다: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"패치 파일 내용: {arg0}개 파일 (앞부분: {arg1})";

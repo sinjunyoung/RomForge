@@ -22,6 +22,8 @@ public sealed class Ps3PkgBrowserSession : IBrowserSession
 
     public string ContentId => _reader.Header.ContentId;
 
+    public bool IsPatchPackage => _reader.IsPatchPackage;
+
     public string? RapPath
     {
         get;

@@ -450,7 +450,7 @@ public sealed class German : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"Der Dateiname ist zu lang für eine ISO: {arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"Kein PS3-Disc-Ordner (PS3_GAME/PARAM.SFO fehlt): {arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"Die Titel-ID des Patch-PKG ({arg0}) stimmt nicht mit der Titel-ID des Spiels ({arg1}) überein";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"Das Erstellen von PKG-Dateien wird noch nicht unterstützt: {arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"Nicht unterstütztes PKG-Format: {arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"Nicht unterstützte Datei: {arg0} (nur PS3-ISO- und PKG-Dateien können hinzugefügt werden)";
     public override string ErrPsvPatchDriveBlocked => "Google Drive hat den Download blockiert (Kontingent überschritten oder kein Zugriff).";
     public override string ErrPsvPatchDriveEmptyFolder => "Im Google-Drive-Ordner wurden keine Dateien gefunden.";
@@ -1393,7 +1393,9 @@ public sealed class German : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"Programmerstellung gestartet (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"{arg0} neue Dateien, die nicht in der ISO sind, werden hinzugefügt";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"PARAM.SFO-Version wird aktualisiert: {arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"Patch wird mit der entschlüsselten Datei versucht: {arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"ISO wird erstellt: {arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"PKG wird erstellt: {arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"Entpacke: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"Bereits heruntergeladene Datei wird wiederverwendet: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"Das Patch-Archiv enthält {arg0} Dateien: {arg1}";

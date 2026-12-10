@@ -450,7 +450,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrPs3IsoNameTooLong(object? arg0) => $"ISOに入れるにはファイル名が長すぎます: {arg0}";
     public override string ErrPs3IsoNotGameFolder(object? arg0) => $"PS3ディスクのフォルダーではありません（PS3_GAME/PARAM.SFO がありません）: {arg0}";
     public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"パッチPKGのタイトルID（{arg0}）がゲームのタイトルID（{arg1}）と一致しません";
-    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"PKGの作成にはまだ対応していません: {arg0}";
+    public override string ErrPs3RepackPkgUnsupportedFormat(object? arg0) => $"対応していないPKG形式です: {arg0}";
     public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"未対応のファイルです: {arg0} (追加できるのは PS3 の ISO と PKG ファイルのみです)";
     public override string ErrPsvPatchDriveBlocked => "Google ドライブがダウンロードをブロックしました (クォータ超過またはアクセス不可)。";
     public override string ErrPsvPatchDriveEmptyFolder => "Google ドライブのフォルダーにファイルが見つかりません。";
@@ -1393,7 +1393,9 @@ public sealed class Japanese : LocalizedStrings
     public override string LogProgramBuildStart(object? arg0) => $"プログラムのビルドを開始 (IdOffset={arg0})";
     public override string LogPs3OverlayAdded(object? arg0) => $"ISOにない新しいファイル{arg0}個を追加します";
     public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"PARAM.SFOのバージョンを更新します: {arg0} → {arg1}";
+    public override string LogPs3PkgPatchDecrypted(object? arg0) => $"復号したファイルでパッチを試します: {arg0}";
     public override string LogPs3RepackBuilding(object? arg0) => $"ISOを作成中: {arg0}";
+    public override string LogPs3RepackBuildingPkg(object? arg0) => $"PKGを作成中: {arg0}";
     public override string LogPs3RepackUnpacking(object? arg0) => $"展開中: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"ダウンロード済みのファイルを再利用します: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"パッチアーカイブの内容: {arg0} 個のファイル ({arg1})";

@@ -1,6 +1,7 @@
 ﻿using Common.Localization;
 using Common.Models;
 using Common.Services;
+using PS3.Core.Models;
 using PS3.Core.Services;
 using RomForge.Core.Models.PS3;
 using RomForge.Core.Services.Browser;
@@ -14,6 +15,7 @@ public static class Ps3RepackService
     private const string IsoExtension = ".iso";
     private const string PkgExtension = ".pkg";
     private const string UnpackedFolderName = "unpacked";
+    private const string RepackSuffix = "_Repack";
 
     public static bool IsSupportedExtension(string path)
     {
@@ -39,7 +41,7 @@ public static class Ps3RepackService
 
         return new Ps3RepackEntry(path, isIso, session.Files.Sum(f => f.RawSize))
         {
-            Role = Ps3TitleInfoReader.DetectRole(isIso, info),
+            Role = Ps3TitleInfoReader.DetectRole(isIso, session is Ps3PkgBrowserSession { IsPatchPackage: true }, info),
             ContentId = session is Ps3PkgBrowserSession pkg ? pkg.ContentId : string.Empty,
             TitleId = info.TitleId ?? string.Empty,
             TitleName = info.TitleName,
@@ -53,18 +55,15 @@ public static class Ps3RepackService
         if (string.IsNullOrEmpty(entry.PatchPath))
             return;
 
-        var target = entry.Role == Ps3TitleRole.Update ? FindBase(entries) : entry;
+        var target = entry.Role == Ps3TitleRole.Update && FindBase(entries) is { IsIso: true } game ? game : entry;
 
         if (target is null)
             return;
 
-        if (!target.IsIso)
-        {
-            log(Loc.S.ErrPs3RepackPkgBuildUnsupported(target.DisplayName), LogLevel.Warning);
-            return;
-        }
-
-        Validate(target.FilePath, entry.PatchPath, entry.DisplayName, log, ct);
+        if (target.IsIso)
+            Validate(target.FilePath, entry.PatchPath, entry.DisplayName, log, ct);
+        else
+            ValidatePkg(target.FilePath, entry.PatchPath, entry.DisplayName, log, ct);
     }, ct);
 
     public static Task ValidateUpdateAsync(IReadOnlyList<Ps3RepackEntry> entries, Action<string, LogLevel> log, CancellationToken ct) => Task.Run(() =>
@@ -101,6 +100,8 @@ public static class Ps3RepackService
 
             if (session is IsoBrowserSession isoSession)
                 CreateDirectories(destFolder, isoSession.Directories);
+            else
+                SaveManifest(entry.FilePath, destFolder);
 
             unpacked.Add(destFolder);
         }
@@ -111,19 +112,42 @@ public static class Ps3RepackService
     public static Task RebuildAsync(IReadOnlyList<string> folders, IReadOnlyList<Ps3RepackEntry> entries, string outputPath, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, CancellationToken ct) => Task.Run(() =>
     {
         var isoFolders = new List<string>();
+        var pkgFolders = new List<(string Folder, Ps3PkgManifest Manifest, IReadOnlyList<Ps3PkgBuildItem> Items)>();
 
         foreach (string folder in folders)
         {
-            if (Ps3IsoBuilder.LooksLikeGameFolder(folder))
+            if (Ps3PkgManifestStore.Exists(folder))
+            {
+                var manifest = Ps3PkgManifestStore.Load(folder);
+
+                if (manifest.IsBuildable)
+                    pkgFolders.Add((folder, manifest, Ps3PkgItemSource.FromFolder(folder, manifest, ct)));
+                else
+                    log(Loc.S.ErrPs3RepackPkgUnsupportedFormat(Path.GetFileName(folder)), LogLevel.Error);
+            }
+            else if (Ps3IsoBuilder.LooksLikeGameFolder(folder))
                 isoFolders.Add(folder);
             else
-                log(Loc.S.ErrPs3RepackPkgBuildUnsupported(Path.GetFileName(folder)), LogLevel.Error);
+                log(Loc.S.ErrPs3RepackUnsupportedInput(Path.GetFileName(folder)), LogLevel.Error);
         }
 
-        if (isoFolders.Count == 0)
+        if (isoFolders.Count == 0 && pkgFolders.Count == 0)
             throw new InvalidDataException(Loc.S.ErrNoUnpackedData);
 
-        long total = isoFolders.Sum(f => Ps3IsoBuilder.CountBytes(f, ct));
+        var pkgUpdates = new Dictionary<string, (string Folder, IReadOnlyList<Ps3PkgBuildItem> Items)>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var update in pkgFolders.Where(p => p.Manifest.IsPatchPackage).ToList())
+        {
+            var target = pkgFolders.FirstOrDefault(p => !p.Manifest.IsPatchPackage && p.Manifest.ContentId.Equals(update.Manifest.ContentId, StringComparison.OrdinalIgnoreCase));
+
+            if (target.Folder is null || pkgUpdates.ContainsKey(target.Folder))
+                continue;
+
+            pkgUpdates[target.Folder] = (update.Folder, update.Items);
+            pkgFolders.Remove(update);
+        }
+
+        long total = isoFolders.Sum(f => Ps3IsoBuilder.CountBytes(f, ct)) + pkgFolders.Sum(p => Ps3PkgItemSource.CountBytes(p.Items)) + pkgUpdates.Values.Sum(u => Ps3PkgItemSource.CountBytes(u.Items));
         var reporter = new ProgressReporter(string.Empty, string.Empty, total, progress);
 
         log(Loc.S.LogRepackStart, LogLevel.Highlight);
@@ -138,9 +162,36 @@ public static class Ps3RepackService
 
             log(Loc.S.LogPs3RepackBuilding(name), LogLevel.Info);
 
-            string isoPath = Utils.GetUniqueFilePath(Path.Combine(outputPath, SanitizeFolderName(name) + IsoExtension));
+            string isoPath = OutputFilePath(outputPath, name, IsoExtension);
 
             Ps3IsoBuilder.Build(folder, isoPath, FindPatches(name, entries), reporter.AddProgress, log, ct);
+        }
+
+        foreach (var (folder, manifest, items) in pkgFolders)
+        {
+            ct.ThrowIfCancellationRequested();
+
+            string name = Path.GetFileName(folder);
+
+            reporter.Label = Loc.S.ProgressRepackingFile(name);
+
+            log(Loc.S.LogPs3RepackBuildingPkg(name), LogLevel.Info);
+
+            var source = FindPkgEntry(name, entries);
+            var buildItems = items;
+            var chain = PkgPatchChain(source);
+
+            if (pkgUpdates.TryGetValue(folder, out var update))
+            {
+                string updateName = Path.GetFileName(update.Folder);
+
+                buildItems = MergeUpdate(items, update.Items, updateName, log);
+                chain = MergedPatchChain(FindPkgEntry(updateName, entries), source);
+            }
+
+            using var patches = Ps3PkgPatchSession.Apply(buildItems, chain, source?.FilePath ?? folder, log, ct);
+
+            Ps3PkgBuilder.Build(manifest, patches.Items, OutputFilePath(outputPath, name, PkgExtension), reporter.AddProgress, ct);
         }
 
         reporter.ForceReport();
@@ -149,19 +200,26 @@ public static class Ps3RepackService
     public static Task StreamAsync(IReadOnlyList<Ps3RepackEntry> entries, string outputPath, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, CancellationToken ct) => Task.Run(() =>
     {
         var isoEntries = new List<Ps3RepackEntry>();
+        var pkgEntries = new List<Ps3RepackEntry>();
+        bool mergeIntoIso = FindBase(entries) is { IsIso: true };
+        var pkgUpdate = mergeIntoIso ? null : FindPkgUpdate(entries, log);
 
         foreach (var entry in entries)
         {
             if (entry.IsIso)
                 isoEntries.Add(entry);
-            else if (entry.Role != Ps3TitleRole.Update)
-                log(Loc.S.ErrPs3RepackPkgBuildUnsupported(entry.DisplayName), LogLevel.Error);
+            else if (entry.Role == Ps3TitleRole.Update && (mergeIntoIso || entry == pkgUpdate))
+                continue;
+            else if (IsBuildablePkg(entry.FilePath))
+                pkgEntries.Add(entry);
+            else
+                log(Loc.S.ErrPs3RepackPkgUnsupportedFormat(entry.DisplayName), LogLevel.Error);
         }
 
-        if (isoEntries.Count == 0)
+        if (isoEntries.Count == 0 && pkgEntries.Count == 0)
             throw new InvalidDataException(Loc.S.ErrAddAtLeastOneTitle);
 
-        var reporter = new ProgressReporter(string.Empty, string.Empty, isoEntries.Sum(e => e.TotalBytes), progress);
+        var reporter = new ProgressReporter(string.Empty, string.Empty, isoEntries.Sum(e => e.TotalBytes) + pkgEntries.Sum(e => e.TotalBytes) + (pkgUpdate?.TotalBytes ?? 0), progress);
 
         log(Loc.S.LogStreamingRepackStart, LogLevel.Highlight);
 
@@ -175,9 +233,38 @@ public static class Ps3RepackService
 
             log(Loc.S.LogPs3RepackBuilding(name), LogLevel.Info);
 
-            string isoPath = Utils.GetUniqueFilePath(Path.Combine(outputPath, SanitizeFolderName(name) + IsoExtension));
+            string isoPath = OutputFilePath(outputPath, name, IsoExtension);
 
             Ps3IsoBuilder.BuildFromIso(entry.FilePath, isoPath, BuildPatchChain(entry, entries), reporter.AddProgress, log, ct);
+        }
+
+        foreach (var entry in pkgEntries)
+        {
+            ct.ThrowIfCancellationRequested();
+
+            string name = Path.GetFileNameWithoutExtension(entry.FilePath);
+
+            reporter.Label = Loc.S.ProgressRepackingFile(name);
+
+            log(Loc.S.LogPs3RepackBuildingPkg(name), LogLevel.Info);
+
+            bool merge = pkgUpdate is not null && entry.Role == Ps3TitleRole.Base;
+
+            using var reader = Ps3PkgReader.Open(entry.FilePath);
+            using var updateReader = merge ? Ps3PkgReader.Open(pkgUpdate!.FilePath) : null;
+
+            var items = Ps3PkgItemSource.FromReader(reader);
+            var chain = PkgPatchChain(entry);
+
+            if (updateReader is not null)
+            {
+                items = MergeUpdate(items, Ps3PkgItemSource.FromReader(updateReader), pkgUpdate!.DisplayName, log);
+                chain = MergedPatchChain(pkgUpdate, entry);
+            }
+
+            using var patches = Ps3PkgPatchSession.Apply(items, chain, entry.FilePath, log, ct);
+
+            Ps3PkgBuilder.Build(Ps3PkgManifestStore.Create(reader), patches.Items, OutputFilePath(outputPath, name, PkgExtension), reporter.AddProgress, ct);
         }
 
         reporter.ForceReport();
@@ -234,6 +321,88 @@ public static class Ps3RepackService
 
         return chain;
     }
+
+    private static void ValidatePkg(string pkgPath, string patchPath, string label, Action<string, LogLevel> log, CancellationToken ct)
+    {
+        try
+        {
+            using var reader = Ps3PkgReader.Open(pkgPath);
+
+            Ps3PkgPatchSession.Validate(Ps3PkgItemSource.FromReader(reader), patchPath, label, log, ct);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            log(Loc.S.LogPatchReadFailed(ex.Message), LogLevel.Error);
+        }
+    }
+
+    private static bool IsBuildablePkg(string path)
+    {
+        using var reader = Ps3PkgReader.Open(path);
+
+        return Ps3PkgManifestStore.Create(reader).IsBuildable;
+    }
+
+    private static IReadOnlyList<string> PkgPatchChain(Ps3RepackEntry? entry) => string.IsNullOrEmpty(entry?.PatchPath) ? [] : [entry.PatchPath];
+
+    private static IReadOnlyList<string> MergedPatchChain(Ps3RepackEntry? update, Ps3RepackEntry? game) => [.. new[] { update?.PatchPath, game?.PatchPath }.OfType<string>().Where(p => p.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)];
+
+    private static IReadOnlyList<Ps3PkgBuildItem> MergeUpdate(IReadOnlyList<Ps3PkgBuildItem> items, IReadOnlyList<Ps3PkgBuildItem> updateItems, string label, Action<string, LogLevel> log)
+    {
+        var merged = Ps3PkgItemMerger.Merge(items, updateItems, out int replaced);
+
+        log(Loc.S.LogPlanReplaceDone(replaced, $" ({label})"), LogLevel.Ok);
+
+        return merged;
+    }
+
+    private static Ps3RepackEntry? FindPkgUpdate(IReadOnlyList<Ps3RepackEntry> entries, Action<string, LogLevel> log)
+    {
+        var game = entries.FirstOrDefault(e => !e.IsIso && e.Role == Ps3TitleRole.Base);
+        var update = entries.FirstOrDefault(e => !e.IsIso && e.Role == Ps3TitleRole.Update);
+
+        if (game is null || update is null)
+            return null;
+
+        if (NormalizeTitleId(game.TitleId).Equals(NormalizeTitleId(update.TitleId), StringComparison.OrdinalIgnoreCase))
+            return update;
+
+        log(Loc.S.ErrPs3OverlayTitleMismatch(update.TitleId, game.TitleId), LogLevel.Error);
+
+        return null;
+    }
+
+    private static string NormalizeTitleId(string titleId) => titleId.Replace("-", string.Empty);
+
+    private static Ps3RepackEntry? FindPkgEntry(string folderName, IReadOnlyList<Ps3RepackEntry> entries)
+    {
+        foreach (var entry in entries)
+        {
+            if (entry.IsIso)
+                continue;
+
+            foreach (string name in new[] { SanitizeFolderName(Path.GetFileNameWithoutExtension(entry.FilePath)), entry.TitleId })
+            {
+                if (name.Length > 0 && (folderName.Equals(name, StringComparison.OrdinalIgnoreCase) || folderName.StartsWith(name + " (", StringComparison.OrdinalIgnoreCase)))
+                    return entry;
+            }
+        }
+
+        return null;
+    }
+
+    private static void SaveManifest(string pkgPath, string destFolder)
+    {
+        using var reader = Ps3PkgReader.Open(pkgPath);
+
+        Ps3PkgManifestStore.Save(destFolder, Ps3PkgManifestStore.Create(reader));
+    }
+
+    private static string OutputFilePath(string outputPath, string name, string extension) => Utils.GetUniqueFilePath(Path.Combine(outputPath, SanitizeFolderName(name) + RepackSuffix + extension));
 
     private static bool IsIso(string path) => Path.GetExtension(path).Equals(IsoExtension, StringComparison.OrdinalIgnoreCase);
 
