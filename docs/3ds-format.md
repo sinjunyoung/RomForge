@@ -1,62 +1,32 @@
-# 3DS - 포맷 변환
+# 3DS › 포맷 변환
 
-3DS용 파일을 3DS/CCI, CIA, ZCCI 상호간에 변환하는 탭입니다. [압축](compression.md) 탭의 3DS 부분과 달리, **CIA ↔ CCI 같은 순수 포맷 교환까지 한 곳에서** 처리합니다.
+<p class="lead">3DS·CCI, CIA, ZCCI를 서로 바꿉니다. 파일마다 결과 형식을 따로 고를 수 있습니다.</p>
 
-파일마다 개별적으로 출력 포맷을 지정해서 변환할 수 있습니다.
+<div class="spec">
+<span>입력·출력 <b>3DS · CCI · CIA · ZCCI</b></span>
+<span class="key">키파일 <b>3DS 키파일 · CIA 출력 시 certs.bin</b></span>
+</div>
 
-!!! danger "키셋 필수"
-    이 기능은 3DS 키셋이 반드시 있어야 동작합니다. 키셋 구하는 방법은 [실행 및 키파일 설정](installation.md)을 참고하세요.
+<div class="shot"><img alt="3DS 포맷 변환 화면" src="https://github.com/user-attachments/assets/1d1001ea-9118-4264-93f1-24c5aec09dff"></div>
 
-## 화면 구성
+## 사용 순서
 
-1. **게임 파일 리스트**
-2. **파일 추가** — 여러 개 동시 지정 가능
-3. **폴더 추가**
-4. **선택 삭제**
-5. **전체 삭제**
-6. **시작**
-7. **취소**
-8. **로그**
+<div class="steps" markdown>
 
-<img width="850" height="684" alt="image" src="https://github.com/user-attachments/assets/1d1001ea-9118-4264-93f1-24c5aec09dff" />
+1. 파일이나 폴더를 목록에 끌어다 놓습니다.
+1. 줄마다 **출력** 열에서 결과 형식을 고릅니다.
+1. **시작**을 누릅니다. 결과는 원본과 같은 폴더에 만들어집니다.
 
----
+</div>
 
-## 변환 가능 조합
+## 변환 조합
 
-| 원본 | 선택 가능한 출력 |
+| 원본 | 출력 |
 |---|---|
-| 3DS | CIA, ZCCI |
-| CCI | CIA, ZCCI |
+| 3DS · CCI | CIA, ZCCI |
 | CIA | CCI, ZCCI |
-| ZCCI | CCI (한 가지뿐) |
+| ZCCI | CCI, CIA |
 
-**ZCCI에서 CIA로 직접 갈 수는 없습니다.** ZCCI를 CIA로 만들고 싶다면, 먼저 CCI로 변환한 뒤 그 결과를 다시 CIA로 변환해야 합니다(2단계).
-
----
-
-## certs.bin 필요 여부
-
-**CIA로 변환하는 모든 조합(3DS/CCI → CIA)은 `certs.bin`이 필요합니다.** 없으면 해당 항목이 오류로 남고, 화면이 자동으로 certs.bin 추출 안내로 전환됩니다. 추출한 뒤 다시 시도하면 됩니다. 그 외 조합(→ZCCI, →CCI)은 certs.bin이 필요 없습니다.
-
----
-
-## ZCCI 압축 레벨은 고정입니다
-
-[압축](compression.md) 탭에서는 ZCCI 압축 레벨을 직접 설정할 수 있지만, **이 탭에서 ZCCI로 변환할 때는 압축 레벨이 18(최고 압축)로 고정**되어 있고 별도 설정 항목이 없습니다. 다른 레벨로 압축하고 싶다면 [압축](compression.md) 탭을 이용하세요.
-
----
-
-## 재시작 / 배치 처리 규칙
-
-- **시작**을 다시 누르면, 이미 **완료**되었거나 **미지원**으로 표시된 항목은 건너뛰고 나머지만 다시 처리합니다.
-- 여러 파일을 한꺼번에 처리할 때, 그중 하나가 실패해도 나머지 파일은 계속 처리됩니다.
-- 취소하면 그 시점에 아직 처리되지 않은(대기중/변환중) 항목들은 전부 "취소" 상태로 표시됩니다.
-
----
-
-## 사용 예시
-
-- 3DS(CCI) → CIA, ZCCI로 변환
-- CIA → CCI, ZCCI로 변환
-- ZCCI → CCI로 변환
+- **CIA로 만들 때는 `certs.bin`이 필요합니다.** 없으면 그 줄은 오류로 남고 [certs.bin 추출](util-certs.md) 화면으로 넘어갑니다.
+- ZCCI는 [설정 › 압축](settings.md#압축)의 ZCCI 방식(최고 속도 / 최대 압축률)으로 만듭니다.
+- 같은 변환은 [변환](convert.md) 탭에서 다른 플랫폼 파일과 함께 할 수도 있습니다.

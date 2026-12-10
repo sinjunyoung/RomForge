@@ -64,11 +64,8 @@ internal static class WupFstTreeBuilder
 
     private static int Compare(WupFstNode a, WupFstNode b)
     {
-        if (a.IsDirectory != b.IsDirectory)
-            return a.IsDirectory ? 1 : -1;
+        int result = string.CompareOrdinal(a.Name.ToLowerInvariant(), b.Name.ToLowerInvariant());
 
-        int result = StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name);
-
-        return result != 0 ? result : StringComparer.Ordinal.Compare(a.Name, b.Name);
+        return result != 0 ? result : string.CompareOrdinal(a.Name, b.Name);
     }
 }

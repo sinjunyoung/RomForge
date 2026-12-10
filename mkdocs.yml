@@ -1,69 +1,125 @@
-site_name: RomForge 매뉴얼
-site_description: Switch / 3DS / Wii U 등 멀티 플랫폼 롬 관리 툴 RomForge 사용 설명서
+site_name: RomForge
+site_description: Switch · 3DS · Wii U · Wii · PS Vita · PSP 롬 관리 올인원 도구 RomForge 사용 설명서
 site_url: https://sinjunyoung.github.io/RomForge/
 repo_url: https://github.com/sinjunyoung/RomForge
 repo_name: sinjunyoung/RomForge
+copyright: RomForge · 본인이 소유한 기기에서 추출한 키파일과 직접 덤프한 게임만 사용하세요.
 
 theme:
   name: material
   language: ko
+  font: false
+  icon:
+    logo: material/anvil
+    repo: fontawesome/brands/github
+    admonition:
+      note: material/information-outline
+      tip: material/lightbulb-on-outline
+      warning: material/alert-outline
+      danger: material/key-alert-outline
   palette:
-    - scheme: default
-      primary: deep purple
+    - media: "(prefers-color-scheme)"
       toggle:
-        icon: material/brightness-7
-        name: 다크 모드로 전환
-    - scheme: slate
-      primary: deep purple
-      toggle:
-        icon: material/brightness-4
+        icon: material/brightness-auto
         name: 라이트 모드로 전환
-  font:
-    text: Inter
-    code: JetBrains Mono
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 다크 모드로 전환
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 시스템 설정 따르기
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
+    - navigation.indexes
     - navigation.top
+    - navigation.footer
+    - navigation.instant
     - search.suggest
     - search.highlight
-    - content.code.copy
+    - content.tabs.link
+    - toc.follow
 
 nav:
-  - 기능별 매뉴얼:
-      - 패치 - 일반: patch-general.md
-      - 패치 - 아케이드: patch-arcade.md
+  - 홈: index.md
+  - 시작하기:
+      - 설치와 키파일: installation.md
+      - 기본 사용법: basics.md
+      - 자주 묻는 질문: faq.md
+  - 패치 · 변환:
+      - 패치:
+          - 일반: patch-general.md
+          - 아케이드: patch-arcade.md
+          - PC98: patch-pc98.md
       - 압축: compression.md
       - 변환: convert.md
-      - Switch - 리팩: switch-unpack-repack.md
-      - Switch - 병합: switch-merge.md
-      - Switch - 포맷 변환: switch-format.md
-      - Switch - 새턴롬 NSP 변환: switch-nsp-convert.md
-      - Switch - 버전 무시: switch-version-ignore.md
-      - WiiU - 리팩: wiiu-repack.md
-      - WiiU - 포맷 변환: wiiu-format.md
-      - 3DS - 리팩: 3ds-merge.md
-      - 3DS - 설치 - 설치된 게임목록: 3ds-extract.md
-      - 3DS - 설치 - 신규 게임 설치: 3ds-pc-install.md
-      - 3DS - 포맷 변환: 3ds-format.md
-      - 3DS - 복호화: 3ds-decrypt.md
-      - PS - PBP 패킹: psp-pbp-convert.md
-      - PS - PBP 언팩: psp-pbp-restore.md
-      - PS - 포맷 변환: psp-format.md
+      - 파일 뷰어: file-browser.md
+  - Switch:
+      - 리팩: switch-unpack-repack.md
+      - 병합: switch-merge.md
+      - 분리: switch-split.md
+      - Lz4 압축: switch-lz4.md
+      - 버전 무시: switch-version-ignore.md
+      - 포맷 변환: switch-format.md
+      - 새턴 NSP 변환: switch-nsp-convert.md
+      - 파일명 변경: switch-rename.md
+  - Wii U · Wii:
+      - Wii U 리팩: wiiu-repack.md
+      - Wii U 포맷 변환: wiiu-format.md
+      - Wii 리팩: wii-repack.md
+  - 3DS:
+      - 리팩: 3ds-merge.md
+      - 신규 게임 설치: 3ds-pc-install.md
+      - 설치된 게임목록: 3ds-extract.md
+      - 포맷 변환: 3ds-format.md
+      - 복호화: 3ds-decrypt.md
+      - 번들: 3ds-bundle.md
+      - 트림: 3ds-trim.md
+  - PlayStation:
+      - PS Vita 패치: vita-patch.md
+      - PS Vita 다운로드: vita-download.md
+      - PS Vita 리팩: vita-repack.md
+      - PS Vita 복호화: vita-decrypt.md
+      - PS Vita NoNpDrm 변환: vita-nonpdrm.md
+      - PSP PBP 패킹: psp-pbp-convert.md
+      - PSP PBP 언팩: psp-pbp-restore.md
+      - PSP 포맷 변환: psp-format.md
   - 유틸리티:
+      - 해시 계산: util-hash.md
       - 티스토리 다운로더: util-tistory.md
-  - 홈: index.md
-  - 실행 및 키파일 설정: installation.md
-  - 자주 묻는 질문: faq.md
+      - certs.bin 추출: util-certs.md
+      - Cue 생성: util-cue.md
+  - 설정: settings.md
 
 extra_css:
   - stylesheets/extra.css
 
 markdown_extensions:
+  - abbr
   - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
   - pymdownx.details
+  - pymdownx.keys
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - toc:
       permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower

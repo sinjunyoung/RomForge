@@ -1,30 +1,23 @@
-# PS - PBP 언팩
+# PSP › PBP 언팩
 
-PBP 파일을 원본 BIN + CUE로 복원하는 탭입니다.
+<p class="lead">PBP(EBOOT)를 원래의 BIN + CUE로 되돌립니다. 패킹한 뒤 원본을 지웠을 때 씁니다.</p>
 
-## 화면 구성
+<div class="spec">
+<span>입력 <b>PBP</b></span>
+<span>출력 <b>BIN + CUE</b></span>
+<span class="ok">키파일 <b>필요 없음</b></span>
+</div>
 
-- **게임 파일 리스트** — PBP를 추가하면 내장된 게임 데이터베이스에서 영문 타이틀명, 현지어 타이틀명, 지원 언어, 디스크 ID(멀티 디스크면 쉼표로 나열)를 자동으로 조회해서 보여주고, PBP 안에 내장된 아이콘 이미지도 함께 표시됩니다. 데이터베이스에 없는 타이틀이면 해당 정보 없이 파일명만 표시됩니다(복원 자체에는 지장 없습니다).
-- **파일 추가, 폴더 추가, 선택 삭제, 전체 삭제**
-- **시작, 취소**
+<div class="shot"><img alt="PBP 언팩 화면" src="https://github.com/user-attachments/assets/d4f60b6c-2511-4be8-a328-27c2b39d1367"></div>
 
-<img width="850" height="683" alt="image" src="https://github.com/user-attachments/assets/d4f60b6c-2511-4be8-a328-27c2b39d1367" />
+## 사용 순서
 
----
+<div class="steps" markdown>
 
-## 결과물
+1. PBP 파일이나 폴더를 목록에 끌어다 놓습니다. 게임 ID와 아이콘이 표시되고, 알려진 게임은 제목도 나옵니다.
+1. **시작**을 누릅니다. 결과는 각 PBP가 있는 폴더에 만들어집니다.
 
-- **결과는 원본 PBP 파일과 같은 폴더에 생성됩니다.** 별도의 output 폴더로 옮겨지지 않습니다.
-- BIN(들)과 함께 CUE 시트도 자동으로 생성됩니다.
-- **시작**을 다시 누르면, 이미 **완료**되었거나 **미지원**으로 표시된 항목은 건너뛰고 나머지만 처리합니다.
+</div>
 
----
-
-## 사용 예시
-
-PBP로 패킹한 뒤 원본 파일을 삭제해버린 경우 사용합니다.
-
-!!! tip "다른 툴 대비 개선된 점"
-    기존 툴들(PSX2PSP, PsxPackagerGUI)은 언패킹할 때 ISO9660 표준의 PVD 내부 **Volume Space Size** 값을 기준으로 언패킹합니다. 이 방식은 일부 한글패치가 적용된 게임을 복원할 때 파일이 깨지는 문제가 있는데, RomForge에서는 이 부분을 보완했습니다.
-
-    다른 툴(PSX2PSP, PsxPackagerGUI)로 복원할 경우, 한글패치로 인해 파일 크기가 원본보다 커진 부분은 잘려나갈 수 있으니 주의하세요.
+!!! tip "한글패치된 게임도 안전하게 복원"
+    PSX2PSP, PsxPackagerGUI 같은 도구는 ISO9660 PVD의 Volume Space Size 값을 기준으로 잘라서 복원합니다. 한글패치로 원본보다 커진 게임은 이 방식에서 끝부분이 잘려 깨질 수 있는데, RomForge는 이 문제를 피하도록 복원합니다.
