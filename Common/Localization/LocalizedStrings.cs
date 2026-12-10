@@ -117,6 +117,7 @@ public abstract class LocalizedStrings
     public abstract string DialogSelectKoreanPatchArchiveFor(object? arg0);
     public abstract string DialogSelectKoreanPatchFolder { get; }
     public abstract string DialogSelectKoreanPatchFolderFor(object? arg0);
+    public abstract string DialogSelectKoreanPatchPkgFor(object? arg0);
     public abstract string DialogSelectKoreanPatchRootArchive { get; }
     public abstract string DialogSelectKoreanPatchRootFolder { get; }
     public abstract string DialogSelectMovableSed { get; }
@@ -446,6 +447,11 @@ public abstract class LocalizedStrings
     public abstract string ErrPs3EdatCorrupt { get; }
     public abstract string ErrPs3EdatRapRequired(object? arg0);
     public abstract string ErrPs3EdatUnsupported { get; }
+    public abstract string ErrPs3IsoNameTooLong(object? arg0);
+    public abstract string ErrPs3IsoNotGameFolder(object? arg0);
+    public abstract string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1);
+    public abstract string ErrPs3RepackPkgBuildUnsupported(object? arg0);
+    public abstract string ErrPs3RepackUnsupportedInput(object? arg0);
     public abstract string ErrPsvPatchDriveBlocked { get; }
     public abstract string ErrPsvPatchDriveEmptyFolder { get; }
     public abstract string ErrPsvPatchEmuPathRequired { get; }
@@ -758,6 +764,13 @@ public abstract class LocalizedStrings
     public abstract string GuidePs3DownloadPath { get; }
     public abstract string GuidePs3DownloadSearch { get; }
     public abstract string GuidePs3DownloadStart { get; }
+    public abstract string GuidePs3RepackList { get; }
+    public abstract string GuidePs3RepackListButtons { get; }
+    public abstract string GuidePs3RepackOutput { get; }
+    public abstract string GuidePs3RepackPatch { get; }
+    public abstract string GuidePs3RepackRebuild { get; }
+    public abstract string GuidePs3RepackStart { get; }
+    public abstract string GuidePs3RepackUnpack { get; }
     public abstract string GuidePspBrowserAdd { get; }
     public abstract string GuidePspBrowserClear { get; }
     public abstract string GuidePspBrowserContent { get; }
@@ -1001,6 +1014,7 @@ public abstract class LocalizedStrings
     public abstract string HintDropPatchFile { get; }
     public abstract string HintDropPkgFile { get; }
     public abstract string HintDropPs3BrowserFile { get; }
+    public abstract string HintDropPs3RepackFile { get; }
     public abstract string HintDropPspBrowserFile { get; }
     public abstract string HintDropSourceNsp { get; }
     public abstract string HintDropSwitchBrowserFile { get; }
@@ -1377,6 +1391,10 @@ public abstract class LocalizedStrings
     public abstract string LogProcessStart { get; }
     public abstract string LogProgramBuildDone(object? arg0, object? arg1);
     public abstract string LogProgramBuildStart(object? arg0);
+    public abstract string LogPs3OverlayAdded(object? arg0);
+    public abstract string LogPs3OverlaySfoUpdated(object? arg0, object? arg1);
+    public abstract string LogPs3RepackBuilding(object? arg0);
+    public abstract string LogPs3RepackUnpacking(object? arg0);
     public abstract string LogPsvDownloadReused(object? arg0);
     public abstract string LogPsvPatchArchiveContents(object? arg0, object? arg1);
     public abstract string LogPsvPatchArchived(object? arg0, object? arg1);
@@ -1552,6 +1570,7 @@ public abstract class LocalizedStrings
     public abstract string MenuSelectFileZip7z { get; }
     public abstract string MenuSelectFileZip7zXml { get; }
     public abstract string MenuSelectFolder { get; }
+    public abstract string MenuSelectPkg { get; }
 
     // Message
     public abstract string MsgArchiveMultipleCandidatesSelect { get; }

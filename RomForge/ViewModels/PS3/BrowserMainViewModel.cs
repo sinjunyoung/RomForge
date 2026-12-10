@@ -38,21 +38,9 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
         }
     } = true;
 
-    public bool SaveRaw
-    {
-        get => !SaveDecrypted;
-        set => SaveDecrypted = !value;
-    }
+    public bool SaveRaw { get => !SaveDecrypted; set => SaveDecrypted = !value; }
 
-    public string? RapPath
-    {
-        get;
-        set
-        {
-            SetProperty(ref field, value);
-            OnPropertyChanged(nameof(RapHintVisibility));
-        }
-    }
+    public string? RapPath { get; set { SetProperty(ref field, value); OnPropertyChanged(nameof(RapHintVisibility)); } }
 
     public Visibility RapHintVisibility => string.IsNullOrWhiteSpace(RapPath) ? Visibility.Visible : Visibility.Collapsed;
 
@@ -71,7 +59,7 @@ public class BrowserMainViewModel : FileBrowserViewModelBase
     protected override Task<IBrowserSession> OpenSessionAsync(string path) => Task.Run(() =>
     {
         bool isIso = Path.GetExtension(path).Equals(IsoExtension, StringComparison.OrdinalIgnoreCase);
-        return isIso ? (IBrowserSession)IsoBrowserSession.Open(path, IsoFormatName) : Ps3PkgBrowserSession.Open(path);
+        return isIso ? (IBrowserSession)IsoBrowserSession.Open(path, IsoFormatName, true) : Ps3PkgBrowserSession.Open(path);
     });
 
     protected override string? PrepareSave(IBrowserSession session, IReadOnlyList<BrowserFile> files, bool decrypted)

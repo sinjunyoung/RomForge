@@ -5,6 +5,8 @@ namespace RomForge.ViewModels.PS3;
 
 public class PS3MainViewModel : MultiToolTabViewModel
 {
+    public RepackMainViewModel RepackVM { get; } = new();
+
     public BrowserMainViewModel BrowserVM { get; } = new();
 
     public DownloadMainViewModel DownloadVM { get; } = new();
@@ -13,12 +15,10 @@ public class PS3MainViewModel : MultiToolTabViewModel
 
     public PS3MainViewModel()
     {
+        Tools.Add(RepackVM);
         Tools.Add(DownloadVM);
         Tools.Add(BrowserVM);
 
         InitializeMultiTools();
-
-        if (!HasCatalog)
-            SubTabIndex = Tools.IndexOf(BrowserVM);
     }
 }

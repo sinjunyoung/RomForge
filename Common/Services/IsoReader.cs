@@ -18,19 +18,29 @@ public sealed class IsoReader : IDisposable
     private const int CopyChunkSize = 1024 * 1024;
     private const byte DirectoryFlag = 0x02;
     private const byte MultiExtentFlag = 0x80;
+    private const byte SupplementaryDescriptorType = 2;
+    private const byte TerminatorDescriptorType = 255;
+    private const int MaxDescriptorScan = 16;
+    private const int DateLength = 7;
 
     private readonly Stream _stream;
     private readonly Lock _sync = new();
 
     public IReadOnlyList<IsoEntry> Entries { get; }
 
-    private IsoReader(Stream stream, IReadOnlyList<IsoEntry> entries)
+    public IReadOnlyList<IsoDirectory> Directories { get; }
+
+    public DateTime RootModified { get; }
+
+    private IsoReader(Stream stream, IReadOnlyList<IsoEntry> entries, IReadOnlyList<IsoDirectory> directories, DateTime rootModified)
     {
         _stream = stream;
         Entries = entries;
+        Directories = directories;
+        RootModified = rootModified;
     }
 
-    public static IsoReader Open(Stream stream, string formatName)
+    public static IsoReader Open(Stream stream, string formatName, bool preferJoliet = false)
     {
         try
         {
@@ -45,14 +55,16 @@ public sealed class IsoReader : IDisposable
             if (descriptor[0] != 1 || !descriptor.AsSpan(1, 5).SequenceEqual("CD001"u8) || BinaryPrimitives.ReadUInt16LittleEndian(descriptor.AsSpan(128)) != SectorSize)
                 throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
-            var root = descriptor.AsSpan(156, MinRecordSize);
+            byte[]? jolietRoot = preferJoliet ? FindJolietRoot(stream) : null;
+            var root = jolietRoot is null ? descriptor.AsSpan(156, MinRecordSize) : jolietRoot.AsSpan();
             uint rootLba = BinaryPrimitives.ReadUInt32LittleEndian(root[2..]);
             uint rootSize = BinaryPrimitives.ReadUInt32LittleEndian(root[10..]);
             var entries = new List<IsoEntry>();
+            var directories = new List<IsoDirectory>();
 
-            ReadDirectory(stream, rootLba, rootSize, string.Empty, 0, entries, formatName);
+            ReadDirectory(stream, rootLba, rootSize, string.Empty, 0, entries, directories, formatName, jolietRoot is not null);
 
-            return new IsoReader(stream, entries);
+            return new IsoReader(stream, entries, directories, ReadDate(root.Slice(18, DateLength)));
         }
         catch
         {
@@ -95,9 +107,85 @@ public sealed class IsoReader : IDisposable
         }
     }
 
+    public int ReadAt(IsoEntry entry, long position, Span<byte> buffer)
+    {
+        long skipped = 0;
+
+        foreach (var extent in entry.Extents)
+        {
+            if (position < skipped + extent.Length)
+            {
+                long inside = position - skipped;
+                int count = (int)Math.Min(buffer.Length, extent.Length - inside);
+
+                lock (_sync)
+                {
+                    _stream.Position = extent.Offset + inside;
+
+                    return _stream.Read(buffer[..count]);
+                }
+            }
+
+            skipped += extent.Length;
+        }
+
+        return 0;
+    }
+
+    public byte[] ReadSectors(int firstSector, int count)
+    {
+        lock (_sync)
+        {
+            long offset = (long)firstSector * SectorSize;
+            int length = (int)Math.Max(0, Math.Min((long)count * SectorSize, _stream.Length - offset));
+            var data = new byte[length];
+
+            _stream.Position = offset;
+            _stream.ReadExactly(data);
+
+            return data;
+        }
+    }
+
     public void Dispose() => _stream.Dispose();
 
-    private static void ReadDirectory(Stream stream, uint lba, uint size, string prefix, int depth, List<IsoEntry> entries, string formatName)
+    private static DateTime ReadDate(ReadOnlySpan<byte> value)
+    {
+        try
+        {
+            return new DateTime(1900 + value[0], value[1], value[2], value[3], value[4], value[5], DateTimeKind.Utc).AddMinutes(-(sbyte)value[6] * 15);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            return default;
+        }
+    }
+
+    private static byte[]? FindJolietRoot(Stream stream)
+    {
+        var sector = new byte[SectorSize];
+
+        for (int i = 1; i <= MaxDescriptorScan; i++)
+        {
+            long offset = DescriptorOffset + (long)i * SectorSize;
+
+            if (offset + SectorSize > stream.Length)
+                return null;
+
+            stream.Position = offset;
+            stream.ReadExactly(sector);
+
+            if (!sector.AsSpan(1, 5).SequenceEqual("CD001"u8) || sector[0] == TerminatorDescriptorType)
+                return null;
+
+            if (sector[0] == SupplementaryDescriptorType && sector[88] == 0x25 && sector[89] == 0x2F && sector[90] is 0x40 or 0x43 or 0x45 && BinaryPrimitives.ReadUInt16LittleEndian(sector.AsSpan(128)) == SectorSize)
+                return sector.AsSpan(156, MinRecordSize).ToArray();
+        }
+
+        return null;
+    }
+
+    private static void ReadDirectory(Stream stream, uint lba, uint size, string prefix, int depth, List<IsoEntry> entries, List<IsoDirectory> directories, string formatName, bool joliet)
     {
         long offset = lba * (long)SectorSize;
 
@@ -141,7 +229,7 @@ public sealed class IsoReader : IDisposable
             if (nameLength == 1 && record[33] <= 1)
                 continue;
 
-            string name = Encoding.Latin1.GetString(record.Slice(33, nameLength));
+            string name = joliet ? Encoding.BigEndianUnicode.GetString(record.Slice(33, nameLength)) : Encoding.Latin1.GetString(record.Slice(33, nameLength));
             int version = name.IndexOf(';');
 
             if (version >= 0)
@@ -162,7 +250,8 @@ public sealed class IsoReader : IDisposable
                 if (depth >= MaxDepth)
                     throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
-                ReadDirectory(stream, extentLba, extentSize, path, depth + 1, entries, formatName);
+                directories.Add(new IsoDirectory(path, ReadDate(record.Slice(18, DateLength))));
+                ReadDirectory(stream, extentLba, extentSize, path, depth + 1, entries, directories, formatName, joliet);
                 continue;
             }
 
@@ -180,7 +269,7 @@ public sealed class IsoReader : IDisposable
             if (entries.Count >= MaxEntries)
                 throw new InvalidDataException(Loc.S.ErrNotFormatFile(formatName));
 
-            entries.Add(new IsoEntry(path, pending.Sum(e => e.Length), pending));
+            entries.Add(new IsoEntry(path, pending.Sum(e => e.Length), pending, ReadDate(record.Slice(18, DateLength))));
 
             pending = null;
             pendingPath = null;

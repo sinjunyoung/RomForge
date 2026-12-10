@@ -117,6 +117,7 @@ public sealed class German : LocalizedStrings
     public override string DialogSelectKoreanPatchArchiveFor(object? arg0) => $"Archiv des koreanischen Patches für {arg0} auswählen";
     public override string DialogSelectKoreanPatchFolder => "Ordner des koreanischen Patches auswählen";
     public override string DialogSelectKoreanPatchFolderFor(object? arg0) => $"Ordner des koreanischen Patches für {arg0} auswählen";
+    public override string DialogSelectKoreanPatchPkgFor(object? arg0) => $"PKG-Datei des koreanischen Patches für {arg0} auswählen";
     public override string DialogSelectKoreanPatchRootArchive => "Stammarchiv des koreanischen Patches auswählen (Ordner mit dem Namen der titleId darin werden automatisch zugeordnet)";
     public override string DialogSelectKoreanPatchRootFolder => "Stammordner des koreanischen Patches auswählen (Ordner mit dem Namen der titleId oder Dateien titleId.zip/titleId.7z werden automatisch zugeordnet)";
     public override string DialogSelectMovableSed => "movable.sed auswählen";
@@ -446,6 +447,11 @@ public sealed class German : LocalizedStrings
     public override string ErrPs3EdatCorrupt => "Die EDAT konnte nicht entschlüsselt werden. Die RAP-Datei passt möglicherweise nicht oder die Datei ist beschädigt.";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"Zum Entschlüsseln wird eine RAP-Datei benötigt: {arg0}.rap (im Ordner der PKG oder in raps.zip ablegen)";
     public override string ErrPs3EdatUnsupported => "Komprimierte oder SDAT-EDAT-Dateien können noch nicht entschlüsselt werden. Stelle den Speichermodus auf Original um.";
+    public override string ErrPs3IsoNameTooLong(object? arg0) => $"Der Dateiname ist zu lang für eine ISO: {arg0}";
+    public override string ErrPs3IsoNotGameFolder(object? arg0) => $"Kein PS3-Disc-Ordner (PS3_GAME/PARAM.SFO fehlt): {arg0}";
+    public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"Die Titel-ID des Patch-PKG ({arg0}) stimmt nicht mit der Titel-ID des Spiels ({arg1}) überein";
+    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"Das Erstellen von PKG-Dateien wird noch nicht unterstützt: {arg0}";
+    public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"Nicht unterstützte Datei: {arg0} (nur PS3-ISO- und PKG-Dateien können hinzugefügt werden)";
     public override string ErrPsvPatchDriveBlocked => "Google Drive hat den Download blockiert (Kontingent überschritten oder kein Zugriff).";
     public override string ErrPsvPatchDriveEmptyFolder => "Im Google-Drive-Ordner wurden keine Dateien gefunden.";
     public override string ErrPsvPatchEmuPathRequired => "Geben Sie den Vita3K-Stammordner oder den ux0-Ordner an";
@@ -758,6 +764,13 @@ public sealed class German : LocalizedStrings
     public override string GuidePs3DownloadPath => "Lege den Ordner fest, in dem die PKG gespeichert werden. Ziehe einen Ordner hierher oder wähle ihn mit der Schaltfläche rechts. Jede PKG wird als <Content-ID>.pkg gespeichert, und eine gleichnamige .rap wird daneben abgelegt, falls vorhanden.";
     public override string GuidePs3DownloadSearch => "Durchsuche den PS3-Katalog nach Titel-ID oder Spielname und wähle in der mittleren Auswahl eine Region. Mit Enter oder der Schaltfläche Suchen wird gesucht; ein Regionswechsel startet die Suche sofort neu. Während die Liste geladen wird, ist die Suche eventuell nicht möglich.";
     public override string GuidePs3DownloadStart => "Starten lädt alle markierten Einträge als originale PKG herunter. Ist nichts markiert oder kein Ordner festgelegt, startet nichts und das Protokoll weist darauf hin. Nach dem Abschluss werden die Markierungen aufgehoben und der Ausgabeordner geöffnet.";
+    public override string GuidePs3RepackList => "Ziehen Sie PS3-ISO- oder PKG-Dateien hierher, um sie hinzuzufügen. Jede Datei wird in ihrem eigenen Format verarbeitet: Eine ISO bleibt eine ISO und eine PKG bleibt eine PKG, da sich die beiden Formate nicht ineinander umwandeln lassen.";
+    public override string GuidePs3RepackListButtons => "Entfernt die ausgewählte Zeile oder leert die gesamte Liste.";
+    public override string GuidePs3RepackOutput => "Wählen Sie den Arbeitsordner. Entpackte Dateien werden darin im Ordner unpacked gespeichert.";
+    public override string GuidePs3RepackPatch => "Legen Sie in der Patch-Spalte jeder Zeile einen Ordner oder ein Archiv (zip, 7z) mit dem koreanischen Patch fest. Dateien werden über ihren Pfad ab dem Ordner PS3_GAME oder USRDIR gefunden und ersetzt. Gilt für Repack (ordnerbasiert) und Entpacken + Repack (Streaming), nicht für reines Entpacken.";
+    public override string GuidePs3RepackRebuild => "Baut die Ordner im Ordner unpacked wieder zu ISO-Dateien zusammen. Nach dem Ersetzen von Dateien verwenden. Das Erstellen von PKG-Dateien wird noch nicht unterstützt.";
+    public override string GuidePs3RepackStart => "Packt die Dateien der Liste per Streaming direkt zu einer ISO neu, ohne sie vorher auf die Festplatte zu entpacken. Derzeit wird nur ISO unterstützt.";
+    public override string GuidePs3RepackUnpack => "Entpackt die hinzugefügten Dateien in den Ordner unpacked. PKG-Dateien werden unverändert entpackt, EDAT-Dateien bleiben also wie sie sind.";
     public override string GuidePspBrowserAdd => "Datei hinzufügen öffnet einen Auswahldialog, in dem sich eine PSP-ISO-, CSO-, ZSO- oder CHD-Datei wählen lässt. Beim Öffnen einer neuen Datei wird die bisherige geschlossen.";
     public override string GuidePspBrowserClear => "Leeren schließt die geöffnete Datei und leert Ordnerbaum und Liste. Nur nutzbar, solange eine Datei geöffnet ist.";
     public override string GuidePspBrowserContent => "Ziehen Sie eine PSP-ISO-, CSO-, ZSO- oder CHD-Datei hierher oder öffnen Sie sie mit der Schaltfläche Datei hinzufügen unten. Es kann immer nur eine Datei geöffnet sein. Nach dem Öffnen erscheint links der Ordnerbaum und rechts die Dateien des gewählten Ordners.";
@@ -1001,6 +1014,7 @@ public sealed class German : LocalizedStrings
     public override string HintDropPatchFile => "Patch-Datei hierher ziehen und ablegen";
     public override string HintDropPkgFile => "PKG-Datei hierher ziehen und ablegen";
     public override string HintDropPs3BrowserFile => "PS3-ISO- oder PKG-Datei hierher ziehen und ablegen";
+    public override string HintDropPs3RepackFile => "PS3-ISO/PKG-Dateien hier ablegen";
     public override string HintDropPspBrowserFile => "PSP-ISO-, CSO-, ZSO- oder CHD-Datei hierher ziehen und ablegen";
     public override string HintDropSourceNsp => "Original-NSP/NSZ-Datei hierher ziehen und ablegen";
     public override string HintDropSwitchBrowserFile => "Basisspiel, Update und DLC (NSP, NSZ, XCI, XCZ) gemeinsam hierher ziehen und ablegen";
@@ -1377,6 +1391,10 @@ public sealed class German : LocalizedStrings
     public override string LogProcessStart => "Start";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"Programmerstellung abgeschlossen: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"Programmerstellung gestartet (IdOffset={arg0})";
+    public override string LogPs3OverlayAdded(object? arg0) => $"{arg0} neue Dateien, die nicht in der ISO sind, werden hinzugefügt";
+    public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"PARAM.SFO-Version wird aktualisiert: {arg0} → {arg1}";
+    public override string LogPs3RepackBuilding(object? arg0) => $"ISO wird erstellt: {arg0}";
+    public override string LogPs3RepackUnpacking(object? arg0) => $"Entpacke: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"Bereits heruntergeladene Datei wird wiederverwendet: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"Das Patch-Archiv enthält {arg0} Dateien: {arg1}";
     public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"Exportiert: {arg0} → {arg1}";
@@ -1552,6 +1570,7 @@ public sealed class German : LocalizedStrings
     public override string MenuSelectFileZip7z => "Datei auswählen (*.zip, *.7z)...";
     public override string MenuSelectFileZip7zXml => "Datei auswählen (*.zip, *.7z, *.xml)...";
     public override string MenuSelectFolder => "Ordner auswählen...";
+    public override string MenuSelectPkg => "PKG-Datei auswählen (pkg)...";
 
     // Message
     public override string MsgArchiveMultipleCandidatesSelect => "Das Archiv enthält mehrere mögliche Patch-Ziele. Wählen Sie die zu patchende Quelldatei aus:";

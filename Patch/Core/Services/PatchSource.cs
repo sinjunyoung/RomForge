@@ -14,11 +14,13 @@ public sealed class PatchSource : IDisposable
         _archive = archive;
     }
 
-    public static PatchSource Open(string path, string[] anchors, CancellationToken ct = default)
+    public static PatchSource Open(string path, string[] anchors, CancellationToken ct = default) => Open(path, anchors, false, ct);
+
+    public static PatchSource Open(string path, string[] anchors, bool mergeTiedRoots, CancellationToken ct = default)
     {
         if (!ArchivePatchSourceFactory.IsArchivePath(path))
         {
-            string root = PatchFolderResolver.FindPatchRoot(path, anchors) ?? path;
+            string root = (mergeTiedRoots ? PatchFolderResolver.FindMergedPatchRoot(path, anchors) : PatchFolderResolver.FindPatchRoot(path, anchors)) ?? path;
             return new PatchSource(PatchFileIndex.Build(root), null);
         }
 
@@ -26,7 +28,7 @@ public sealed class PatchSource : IDisposable
 
         try
         {
-            string prefix = ArchivePatchFolderResolver.FindPatchRoot(archive.EntryPaths, anchors) ?? string.Empty;
+            string prefix = (mergeTiedRoots ? ArchivePatchFolderResolver.FindMergedPatchRoot(archive.EntryPaths, anchors) : ArchivePatchFolderResolver.FindPatchRoot(archive.EntryPaths, anchors)) ?? string.Empty;
             return new PatchSource(PatchFileIndex.Build(archive, prefix), archive);
         }
         catch

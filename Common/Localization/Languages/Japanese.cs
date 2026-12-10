@@ -117,6 +117,7 @@ public sealed class Japanese : LocalizedStrings
     public override string DialogSelectKoreanPatchArchiveFor(object? arg0) => $"{arg0}に適用する韓国語パッチのアーカイブを選択";
     public override string DialogSelectKoreanPatchFolder => "韓国語パッチフォルダーを選択";
     public override string DialogSelectKoreanPatchFolderFor(object? arg0) => $"{arg0}に適用する韓国語パッチフォルダーを選択";
+    public override string DialogSelectKoreanPatchPkgFor(object? arg0) => $"{arg0}に適用する韓国語パッチのPKGファイルを選択";
     public override string DialogSelectKoreanPatchRootArchive => "韓国語パッチのルートアーカイブを選択 (内部のtitleId名のフォルダーを自動で照合します)";
     public override string DialogSelectKoreanPatchRootFolder => "韓国語パッチのルートフォルダーを選択 (titleId名のフォルダー、またはtitleId.zip/titleId.7zファイルを自動で照合します)";
     public override string DialogSelectMovableSed => "movable.sedを選択";
@@ -446,6 +447,11 @@ public sealed class Japanese : LocalizedStrings
     public override string ErrPs3EdatCorrupt => "EDATの復号に失敗しました。RAPファイルが合っていないか、ファイルが破損している可能性があります。";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"復号にはRAPファイルが必要です: {arg0}.rap（PKGと同じフォルダかraps.zipに入れてください）";
     public override string ErrPs3EdatUnsupported => "圧縮されたEDATやSDATはまだ復号できません。保存方法を「オリジナル」に切り替えてください。";
+    public override string ErrPs3IsoNameTooLong(object? arg0) => $"ISOに入れるにはファイル名が長すぎます: {arg0}";
+    public override string ErrPs3IsoNotGameFolder(object? arg0) => $"PS3ディスクのフォルダーではありません（PS3_GAME/PARAM.SFO がありません）: {arg0}";
+    public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"パッチPKGのタイトルID（{arg0}）がゲームのタイトルID（{arg1}）と一致しません";
+    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"PKGの作成にはまだ対応していません: {arg0}";
+    public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"未対応のファイルです: {arg0} (追加できるのは PS3 の ISO と PKG ファイルのみです)";
     public override string ErrPsvPatchDriveBlocked => "Google ドライブがダウンロードをブロックしました (クォータ超過またはアクセス不可)。";
     public override string ErrPsvPatchDriveEmptyFolder => "Google ドライブのフォルダーにファイルが見つかりません。";
     public override string ErrPsvPatchEmuPathRequired => "Vita3K ルートまたは ux0 フォルダーを指定してください";
@@ -758,6 +764,13 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePs3DownloadPath => "PKGを保存する出力フォルダを指定します。フォルダをドラッグするか、右のボタンで選んでください。PKGは<コンテンツID>.pkgで保存され、RAPがある場合は同じ名前の.rapも隣に保存されます。";
     public override string GuidePs3DownloadSearch => "タイトルIDまたはゲーム名でPS3の一覧を検索し、中央のコンボボックスで地域を選びます。Enterキーまたは「検索」ボタンで検索し、地域を変えるとすぐに再検索されます。一覧の読み込み中は検索できない場合があります。";
     public override string GuidePs3DownloadStart => "開始を押すと、チェックした項目を元のPKGのままダウンロードします。チェックがない、またはフォルダが未指定の場合は開始せず、ログでお知らせします。完了するとチェックがすべて外れ、出力フォルダが開きます。";
+    public override string GuidePs3RepackList => "PS3 の ISO または PKG ファイルをここにドラッグして追加します。ISO は ISO、PKG は PKG と、同じ形式のまま処理します。2 つの形式は相互に変換できません。";
+    public override string GuidePs3RepackListButtons => "選択した項目を削除するか、リスト全体をクリアします。";
+    public override string GuidePs3RepackOutput => "作業フォルダーを指定します。展開したファイルはその中の unpacked フォルダーに保存されます。";
+    public override string GuidePs3RepackPatch => "各行のパッチ欄で韓国語パッチのフォルダまたは圧縮ファイル(zip、7z)を指定してください。PS3_GAME または USRDIR フォルダからのパスでファイルを探して置き換えます。リパック(フォルダベース)とアンパック + リパック(ストリーミング)に適用され、アンパックには適用されません。";
+    public override string GuidePs3RepackRebuild => "unpacked フォルダー内のフォルダーを ISO に作り直します。ファイルを差し替えた後に押してください。PKG の作成にはまだ対応していません。";
+    public override string GuidePs3RepackStart => "リスト内のファイルから直接ストリーミングでISOにリパックし、先にディスクへ展開しません。現在はISOのみ対応しています。";
+    public override string GuidePs3RepackUnpack => "追加したファイルを unpacked フォルダーに展開します。PKG は格納されたまま展開されるため、EDAT ファイルは元のままです。";
     public override string GuidePspBrowserAdd => "ファイル追加を押すとファイル選択ウィンドウが開き、PSPのISO、CSO、ZSO、CHDファイルを1つ選べます。新しいファイルを開くと、開いていたファイルは閉じられます。";
     public override string GuidePspBrowserClear => "クリアを押すと、開いているファイルを閉じてフォルダーツリーと一覧を空にします。ファイルが開いているときだけ使えます。";
     public override string GuidePspBrowserContent => "PSPのISO、CSO、ZSO、CHDファイルをここにドラッグするか、下のファイル追加ボタンで開いてください。一度に開けるファイルは1つだけです。開くと左にフォルダーツリー、右に選択したフォルダーのファイル一覧が表示されます。";
@@ -1001,6 +1014,7 @@ public sealed class Japanese : LocalizedStrings
     public override string HintDropPatchFile => "パッチファイルをドラッグ&ドロップしてください";
     public override string HintDropPkgFile => "PKGファイルをここにドラッグ&ドロップしてください";
     public override string HintDropPs3BrowserFile => "PS3 ISO/PKGファイルをここにドラッグ&ドロップしてください";
+    public override string HintDropPs3RepackFile => "PS3 の ISO/PKG ファイルをここにドロップしてください";
     public override string HintDropPspBrowserFile => "PSP の ISO、CSO、ZSO、CHD ファイルをここにドラッグ&ドロップしてください";
     public override string HintDropSourceNsp => "元のNSP/NSZファイルをドラッグ&ドロップしてください";
     public override string HintDropSwitchBrowserFile => "本編・アップデート・DLC(NSP、NSZ、XCI、XCZ)ファイルをまとめてここにドラッグ&ドロップしてください";
@@ -1377,6 +1391,10 @@ public sealed class Japanese : LocalizedStrings
     public override string LogProcessStart => "開始";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"プログラムのビルド完了: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"プログラムのビルドを開始 (IdOffset={arg0})";
+    public override string LogPs3OverlayAdded(object? arg0) => $"ISOにない新しいファイル{arg0}個を追加します";
+    public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"PARAM.SFOのバージョンを更新します: {arg0} → {arg1}";
+    public override string LogPs3RepackBuilding(object? arg0) => $"ISOを作成中: {arg0}";
+    public override string LogPs3RepackUnpacking(object? arg0) => $"展開中: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"ダウンロード済みのファイルを再利用します: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"パッチアーカイブの内容: {arg0} 個のファイル ({arg1})";
     public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"エクスポート完了: {arg0} → {arg1}";
@@ -1552,6 +1570,7 @@ public sealed class Japanese : LocalizedStrings
     public override string MenuSelectFileZip7z => "ファイルを選択 (*.zip, *.7z)...";
     public override string MenuSelectFileZip7zXml => "ファイルを選択 (*.zip, *.7z, *.xml)...";
     public override string MenuSelectFolder => "フォルダーを選択...";
+    public override string MenuSelectPkg => "PKGファイルを選択 (pkg)...";
 
     // Message
     public override string MsgArchiveMultipleCandidatesSelect => "圧縮ファイル内にパッチ対象の候補が複数あります。パッチする元のファイルを選択してください:";

@@ -117,6 +117,7 @@ public sealed class Korean : LocalizedStrings
     public override string DialogSelectKoreanPatchArchiveFor(object? arg0) => $"{arg0}에 적용할 한글패치 압축파일 선택";
     public override string DialogSelectKoreanPatchFolder => "한글패치 폴더 선택";
     public override string DialogSelectKoreanPatchFolderFor(object? arg0) => $"{arg0}에 적용할 한글패치 폴더 선택";
+    public override string DialogSelectKoreanPatchPkgFor(object? arg0) => $"{arg0}에 적용할 한글패치 PKG 파일 선택";
     public override string DialogSelectKoreanPatchRootArchive => "한글패치 루트 압축파일 선택 (안에서 titleId 이름의 폴더를 자동 매칭합니다)";
     public override string DialogSelectKoreanPatchRootFolder => "한글패치 루트 폴더 선택 (titleId 이름의 폴더 또는 titleId.zip/titleId.7z 파일을 자동 매칭합니다)";
     public override string DialogSelectMovableSed => "movable.sed 선택";
@@ -446,6 +447,11 @@ public sealed class Korean : LocalizedStrings
     public override string ErrPs3EdatCorrupt => "EDAT 복호화에 실패했어요. RAP 파일이 맞지 않거나 파일이 손상됐을 수 있어요.";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"복호화하려면 RAP 파일이 필요해요: {arg0}.rap (PKG와 같은 폴더나 raps.zip에 넣어 주세요)";
     public override string ErrPs3EdatUnsupported => "압축되었거나 SDAT인 EDAT은 아직 복호화할 수 없어요. 저장 방식을 원본으로 바꿔 주세요.";
+    public override string ErrPs3IsoNameTooLong(object? arg0) => $"ISO에 넣기에는 파일 이름이 너무 길어요: {arg0}";
+    public override string ErrPs3IsoNotGameFolder(object? arg0) => $"PS3 디스크 폴더가 아니에요 (PS3_GAME/PARAM.SFO가 없어요): {arg0}";
+    public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"패치 PKG의 타이틀 ID({arg0})가 게임의 타이틀 ID({arg1})와 달라요";
+    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"PKG 만들기는 아직 지원하지 않아요: {arg0}";
+    public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"지원하지 않는 파일이에요: {arg0} (PS3 ISO, PKG 파일만 추가할 수 있어요)";
     public override string ErrPsvPatchDriveBlocked => "구글 드라이브가 다운로드를 막았습니다 (쿼터 초과 또는 접근 불가).";
     public override string ErrPsvPatchDriveEmptyFolder => "구글 드라이브 폴더에서 파일을 찾지 못했습니다.";
     public override string ErrPsvPatchEmuPathRequired => "Vita3K 루트 또는 ux0 폴더를 지정하세요";
@@ -758,6 +764,13 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePs3DownloadPath => "PKG를 저장할 출력 폴더를 지정해요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. PKG는 <콘텐츠 ID>.pkg로 저장되고, RAP이 있으면 같은 이름의 .rap도 옆에 같이 저장돼요.";
     public override string GuidePs3DownloadSearch => "타이틀 ID나 게임 이름으로 PS3 목록을 검색하고, 가운데 콤보박스로 지역을 골라요. Enter 키나 “검색” 버튼을 누르면 검색되고, 지역을 바꾸면 바로 다시 검색돼요. 목록을 불러오는 중에는 검색이 안 될 수 있어요.";
     public override string GuidePs3DownloadStart => "시작을 누르면 체크한 항목을 원본 PKG 그대로 내려받아요. 체크한 항목이 없거나 폴더가 지정되지 않으면 시작하지 않고 로그로 알려줘요. 끝나면 체크가 모두 풀리고 출력 폴더가 열려요.";
+    public override string GuidePs3RepackList => "PS3 ISO 또는 PKG 파일을 여기에 드래그해서 추가하세요. ISO는 ISO로, PKG는 PKG로 같은 형식으로만 처리해요. 두 형식은 서로 변환할 수 없어요.";
+    public override string GuidePs3RepackListButtons => "선택한 항목을 삭제하거나 목록 전체를 비워요.";
+    public override string GuidePs3RepackOutput => "작업 폴더를 지정하세요. 언팩한 파일은 그 안의 unpacked 폴더에 저장돼요.";
+    public override string GuidePs3RepackPatch => "각 줄의 패치 칸에서 한글패치 폴더나 압축 파일(zip, 7z)을 지정하세요. PS3_GAME 또는 USRDIR 폴더부터의 경로로 파일을 찾아 교체해요. 리팩 (폴더 기반)과 언팩 + 리팩 (스트리밍 기반)에 적용되고, 언팩에는 적용되지 않아요.";
+    public override string GuidePs3RepackRebuild => "작업 폴더의 unpacked 안에 있는 폴더를 다시 ISO로 만들어요. 파일을 바꾼 뒤에 눌러요. PKG 만들기는 아직 지원하지 않아요.";
+    public override string GuidePs3RepackStart => "목록의 파일에서 바로 ISO로 스트리밍 리팩하며, 먼저 디스크에 풀지 않아요. 지금은 ISO만 지원해요.";
+    public override string GuidePs3RepackUnpack => "추가한 파일을 unpacked 폴더에 언팩해요. PKG는 들어 있는 그대로 풀기 때문에 EDAT 파일은 원본 그대로 남아요.";
     public override string GuidePspBrowserAdd => "파일 추가를 누르면 파일 선택 창이 열리고, PSP ISO, CSO, ZSO, CHD 파일 하나를 고를 수 있어요. 새 파일을 열면 열려 있던 파일은 닫혀요.";
     public override string GuidePspBrowserClear => "비우기를 누르면 열어 둔 파일을 닫고 폴더 트리와 목록을 비워요. 파일이 열려 있을 때만 쓸 수 있어요.";
     public override string GuidePspBrowserContent => "PSP ISO, CSO, ZSO, CHD 파일을 여기로 드래그하거나 아래 파일 추가 버튼으로 열어보세요. 한 번에 파일 하나만 열 수 있어요. 열면 왼쪽에 폴더 트리, 오른쪽에 선택한 폴더의 파일 목록이 나와요.";
@@ -1001,6 +1014,7 @@ public sealed class Korean : LocalizedStrings
     public override string HintDropPatchFile => "패치 파일을 드래그&드롭하세요";
     public override string HintDropPkgFile => "PKG 파일을 여기에 드래그&드롭하세요";
     public override string HintDropPs3BrowserFile => "PS3 ISO/PKG 파일을 여기에 드래그&드롭하세요";
+    public override string HintDropPs3RepackFile => "PS3 ISO/PKG 파일을 여기에 드래그&드롭하세요";
     public override string HintDropPspBrowserFile => "PSP ISO, CSO, ZSO, CHD 파일을 여기에 드래그&드롭하세요";
     public override string HintDropSourceNsp => "원본 NSP/NSZ 파일을 드래그&드롭하세요";
     public override string HintDropSwitchBrowserFile => "본편, 업데이트, DLC(NSP, NSZ, XCI, XCZ) 파일을 함께 드래그&드롭하세요";
@@ -1377,6 +1391,10 @@ public sealed class Korean : LocalizedStrings
     public override string LogProcessStart => "시작";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"프로그램 빌드 완료: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"프로그램 빌드 시작 (IdOffset={arg0})";
+    public override string LogPs3OverlayAdded(object? arg0) => $"ISO에 없는 새 파일 {arg0}개를 추가합니다";
+    public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"PARAM.SFO 버전을 갱신합니다: {arg0} → {arg1}";
+    public override string LogPs3RepackBuilding(object? arg0) => $"ISO 만드는 중: {arg0}";
+    public override string LogPs3RepackUnpacking(object? arg0) => $"언팩 중: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"이미 받은 파일을 재사용합니다: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"패치 파일 내용: {arg0}개 파일 (앞부분: {arg1})";
     public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"내보내기 완료: {arg0} → {arg1}";
@@ -1552,6 +1570,7 @@ public sealed class Korean : LocalizedStrings
     public override string MenuSelectFileZip7z => "파일 선택 (*.zip, *.7z)...";
     public override string MenuSelectFileZip7zXml => "파일 선택 (*.zip, *.7z, *.xml)...";
     public override string MenuSelectFolder => "폴더 선택...";
+    public override string MenuSelectPkg => "PKG 파일 선택 (pkg)...";
 
     // Message
     public override string MsgArchiveMultipleCandidatesSelect => "압축 안에 패치 대상 후보가 여러 개입니다. 패치할 원본 파일을 선택하세요:";

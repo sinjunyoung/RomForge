@@ -117,6 +117,7 @@ public sealed class English : LocalizedStrings
     public override string DialogSelectKoreanPatchArchiveFor(object? arg0) => $"Select the Korean patch archive to apply to {arg0}";
     public override string DialogSelectKoreanPatchFolder => "Select Korean patch folder";
     public override string DialogSelectKoreanPatchFolderFor(object? arg0) => $"Select the Korean patch folder to apply to {arg0}";
+    public override string DialogSelectKoreanPatchPkgFor(object? arg0) => $"Select the Korean patch PKG file to apply to {arg0}";
     public override string DialogSelectKoreanPatchRootArchive => "Select the Korean patch root archive (folders named after the titleId inside are matched automatically)";
     public override string DialogSelectKoreanPatchRootFolder => "Select the Korean patch root folder (folders named after the titleId, or titleId.zip/titleId.7z files, are matched automatically)";
     public override string DialogSelectMovableSed => "Select movable.sed";
@@ -446,6 +447,11 @@ public sealed class English : LocalizedStrings
     public override string ErrPs3EdatCorrupt => "Failed to decrypt the EDAT. The RAP file may not match, or the file may be corrupted.";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"A RAP file is required to decrypt: {arg0}.rap (put it in the PKG's folder or in raps.zip)";
     public override string ErrPs3EdatUnsupported => "Compressed or SDAT EDAT files cannot be decrypted yet. Switch the save mode to Original.";
+    public override string ErrPs3IsoNameTooLong(object? arg0) => $"The file name is too long for an ISO: {arg0}";
+    public override string ErrPs3IsoNotGameFolder(object? arg0) => $"Not a PS3 disc folder (PS3_GAME/PARAM.SFO is missing): {arg0}";
+    public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"The patch PKG title ID ({arg0}) does not match the game title ID ({arg1})";
+    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"Building PKG files is not supported yet: {arg0}";
+    public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"Unsupported file: {arg0} (only PS3 ISO and PKG files can be added)";
     public override string ErrPsvPatchDriveBlocked => "Google Drive blocked the download (quota exceeded or no access).";
     public override string ErrPsvPatchDriveEmptyFolder => "No files found in the Google Drive folder.";
     public override string ErrPsvPatchEmuPathRequired => "Specify the Vita3K root or the ux0 folder";
@@ -758,6 +764,13 @@ public sealed class English : LocalizedStrings
     public override string GuidePs3DownloadPath => "Set the folder where the PKG files are saved. Drag a folder here or pick one with the button on the right. Each PKG is saved as <Content ID>.pkg, and a .rap with the same name is saved next to it when one is available.";
     public override string GuidePs3DownloadSearch => "Search the PS3 catalog by title ID or game name, and pick a region in the middle box. Press Enter or the Search button to search; changing the region searches again. Searching may not work while the list is still loading.";
     public override string GuidePs3DownloadStart => "Start downloads every checked item as the original PKG. If nothing is checked or the folder is not set, it does not start and tells you in the log. When it finishes the checks are cleared and the output folder opens.";
+    public override string GuidePs3RepackList => "Drag PS3 ISO or PKG files here to add them. Each file is processed in its own format: an ISO stays an ISO and a PKG stays a PKG, because the two formats cannot be converted into each other.";
+    public override string GuidePs3RepackListButtons => "Remove the selected row or clear the whole list.";
+    public override string GuidePs3RepackOutput => "Choose the work folder. Unpacked files are saved in the unpacked folder inside it.";
+    public override string GuidePs3RepackPatch => "Set a Korean patch folder or archive (zip, 7z) in the patch cell of each row. Files are matched by their path starting from the PS3_GAME or USRDIR folder and replaced. It applies to Repack (folder-based) and Unpack + Repack (streaming), not to Unpack.";
+    public override string GuidePs3RepackRebuild => "Builds the folders inside the unpacked folder back into ISO files. Use it after replacing files. Building PKG files is not supported yet.";
+    public override string GuidePs3RepackStart => "Repacks straight from the listed files to ISO by streaming, without unpacking to disk first. Only ISO is supported for now.";
+    public override string GuidePs3RepackUnpack => "Unpacks the added files into the unpacked folder. PKG files are unpacked as stored, so EDAT files stay as they are.";
     public override string GuidePspBrowserAdd => "Add file opens a file picker where you choose one PSP ISO, CSO, ZSO or CHD file. Opening a new file closes the one that was open.";
     public override string GuidePspBrowserClear => "Clear closes the open file and empties the folder tree and the list. It can only be used while a file is open.";
     public override string GuidePspBrowserContent => "Drag a PSP ISO, CSO, ZSO or CHD file here, or open it with the Add file button below. Only one file can be opened at a time. Once opened, the folder tree appears on the left and the files of the selected folder on the right.";
@@ -1001,6 +1014,7 @@ public sealed class English : LocalizedStrings
     public override string HintDropPatchFile => "Drag and drop a patch file";
     public override string HintDropPkgFile => "Drag & drop a PKG file here";
     public override string HintDropPs3BrowserFile => "Drag & drop a PS3 ISO/PKG file here";
+    public override string HintDropPs3RepackFile => "Drop PS3 ISO/PKG files here";
     public override string HintDropPspBrowserFile => "Drag & drop a PSP ISO, CSO, ZSO or CHD file here";
     public override string HintDropSourceNsp => "Drag and drop the source NSP/NSZ file";
     public override string HintDropSwitchBrowserFile => "Drag & drop the base game, update and DLC files (NSP, NSZ, XCI, XCZ) together here";
@@ -1377,6 +1391,10 @@ public sealed class English : LocalizedStrings
     public override string LogProcessStart => "Start";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"Program build complete: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"Starting program build (IdOffset={arg0})";
+    public override string LogPs3OverlayAdded(object? arg0) => $"Adding {arg0} new files that are not in the ISO";
+    public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"Updating the PARAM.SFO version: {arg0} → {arg1}";
+    public override string LogPs3RepackBuilding(object? arg0) => $"Building ISO: {arg0}";
+    public override string LogPs3RepackUnpacking(object? arg0) => $"Unpacking: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"Reusing previously downloaded file: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"Patch archive contains {arg0} files: {arg1}";
     public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"Exported: {arg0} → {arg1}";
@@ -1552,6 +1570,7 @@ public sealed class English : LocalizedStrings
     public override string MenuSelectFileZip7z => "Select file (*.zip, *.7z)...";
     public override string MenuSelectFileZip7zXml => "Select file (*.zip, *.7z, *.xml)...";
     public override string MenuSelectFolder => "Select folder...";
+    public override string MenuSelectPkg => "Select PKG file (pkg)...";
 
     // Message
     public override string MsgArchiveMultipleCandidatesSelect => "The archive contains several patch target candidates. Select the source file to patch:";

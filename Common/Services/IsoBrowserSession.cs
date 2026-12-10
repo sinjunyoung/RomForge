@@ -13,11 +13,14 @@ public sealed class IsoBrowserSession : IBrowserSession
 
     public IReadOnlyList<BrowserFile> Files { get; }
 
+    public IReadOnlyList<string> Directories { get; }
+
     private IsoBrowserSession(string isoPath, IsoReader reader)
     {
         IsoPath = isoPath;
         _reader = reader;
         RootName = Path.GetFileNameWithoutExtension(isoPath);
+        Directories = [.. reader.Directories.Select(d => d.Path)];
 
         foreach (var entry in reader.Entries)
             _entries[entry.Path] = entry;
@@ -27,11 +30,11 @@ public sealed class IsoBrowserSession : IBrowserSession
             .Select(e => new BrowserFile(e.Path, e.Size, e.Size, false))];
     }
 
-    public static IsoBrowserSession Open(string isoPath, string formatName) => Open(new FileStream(isoPath, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16, FileOptions.RandomAccess), isoPath, formatName);
+    public static IsoBrowserSession Open(string isoPath, string formatName, bool preferJoliet = false) => Open(new FileStream(isoPath, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16, FileOptions.RandomAccess), isoPath, formatName, preferJoliet);
 
-    public static IsoBrowserSession Open(Stream stream, string isoPath, string formatName)
+    public static IsoBrowserSession Open(Stream stream, string isoPath, string formatName, bool preferJoliet = false)
     {
-        var reader = IsoReader.Open(stream, formatName);
+        var reader = IsoReader.Open(stream, formatName, preferJoliet);
 
         try
         {

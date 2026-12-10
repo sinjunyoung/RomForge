@@ -117,6 +117,7 @@ public sealed class Russian : LocalizedStrings
     public override string DialogSelectKoreanPatchArchiveFor(object? arg0) => $"Выберите архив корейского патча для {arg0}";
     public override string DialogSelectKoreanPatchFolder => "Выберите папку корейского патча";
     public override string DialogSelectKoreanPatchFolderFor(object? arg0) => $"Выберите папку корейского патча для {arg0}";
+    public override string DialogSelectKoreanPatchPkgFor(object? arg0) => $"Выберите PKG-файл корейского патча для {arg0}";
     public override string DialogSelectKoreanPatchRootArchive => "Выберите корневой архив корейского патча (папки с именем titleId внутри сопоставляются автоматически)";
     public override string DialogSelectKoreanPatchRootFolder => "Выберите корневую папку корейского патча (папки с именем titleId или файлы titleId.zip/titleId.7z сопоставляются автоматически)";
     public override string DialogSelectMovableSed => "Выберите movable.sed";
@@ -446,6 +447,11 @@ public sealed class Russian : LocalizedStrings
     public override string ErrPs3EdatCorrupt => "Не удалось расшифровать EDAT. Возможно, файл RAP не подходит или файл повреждён.";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"Для расшифровки нужен файл RAP: {arg0}.rap (поместите его в папку с PKG или в raps.zip)";
     public override string ErrPs3EdatUnsupported => "Сжатые EDAT и SDAT пока нельзя расшифровать. Переключите режим сохранения на «Оригинал».";
+    public override string ErrPs3IsoNameTooLong(object? arg0) => $"Имя файла слишком длинное для ISO: {arg0}";
+    public override string ErrPs3IsoNotGameFolder(object? arg0) => $"Это не папка диска PS3 (отсутствует PS3_GAME/PARAM.SFO): {arg0}";
+    public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"ID заголовка патч-PKG ({arg0}) не совпадает с ID заголовка игры ({arg1})";
+    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"Создание PKG пока не поддерживается: {arg0}";
+    public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"Неподдерживаемый файл: {arg0} (можно добавлять только файлы PS3 ISO и PKG)";
     public override string ErrPsvPatchDriveBlocked => "Google Диск заблокировал загрузку (превышена квота или нет доступа).";
     public override string ErrPsvPatchDriveEmptyFolder => "В папке Google Диска файлы не найдены.";
     public override string ErrPsvPatchEmuPathRequired => "Укажите корень Vita3K или папку ux0";
@@ -758,6 +764,13 @@ public sealed class Russian : LocalizedStrings
     public override string GuidePs3DownloadPath => "Укажите папку для сохранения PKG. Перетащите папку сюда или выберите её кнопкой справа. Каждый PKG сохраняется как <Content ID>.pkg, а рядом, если он есть, сохраняется одноимённый файл .rap.";
     public override string GuidePs3DownloadSearch => "Ищите в каталоге PS3 по ID названия или имени игры и выберите регион в среднем списке. Поиск запускается клавишей Enter или кнопкой «Поиск»; при смене региона поиск выполняется заново. Пока список загружается, поиск может быть недоступен.";
     public override string GuidePs3DownloadStart => "Кнопка «Старт» скачивает все отмеченные элементы как оригинальные PKG. Если ничего не отмечено или папка не задана, загрузка не начнётся, и об этом сообщит журнал. По завершении отметки снимаются, а папка вывода открывается.";
+    public override string GuidePs3RepackList => "Перетащите сюда файлы PS3 ISO или PKG, чтобы добавить их. Каждый файл обрабатывается в своём формате: ISO остаётся ISO, а PKG остаётся PKG, так как эти форматы нельзя преобразовать друг в друга.";
+    public override string GuidePs3RepackListButtons => "Удалить выбранную строку или очистить весь список.";
+    public override string GuidePs3RepackOutput => "Выберите рабочую папку. Распакованные файлы сохраняются в папке unpacked внутри неё.";
+    public override string GuidePs3RepackPatch => "Укажите папку или архив (zip, 7z) с корейским патчем в столбце патча каждой строки. Файлы ищутся по пути, начиная с папки PS3_GAME или USRDIR, и заменяются. Применяется к репаку (на основе папки) и распаковке + репаку (потоковому), но не к простой распаковке.";
+    public override string GuidePs3RepackRebuild => "Собирает папки внутри unpacked обратно в ISO. Нажмите после замены файлов. Создание PKG пока не поддерживается.";
+    public override string GuidePs3RepackStart => "Пересобирает файлы из списка прямо в ISO потоковым способом, не распаковывая их предварительно на диск. Пока поддерживается только ISO.";
+    public override string GuidePs3RepackUnpack => "Распаковывает добавленные файлы в папку unpacked. PKG распаковываются как есть, поэтому файлы EDAT остаются без изменений.";
     public override string GuidePspBrowserAdd => "«Добавить файл» открывает окно выбора, где можно выбрать один файл PSP ISO, CSO, ZSO или CHD. При открытии нового файла ранее открытый закрывается.";
     public override string GuidePspBrowserClear => "«Очистить» закрывает открытый файл и очищает дерево папок и список. Доступно только при открытом файле.";
     public override string GuidePspBrowserContent => "Перетащите сюда файл PSP ISO, CSO, ZSO или CHD либо откройте его кнопкой «Добавить файл» ниже. Одновременно можно открыть только один файл. После открытия слева появляется дерево папок, а справа — файлы выбранной папки.";
@@ -1001,6 +1014,7 @@ public sealed class Russian : LocalizedStrings
     public override string HintDropPatchFile => "Перетащите файл патча";
     public override string HintDropPkgFile => "Перетащите PKG-файл сюда";
     public override string HintDropPs3BrowserFile => "Перетащите сюда файл PS3 ISO/PKG";
+    public override string HintDropPs3RepackFile => "Перетащите сюда файлы PS3 ISO/PKG";
     public override string HintDropPspBrowserFile => "Перетащите сюда файл PSP ISO, CSO, ZSO или CHD";
     public override string HintDropSourceNsp => "Перетащите исходный файл NSP/NSZ";
     public override string HintDropSwitchBrowserFile => "Перетащите сюда вместе файлы игры, обновления и DLC (NSP, NSZ, XCI, XCZ)";
@@ -1377,6 +1391,10 @@ public sealed class Russian : LocalizedStrings
     public override string LogProcessStart => "Начало";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"Сборка программы завершена: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"Начало сборки программы (IdOffset={arg0})";
+    public override string LogPs3OverlayAdded(object? arg0) => $"Добавлено новых файлов, которых нет в ISO: {arg0}";
+    public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"Обновление версии PARAM.SFO: {arg0} → {arg1}";
+    public override string LogPs3RepackBuilding(object? arg0) => $"Создание ISO: {arg0}";
+    public override string LogPs3RepackUnpacking(object? arg0) => $"Распаковка: {arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"Используется ранее загруженный файл: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"В архиве патча файлов: {arg0} ({arg1})";
     public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"Экспортировано: {arg0} → {arg1}";
@@ -1552,6 +1570,7 @@ public sealed class Russian : LocalizedStrings
     public override string MenuSelectFileZip7z => "Выбрать файл (*.zip, *.7z)...";
     public override string MenuSelectFileZip7zXml => "Выбрать файл (*.zip, *.7z, *.xml)...";
     public override string MenuSelectFolder => "Выбрать папку...";
+    public override string MenuSelectPkg => "Выбрать файл PKG (pkg)...";
 
     // Message
     public override string MsgArchiveMultipleCandidatesSelect => "В архиве несколько кандидатов для патчинга. Выберите исходный файл для патчинга:";

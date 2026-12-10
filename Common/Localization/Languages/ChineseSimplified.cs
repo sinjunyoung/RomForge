@@ -117,6 +117,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string DialogSelectKoreanPatchArchiveFor(object? arg0) => $"选择要应用于 {arg0} 的韩文补丁压缩文件";
     public override string DialogSelectKoreanPatchFolder => "选择韩文补丁文件夹";
     public override string DialogSelectKoreanPatchFolderFor(object? arg0) => $"选择要应用于 {arg0} 的韩文补丁文件夹";
+    public override string DialogSelectKoreanPatchPkgFor(object? arg0) => $"选择要应用于 {arg0} 的韩文补丁 PKG 文件";
     public override string DialogSelectKoreanPatchRootArchive => "选择韩文补丁根压缩文件 (将自动匹配其中以 titleId 命名的文件夹)";
     public override string DialogSelectKoreanPatchRootFolder => "选择韩文补丁根文件夹 (将自动匹配以 titleId 命名的文件夹或 titleId.zip/titleId.7z 文件)";
     public override string DialogSelectMovableSed => "选择 movable.sed";
@@ -446,6 +447,11 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ErrPs3EdatCorrupt => "EDAT 解密失败。RAP 文件可能不匹配，或文件已损坏。";
     public override string ErrPs3EdatRapRequired(object? arg0) => $"解密需要 RAP 文件：{arg0}.rap（请放在 PKG 所在文件夹或 raps.zip 中）";
     public override string ErrPs3EdatUnsupported => "暂不支持解密已压缩或 SDAT 的 EDAT。请将保存方式切换为“原始”。";
+    public override string ErrPs3IsoNameTooLong(object? arg0) => $"文件名过长，无法放入 ISO：{arg0}";
+    public override string ErrPs3IsoNotGameFolder(object? arg0) => $"不是 PS3 光盘文件夹（缺少 PS3_GAME/PARAM.SFO）：{arg0}";
+    public override string ErrPs3OverlayTitleMismatch(object? arg0, object? arg1) => $"补丁PKG的标题ID（{arg0}）与游戏的标题ID（{arg1}）不一致";
+    public override string ErrPs3RepackPkgBuildUnsupported(object? arg0) => $"暂不支持生成 PKG：{arg0}";
+    public override string ErrPs3RepackUnsupportedInput(object? arg0) => $"不支持的文件：{arg0}（只能添加 PS3 的 ISO 和 PKG 文件）";
     public override string ErrPsvPatchDriveBlocked => "Google 云端硬盘阻止了下载（超出配额或无权访问）。";
     public override string ErrPsvPatchDriveEmptyFolder => "在 Google 云端硬盘文件夹中未找到文件。";
     public override string ErrPsvPatchEmuPathRequired => "请指定 Vita3K 根目录或 ux0 文件夹";
@@ -758,6 +764,13 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePs3DownloadPath => "指定保存 PKG 的输出文件夹。可以拖入文件夹，或用右侧按钮选择。PKG 会保存为 <内容 ID>.pkg，如果有 RAP，同名的 .rap 会一并保存在旁边。";
     public override string GuidePs3DownloadSearch => "按标题 ID 或游戏名称搜索 PS3 列表，并在中间的下拉框选择地区。按 Enter 键或“搜索”按钮即可搜索，更换地区会立即重新搜索。列表加载期间可能无法搜索。";
     public override string GuidePs3DownloadStart => "点击开始后，会按原始 PKG 下载所有已勾选的项目。如果没有勾选项目或未指定文件夹，则不会开始，并在日志中提示。完成后会取消所有勾选并打开输出文件夹。";
+    public override string GuidePs3RepackList => "将 PS3 的 ISO 或 PKG 文件拖到这里即可添加。每个文件都按原格式处理：ISO 仍为 ISO，PKG 仍为 PKG，因为这两种格式无法互相转换。";
+    public override string GuidePs3RepackListButtons => "删除选中的项目，或清空整个列表。";
+    public override string GuidePs3RepackOutput => "选择工作文件夹。解包后的文件会保存在其中的 unpacked 文件夹里。";
+    public override string GuidePs3RepackPatch => "在每一行的补丁栏中指定韩文补丁文件夹或压缩文件(zip、7z)。程序会按从 PS3_GAME 或 USRDIR 文件夹开始的路径查找并替换文件。适用于重新打包(基于文件夹)和解包 + 重新打包(流式),不适用于解包。";
+    public override string GuidePs3RepackRebuild => "将 unpacked 文件夹中的文件夹重新生成 ISO。替换文件后再点击。暂不支持生成 PKG。";
+    public override string GuidePs3RepackStart => "直接从列表中的文件以流式方式重新打包为 ISO，不会先解包到磁盘。目前仅支持 ISO。";
+    public override string GuidePs3RepackUnpack => "将已添加的文件解包到 unpacked 文件夹。PKG 按原样解包，因此 EDAT 文件保持原样。";
     public override string GuidePspBrowserAdd => "点击添加文件会打开文件选择窗口，可以选择一个 PSP ISO、CSO、ZSO 或 CHD 文件。打开新文件时，原来打开的文件会被关闭。";
     public override string GuidePspBrowserClear => "点击清空会关闭已打开的文件，并清空文件夹树和列表。只有在打开了文件时才能使用。";
     public override string GuidePspBrowserContent => "请把 PSP ISO、CSO、ZSO 或 CHD 文件拖到这里，或用下方的添加文件按钮打开。一次只能打开一个文件。打开后，左侧显示文件夹树，右侧显示所选文件夹中的文件。";
@@ -1001,6 +1014,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string HintDropPatchFile => "请拖放补丁文件";
     public override string HintDropPkgFile => "请将 PKG 文件拖放到此处";
     public override string HintDropPs3BrowserFile => "请将 PS3 ISO/PKG 文件拖放到此处";
+    public override string HintDropPs3RepackFile => "将 PS3 ISO/PKG 文件拖放到此处";
     public override string HintDropPspBrowserFile => "请将 PSP ISO、CSO、ZSO 或 CHD 文件拖放到此处";
     public override string HintDropSourceNsp => "请拖放原始 NSP/NSZ 文件";
     public override string HintDropSwitchBrowserFile => "请将本体、更新和 DLC(NSP、NSZ、XCI、XCZ)文件一起拖放到此处";
@@ -1377,6 +1391,10 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string LogProcessStart => "开始";
     public override string LogProgramBuildDone(object? arg0, object? arg1) => $"程序构建完成: {arg0} ({arg1})";
     public override string LogProgramBuildStart(object? arg0) => $"开始构建程序 (IdOffset={arg0})";
+    public override string LogPs3OverlayAdded(object? arg0) => $"添加 ISO 中不存在的新文件 {arg0} 个";
+    public override string LogPs3OverlaySfoUpdated(object? arg0, object? arg1) => $"更新 PARAM.SFO 版本：{arg0} → {arg1}";
+    public override string LogPs3RepackBuilding(object? arg0) => $"正在生成 ISO：{arg0}";
+    public override string LogPs3RepackUnpacking(object? arg0) => $"正在解包：{arg0}";
     public override string LogPsvDownloadReused(object? arg0) => $"重复使用已下载的文件: {arg0}";
     public override string LogPsvPatchArchiveContents(object? arg0, object? arg1) => $"补丁压缩包包含 {arg0} 个文件: {arg1}";
     public override string LogPsvPatchArchived(object? arg0, object? arg1) => $"已导出: {arg0} → {arg1}";
@@ -1552,6 +1570,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string MenuSelectFileZip7z => "选择文件 (*.zip, *.7z)...";
     public override string MenuSelectFileZip7zXml => "选择文件 (*.zip, *.7z, *.xml)...";
     public override string MenuSelectFolder => "选择文件夹...";
+    public override string MenuSelectPkg => "选择 PKG 文件 (pkg)...";
 
     // Message
     public override string MsgArchiveMultipleCandidatesSelect => "压缩包内有多个补丁目标候选项。请选择要打补丁的原始文件:";
