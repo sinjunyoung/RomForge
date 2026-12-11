@@ -9,7 +9,7 @@
 <span class="key">키파일 <b>keys.txt (WUD·WUX만)</b></span>
 </div>
 
-<div class="shot"><img alt="Wii U 리팩 화면" src="https://github.com/user-attachments/assets/1e0f7238-87be-49a7-84f7-8bffcd92e456"></div>
+<div class="shot"><img alt="Wii U 리팩 화면" src="https://github.com/user-attachments/assets/89eafec0-7e38-4d4f-9816-148c2a5f6428"></div>
 
 ## 사용 순서
 
