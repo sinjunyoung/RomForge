@@ -9,7 +9,8 @@
 <span class="key">키파일 <b>prod.keys</b></span>
 </div>
 
-<div class="shot"><img alt="Switch 리팩 화면" src="https://github.com/user-attachments/assets/4c5c9cbd-8024-4260-829b-1d3d2d7bfc13"></div>
+<div class="shot"><img alt="Switch 리팩 화면" src="https://github.com/user-attachments/assets/8dc6056a-98ae-41fb-8b98-a77f30feb86e"></div>
+<div class="shot"><img alt="Switch 리팩 화면" src="https://github.com/user-attachments/assets/31c6f7cb-0ef1-4870-bdac-67b0e9275073"></div>
 
 ## 사용 순서
 
