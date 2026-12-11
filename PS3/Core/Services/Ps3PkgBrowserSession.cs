@@ -110,6 +110,17 @@ public sealed class Ps3PkgBrowserSession : IBrowserSession
         Ps3EdatDecryptor.CopyTo(source, header, key, destination, onProgress);
     }
 
+    public string? FindDevKlicensee()
+    {
+        foreach (var (path, header) in _edats)
+        {
+            if (header.IsFreeLicense && header.IsSupported(_entries[path].Size) && Ps3EdatKeyResolver.Resolve(header, null) is { } klicensee)
+                return Convert.ToHexString(klicensee);
+        }
+
+        return null;
+    }
+
     public void Dispose() => _reader.Dispose();
 
     private BrowserFile ToBrowserFile(Ps3PkgEntry entry)

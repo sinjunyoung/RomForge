@@ -28,6 +28,19 @@ public static class Ps3EntryListOrganizer
         return true;
     }
 
+    public static void RefreshKeyEditability(IReadOnlyList<Ps3RepackEntry> entries)
+    {
+        bool isoBase = entries.Any(e => e.Role == Ps3TitleRole.Base && e.IsIso);
+
+        foreach (var entry in entries)
+        {
+            entry.IsKeyEditable = !entry.IsIso && !(isoBase && entry.Role == Ps3TitleRole.Update);
+
+            if (!entry.IsKeyEditable)
+                entry.Key = null;
+        }
+    }
+
     private static void Reorganize(ObservableCollection<Ps3RepackEntry> entries)
     {
         var ordered = entries

@@ -7,7 +7,7 @@ public static class Ps3EdatKeyResolver
 {
     private const int KeySize = 16;
 
-    public static byte[]? Resolve(Ps3EdatHeader header, byte[]? rap)
+    public static byte[]? Resolve(Ps3EdatHeader header, byte[]? rap, byte[]? klicensee = null)
     {
         if (header.IsSdat)
             return [.. header.DevHash.Zip(Ps3EdatKeys.SdatKey, (a, b) => (byte)(a ^ b))];
@@ -16,7 +16,7 @@ public static class Ps3EdatKeyResolver
             return new byte[KeySize];
 
         if (header.IsFreeLicense)
-            return FindDevKlicensee(header);
+            return klicensee is not null && IsValidDevKlicensee(header, klicensee) ? klicensee : FindDevKlicensee(header);
 
         return rap is null ? null : Ps3Rap.ToRifKey(rap);
     }

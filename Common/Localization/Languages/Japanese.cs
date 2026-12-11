@@ -767,6 +767,7 @@ public sealed class Japanese : LocalizedStrings
     public override string GuidePs3DownloadPath => "PKGを保存する出力フォルダを指定します。フォルダをドラッグするか、右のボタンで選んでください。PKGは<コンテンツID>.pkgで保存され、RAPがある場合は同じ名前の.rapも隣に保存されます。";
     public override string GuidePs3DownloadSearch => "タイトルIDまたはゲーム名でPS3の一覧を検索し、中央のコンボボックスで地域を選びます。Enterキーまたは「検索」ボタンで検索し、地域を変えるとすぐに再検索されます。ゲーム名を空にしてタイトルIDを正確に入力すると、一覧にないゲームでもそのタイトルのアップデートを探して表示します。一覧の読み込み中は検索できない場合があります。";
     public override string GuidePs3DownloadStart => "開始を押すと、チェックした項目を元のPKGのままダウンロードします。チェックがない、またはフォルダが未指定の場合は開始せず、ログでお知らせします。完了するとチェックがすべて外れ、出力フォルダが開きます。";
+    public override string GuidePs3RepackKey => "任意です。PKGの行ごとに、RAP（.rapファイル、raps.zip、フォルダーをドラッグするかパスを貼り付け）またはklicensee（16進数32桁）をこの欄に入れられます。韓国語パッチを適用するときに、暗号化されたEBOOT.BINやEDATの復号に使われます。PKGを追加すると、自動で見つかったキーがすぐ欄に表示されます。RAPはPKGと同じ場所の<コンテンツID>.rap、PKGと同じ場所のraps.zip、プログラムと同じ場所のraps.zipの順に探し、RAPのない無料ライセンスのコンテンツはdev_klics.txtから一致するklicenseeを探します。欄が空ならキーが見つからなかったということです。ISOの行と、本編がISOのときのアップデートの行では使われないため、欄は無効になります。";
     public override string GuidePs3RepackList => "PS3 の ISO または PKG ファイルをここにドラッグして追加します。ISO は ISO、PKG は PKG と、同じ形式のまま処理します。2 つの形式は相互に変換できません。";
     public override string GuidePs3RepackListButtons => "選択した項目を削除するか、リスト全体をクリアします。";
     public override string GuidePs3RepackOutput => "作業フォルダーを指定します。展開したファイルはその中の unpacked フォルダーに保存されます。";
@@ -1933,6 +1934,7 @@ public sealed class Japanese : LocalizedStrings
     public override string ToolTipOpenWorkSpace => "出力フォルダーを開く";
     public override string ToolTipPlayPause => "再生/一時停止";
     public override string ToolTipPs3RapPath => "RAP ファイル/raps.zip/フォルダーのパス (任意)";
+    public override string ToolTipPs3RepackKey => "RAPファイル/raps.zip/フォルダーのパス、またはklicensee（16進数32桁）";
     public override string ToolTipPublisherMax63 => "パブリッシャー (最大63文字)";
     public override string ToolTipRecoverTitleDb => "3DS実機でtitle.dbのエラーによりインストールしたゲームがHOMEメニューに表示されない、または認識されない場合に使用します。\n\nSDカードにインストールされているタイトルを基準にtitle.dbとimport.dbを新しく作成します。\n既存のtitle.db/import.dbは削除されますが、ゲームファイルは変更されません。\n正常に認識されている場合は押す必要はありません。";
     public override string ToolTipRemoveSelected => "選択削除";

@@ -35,6 +35,30 @@ public static class Ps3RapStore
         return FindBundled(contentId);
     }
 
+    public static string? Locate(string pkgPath, string contentId)
+    {
+        if (string.IsNullOrWhiteSpace(contentId))
+            return null;
+
+        string rapName = contentId + ".rap";
+        string? folder = Path.GetDirectoryName(Path.GetFullPath(pkgPath));
+
+        if (folder is not null)
+        {
+            if (FindRapFile(folder, rapName) is { } file)
+                return file;
+
+            string archive = Path.Combine(folder, ArchiveName);
+
+            if (FindInArchive(archive, rapName) is not null)
+                return archive;
+        }
+
+        string bundled = Path.Combine(AppContext.BaseDirectory, ArchiveName);
+
+        return FindInArchive(bundled, rapName) is not null ? bundled : null;
+    }
+
     public static byte[]? FindBundled(string contentId) => string.IsNullOrWhiteSpace(contentId) ? null : FindInArchive(Path.Combine(AppContext.BaseDirectory, ArchiveName), contentId + ".rap");
 
     private static byte[]? FindSpecified(string path, string rapName)
@@ -65,19 +89,15 @@ public static class Ps3RapStore
         }
     }
 
-    private static byte[]? FindInFolder(string folder, string rapName)
+    private static byte[]? FindInFolder(string folder, string rapName) => FindRapFile(folder, rapName) is { } path ? ReadRapFile(path) : null;
+
+    private static string? FindRapFile(string folder, string rapName)
     {
         try
         {
             var options = new EnumerationOptions { MatchCasing = MatchCasing.CaseInsensitive };
-            string? path = Directory.EnumerateFiles(folder, rapName, options).FirstOrDefault();
 
-            if (path is null)
-                return null;
-
-            var bytes = File.ReadAllBytes(path);
-
-            return bytes.Length == RapSize ? bytes : null;
+            return Directory.EnumerateFiles(folder, rapName, options).FirstOrDefault(p => new FileInfo(p).Length == RapSize);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

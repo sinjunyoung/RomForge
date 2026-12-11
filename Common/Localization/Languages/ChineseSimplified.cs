@@ -767,6 +767,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string GuidePs3DownloadPath => "指定保存 PKG 的输出文件夹。可以拖入文件夹，或用右侧按钮选择。PKG 会保存为 <内容 ID>.pkg，如果有 RAP，同名的 .rap 会一并保存在旁边。";
     public override string GuidePs3DownloadSearch => "按标题 ID 或游戏名称搜索 PS3 列表，并在中间的下拉框选择地区。按 Enter 键或“搜索”按钮即可搜索，更换地区会立即重新搜索。游戏名称留空并准确输入标题 ID 时，即使游戏不在列表中，也会查找并显示该标题的更新。列表加载期间可能无法搜索。";
     public override string GuidePs3DownloadStart => "点击开始后，会按原始 PKG 下载所有已勾选的项目。如果没有勾选项目或未指定文件夹，则不会开始，并在日志中提示。完成后会取消所有勾选并打开输出文件夹。";
+    public override string GuidePs3RepackKey => "可选。可为每个 PKG 行在此框中填入 RAP（拖入 .rap 文件、raps.zip 或文件夹，或粘贴路径）或 klicensee（32 位十六进制）。应用韩文补丁时，用于解密已加密的 EBOOT.BIN 或 EDAT。添加 PKG 后，自动找到的密钥会立即显示在此框中。RAP 按 PKG 旁的 <内容 ID>.rap、PKG 旁的 raps.zip、程序旁的 raps.zip 的顺序查找；没有 RAP 的免费许可内容会从 dev_klics.txt 中查找匹配的 klicensee。框为空表示未找到密钥。ISO 行以及本体为 ISO 时的更新行不会使用，因此该框会被停用。";
     public override string GuidePs3RepackList => "将 PS3 的 ISO 或 PKG 文件拖到这里即可添加。每个文件都按原格式处理：ISO 仍为 ISO，PKG 仍为 PKG，因为这两种格式无法互相转换。";
     public override string GuidePs3RepackListButtons => "删除选中的项目，或清空整个列表。";
     public override string GuidePs3RepackOutput => "选择工作文件夹。解包后的文件会保存在其中的 unpacked 文件夹里。";
@@ -1933,6 +1934,7 @@ public sealed class ChineseSimplified : LocalizedStrings
     public override string ToolTipOpenWorkSpace => "打开输出文件夹";
     public override string ToolTipPlayPause => "播放/暂停";
     public override string ToolTipPs3RapPath => "RAP 文件/raps.zip/文件夹路径（可选）";
+    public override string ToolTipPs3RepackKey => "RAP 文件/raps.zip/文件夹路径，或 klicensee（32 位十六进制）";
     public override string ToolTipPublisherMax63 => "发行商 (最多 63 个字符)";
     public override string ToolTipRecoverTitleDb => "当 3DS 实机因 title.db 错误导致已安装的游戏未显示在 HOME 菜单或无法识别时使用。\n\n以 SD 卡中已安装的游戏为准，重新创建 title.db 和 import.db。\n原有的 title.db/import.db 将被删除，游戏文件不会被修改。\n如果游戏已被正常识别，则无需点击。";
     public override string ToolTipRemoveSelected => "删除选中";

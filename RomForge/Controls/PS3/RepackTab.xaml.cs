@@ -84,6 +84,20 @@ public partial class RepackTab : UserControl
             entry.PatchPath = dlg.FileName;
     }
 
+    private void Key_PreviewDragOver(object sender, DragEventArgs e)
+    {
+        e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private void Key_Drop(object sender, DragEventArgs e)
+    {
+        if (sender is TextBox { DataContext: Ps3RepackEntry entry } && e.Data.GetData(DataFormats.FileDrop) is string[] { Length: > 0 } paths)
+            entry.Key = paths[0];
+
+        e.Handled = true;
+    }
+
     private void PatchDropTarget_DragEnter(object sender, DragEventArgs e)
     {
         e.Effects = Ps3PatchDropValidator.IsValidPatchDrop(e.Data) ? DragDropEffects.Copy : DragDropEffects.None;

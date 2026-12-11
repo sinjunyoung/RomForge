@@ -33,11 +33,11 @@ public static class Ps3SelfDecryptor
 
     public static string? ReadContentId(byte[] self) => FindNpd(self) is { } npd ? npd.ContentId : null;
 
-    public static byte[]? Decrypt(byte[] self, byte[]? rap)
+    public static byte[]? Decrypt(byte[] self, byte[]? rap, byte[]? klicensee = null)
     {
         try
         {
-            return TryDecrypt(self, rap);
+            return (klicensee is null ? null : TryDecrypt(self, rap, klicensee)) ?? TryDecrypt(self, rap, null);
         }
         catch (Exception ex) when (ex is ArgumentException or IndexOutOfRangeException or InvalidDataException or CryptographicException or OverflowException)
         {
@@ -45,7 +45,7 @@ public static class Ps3SelfDecryptor
         }
     }
 
-    private static byte[]? TryDecrypt(byte[] self, byte[]? rap)
+    private static byte[]? TryDecrypt(byte[] self, byte[]? rap, byte[]? freeKlicensee)
     {
         if (!IsSelf(self))
             return null;
@@ -68,7 +68,7 @@ public static class Ps3SelfDecryptor
         if (Ps3SelfKeys.FindNpdrm(revision) is not { } keyset || FindNpd(self) is not { } npd)
             return null;
 
-        var klicensee = npd.License == FreeLicense ? Ps3EdatKeys.FreeKlicensee : rap is null ? null : Ps3Rap.ToRifKey(rap);
+        var klicensee = npd.License == FreeLicense ? freeKlicensee ?? Ps3EdatKeys.FreeKlicensee : rap is null ? null : Ps3Rap.ToRifKey(rap);
 
         if (klicensee is null)
             return null;

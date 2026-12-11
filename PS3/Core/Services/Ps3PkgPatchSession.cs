@@ -23,7 +23,7 @@ public sealed class Ps3PkgPatchSession : IDisposable
 
     public IReadOnlyList<Ps3PkgBuildItem> Items { get; private set; } = [];
 
-    public static Ps3PkgPatchSession Apply(IReadOnlyList<Ps3PkgBuildItem> items, IReadOnlyList<string> patchPaths, string rapSearchPath, string tempRoot, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
+    public static Ps3PkgPatchSession Apply(IReadOnlyList<Ps3PkgBuildItem> items, IReadOnlyList<string> patchPaths, string rapSearchPath, string? decryptKey, string tempRoot, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
         var session = new Ps3PkgPatchSession(tempRoot) { Items = items };
 
@@ -33,7 +33,7 @@ public sealed class Ps3PkgPatchSession : IDisposable
             {
                 ct.ThrowIfCancellationRequested();
 
-                session.Items = session.ApplyOne(session.Items, path, rapSearchPath, progress, log, ct);
+                session.Items = session.ApplyOne(session.Items, path, rapSearchPath, decryptKey, progress, log, ct);
             }
 
             return session;
@@ -61,7 +61,7 @@ public sealed class Ps3PkgPatchSession : IDisposable
         _cache.Dispose();
     }
 
-    private IReadOnlyList<Ps3PkgBuildItem> ApplyOne(IReadOnlyList<Ps3PkgBuildItem> items, string patchPath, string rapSearchPath, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
+    private List<Ps3PkgBuildItem> ApplyOne(IReadOnlyList<Ps3PkgBuildItem> items, string patchPath, string rapSearchPath, string? decryptKey, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
         var source = PatchSource.Open(patchPath, Ps3IsoPatchPlanner.Anchors, true, ct);
 
@@ -89,7 +89,7 @@ public sealed class Ps3PkgPatchSession : IDisposable
                 continue;
             }
 
-            if (plan.Patches.TryGetValue(key, out var patches) && TryPatch(item, patches, rapSearchPath, progress, log, ct) is { } patched)
+            if (plan.Patches.TryGetValue(key, out var patches) && TryPatch(item, patches, rapSearchPath, decryptKey, progress, log, ct) is { } patched)
                 result[index] = patched;
         }
 
@@ -99,9 +99,9 @@ public sealed class Ps3PkgPatchSession : IDisposable
         return result;
     }
 
-    private Ps3PkgBuildItem? TryPatch(Ps3PkgBuildItem item, IReadOnlyList<PlannedPatch> patches, string rapSearchPath, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
+    private Ps3PkgBuildItem? TryPatch(Ps3PkgBuildItem item, IReadOnlyList<PlannedPatch> patches, string rapSearchPath, string? decryptKey, IProgress<ProgressInfo>? progress, Action<string, LogLevel>? log, CancellationToken ct)
     {
-        if (OpenDecrypted(item, rapSearchPath) is { } decrypted)
+        if (OpenDecrypted(item, rapSearchPath, decryptKey) is { } decrypted)
         {
             log?.Invoke(Loc.S.LogPs3PkgPatchDecrypted(item.Path), LogLevel.Info);
 
@@ -143,8 +143,11 @@ public sealed class Ps3PkgPatchSession : IDisposable
         return null;
     }
 
-    private static (Func<Stream> Open, long Length)? OpenDecrypted(Ps3PkgBuildItem item, string rapSearchPath)
+    private static (Func<Stream> Open, long Length)? OpenDecrypted(Ps3PkgBuildItem item, string rapSearchPath, string? decryptKey)
     {
+        var klicensee = Ps3KlicStore.Parse(decryptKey);
+        string? rapPath = klicensee is null ? decryptKey : null;
+
         if (item.Size < Ps3EdatHeader.HeaderSize)
             return null;
 
@@ -154,20 +157,20 @@ public sealed class Ps3PkgPatchSession : IDisposable
             stream.ReadExactly(buffer);
 
         if (Ps3SelfDecryptor.IsSelf(buffer))
-            return OpenDecryptedSelf(item, rapSearchPath);
+            return OpenDecryptedSelf(item, rapSearchPath, rapPath, klicensee);
 
         if (Ps3EdatHeader.Parse(buffer) is not { } header || !header.IsSupported(item.Size))
             return null;
 
-        var rap = header.NeedsRap ? Ps3RapStore.Find(rapSearchPath, header.ContentId) : null;
+        var rap = header.NeedsRap ? Ps3RapStore.Find(rapSearchPath, header.ContentId, rapPath) : null;
 
-        if (Ps3EdatKeyResolver.Resolve(header, rap) is not { } key)
+        if (Ps3EdatKeyResolver.Resolve(header, rap, klicensee) is not { } edatKey)
             return null;
 
-        return (() => new Ps3EdatStream(item.Open!(), header, key), header.FileSize);
+        return (() => new Ps3EdatStream(item.Open!(), header, edatKey), header.FileSize);
     }
 
-    private static (Func<Stream> Open, long Length)? OpenDecryptedSelf(Ps3PkgBuildItem item, string rapSearchPath)
+    private static (Func<Stream> Open, long Length)? OpenDecryptedSelf(Ps3PkgBuildItem item, string rapSearchPath, string? rapPath, byte[]? klicensee)
     {
         if (item.Size > MaxSelfSize)
             return null;
@@ -178,9 +181,9 @@ public sealed class Ps3PkgPatchSession : IDisposable
             stream.ReadExactly(self);
 
         string? contentId = Ps3SelfDecryptor.ReadContentId(self);
-        var rap = contentId is null ? null : Ps3RapStore.Find(rapSearchPath, contentId);
+        var rap = contentId is null ? null : Ps3RapStore.Find(rapSearchPath, contentId, rapPath);
 
-        if (Ps3SelfDecryptor.Decrypt(self, rap) is not { } elf)
+        if (Ps3SelfDecryptor.Decrypt(self, rap, klicensee) is not { } elf)
             return null;
 
         return (() => new MemoryStream(elf, false), elf.Length);

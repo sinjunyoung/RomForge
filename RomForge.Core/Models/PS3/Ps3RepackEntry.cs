@@ -32,6 +32,10 @@ public sealed class Ps3RepackEntry(string filePath, bool isIso, long totalBytes)
 
     public string? PatchPath { get; set { SetProperty(ref field, value); OnPropertyChanged(nameof(PatchDisplay)); OnPropertyChanged(nameof(PatchIconSource)); } }
 
+    public string? Key { get; set { SetProperty(ref field, value); } }
+
+    public bool IsKeyEditable { get; set { SetProperty(ref field, value); } } = !isIso;
+
     public string PatchDisplay => string.IsNullOrEmpty(PatchPath) ? $"({Loc.S.LabelNone})" : PatchPath;
 
     public string PatchIconSource => string.IsNullOrEmpty(PatchPath) ? "/Assets/Images/NoPatch.png" : "/Assets/Images/Patch.png";

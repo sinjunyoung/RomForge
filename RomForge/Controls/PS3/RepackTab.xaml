@@ -81,6 +81,19 @@
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
+                                <GridViewColumn Width="150">
+                                    <GridViewColumn.Header>
+                                        <StackPanel guide:GuideTarget.Key="PS3.Repack.Key" Orientation="Horizontal" VerticalAlignment="Center" ToolTip="{Binding Path=Current.ToolTipPs3RepackKey, Source={x:Static l:Loc.Instance}}">
+                                            <Image Source="/Assets/Images/zRIF.png" Width="24" Height="24" Margin="0,0,4,0"/>
+                                            <TextBlock Text="{Binding Path=Current.HeaderKey, Source={x:Static l:Loc.Instance}}" Foreground="#BBBBBB" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Width="134" AllowDrop="True" FontSize="11" VerticalContentAlignment="Center" IsEnabled="{Binding IsKeyEditable}" Text="{Binding Key, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding Path=Current.ToolTipPs3RepackKey, Source={x:Static l:Loc.Instance}}" PreviewDragOver="Key_PreviewDragOver" Drop="Key_Drop"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
                                 <GridViewColumn Width="Auto">
                                     <GridViewColumn.Header>
                                         <StackPanel guide:GuideTarget.Key="PS3.Repack.Patch" Orientation="Horizontal" VerticalAlignment="Center">

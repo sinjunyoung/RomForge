@@ -767,6 +767,7 @@ public sealed class Korean : LocalizedStrings
     public override string GuidePs3DownloadPath => "PKG를 저장할 출력 폴더를 지정해요. 폴더를 드래그하거나 오른쪽 버튼으로 고르세요. PKG는 <콘텐츠 ID>.pkg로 저장되고, RAP이 있으면 같은 이름의 .rap도 옆에 같이 저장돼요.";
     public override string GuidePs3DownloadSearch => "타이틀 ID나 게임 이름으로 PS3 목록을 검색하고, 가운데 콤보박스로 지역을 골라요. Enter 키나 “검색” 버튼을 누르면 검색되고, 지역을 바꾸면 바로 다시 검색돼요. 게임 이름을 비우고 타이틀 ID를 정확히 입력하면, 목록에 없는 게임이라도 그 타이틀의 업데이트를 찾아서 보여줘요. 목록을 불러오는 중에는 검색이 안 될 수 있어요.";
     public override string GuidePs3DownloadStart => "시작을 누르면 체크한 항목을 원본 PKG 그대로 내려받아요. 체크한 항목이 없거나 폴더가 지정되지 않으면 시작하지 않고 로그로 알려줘요. 끝나면 체크가 모두 풀리고 출력 폴더가 열려요.";
+    public override string GuidePs3RepackKey => "선택 사항이에요. PKG 줄마다 RAP(.rap 파일, raps.zip, 폴더를 드래그하거나 경로 붙여넣기) 또는 klicensee(32자리 16진수)를 이 칸에 넣을 수 있어요. 한글패치를 적용할 때 암호화된 EBOOT.BIN이나 EDAT를 복호화하는 데 쓰여요. PKG를 추가하면 자동으로 찾은 키가 칸에 바로 표시돼요. RAP은 PKG 옆의 <콘텐츠 ID>.rap, PKG 옆의 raps.zip, 프로그램 옆의 raps.zip 순서로 찾고, RAP이 없는 무료 라이선스 콘텐츠는 dev_klics.txt에서 맞는 klicensee를 찾아요. 칸이 비어 있으면 키를 찾지 못한 거예요. ISO 줄과, 본편이 ISO일 때의 업데이트 줄에는 쓰이지 않아서 칸이 비활성화돼요.";
     public override string GuidePs3RepackList => "PS3 ISO 또는 PKG 파일을 여기에 드래그해서 추가하세요. ISO는 ISO로, PKG는 PKG로 같은 형식으로만 처리해요. 두 형식은 서로 변환할 수 없어요.";
     public override string GuidePs3RepackListButtons => "선택한 항목을 삭제하거나 목록 전체를 비워요.";
     public override string GuidePs3RepackOutput => "작업 폴더를 지정하세요. 언팩한 파일은 그 안의 unpacked 폴더에 저장돼요.";
@@ -1933,6 +1934,7 @@ public sealed class Korean : LocalizedStrings
     public override string ToolTipOpenWorkSpace => "출력 폴더 열기";
     public override string ToolTipPlayPause => "재생/일시정지";
     public override string ToolTipPs3RapPath => "RAP 파일/raps.zip/폴더 경로 (선택)";
+    public override string ToolTipPs3RepackKey => "RAP 파일/raps.zip/폴더 경로 또는 klicensee(32자리 16진수)";
     public override string ToolTipPublisherMax63 => "배급사 (최대 63자)";
     public override string ToolTipRecoverTitleDb => "3DS 실기에서 title.db 오류로 설치한 게임이 HOME 메뉴에 나타나지 않거나 인식되지 않을 때 사용합니다.\n\nSD 카드에 설치된 타이틀을 기준으로 title.db와 import.db를 새로 만듭니다.\n기존 title.db/import.db는 삭제되며, 게임 파일은 변경되지 않습니다.\n정상적으로 인식되고 있다면 누를 필요가 없습니다.";
     public override string ToolTipRemoveSelected => "선택 삭제";

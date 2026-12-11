@@ -38,11 +38,13 @@ public static class Ps3RepackService
         bool isIso = IsIso(path);
         using var session = OpenSession(path, isIso);
         var info = Ps3TitleInfoReader.Read(session);
+        string contentId = session is Ps3PkgBrowserSession pkg ? pkg.ContentId : string.Empty;
 
         return new Ps3RepackEntry(path, isIso, session.Files.Sum(f => f.RawSize))
         {
             Role = Ps3TitleInfoReader.DetectRole(isIso, session is Ps3PkgBrowserSession { IsPatchPackage: true }, info),
-            ContentId = session is Ps3PkgBrowserSession pkg ? pkg.ContentId : string.Empty,
+            ContentId = contentId,
+            Key = session is Ps3PkgBrowserSession keySession ? Ps3RapStore.Locate(path, contentId) ?? keySession.FindDevKlicensee() : null,
             TitleId = info.TitleId ?? string.Empty,
             TitleName = info.TitleName,
             Version = info.Version ?? string.Empty,
@@ -138,12 +140,12 @@ public static class Ps3RepackService
 
         foreach (var update in pkgFolders.Where(p => p.Manifest.IsPatchPackage).ToList())
         {
-            var target = pkgFolders.FirstOrDefault(p => !p.Manifest.IsPatchPackage && p.Manifest.ContentId.Equals(update.Manifest.ContentId, StringComparison.OrdinalIgnoreCase));
+            var (Folder, Manifest, Items) = pkgFolders.FirstOrDefault(p => !p.Manifest.IsPatchPackage && p.Manifest.ContentId.Equals(update.Manifest.ContentId, StringComparison.OrdinalIgnoreCase));
 
-            if (target.Folder is null || pkgUpdates.ContainsKey(target.Folder))
+            if (Folder is null || pkgUpdates.ContainsKey(Folder))
                 continue;
 
-            pkgUpdates[target.Folder] = (update.Folder, update.Items);
+            pkgUpdates[Folder] = (update.Folder, update.Items);
             pkgFolders.Remove(update);
         }
 
@@ -180,16 +182,19 @@ public static class Ps3RepackService
             var source = FindPkgEntry(name, entries);
             var buildItems = items;
             var chain = PkgPatchChain(source);
+            string? decryptKey = source?.Key;
 
             if (pkgUpdates.TryGetValue(folder, out var update))
             {
                 string updateName = Path.GetFileName(update.Folder);
+                var updateEntry = FindPkgEntry(updateName, entries);
 
                 buildItems = MergeUpdate(items, update.Items, updateName, log);
-                chain = MergedPatchChain(FindPkgEntry(updateName, entries), source);
+                chain = MergedPatchChain(updateEntry, source);
+                decryptKey = MergedKey(source, updateEntry);
             }
 
-            using var patches = Ps3PkgPatchSession.Apply(buildItems, chain, source?.FilePath ?? folder, outputPath, progress, log, ct);
+            using var patches = Ps3PkgPatchSession.Apply(buildItems, chain, source?.FilePath ?? folder, decryptKey, outputPath, progress, log, ct);
 
             Ps3PkgBuilder.Build(manifest, patches.Items, OutputFilePath(outputPath, name, PkgExtension), reporter.AddProgress, ct);
         }
@@ -255,14 +260,16 @@ public static class Ps3RepackService
 
             var items = Ps3PkgItemSource.FromReader(reader);
             var chain = PkgPatchChain(entry);
+            string? decryptKey = entry.Key;
 
             if (updateReader is not null)
             {
                 items = MergeUpdate(items, Ps3PkgItemSource.FromReader(updateReader), pkgUpdate!.DisplayName, log);
                 chain = MergedPatchChain(pkgUpdate, entry);
+                decryptKey = MergedKey(entry, pkgUpdate);
             }
 
-            using var patches = Ps3PkgPatchSession.Apply(items, chain, entry.FilePath, outputPath, progress, log, ct);
+            using var patches = Ps3PkgPatchSession.Apply(items, chain, entry.FilePath, decryptKey, outputPath, progress, log, ct);
 
             Ps3PkgBuilder.Build(Ps3PkgManifestStore.Create(reader), patches.Items, OutputFilePath(outputPath, name, PkgExtension), reporter.AddProgress, ct);
         }
@@ -288,7 +295,7 @@ public static class Ps3RepackService
 
     private static Ps3RepackEntry? FindBase(IReadOnlyList<Ps3RepackEntry> entries) => entries.FirstOrDefault(e => e.Role == Ps3TitleRole.Base);
 
-    private static IReadOnlyList<string> FindPatches(string folderName, IReadOnlyList<Ps3RepackEntry> entries)
+    private static List<string> FindPatches(string folderName, IReadOnlyList<Ps3RepackEntry> entries)
     {
         foreach (var entry in entries)
         {
@@ -304,7 +311,7 @@ public static class Ps3RepackService
         return [];
     }
 
-    private static IReadOnlyList<string> BuildPatchChain(Ps3RepackEntry game, IReadOnlyList<Ps3RepackEntry> entries)
+    private static List<string> BuildPatchChain(Ps3RepackEntry game, IReadOnlyList<Ps3RepackEntry> entries)
     {
         var chain = new List<string>();
 
@@ -350,6 +357,8 @@ public static class Ps3RepackService
     private static IReadOnlyList<string> PkgPatchChain(Ps3RepackEntry? entry) => string.IsNullOrEmpty(entry?.PatchPath) ? [] : [entry.PatchPath];
 
     private static IReadOnlyList<string> MergedPatchChain(Ps3RepackEntry? update, Ps3RepackEntry? game) => [.. new[] { update?.PatchPath, game?.PatchPath }.OfType<string>().Where(p => p.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)];
+
+    private static string? MergedKey(Ps3RepackEntry? game, Ps3RepackEntry? update) => string.IsNullOrWhiteSpace(game?.Key) ? update?.Key : game.Key;
 
     private static IReadOnlyList<Ps3PkgBuildItem> MergeUpdate(IReadOnlyList<Ps3PkgBuildItem> items, IReadOnlyList<Ps3PkgBuildItem> updateItems, string label, Action<string, LogLevel> log)
     {

@@ -767,6 +767,7 @@ public abstract class LocalizedStrings
     public abstract string GuidePs3DownloadPath { get; }
     public abstract string GuidePs3DownloadSearch { get; }
     public abstract string GuidePs3DownloadStart { get; }
+    public abstract string GuidePs3RepackKey { get; }
     public abstract string GuidePs3RepackList { get; }
     public abstract string GuidePs3RepackListButtons { get; }
     public abstract string GuidePs3RepackOutput { get; }
@@ -1933,6 +1934,7 @@ public abstract class LocalizedStrings
     public abstract string ToolTipOpenWorkSpace { get; }
     public abstract string ToolTipPlayPause { get; }
     public abstract string ToolTipPs3RapPath { get; }
+    public abstract string ToolTipPs3RepackKey { get; }
     public abstract string ToolTipPublisherMax63 { get; }
     public abstract string ToolTipRecoverTitleDb { get; }
     public abstract string ToolTipRemoveSelected { get; }

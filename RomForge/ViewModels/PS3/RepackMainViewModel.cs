@@ -54,6 +54,7 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         new GuideStep("PS3.Repack.List", () => Loc.S.GuidePs3RepackList),
         new GuideStep("PS3.Repack.ListButtons", () => Loc.S.GuidePs3RepackListButtons),
         new GuideStep("PS3.Repack.Output", () => Loc.S.GuidePs3RepackOutput),
+        new GuideStep("PS3.Repack.Key", () => Loc.S.GuidePs3RepackKey),
         new GuideStep("PS3.Repack.Patch", () => Loc.S.GuidePs3RepackPatch),
         new GuideStep("PS3.Repack.Unpack", () => Loc.S.GuidePs3RepackUnpack),
         new GuideStep("PS3.Repack.Rebuild", () => Loc.S.GuidePs3RepackRebuild),
@@ -67,7 +68,11 @@ public class RepackMainViewModel : ProgressToolTabViewModel
         RemoveAllCommand = new RelayCommand(_ => Entries.Clear(), _ => Entries.Count > 0);
         BrowseOutputCommand = new RelayCommand(_ => BrowseOutput());
         CancelCommand = new RelayCommand(_ => Cancel());
-        Entries.CollectionChanged += (_, _) => OnPropertyChanged(nameof(EntriesHintVisibility));
+        Entries.CollectionChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(EntriesHintVisibility));
+            Ps3EntryListOrganizer.RefreshKeyEditability(Entries);
+        };
     }
 
     public async Task AddDroppedItemAsync(string path)
