@@ -9,7 +9,7 @@
 <span class="key">키파일 <b>prod.keys</b></span>
 </div>
 
-<div class="shot"><img alt="새턴 NSP 변환 화면" src="https://github.com/user-attachments/assets/323415ce-798b-4b96-97a4-f8596497d149"></div>
+<div class="shot"><img alt="새턴 NSP 변환 화면" src="https://github.com/user-attachments/assets/fd598231-37cc-4eb4-843e-bee255a08caf"></div>
 
 ## 준비물
 
