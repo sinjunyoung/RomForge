@@ -9,6 +9,8 @@
 <span class="ok">키파일 <b>필요 없음</b></span>
 </div>
 
+<div class="shot"><img alt="Wii 리팩" src="https://github.com/user-attachments/assets/e30e4b23-d075-4188-a34c-802ee442f025"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>
