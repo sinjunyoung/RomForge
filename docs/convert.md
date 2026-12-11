@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>플랫폼에 따라 필요</b></span>
 </div>
 
-<div class="shot"><img alt="변환 화면" src="https://github.com/user-attachments/assets/70a48c72-cc6f-4cbe-b29e-0070a039129c"></div>
+<div class="shot"><img alt="변환 화면" src="https://github.com/user-attachments/assets/fa5ec50b-5ede-484b-913a-4f1124544e15"></div>
 
 ## 사용 순서
 
