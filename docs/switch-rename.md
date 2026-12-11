@@ -7,6 +7,8 @@
 <span class="key">키파일 <b>prod.keys</b></span>
 </div>
 
+<div class="shot"><img alt="파일명 변경" src="https://github.com/user-attachments/assets/ead37c2d-3a11-4ca4-87b1-b389bda412e6"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>
