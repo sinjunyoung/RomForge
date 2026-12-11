@@ -8,6 +8,8 @@
 <span class="ok">키파일 <b>필요 없음</b></span>
 </div>
 
+<div class="shot"><img alt="패치 일반 화면" src="https://github.com/user-attachments/assets/4e592d61-fe20-4490-9d9d-4374b61ddb2e"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>
