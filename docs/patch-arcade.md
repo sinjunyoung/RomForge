@@ -8,7 +8,7 @@
 <span class="ok">키파일 <b>필요 없음</b></span>
 </div>
 
-<div class="shot"><img alt="패치 아케이드 화면" src="https://github.com/user-attachments/assets/b38fe11f-289d-4403-adb0-ab8f71ac3f1a"></div>
+<div class="shot"><img alt="패치 아케이드 화면" src="https://github.com/user-attachments/assets/d9c50f3f-bfa3-450d-afdf-18c63d88992b"></div>
 
 ## 사용 순서
 
