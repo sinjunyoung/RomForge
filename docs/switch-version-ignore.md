@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>prod.keys</b></span>
 </div>
 
-<div class="shot"><img alt="버전 무시 화면" src="https://github.com/user-attachments/assets/9d191f85-5268-4135-b4a3-ba80c99726e1"></div>
+<div class="shot"><img alt="버전 무시 화면" src="https://github.com/user-attachments/assets/1aaafe6b-0e36-4473-9241-8998aa76b652"></div>
 
 ## 사용 순서
 
