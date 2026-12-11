@@ -9,7 +9,7 @@
 <span class="key">키파일 <b>3DS 키파일 · CIA 출력 시 certs.bin</b></span>
 </div>
 
-<div class="shot"><img alt="3DS 리팩 화면" src="https://github.com/user-attachments/assets/80155b21-7072-44f1-a1ac-5ef45ba57f3d"></div>
+<div class="shot"><img alt="3DS 리팩 화면" src="https://github.com/user-attachments/assets/7308389c-a0fe-4d2e-bd15-3b9c2bfd44f6"></div>
 
 ## 사용 순서
 
