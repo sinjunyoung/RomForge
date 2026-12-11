@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>3DS 키파일 · movable.sed</b></span>
 </div>
 
-<div class="shot"><img alt="3DS 신규 게임 설치 화면" src="https://github.com/user-attachments/assets/4efd5dd5-0218-49eb-8e83-c84eb2e9f960"></div>
+<div class="shot"><img alt="3DS 신규 게임 설치 화면" src="https://github.com/user-attachments/assets/51b6f999-6c66-45ba-846b-91b5a6d7d908"></div>
 
 ## 사용 순서
 
