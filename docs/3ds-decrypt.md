@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>3DS 키파일</b></span>
 </div>
 
-<div class="shot"><img alt="3DS 복호화 화면" src="https://github.com/user-attachments/assets/b57e2c6a-bd4a-4dbd-b44c-d234dd5fb349"></div>
+<div class="shot"><img alt="3DS 복호화 화면" src="https://github.com/user-attachments/assets/6b369f80-baaa-4f87-9391-e7e1be85957e"></div>
 
 ## 사용 순서
 
