@@ -13,6 +13,8 @@
 
 Switch와 Wii U는 본편·업데이트·DLC를 함께 열 수 있고, 타이틀마다 별도 폴더로 나뉘어 보입니다. 3DS 번들(BCCI·BCIA)은 안에 든 파일마다 `타이틀 ID + 본편/업데이트/DLC` 폴더로 보입니다. 새 파일을 열면 열려 있던 파일은 닫힙니다.
 
+<div class="shot"><img alt="파일 뷰" src="https://github.com/user-attachments/assets/48330be7-6e8a-48a9-97e3-9221cac05c72"></div>
+
 ## 둘러보기
 
 - 왼쪽은 폴더 트리, 오른쪽은 선택한 폴더의 파일 목록입니다.
