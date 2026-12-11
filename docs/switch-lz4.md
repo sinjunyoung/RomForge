@@ -8,6 +8,8 @@
 <span class="key">키파일 <b>prod.keys</b></span>
 </div>
 
+<div class="shot"><img alt="Lz4 압" src="https://github.com/user-attachments/assets/1b257e42-d7fe-4678-a724-0c61855edc4c"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>
