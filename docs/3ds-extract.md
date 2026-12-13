@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>3DS 키파일 · movable.sed · CIA 추출 시 certs.bin</b></span>
 </div>
 
-<div class="shot"><img alt="3DS 설치된 게임목록 화면" src="https://github.com/user-attachments/assets/71c1e7ce-ad0c-4c7c-9d3e-966d377043c5"></div>
+<div class="shot"><img alt="3DS 설치된 게임목록 화면" src="https://github.com/user-attachments/assets/86614060-61f6-4ea7-939e-6e96eaa5f4c5"></div>
 
 ## 사용 순서
 

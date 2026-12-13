@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>Switch · 3DS만 필요</b></span>
 </div>
 
-<div class="shot"><img alt="압축 화면" src="https://github.com/user-attachments/assets/c53ab62e-bcfa-48e3-9361-1bb2e4449527"></div>
+<div class="shot"><img alt="압축 화면" src="https://github.com/user-attachments/assets/fec37748-c974-4a37-951f-675bad8d89ab"></div>
 
 !!! tip "변환 탭과의 차이"
     [변환](convert.md) 탭은 이 탭이 하는 압축·해제를 모두 포함하고, 결과 형식을 파일마다 직접 고를 수 있습니다. 이 탭은 고를 것 없이 규칙대로 한 번에 처리하고 싶을 때 쓰면 됩니다.

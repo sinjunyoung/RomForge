@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>keys.txt (WUD·WUX만)</b></span>
 </div>
 
-<div class="shot"><img alt="Wii U 포맷 변환 화면" src="https://github.com/user-attachments/assets/aa581d61-a660-440b-994f-4d02b9e205d8"></div>
+<div class="shot"><img alt="Wii U 포맷 변환 화면" src="https://github.com/user-attachments/assets/1fa6efe7-4285-4df4-8ec6-d72575ea1be4"></div>
 
 ## 사용 순서
 

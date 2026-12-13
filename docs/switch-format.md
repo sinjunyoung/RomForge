@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>prod.keys</b></span>
 </div>
 
-<div class="shot"><img alt="Switch 포맷 변환 화면" src="https://github.com/user-attachments/assets/04f49baa-06c2-4244-9a9d-b328a6be5f3e"></div>
+<div class="shot"><img alt="Switch 포맷 변환 화면" src="https://github.com/user-attachments/assets/2a0ec93b-5e83-40eb-902b-d390f87d3c73"></div>
 
 ## 사용 순서
 

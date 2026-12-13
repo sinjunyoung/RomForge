@@ -8,6 +8,8 @@
 <span class="key">키파일 <b>prod.keys</b></span>
 </div>
 
+<div class="shot"><img alt="분리" src="https://github.com/user-attachments/assets/7524e5c0-809a-4ad3-8ec6-afd64bc4d350"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>

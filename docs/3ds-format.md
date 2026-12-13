@@ -7,7 +7,7 @@
 <span class="key">키파일 <b>3DS 키파일 · CIA 출력 시 certs.bin</b></span>
 </div>
 
-<div class="shot"><img alt="3DS 포맷 변환 화면" src="https://github.com/user-attachments/assets/1d1001ea-9118-4264-93f1-24c5aec09dff"></div>
+<div class="shot"><img alt="3DS 포맷 변환 화면" src="https://github.com/user-attachments/assets/80a5162d-7795-4df5-8664-5bb5561fa472"></div>
 
 ## 사용 순서
 

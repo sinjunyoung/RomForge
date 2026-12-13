@@ -9,6 +9,9 @@
 
 번들은 RomForge의 [리팩](3ds-merge.md), [신규 게임 설치](3ds-pc-install.md), [파일 뷰어](file-browser.md)에 그대로 넣을 수 있습니다. 게임 하나를 파일 하나로 관리하고 싶을 때 쓰세요.
 
+<div class="shot"><img alt="3DS 번들 화면" src="https://github.com/user-attachments/assets/7d304cd5-7363-4a42-b96b-1484bac56172"></div>
+<div class="shot"><img alt="3DS 번들 화면" src="https://github.com/user-attachments/assets/04ee07a7-6b25-46ce-9ed1-a8978f67ff90"></div>
+
 ## 패키징
 
 <div class="steps" markdown>

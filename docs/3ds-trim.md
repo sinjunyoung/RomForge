@@ -7,6 +7,8 @@
 <span class="ok">키파일 <b>필요 없음</b></span>
 </div>
 
+<div class="shot"><img alt="3DS 트림 화면" src="https://github.com/user-attachments/assets/b03ce0f2-a166-48e6-b4eb-d20e5f33269b"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>
