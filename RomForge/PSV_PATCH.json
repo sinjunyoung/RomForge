@@ -1512,7 +1512,7 @@
       "date": "2026-12-10",
       "patchType": "Patch",
       "installType": "All",
-      "enabled": true,
+      "enabled": false,
       "linkMode": "Individual",
       "links": [
         {
@@ -1535,6 +1535,40 @@
       "linkMode": "Individual",
       "links": [
         { "url": "https://github.com/kimjh-eclipse/disgaea-3-vita-korean-patcher/releases/download/v0.1.11/Disgaea3_Vita_KR_v0.1.11_Windows_x64.zip" }
+      ]
+    },
+    {
+      "titleId": "PCSG00386",
+      "region": "JP",
+      "name": "페이트 할로우 아타락시아",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.02",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00386",
+      "date": "2026-12-11",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00386/PCSG00386.zip" }
+      ]
+    },
+    {
+      "titleId": "PCSG00122",
+      "region": "JP",
+      "name": "페이트 스테이 나이트 레알타 누아아",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.01",
+      "user": "sizz1214-lang",
+      "releaseLink": "https://github.com/sizz1214-lang/VITA/releases/tag/PCSG00122",
+      "date": "2026-12-11",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00122/PCSG00122.zip" }
       ]
     }
   ]

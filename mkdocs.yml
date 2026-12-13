@@ -85,8 +85,6 @@ nav:
       - 번들: 3ds-bundle.md
       - 트림: 3ds-trim.md
   - PlayStation:
-      - PS Vita 패치: vita-patch.md
-      - PS Vita 다운로드: vita-download.md
       - PS Vita 리팩: vita-repack.md
       - PS Vita 복호화: vita-decrypt.md
       - PS Vita NoNpDrm 변환: vita-nonpdrm.md

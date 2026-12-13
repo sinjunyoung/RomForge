@@ -82,7 +82,7 @@ hide:
 | **Wii U** | [리팩](wiiu-repack.md) · [포맷 변환](wiiu-format.md) |
 | **Wii** | [리팩 (Riivolution)](wii-repack.md) |
 | **3DS** | [리팩](3ds-merge.md) · [신규 게임 설치](3ds-pc-install.md) · [설치된 게임목록](3ds-extract.md) · [포맷 변환](3ds-format.md) · [복호화](3ds-decrypt.md) · [번들](3ds-bundle.md) · [트림](3ds-trim.md) |
-| **PS Vita** | [패치](vita-patch.md) · [다운로드](vita-download.md) · [리팩](vita-repack.md) · [복호화](vita-decrypt.md) · [NoNpDrm 변환](vita-nonpdrm.md) |
+| **PS Vita** | [리팩](vita-repack.md) · [복호화](vita-decrypt.md) · [NoNpDrm 변환](vita-nonpdrm.md) |
 | **PSP · PS1** | [PBP 패킹](psp-pbp-convert.md) · [PBP 언팩](psp-pbp-restore.md) · [포맷 변환](psp-format.md) |
 | **공통** | [패치](patch-general.md) · [압축](compression.md) · [변환](convert.md) · [파일 뷰어](file-browser.md) · [설정](settings.md) |
 
