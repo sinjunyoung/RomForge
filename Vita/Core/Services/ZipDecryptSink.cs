@@ -1,3 +1,4 @@
+using Common.Localization;
 using System.IO.Compression;
 
 namespace Vita.Core.Services;
@@ -15,7 +16,13 @@ internal sealed class ZipDecryptSink : IDecryptSink
         _zip = new ZipArchive(_fileStream, ZipArchiveMode.Create);
     }
 
-    public Stream Open(string entryPath) => _zip.CreateEntry(entryPath, CompressionLevel.NoCompression).Open();
+    public Stream Open(string entryPath)
+    {
+        if (Path.IsPathRooted(entryPath) || entryPath.StartsWith('/') || entryPath.StartsWith('\\') || Array.Exists(entryPath.Replace('\\', '/').Split('/'), part => part == ".."))
+            throw new InvalidDataException(Loc.S.ErrPathNotAllowed(entryPath));
+
+        return _zip.CreateEntry(entryPath, CompressionLevel.NoCompression).Open();
+    }
 
     public void Dispose()
     {

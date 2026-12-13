@@ -281,7 +281,11 @@ public class CsoService
     {
         var rawSectorMode = CdRawSectorDetector.Detect(isoPath);
         bool success = rawSectorMode != CdRawSectorMode.None ? await _chdman.CreateCdAsync(isoPath, chdPath, string.Empty, progress, ct) : await _chdman.CreateDvdAsync(isoPath, chdPath, compression, progress, ct);
-        return success;
+
+        if (!success || !File.Exists(chdPath))
+            throw new InvalidOperationException(Loc.S.ErrChdCreateFailed);
+
+        return true;
     }
 
     public async Task<bool> CompressCsoToChdAsync(string csoPath, string chdPath, IProgress<ProgressInfo>? progress = null, string compression = "zlib", CancellationToken ct = default)
@@ -297,7 +301,12 @@ public class CsoService
                 await isoStream.FlushAsync(ct);
             }
 
-            return await _chdman.CreateDvdAsync(tmpIso, chdPath, compression, progress, ct);
+            bool success = await _chdman.CreateDvdAsync(tmpIso, chdPath, compression, progress, ct);
+
+            if (!success || !File.Exists(chdPath))
+                throw new InvalidOperationException(Loc.S.ErrChdCreateFailed);
+
+            return true;
         }
         catch (Exception ex)
         {
@@ -315,7 +324,10 @@ public class CsoService
         var info = ChdInfoReader.ReadChdInfo(chdPath);
 
         if (info.SourceType == ChdSourceType.DVD)
-            await _chdman.ExtractRawAsync(chdPath, isoPath, progress, ct);
+        {
+            if (!await _chdman.ExtractRawAsync(chdPath, isoPath, progress, ct) || !File.Exists(isoPath))
+                throw new InvalidOperationException(Loc.S.ErrChdExtractFailed);
+        }
         else if (info.SourceType == ChdSourceType.ISO)
         {
             using var chdStream = ChdIsoStreamFactory.TryOpen(chdPath, info)!;

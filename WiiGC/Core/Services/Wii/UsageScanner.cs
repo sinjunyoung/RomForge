@@ -158,7 +158,7 @@ internal static class UsageScanner
         long fstSize = (long)fstSize4 << 2;
 
         if (fstSize < 12 || fstSize > 0x4000000)
-            return;
+            throw new InvalidDataException(Loc.S.ErrFstPositionOrSizeInvalid);
 
         byte[] fst = new byte[fstSize];
 

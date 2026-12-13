@@ -33,18 +33,20 @@ public sealed class WrittenFileTracker
         {
             string full = Path.GetFullPath(path);
 
-            if (!_files.Add(full))
+            if (_files.Contains(full))
                 return;
 
-            if (!File.Exists(full))
-                return;
+            if (File.Exists(full))
+            {
+                string backup = full + BackupSuffix;
 
-            string backup = full + BackupSuffix;
+                if (!File.Exists(backup))
+                    File.Move(full, backup);
 
-            if (!File.Exists(backup))
-                File.Move(full, backup);
+                _backups[full] = backup;
+            }
 
-            _backups[full] = backup;
+            _files.Add(full);
         }
     }
 

@@ -1,4 +1,5 @@
-﻿using Common.Models;
+﻿using Common.Localization;
+using Common.Models;
 using Patch.Core.Models;
 using Patch.Core.Services;
 using System.IO;
@@ -16,5 +17,14 @@ public sealed class DiskPatchTarget(string directory) : IPatchTarget
 
     public Task<bool> PatchAsync(string relativePath, PlannedPatch patch, string displayPath, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, CancellationToken ct) => PatchDiskApplier.ApplyAsync(ResolvePath(relativePath), patch, displayPath, progress, log, ct);
 
-    private string ResolvePath(string relativePath) => Path.Combine(_directory, relativePath.Replace('/', Path.DirectorySeparatorChar));
+    private string ResolvePath(string relativePath)
+    {
+        string boundary = Path.GetFullPath(_directory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        string fullPath = Path.GetFullPath(Path.Combine(boundary, relativePath.Replace('/', Path.DirectorySeparatorChar)));
+
+        if (!fullPath.StartsWith(boundary, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException(Loc.S.ErrUnsafePathInArchive(relativePath));
+
+        return fullPath;
+    }
 }

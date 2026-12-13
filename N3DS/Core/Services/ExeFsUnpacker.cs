@@ -61,6 +61,8 @@ public static class ExeFsUnpacker
     {
         Directory.CreateDirectory(outputDir);
 
+        string boundary = Path.GetFullPath(outputDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+
         long totalBytes = result.Files.Sum(f => (long)f.Data.Length);
         long currentBytes = 0;
 
@@ -71,7 +73,10 @@ public static class ExeFsUnpacker
             ct.ThrowIfCancellationRequested();
 
             string baseName = file.Name.StartsWith('.') ? file.Name[1..] : file.Name;
-            string filePath = Path.Combine(outputDir, baseName + ".bin");
+            string filePath = Path.GetFullPath(Path.Combine(boundary, baseName + ".bin"));
+
+            if (!filePath.StartsWith(boundary, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException(Loc.S.ErrUnsafePathInArchive(file.Name));
 
             await File.WriteAllBytesAsync(filePath, file.Data, ct);
 

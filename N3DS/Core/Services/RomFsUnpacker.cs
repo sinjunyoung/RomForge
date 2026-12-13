@@ -73,12 +73,16 @@ public static class RomFsUnpacker
         long dataBase = result.DataLevel2Offset + result.RomFsHeader.DataOffset;
         long totalBytes = result.Files.Sum(f => (long)f.DataSize);
         long currentBytes = 0;
+        string boundary = Path.GetFullPath(outputDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
 
         if (totalBytes > 0) reporter?.Invoke(0, totalBytes);
 
         foreach (var file in result.Files)
         {
-            string fullPath = Path.Combine(outputDir, file.FullPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+            string fullPath = Path.GetFullPath(Path.Combine(boundary, file.FullPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar)));
+
+            if (!fullPath.StartsWith(boundary, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException(Loc.S.ErrUnsafePathInArchive(file.FullPath));
 
             Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
 
@@ -107,7 +111,7 @@ public static class RomFsUnpacker
                     int read = await ncchStream.ReadAsync(buf.AsMemory(0, toRead), ct);
 
                     if (read == 0)
-                        break;
+                        throw new EndOfStreamException(file.FullPath);
 
                     await fs.WriteAsync(buf.AsMemory(0, read), ct);
 

@@ -132,6 +132,12 @@ public static class Bps
                     throw new InvalidDataException(Loc.S.ErrBpsResultSizeMismatch);
             }
 
+            if (CalculateCrc32(target) != BitConverter.ToUInt32(patch, patch.Length - 8))
+                throw new InvalidDataException(Loc.S.ErrOutputCrc32Mismatch);
+
+            if (CalculateCrc32(patch, patch.Length - 4) != BitConverter.ToUInt32(patch, patch.Length - 4))
+                throw new InvalidDataException(Loc.S.ErrPatchCrc32Mismatch);
+
             return target;
         }
     }

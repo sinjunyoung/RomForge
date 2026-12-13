@@ -72,7 +72,15 @@ public sealed class CsoReader : IDisposable
                 IndexShift = head[21],
             };
 
-            int blockCount = (int)Math.Ceiling((double)header.UncompressedSize / header.BlockSize);
+            if (header.BlockSize == 0 || header.BlockSize > 0x1000000 || header.IndexShift > 31)
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile("CSO"));
+
+            ulong blocks = header.UncompressedSize / header.BlockSize + (header.UncompressedSize % header.BlockSize != 0 ? 1UL : 0UL);
+
+            if (blocks >= int.MaxValue / 4 || (blocks + 1) * 4 > (ulong)(buffered.Length - buffered.Position))
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile("CSO"));
+
+            int blockCount = (int)blocks;
             var indexBytes = new byte[(blockCount + 1) * 4];
             var index = new uint[blockCount + 1];
 

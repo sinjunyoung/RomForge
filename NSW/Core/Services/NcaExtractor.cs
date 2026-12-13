@@ -278,6 +278,7 @@ public sealed class NcaExtractor(KeySet keySet, Func<string, bool> shouldExtract
     public void ExtractFileSystem(IFileSystem fs, string outDir, string label, ProgressContext ctx, CancellationToken ct = default)
     {
         var buf = _copyBuffer;
+        string boundary = Path.GetFullPath(outDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
 
         foreach (var entry in fs.EnumerateEntries("/", "*", SearchOptions.RecurseSubdirectories))
         {
@@ -286,7 +287,10 @@ public sealed class NcaExtractor(KeySet keySet, Func<string, bool> shouldExtract
             if (!_shouldExtract(entry.FullPath))
                 continue;
 
-            string destPath = Path.Combine(outDir, entry.FullPath.TrimStart('/'));
+            string destPath = Path.GetFullPath(Path.Combine(boundary, entry.FullPath.TrimStart('/')));
+
+            if (!destPath.StartsWith(boundary, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException(Loc.S.ErrUnsafePathInArchive(entry.FullPath));
 
             if (entry.Type == DirectoryEntryType.Directory)
             {

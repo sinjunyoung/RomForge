@@ -101,7 +101,7 @@ public static class Pfs0Builder
                     int read = file.Stream.Read(buf, 0, toRead);
 
                     if (read <= 0)
-                        break;
+                        throw new EndOfStreamException();
 
                     outputStream.Write(buf, 0, read);
 
@@ -178,14 +178,17 @@ public static class Pfs0Builder
         hashTableStream.Position = 0;
 
         using var sha = SHA256.Create();
-        const int bufSize = 0x61A8000;
+        int bufSize = (int)Math.Min(0x61A8000UL, Math.Max(hashTableSize, 1UL));
         byte[] buf = new byte[bufSize];
         ulong ofs = 0;
 
         while (ofs < hashTableSize)
         {
-            ulong toRead = Math.Min(bufSize, hashTableSize - ofs);
+            ulong toRead = Math.Min((ulong)bufSize, hashTableSize - ofs);
             int read = hashTableStream.Read(buf, 0, (int)toRead);
+
+            if (read <= 0)
+                throw new EndOfStreamException();
 
             sha.TransformBlock(buf, 0, read, null, 0);
 

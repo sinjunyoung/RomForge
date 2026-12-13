@@ -51,6 +51,9 @@ public static class Ups
 
                     long skip = ReadVli(pPat, ref pos, patchEnd);
 
+                    if (skip < 0 || skip > long.MaxValue - outOffset - 1)
+                        throw new InvalidDataException(Loc.S.ErrPatchCorruptedDataTruncated("UPS"));
+
                     outOffset += skip;
 
                     while (pos < patchEnd)
@@ -62,7 +65,7 @@ public static class Ups
                         if (b == 0)
                             break;
 
-                        if (outOffset < outputSize)
+                        if ((ulong)outOffset < (ulong)outputSize)
                             pOut[outOffset] ^= b;
 
                         outOffset++;
@@ -104,6 +107,9 @@ public static class Ups
 
             if ((b & 0x80) != 0)
                 break;
+
+            if (shift > (long.MaxValue >> 7))
+                throw new InvalidDataException(Loc.S.ErrPatchCorruptedDataTruncated("UPS"));
 
             shift <<= 7;
             value += shift;

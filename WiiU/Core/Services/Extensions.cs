@@ -1,4 +1,6 @@
-﻿namespace WiiU.Core.Services;
+﻿using Common.Localization;
+
+namespace WiiU.Core.Services;
 
 public static class Extensions
 {
@@ -14,12 +16,16 @@ public static class Extensions
 
         var progress = new ByteProgress(total, onProgress);
         var buffer = new byte[BufferSize];
+        string boundary = Path.GetFullPath(destinationFolder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
 
         foreach (string path in paths)
         {
             ct.ThrowIfCancellationRequested();
 
-            string destPath = Path.Combine(destinationFolder, path.Replace('/', Path.DirectorySeparatorChar));
+            string destPath = Path.GetFullPath(Path.Combine(boundary, path.Replace('/', Path.DirectorySeparatorChar)));
+
+            if (!destPath.StartsWith(boundary, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException(Loc.S.ErrUnsafePathInDisc(path));
 
             Directory.CreateDirectory(Path.GetDirectoryName(destPath)!);
             progress.Advance(0, path);

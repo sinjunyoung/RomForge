@@ -101,6 +101,9 @@ public static class PkgDecryptor
             long dataOffset = (long)BinaryPrimitives.ReadUInt64BigEndian(item.AsSpan(8));
             long dataSize = (long)BinaryPrimitives.ReadUInt64BigEndian(item.AsSpan(16));
             byte flags = item[27];
+            if (nameSize > pkgStream.Length)
+                throw new InvalidDataException(Loc.S.ErrNotFormatFile("PKG"));
+
             var nameBytes = new byte[nameSize];
 
             pkgStream.Seek(header.EncOffset + nameOffset, SeekOrigin.Begin);
@@ -125,6 +128,9 @@ public static class PkgDecryptor
 
     public static byte[] DecryptItemData(Stream pkgStream, PkgHeader header, Aes128Ctr ctr, PkgItem item)
     {
+        if (item.DataSize < 0 || item.DataSize > pkgStream.Length)
+            throw new InvalidDataException(Loc.S.ErrNotFormatFile("PKG"));
+
         var data = new byte[item.DataSize];
 
         pkgStream.Seek(header.EncOffset + item.DataOffset, SeekOrigin.Begin);

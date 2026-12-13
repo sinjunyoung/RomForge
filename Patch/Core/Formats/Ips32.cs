@@ -67,6 +67,9 @@ public static class Ips32
 
                     pos += 3;
 
+                    if (offset + rleCount > Array.MaxLength)
+                        throw new InvalidDataException(Loc.S.ErrPatchRecordOutOfSource(offset, rleCount, rom.Length));
+
                     EnsureCapacity(ref result, (int)(offset + rleCount));
 
                     if (offset + rleCount > actualFinalSize)
@@ -80,6 +83,9 @@ public static class Ips32
                 {
                     if (pos + size > ips.Length)
                         throw new InvalidDataException(Loc.S.ErrPatchCorruptedDataTruncated("IPS32"));
+
+                    if (offset + size > Array.MaxLength)
+                        throw new InvalidDataException(Loc.S.ErrPatchRecordOutOfSource(offset, size, rom.Length));
 
                     EnsureCapacity(ref result, (int)(offset + size));
 

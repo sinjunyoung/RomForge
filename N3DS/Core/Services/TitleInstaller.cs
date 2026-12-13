@@ -122,7 +122,7 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
                 await using var savFile = File.Create(savOutPath);
 
                 await savFile.WriteAsync(encZeros, ct);
-                await savFile.WriteAsync(new byte[tmd.SaveSize - 0x20], ct);
+                await savFile.WriteAsync(new byte[Math.Max(0L, (long)tmd.SaveSize - 0x20)], ct);
             }
         }
 
@@ -283,7 +283,7 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
                 existingBackups.RemoveAt(0);
             }
 
-            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
             string backupPath = $"{dbPath}.{timestamp}.bak";
 
             Log(Loc.S.LogCreatingTitleDbBackup(backupPath));

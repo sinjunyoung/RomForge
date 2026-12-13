@@ -11,7 +11,7 @@ public static partial class NameBuilder
     public static string FileNameBuild(string suffix, string krName, string enName, string titleId, string displayVersion, uint titleVersion, int dlcCount, ContainerFormat format = ContainerFormat.Nsp)
     {
         string namePart = BuildNamePart(krName, enName);
-        string cleanVersion = NormalizeVersion(displayVersion);
+        string cleanVersion = SafeVersion(displayVersion);
         bool hasUpdate = cleanVersion != "1.0.0";
         string tagPart = BuildTagPart(true, hasUpdate, dlcCount);
         string infoPart = $"[{titleId.ToUpper()}] {tagPart} [v{cleanVersion}] [v{titleVersion}]";
@@ -23,7 +23,7 @@ public static partial class NameBuilder
     public static string FileNameBuild(string suffix, string krName, string enName, string titleId, string displayVersion, uint titleVersion, int dlcCount, bool hasBase, bool hasUpdate, ContainerFormat format = ContainerFormat.Nsp)
     {
         string namePart = BuildNamePart(krName, enName);
-        string cleanVersion = NormalizeVersion(displayVersion);
+        string cleanVersion = SafeVersion(displayVersion);
         string tagPart = BuildTagPart(hasBase, hasUpdate, dlcCount);
         string infoPart = $"[{titleId.ToUpper()}] {tagPart} [v{cleanVersion}] [v{titleVersion}]";
         string baseName = ComposeBaseName(namePart, infoPart);
@@ -34,7 +34,7 @@ public static partial class NameBuilder
     public static string DisplayNameBuild(string enName, string titleId, string displayVersion, int dlcCount, ContainerFormat format = ContainerFormat.Nsp)
     {
         string namePart = BuildNamePart(string.Empty, enName);
-        string cleanVersion = NormalizeVersion(displayVersion);
+        string cleanVersion = SafeVersion(displayVersion);
         bool hasUpdate = cleanVersion != "1.0.0";
         string tagPart = BuildTagPart(true, hasUpdate, dlcCount);
         string infoPart = $"[{titleId.ToUpper()}] {tagPart} [v{cleanVersion}]";
@@ -45,7 +45,7 @@ public static partial class NameBuilder
     public static string DisplayNameBuild(string enName, string titleId, string displayVersion, int dlcCount, bool hasBase, bool hasUpdate, ContainerFormat format = ContainerFormat.Nsp)
     {
         string namePart = BuildNamePart(string.Empty, enName);
-        string cleanVersion = NormalizeVersion(displayVersion);
+        string cleanVersion = SafeVersion(displayVersion);
         string tagPart = BuildTagPart(hasBase, hasUpdate, dlcCount);
         string infoPart = $"[{titleId.ToUpper()}] {tagPart} [v{cleanVersion}]";
         string baseName = ComposeBaseName(namePart, infoPart);
@@ -55,7 +55,7 @@ public static partial class NameBuilder
     public static string DisplayNameBuild(string enName, string titleId, string displayVersion)
     {
         string namePart = BuildNamePart(string.Empty, enName);
-        string cleanVersion = NormalizeVersion(displayVersion);
+        string cleanVersion = SafeVersion(displayVersion);
         string infoPart = $"[{titleId.ToUpper()}] [v{cleanVersion}]";
         string baseName = ComposeBaseName(namePart, infoPart);
         return $"{baseName}.nsp";
@@ -64,7 +64,7 @@ public static partial class NameBuilder
     public static string SplitFileNameBuild(string krName, string enName, string titleId, string displayVersion, string typeTag, ContainerFormat format = ContainerFormat.Nsp)
     {
         string namePart = BuildNamePart(krName, enName);
-        string cleanVersion = typeTag != "DLC" ? $" [v{NormalizeVersion(displayVersion)}]" : string.Empty;
+        string cleanVersion = typeTag != "DLC" ? $" [v{SafeVersion(displayVersion)}]" : string.Empty;
         string infoPart = $"[{titleId.ToUpper()}] ({typeTag}){cleanVersion}";
         string baseName = ComposeBaseName(namePart, infoPart);
         return $"{baseName}.{GetExtension(format)}";
@@ -73,7 +73,7 @@ public static partial class NameBuilder
     public static string CompressDisplayNameBuild(string? krName, string titleId, string displayVersion)
     {
         string namePart = BuildNamePart(krName ?? string.Empty, string.Empty);
-        string cleanVersion = NormalizeVersion(displayVersion);
+        string cleanVersion = SafeVersion(displayVersion);
         string infoPart = $"[{titleId.ToUpper()}] [v{cleanVersion}]";
         return ComposeBaseName(namePart, infoPart);
     }
@@ -123,6 +123,13 @@ public static partial class NameBuilder
         ContainerFormat.Xcz => "xcz",
         _ => throw new ArgumentOutOfRangeException(nameof(format), format, null)
     };
+
+    private static string SafeVersion(string version)
+    {
+        string clean = Common.Services.Utils.SafeFileName(NormalizeVersion(version));
+
+        return clean.Length == 0 ? "1.0.0" : clean;
+    }
 
     public static string NormalizeVersion(string version)
     {

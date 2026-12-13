@@ -315,10 +315,17 @@ public class AppConfig : ViewModelBase
         }
         catch
         {
+            try
+            {
+                File.Copy(DefaultFilePath, DefaultFilePath + ".bak", overwrite: true);
+            }
+            catch { }
+
             Save();
         }
 
         SubscribeToChanges();
+
         return this;
     }
 
@@ -345,5 +352,15 @@ public class AppConfig : ViewModelBase
         KeyFileService.Apply(KeyFiles);
     }
 
-    public void Save() => File.WriteAllText(DefaultFilePath, JsonSerializer.Serialize(this, JsonOptions));
+    public void Save()
+    {
+        try
+        {
+            string tempPath = DefaultFilePath + ".tmp";
+
+            File.WriteAllText(tempPath, JsonSerializer.Serialize(this, JsonOptions));
+            File.Move(tempPath, DefaultFilePath, overwrite: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
 }

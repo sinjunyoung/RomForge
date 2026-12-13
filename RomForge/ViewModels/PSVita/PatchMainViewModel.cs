@@ -205,7 +205,7 @@ public class PatchMainViewModel : ProgressToolTabViewModel
 
         try
         {
-            var items = PatchCatalogReader.Read(CatalogPath);
+            var items = PatchCatalogReader.Read(CatalogPath).Where(item => item.Enabled).ToList();
 
             foreach (var item in items)
                 Rows.Add(new PatchRowViewModel(item, NotifyCheckedChanged));
