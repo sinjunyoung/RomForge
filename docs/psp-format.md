@@ -7,7 +7,7 @@
 <span class="ok">키파일 <b>필요 없음</b></span>
 </div>
 
-<div class="shot"><img alt="PSP 포맷 변환 화면" src="https://github.com/user-attachments/assets/4621afed-7f8f-4f82-b0e9-abc30c0af0c9"></div>
+<div class="shot"><img alt="PSP 포맷 변환 화면" src="https://github.com/user-attachments/assets/edd4ae58-374a-4df3-827c-8aa629dcb341"></div>
 
 ## 사용 순서
 
