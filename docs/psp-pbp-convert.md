@@ -8,7 +8,8 @@
 <span class="ok">키파일 <b>필요 없음</b></span>
 </div>
 
-<div class="shot"><img alt="PBP 패킹 화면" src="https://github.com/user-attachments/assets/48a57787-0a35-4031-ad2b-17ccce2ffc48"></div>
+<div class="shot"><img alt="PBP 패킹 화면" src="https://github.com/user-attachments/assets/062d1898-3ddb-4328-a635-9d99732995db"></div>
+<div class="shot"><img alt="PBP 패킹 화면" src="https://github.com/user-attachments/assets/3c0899fd-c5ae-4944-ae97-b27f15cc8944"></div>
 
 ## 사용 순서
 

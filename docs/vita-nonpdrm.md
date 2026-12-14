@@ -8,6 +8,8 @@
 <span class="key">키 <b>work.bin · rif · zRIF</b></span>
 </div>
 
+<div class="shot"><img alt="PS Vita NoNpDrm 변환" src="https://github.com/user-attachments/assets/dba1413a-99d2-4a78-b9ff-8cffa0b1672d"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>

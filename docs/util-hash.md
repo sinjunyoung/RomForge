@@ -7,6 +7,9 @@
 <span>방식 <b>CRC32 · MD5 · SHA-1 · SHA-256 · BLAKE3</b></span>
 </div>
 
+<div class="shot"><img alt="유틸 해시 계산 화면" src="https://github.com/user-attachments/assets/256f48db-5436-4264-8809-384fa4292536"></div>
+
+
 ## 사용 순서
 
 <div class="steps" markdown>

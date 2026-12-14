@@ -8,6 +8,8 @@
 <span class="key">키 <b>PKG는 work.bin · rif · zRIF</b></span>
 </div>
 
+<div class="shot"><img alt="PS Vita 복호화" src="https://github.com/user-attachments/assets/8d8782b2-a2f1-4ee5-aa0f-5599e47516d5"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>

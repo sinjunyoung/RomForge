@@ -9,6 +9,8 @@
 <span class="key">키 <b>PKG는 work.bin · rif · zRIF</b></span>
 </div>
 
+<div class="shot"><img alt="PS Vita 리팩" src="https://github.com/user-attachments/assets/b027e4f6-3cdf-4a6d-af8e-823588922582"></div>
+
 ## 사용 순서
 
 <div class="steps" markdown>
