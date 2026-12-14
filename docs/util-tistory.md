@@ -2,7 +2,7 @@
 
 <p class="lead">티스토리 글 주소를 넣으면 첨부파일을 찾아 한꺼번에 받습니다. 여러 조각으로 나뉜 분할 압축도 받은 뒤 알아서 풀어 줍니다.</p>
 
-<div class="shot"><img alt="티스토리 다운로더 화면" src="https://github.com/user-attachments/assets/1d359db2-8cad-4a8e-b04c-e71b068e719e"></div>
+<div class="shot"><img alt="티스토리 다운로더 화면" src="https://github.com/user-attachments/assets/8a6652b0-3ab2-4b03-9767-5507f2e2a233"></div>
 
 ## 사용 순서
 
