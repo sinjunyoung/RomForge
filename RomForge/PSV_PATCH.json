@@ -1570,6 +1570,23 @@
       "links": [
         { "url": "https://github.com/sizz1214-lang/VITA/releases/download/PCSG00122/PCSG00122.zip" }
       ]
+    },
+    {
+      "titleId": "PCSG00451",
+      "region": "JP",
+      "name": "하나야마타 요사코이 LIVE!",
+      "version": "1.0",
+      "requiredUpdateVersion": "1.01",
+      "user": "TuNE",
+      "releaseLink": "https://mtune.pe.kr/1046",
+      "date": "2026-12-13",
+      "patchType": "Patch",
+      "installType": "All",
+      "enabled": true,
+      "linkMode": "Individual",
+      "links": [
+        { "url": "https://drive.google.com/drive/folders/1Gks-xFA7yBchUMO-XTAzrpG3zf3k1BKl?usp=drive_link" }
+      ]
     }
   ]
 }
