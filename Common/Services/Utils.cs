@@ -1,4 +1,5 @@
-﻿using System.Buffers;
+﻿using Common.Localization;
+using System.Buffers;
 using System.Diagnostics;
 
 namespace Common.Services;
@@ -106,6 +107,9 @@ public static class Utils
 
                 remaining -= read;
             }
+
+            if (remaining > 0)
+                throw new EndOfStreamException(Loc.S.ErrUnexpectedEndOfRead);
         }
         finally
         {

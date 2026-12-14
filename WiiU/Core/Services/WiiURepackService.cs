@@ -73,7 +73,9 @@ public sealed class WiiURepackService
 
                     string label = $"{titleFolder}/{path}";
 
-                    writer.StartNewFile(label);
+                    if (!writer.StartNewFile(label))
+                        throw new InvalidDataException($"Could not add \"{label}\" to the .wua: a file or folder with the same name (case-insensitive) already exists.");
+
                     progress.Advance(0, label);
 
                     using Stream srcStream = OpenEntry(path, source, patch, log, ct);

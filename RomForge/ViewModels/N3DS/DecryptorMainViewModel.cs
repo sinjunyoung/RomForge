@@ -363,7 +363,7 @@ public class DecryptorMainViewModel : ToolTabViewModel
                         int bytesRead = await contentStream.ReadAsync(buf.AsMemory(0, toRead), ct);
 
                         if (bytesRead == 0)
-                            break;
+                            throw new EndOfStreamException(Loc.S.ErrUnexpectedEndOfRead);
 
                         await outputStream.WriteAsync(buf.AsMemory(0, bytesRead), ct);
 

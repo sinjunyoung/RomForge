@@ -448,7 +448,7 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
                 int read = await input.ReadAsync(buf.AsMemory(0, toRead), ct);
 
                 if (read == 0)
-                    break;
+                    throw new EndOfStreamException(Loc.S.ErrUnexpectedEndOfRead);
 
                 sha.AppendData(buf, 0, read);
 

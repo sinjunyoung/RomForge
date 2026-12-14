@@ -210,6 +210,9 @@ public static class Ps3PkgBuilder
             uint id = BinaryPrimitives.ReadUInt32BigEndian(result.AsSpan(position));
             int size = (int)BinaryPrimitives.ReadUInt32BigEndian(result.AsSpan(position + 4));
 
+            if (size < 0)
+                break;
+
             if (id == PackageSizePacket && size == PackageSizeLength)
                 BinaryPrimitives.WriteUInt64BigEndian(result.AsSpan(position + PacketHeaderSize), (ulong)dataSize);
 

@@ -202,7 +202,7 @@ public static class RomfsBuilder
                     int read = fin.Read(buf.AsSpan(0, toRead));
 
                     if (read <= 0)
-                        break;
+                        throw new EndOfStreamException(Loc.S.ErrUnexpectedEndOfRead);
 
                     fout.Write(buf.AsSpan(0, read));
 

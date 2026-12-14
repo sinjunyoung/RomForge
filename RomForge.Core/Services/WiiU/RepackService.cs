@@ -192,7 +192,7 @@ public sealed class RepackService()
 
             if (patch is not null && patch.Plan.IsPatched(relPath))
             {
-                byte[] patchedData = patch.ApplyPatches(relPath, () => capturedSource.OpenRead(capturedRelPath), capturedSource.GetFileSize(capturedRelPath), log, CancellationToken.None);
+                byte[] patchedData = patch.ApplyPatches(relPath, () => capturedSource.OpenRead(capturedRelPath), capturedSource.GetFileSize(capturedRelPath), log, ct);
                 result.Add(new WupFileEntry(relPath, () => new MemoryStream(patchedData, writable: false), patchedData.Length));
                 continue;
             }

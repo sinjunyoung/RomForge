@@ -298,6 +298,15 @@ public sealed class WupTitleSource : ITitleSource
             _hashedStreams[clusterIndex] = stream;
         }
 
+        if (size > 0)
+        {
+            long lastOffset = offset + size - 1;
+            long requiredLength = lastOffset / HashedDataSize * HashedBlockSize + HashedHeaderSize + lastOffset % HashedDataSize + 1;
+
+            if (stream.Length < requiredLength)
+                throw new InvalidDataException(Loc.S.ErrContentReadOutOfRange(clusterIndex));
+        }
+
         int totalRead = 0;
 
         while (totalRead < size)
@@ -340,7 +349,10 @@ public sealed class WupTitleSource : ITitleSource
         var iv = h0.AsSpan(0, 16).ToArray();
 
         if (h0Index == 0)
+        {
+            iv[0] ^= (byte)(contentIndex >> 8);
             iv[1] ^= (byte)contentIndex;
+        }
 
         var dataPart = block.AsSpan(HashedHeaderSize, HashedDataSize).ToArray();
         int dataAvailable = Math.Max(0, got - HashedHeaderSize);
