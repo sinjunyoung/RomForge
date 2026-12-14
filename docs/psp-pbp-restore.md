@@ -8,7 +8,7 @@
 <span class="ok">키파일 <b>필요 없음</b></span>
 </div>
 
-<div class="shot"><img alt="PBP 언팩 화면" src="https://github.com/user-attachments/assets/d4f60b6c-2511-4be8-a328-27c2b39d1367"></div>
+<div class="shot"><img alt="PBP 언팩 화면" src="https://github.com/user-attachments/assets/57014200-333b-4598-a6eb-7527dd150f2e"></div>
 
 ## 사용 순서
 
