@@ -370,7 +370,20 @@ public abstract class FileBrowserViewModelBase : ProgressToolTabViewModel
         if (folder is null)
             return;
 
-        await SaveAsync(BrowserFileSaver.PlanFolder(files, basePrefix, folder), folder);
+        List<(BrowserFile File, string Destination)> jobs;
+
+        try
+        {
+            jobs = BrowserFileSaver.PlanFolder(files, basePrefix, folder);
+        }
+        catch (InvalidDataException ex)
+        {
+            AppendLog(ex.Message, LogLevel.Error);
+            await SoundPlayer.PlayErrorAsync();
+            return;
+        }
+
+        await SaveAsync(jobs, folder);
     }
 
     private static string? BrowseFolder()

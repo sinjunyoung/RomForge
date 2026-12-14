@@ -26,50 +26,69 @@ public static class BinCueWriter
             baseName += "_";
         }
 
+        foreach (var track in image.Tracks)
+        {
+            if (track.SourceSectorSize < OutputSectorSize)
+                throw new InvalidDataException(Loc.S.ErrSectorSizeTooSmall(track.SourceSectorSize, track.DataType));
+        }
+
         var binFileName = Path.GetFileName(binPath);
         var totalSectors = image.Tracks.Sum(t => (long)t.TotalSectors);
         long sectorsDone = 0;
         var cueEntry = new CueFileEntry { FileName = binFileName, FileType = "BINARY", Tracks = [] };
         long currentFrame = 0;
 
-        await using (var outStream = new FileStream(binPath, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20))
+        try
         {
-            foreach (var track in image.Tracks)
+            await using (var outStream = new FileStream(binPath, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20))
             {
-                ct.ThrowIfCancellationRequested();
-
-                await using var src = track.OpenSectorStream();
-
-                await SectorStreamCopier.CopySectorsAsync(src, outStream, track.TotalSectors, track.SourceSectorSize, OutputSectorSize,
-                    count =>
-                    {
-                        sectorsDone += count;
-
-                        progress?.Report(new ProgressInfo((int)(totalSectors > 0 ? sectorsDone * 100 / totalSectors : 100), Loc.S.ProgressConvertingBinCue, outputBaseName, string.Empty, string.Empty));
-                    },
-                    ct);
-
-                var indexes = new List<CueIndex>();
-
-                if (track.PregapSectors > 0)
-                    indexes.Add(new CueIndex { Number = 0, Position = FramesToPosition(currentFrame) });
-
-                indexes.Add(new CueIndex { Number = 1, Position = FramesToPosition(currentFrame + track.PregapSectors) });
-
-                cueEntry.Tracks.Add(new CueTrack
+                foreach (var track in image.Tracks)
                 {
-                    Number = track.Number,
-                    DataType = track.DataType,
-                    Indexes = indexes
-                });
+                    ct.ThrowIfCancellationRequested();
 
-                currentFrame += track.TotalSectors;
+                    await using var src = track.OpenSectorStream();
+
+                    await SectorStreamCopier.CopySectorsAsync(src, outStream, track.TotalSectors, track.SourceSectorSize, OutputSectorSize,
+                        count =>
+                        {
+                            sectorsDone += count;
+
+                            progress?.Report(new ProgressInfo((int)(totalSectors > 0 ? sectorsDone * 100 / totalSectors : 100), Loc.S.ProgressConvertingBinCue, outputBaseName, string.Empty, string.Empty));
+                        },
+                        ct);
+
+                    var indexes = new List<CueIndex>();
+
+                    if (track.PregapSectors > 0)
+                        indexes.Add(new CueIndex { Number = 0, Position = FramesToPosition(currentFrame) });
+
+                    indexes.Add(new CueIndex { Number = 1, Position = FramesToPosition(currentFrame + track.PregapSectors) });
+
+                    cueEntry.Tracks.Add(new CueTrack
+                    {
+                        Number = track.Number,
+                        DataType = track.DataType,
+                        Indexes = indexes
+                    });
+
+                    currentFrame += track.TotalSectors;
+                }
             }
+
+            var cueFile = new CueFile { FilePath = cuePath, Entries = [cueEntry] };
+
+            CueFileWriter.Write(cueFile, cuePath);
         }
+        catch
+        {
+            if (File.Exists(binPath))
+                File.Delete(binPath);
 
-        var cueFile = new CueFile { FilePath = cuePath, Entries = [cueEntry] };
+            if (File.Exists(cuePath))
+                File.Delete(cuePath);
 
-        CueFileWriter.Write(cueFile, cuePath);
+            throw;
+        }
 
         return cuePath;
     }

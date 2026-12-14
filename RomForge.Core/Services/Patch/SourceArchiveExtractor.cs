@@ -494,6 +494,7 @@ public static partial class SourceArchiveExtractor
             var report = reporter.CreateAction();
             var result = new Dictionary<string, string>();
             byte[] buffer = new byte[81920];
+            string boundary = Path.GetFullPath(extractDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
 
             foreach (var key in keys)
             {
@@ -501,7 +502,11 @@ public static partial class SourceArchiveExtractor
 
                 var entry = _byKey[key];
                 string relativePath = key.Replace('/', Path.DirectorySeparatorChar).Replace('\\', Path.DirectorySeparatorChar);
-                string destPath = Path.Combine(extractDir, relativePath);
+                string destPath = Path.GetFullPath(Path.Combine(extractDir, relativePath));
+
+                if (!destPath.StartsWith(boundary, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException(Loc.S.ErrUnsafePathInArchive(key));
+
                 string? destDir = Path.GetDirectoryName(destPath);
 
                 if (!string.IsNullOrEmpty(destDir))

@@ -69,8 +69,14 @@ public class TitleDbRebuilder(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScann
         string dbsDir = Path.Combine(scanner.Id1Path, "dbs");
 
         Directory.CreateDirectory(dbsDir);
+
+        string titleDbPath = Path.Combine(dbsDir, "title.db");
+
+        if (File.Exists(titleDbPath))
+            File.Copy(titleDbPath, $"{titleDbPath}.{DateTime.Now:yyyyMMdd_HHmmss_fff}.bak", overwrite: false);
+
         WriteFile(Path.Combine(dbsDir, "import.db"), sdCrypto.Encrypt("/dbs/import.db", CreateCleanDb(DbType.SdImport)));
-        WriteFile(Path.Combine(dbsDir, "title.db"), sdCrypto.Encrypt("/dbs/title.db", titleDb));
+        WriteFile(titleDbPath, sdCrypto.Encrypt("/dbs/title.db", titleDb));
 
         return (entries.Count, skipped);
     }

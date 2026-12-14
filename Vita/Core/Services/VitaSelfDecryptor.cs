@@ -327,7 +327,7 @@ internal static class VitaSelfDecryptor
 
             z.CopyTo(output);
         }
-        catch (InvalidDataException) { }
+        catch (InvalidDataException) when (output.Length > 0) { }
 
         return output.ToArray();
     }

@@ -36,7 +36,7 @@ public static class NspPatchApplier
 
             try
             {
-                matchedCount += ApplyIndex(PatchIndex.FromArchive(archive), exefsTarget, romfsTarget, progress, log, Loc.S.LabelKoreanPatch);
+                matchedCount += ApplyIndex(PatchIndex.FromArchive(archive), exefsTarget, romfsTarget, progress, log, Loc.S.LabelKoreanPatch, ct);
                 matchedCount += NspExefsPatchApplier.ApplyArchiveExefsPatches(archive, exefsStore, progress, log);
             }
             finally
@@ -47,7 +47,7 @@ public static class NspPatchApplier
         }
         else if (Directory.Exists(patchPath))
         {
-            matchedCount += ApplyIndex(PatchIndex.FromFolder(patchPath), exefsTarget, romfsTarget, progress, log, Loc.S.LabelKoreanPatch);
+            matchedCount += ApplyIndex(PatchIndex.FromFolder(patchPath), exefsTarget, romfsTarget, progress, log, Loc.S.LabelKoreanPatch, ct);
             matchedCount += NspExefsPatchApplier.ApplyFolderExefsPatches(patchPath, exefsStore, progress, log, ct);
         }
 
@@ -111,7 +111,7 @@ public static class NspPatchApplier
 
             try
             {
-                matchedCount += ApplyIndex(PatchIndex.FromArchive(archive), null, romfsTarget, progress, log, label);
+                matchedCount += ApplyIndex(PatchIndex.FromArchive(archive), null, romfsTarget, progress, log, label, ct);
             }
             finally
             {
@@ -124,7 +124,7 @@ public static class NspPatchApplier
             if (!Directory.Exists(patchPath))
                 return;
 
-            matchedCount += ApplyIndex(PatchIndex.FromFolder(patchPath), null, romfsTarget, progress, log, label);
+            matchedCount += ApplyIndex(PatchIndex.FromFolder(patchPath), null, romfsTarget, progress, log, label, ct);
         }
 
         if (matchedCount == 0)
@@ -143,7 +143,7 @@ public static class NspPatchApplier
 
     private static DiskPatchTarget? DiskTarget(string directory) => directory.Length > 0 && Directory.Exists(directory) ? new DiskPatchTarget(directory) : null;
 
-    private static int ApplyIndex(PatchFileIndex index, IPatchTarget? exefsTarget, IPatchTarget? romfsTarget, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string label)
+    private static int ApplyIndex(PatchFileIndex index, IPatchTarget? exefsTarget, IPatchTarget? romfsTarget, IProgress<ProgressInfo> progress, Action<string, LogLevel> log, string label, CancellationToken ct)
     {
         var targetsByPrefix = new Dictionary<string, IPatchTarget>(StringComparer.OrdinalIgnoreCase);
 
@@ -176,6 +176,8 @@ public static class NspPatchApplier
 
         foreach (var (key, file) in plan.Overwrites.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase))
         {
+            ct.ThrowIfCancellationRequested();
+
             var resolved = Resolve(key);
 
             if (resolved == null)
@@ -205,6 +207,8 @@ public static class NspPatchApplier
 
         foreach (string key in plan.PatchedPaths.OrderBy(k => k, StringComparer.OrdinalIgnoreCase))
         {
+            ct.ThrowIfCancellationRequested();
+
             var resolved = Resolve(key);
 
             if (resolved == null)
@@ -212,7 +216,7 @@ public static class NspPatchApplier
 
             foreach (var patch in plan.GetPatches(key))
             {
-                bool ok = resolved.Value.Target.PatchAsync(resolved.Value.Relative, patch, key, progress, log, CancellationToken.None).GetAwaiter().GetResult();
+                bool ok = resolved.Value.Target.PatchAsync(resolved.Value.Relative, patch, key, progress, log, ct).GetAwaiter().GetResult();
 
                 if (ok)
                 {

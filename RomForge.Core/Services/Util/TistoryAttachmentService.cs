@@ -21,6 +21,7 @@ public static partial class TistoryAttachmentService
     private const string UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
     private const string TargetDivXPath = "//div[contains(@class, 'tt_article_useless_p_margin') and contains(@class, 'contents_style')]";
     private const int TimeoutSeconds = 30;
+    private const string PartExtension = ".part";
 
     private static readonly HashSet<string> AttachmentExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -229,21 +230,44 @@ public static partial class TistoryAttachmentService
         fileName = SanitizeFileName(fileName);
 
         var filePath = GetUniquePath(Path.Combine(saveDir, fileName));
+        var partPath = filePath + PartExtension;
         var totalBytes = response.Content.Headers.ContentLength ?? -1;
-        await using var httpStream = await response.Content.ReadAsStreamAsync(ct);
-        await using var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None);
-        var buffer = new byte[81920];
         long readTotal = 0;
-        int read;
 
-        while ((read = await httpStream.ReadAsync(buffer, ct)) > 0)
+        try
         {
-            await fileStream.WriteAsync(buffer.AsMemory(0, read), ct);
+            await using (var httpStream = await response.Content.ReadAsStreamAsync(ct))
+            await using (var fileStream = new FileStream(partPath, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                var buffer = new byte[81920];
+                int read;
 
-            readTotal += read;
+                while ((read = await httpStream.ReadAsync(buffer, ct)) > 0)
+                {
+                    await fileStream.WriteAsync(buffer.AsMemory(0, read), ct);
 
-            if (totalBytes > 0)
-                progress?.Report((int)(readTotal * 100 / totalBytes));
+                    readTotal += read;
+
+                    if (totalBytes > 0)
+                        progress?.Report((int)(readTotal * 100 / totalBytes));
+                }
+            }
+
+            if (totalBytes > 0 && readTotal != totalBytes)
+                throw new IOException(Loc.S.ErrDownloadIncomplete(readTotal, totalBytes));
+
+            File.Move(partPath, filePath);
+        }
+        catch
+        {
+            try
+            {
+                if (File.Exists(partPath))
+                    File.Delete(partPath);
+            }
+            catch { }
+
+            throw;
         }
 
         progress?.Report(100);
@@ -284,7 +308,7 @@ public static partial class TistoryAttachmentService
 
     private static string GetUniquePath(string filePath)
     {
-        if (!File.Exists(filePath))
+        if (!File.Exists(filePath) && !File.Exists(filePath + PartExtension))
             return filePath;
 
         var dir = Path.GetDirectoryName(filePath) ?? string.Empty;
@@ -298,7 +322,7 @@ public static partial class TistoryAttachmentService
             candidate = Path.Combine(dir, $"{name} ({index}){ext}");
             index++;
         }
-        while (File.Exists(candidate));
+        while (File.Exists(candidate) || File.Exists(candidate + PartExtension));
 
         return candidate;
     }
