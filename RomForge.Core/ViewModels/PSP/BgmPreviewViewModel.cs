@@ -17,6 +17,7 @@ public class BgmPreviewViewModel : ViewModelBase
     private WaveOut? _waveOut;
     private WaveStream? _waveStream;
     private bool _isSeeking;
+    private double _positionSeconds;
 
     public ICommand TogglePlayCommand { get; }
 
@@ -36,24 +37,27 @@ public class BgmPreviewViewModel : ViewModelBase
 
     public double PositionSeconds
     {
-        get;
+        get => _positionSeconds;
         set
         {
-            value = Math.Clamp(value, 0, DurationSeconds);
+            var clamped = Math.Clamp(value, 0, DurationSeconds);
 
-            if (Math.Abs(value - field) < 0.001)
+            if (Math.Abs(clamped - _positionSeconds) < 0.001)
                 return;
 
-            SetPosition(value);
+            if (SetProperty(ref _positionSeconds, clamped))
+            {
+                OnPropertyChanged(nameof(PositionText));
 
-            if (!_isSeeking)
-                Seek(value);
+                if (!_isSeeking)
+                    Seek(clamped);
+            }
         }
     }
 
     public string PositionText => FormatTime(PositionSeconds);
 
-    public string DurationText => FormatTime(PositionSeconds);
+    public string DurationText => FormatTime(DurationSeconds);
 
     public BgmPreviewViewModel(Action<string, LogLevel> log)
     {
@@ -87,7 +91,7 @@ public class BgmPreviewViewModel : ViewModelBase
     public void Stop()
     {
         Release();
-        SetPosition(0);
+        SetPositionFromPlayer(0);
     }
 
     public void BeginSeek() => _isSeeking = true;
@@ -177,15 +181,18 @@ public class BgmPreviewViewModel : ViewModelBase
         if (_isSeeking || _waveStream == null)
             return;
 
-        SetPosition(_waveStream.CurrentTime.TotalSeconds);
+        SetPositionFromPlayer(_waveStream.CurrentTime.TotalSeconds);
     }
 
-    private void SetPosition(double seconds)
+    private void SetPositionFromPlayer(double seconds)
     {
-        PositionSeconds = Math.Clamp(seconds, 0, PositionSeconds);
+        var clamped = Math.Clamp(seconds, 0, DurationSeconds);
 
-        OnPropertyChanged(nameof(PositionSeconds));
-        OnPropertyChanged(nameof(PositionText));
+        if (Math.Abs(clamped - _positionSeconds) < 0.001)
+            return;
+
+        if (SetProperty(ref _positionSeconds, clamped, nameof(PositionSeconds)))
+            OnPropertyChanged(nameof(PositionText));
     }
 
     private void OnPlaybackStopped(object? sender, StoppedEventArgs e)
@@ -197,7 +204,7 @@ public class BgmPreviewViewModel : ViewModelBase
             _log(Loc.S.LogPreviewPlaybackError(e.Exception.Message), LogLevel.Error);
 
         Release();
-        SetPosition(0);
+        SetPositionFromPlayer(0);
     }
 
     private void Release()
