@@ -224,7 +224,7 @@ public class CueMainViewModel : BatchToolTabViewModel
             sb.AppendLine($"  TRACK 01 {trackMode}");
             sb.AppendLine("    INDEX 01 00:00:00");
             ct.ThrowIfCancellationRequested();
-            File.WriteAllText(targetCuePath, sb.ToString(), Encoding.UTF8);
+            File.WriteAllText(targetCuePath, sb.ToString(), new UTF8Encoding(false));
             AppendLog(Loc.S.LogCueCreated(item.TargetName));
 
             return true;

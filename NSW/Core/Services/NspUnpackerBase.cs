@@ -34,6 +34,7 @@ public abstract class NspUnpackerBase(KeySet keySet)
         var partitions = new List<IFileSystem>();
         var collector = new NcaCollector(_keySet);
         UnpackResult? streamResult = null;
+        UnpackResult? partialResult = null;
 
         try
         {
@@ -72,6 +73,9 @@ public abstract class NspUnpackerBase(KeySet keySet)
             progCtx.Reporter = new ProgressReporter(string.Empty, string.Empty, progCtx.TotalSize, progress);
 
             var result = BuildBaseResult(ncas);
+
+            partialResult = result;
+
             var allOffsets = ncas.BaseProgs.Keys
                 .Union(ncas.UpdateProgs.Keys)
                 .OrderBy(k => k);
@@ -211,6 +215,11 @@ public abstract class NspUnpackerBase(KeySet keySet)
                 streamResult = result;
 
             return result;
+        }
+        catch
+        {
+            partialResult?.ReleaseResources();
+            throw;
         }
         finally
         {

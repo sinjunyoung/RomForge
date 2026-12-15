@@ -72,15 +72,21 @@ public static class NspBuildService
         var unpacker = new NspUnpacker(keySet);
         var result = await unpacker.Unpack(req, dirs.Unpacked, progress, ct);
 
-        if (req.CompressRomfs.HasValue)
+        try
         {
-            RomfsCompression.Apply(result, req.CompressRomfs.Value);
-            log(req.CompressRomfs.Value ? Loc.S.LogRomfsLz4On : Loc.S.LogRomfsLz4Off, LogLevel.Ok);
-        }
+            if (req.CompressRomfs.HasValue)
+            {
+                RomfsCompression.Apply(result, req.CompressRomfs.Value);
+                log(req.CompressRomfs.Value ? Loc.S.LogRomfsLz4On : Loc.S.LogRomfsLz4Off, LogLevel.Ok);
+            }
 
-        log(Loc.S.LogUnpackDoneTime(sw.Elapsed.ToString(@"mm\:ss")), LogLevel.Ok);
-        progress.ReportStatus(Loc.S.StatusDone, 100);
-        result.ReleaseResources();
+            log(Loc.S.LogUnpackDoneTime(sw.Elapsed.ToString(@"mm\:ss")), LogLevel.Ok);
+            progress.ReportStatus(Loc.S.StatusDone, 100);
+        }
+        finally
+        {
+            result.ReleaseResources();
+        }
 
         return dirs.Unpacked;
     }
@@ -97,11 +103,20 @@ public static class NspBuildService
             unpackResult = await unpacker.Unpack(req, dirs.Unpacked, progress, ct);
         }
 
-        if (req.OnUnpacked != null)
-            req.UserMetadata = req.OnUnpacked(unpackResult) ?? req.UserMetadata;
+        try
+        {
+            if (req.OnUnpacked != null)
+                req.UserMetadata = req.OnUnpacked(unpackResult) ?? req.UserMetadata;
 
-        if (req.CompressRomfs.HasValue)
-            RomfsCompression.Apply(unpackResult, req.CompressRomfs.Value);
+            if (req.CompressRomfs.HasValue)
+                RomfsCompression.Apply(unpackResult, req.CompressRomfs.Value);
+        }
+        catch
+        {
+            unpackResult.ReleaseResources();
+
+            throw;
+        }
 
         string? tempNsp = null;
         List<string> createdDirs = [];

@@ -52,6 +52,9 @@ public class DirMeta : IDisposable
 
         while (index != 0)
         {
+            if (result.Count >= _fs.Files.MaxChain)
+                throw new InvalidDataException("DirMeta: file list loop");
+
             var (infoObj, key) = _fs.Files.GetAt(index);
 
             result.Add((key, index));

@@ -12,7 +12,7 @@ public class SubFile : IRandomAccessFile
 
     public SubFile(IRandomAccessFile parent, int begin, int len)
     {
-        if (begin + len > parent.Length)
+        if (begin < 0 || len < 0 || (long)begin + len > parent.Length)
             throw new InvalidOperationException("SubFile::new out of bound");
 
         _parent = parent;
@@ -22,7 +22,7 @@ public class SubFile : IRandomAccessFile
 
     public void Read(int pos, byte[] buf, int offset, int count)
     {
-        if (pos + count > _len)
+        if (pos < 0 || count < 0 || (long)pos + count > _len)
             throw new InvalidOperationException("SubFile::read out of bound");
 
         _parent.Read(pos + _begin, buf, offset, count);
@@ -30,7 +30,7 @@ public class SubFile : IRandomAccessFile
 
     public void Write(int pos, byte[] buf, int offset, int count)
     {
-        if (pos + count > _len)
+        if (pos < 0 || count < 0 || (long)pos + count > _len)
             throw new InvalidOperationException("SubFile::write out of bound");
 
         _parent.Write(pos + _begin, buf, offset, count);

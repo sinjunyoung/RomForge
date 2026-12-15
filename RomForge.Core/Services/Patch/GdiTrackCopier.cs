@@ -44,8 +44,17 @@ public class GdiTrackCopier(Action<string, LogLevel>? log)
 
             trackIndex++;
 
+            if (!string.Equals(track.FileName, Path.GetFileName(track.FileName), StringComparison.Ordinal))
+            {
+                log?.Invoke(Loc.S.LogTrackFileNotFound(track.FileName), LogLevel.Error);
+                return null;
+            }
+
             string sourceTrackPath = gdi.GetTrackFullPath(track);
             string targetTrackPath = Path.Combine(outputDir, track.FileName);
+
+            if (string.Equals(Path.GetFullPath(sourceTrackPath), Path.GetFullPath(targetTrackPath), StringComparison.OrdinalIgnoreCase))
+                continue;
 
             if (!File.Exists(sourceTrackPath))
             {

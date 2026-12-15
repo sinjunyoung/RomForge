@@ -207,10 +207,10 @@ public static partial class VersionInfoExtractor
             string dateFormat = m.Groups["Format"].Success ? m.Groups["Format"].Value : "yyMMdd";
 
             if (date.Length == 6 && DateTime.TryParseExact(date, "yyMMdd", null, System.Globalization.DateTimeStyles.None, out var parsedDate))
-                return parsedDate.ToString(dateFormat);
+                return FormatDate(parsedDate, dateFormat);
 
             if (date.Length == 8 && DateTime.TryParseExact(date, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out parsedDate))
-                return parsedDate.ToString(dateFormat);
+                return FormatDate(parsedDate, dateFormat);
 
             return date;
         });
@@ -221,6 +221,25 @@ public static partial class VersionInfoExtractor
         result = WhitespaceRegex().Replace(result, " ").Trim();
 
         return result + ext;
+    }
+
+    private static string FormatDate(DateTime value, string format)
+    {
+        string formatted;
+
+        try
+        {
+            formatted = value.ToString(format);
+        }
+        catch (FormatException)
+        {
+            formatted = value.ToString("yyMMdd");
+        }
+
+        foreach (char c in InvalidFileNameChars)
+            formatted = formatted.Replace(c, '-');
+
+        return formatted;
     }
 
     private static string? ExtractLanguage(string name)

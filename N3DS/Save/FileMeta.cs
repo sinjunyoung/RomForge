@@ -63,8 +63,13 @@ public class FileMeta : IDisposable
         }
         else
         {
+            int steps = 0;
+
             while (true)
             {
+                if (++steps > _fs.Files.MaxChain)
+                    throw new InvalidDataException("FileMeta: file list loop or entry missing");
+
                 var (headInfoObj, _) = _fs.Files.GetAt(headIndex);
                 var headInfo = (IFileInfo)headInfoObj;
                 uint nextIndex = headInfo.GetNext();

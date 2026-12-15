@@ -58,6 +58,8 @@ public class MetaTable
         _isFileTable = false;
     }
 
+    public int MaxChain => _table.Length / _entryLen + 1;
+
     private uint HashKey(IParentedKey key)
     {
         var bytes = new byte[_keyLen];
@@ -148,9 +150,13 @@ public class MetaTable
     {
         uint h = HashKey(key);
         uint index = ReadU32(_hash, (int)(h * 4));
+        int steps = 0;
 
         while (index != 0)
         {
+            if (++steps > MaxChain)
+                throw new InvalidDataException("MetaTable: entry chain loop");
+
             int entryOffset = (int)index * _entryLen;
             var otherKey = ReadKey(entryOffset);
 
@@ -198,9 +204,13 @@ public class MetaTable
         uint h = HashKey(key);
         bool prevIsHash = true;
         int prevOffset = (int)(h * 4);
+        int steps = 0;
 
         while (true)
         {
+            if (++steps > MaxChain + 1)
+                throw new InvalidDataException("MetaTable: entry chain loop");
+
             uint other = prevIsHash ? ReadU32(_hash, prevOffset) : ReadU32(_table, prevOffset);
 
             if (other == index)
@@ -282,7 +292,8 @@ public class MetaTable
 
         while (index != 0)
         {
-            dummyCount++;
+            if (++dummyCount > MaxChain)
+                throw new InvalidDataException("MetaTable: entry chain loop");
 
             int entryOffset = (int)index * _entryLen;
 

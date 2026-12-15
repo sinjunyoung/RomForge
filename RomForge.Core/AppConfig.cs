@@ -292,7 +292,7 @@ public class AppConfig : ViewModelBase
 
         try
         {
-            var json = File.ReadAllText(DefaultFilePath);
+            var json = ReadAllTextWithRetry(DefaultFilePath);
             var loaded = JsonSerializer.Deserialize<AppConfig>(json);
 
             if (loaded != null)
@@ -329,6 +329,21 @@ public class AppConfig : ViewModelBase
         return this;
     }
 
+    private static string ReadAllTextWithRetry(string path)
+    {
+        for (int attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return File.ReadAllText(path);
+            }
+            catch (IOException) when (attempt < 4)
+            {
+                Thread.Sleep(150);
+            }
+        }
+    }
+
     private void SubscribeToChanges()
     {
         void AutoSave(object? s, PropertyChangedEventArgs e) => Save();
@@ -352,15 +367,20 @@ public class AppConfig : ViewModelBase
         KeyFileService.Apply(KeyFiles);
     }
 
+    private static readonly object _saveLock = new();
+
     public void Save()
     {
-        try
+        lock (_saveLock)
         {
-            string tempPath = DefaultFilePath + ".tmp";
+            try
+            {
+                string tempPath = DefaultFilePath + ".tmp";
 
-            File.WriteAllText(tempPath, JsonSerializer.Serialize(this, JsonOptions));
-            File.Move(tempPath, DefaultFilePath, overwrite: true);
+                File.WriteAllText(tempPath, JsonSerializer.Serialize(this, JsonOptions));
+                File.Move(tempPath, DefaultFilePath, overwrite: true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 }

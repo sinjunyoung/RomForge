@@ -151,9 +151,10 @@ public class LibChdrWrapper : IDisposable
 
             if (result == ChdrError.CHDERR_NONE && resultLen > 0)
             {
-                byte[] data = new byte[resultLen];
+                int copyLen = (int)Math.Min(resultLen, (uint)bufferSize);
+                byte[] data = new byte[copyLen];
 
-                Marshal.Copy(buffer, data, 0, (int)resultLen);
+                Marshal.Copy(buffer, data, 0, copyLen);
 
                 return Encoding.ASCII.GetString(data).TrimEnd('\0');
             }

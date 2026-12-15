@@ -52,6 +52,9 @@ public partial class BinTrackCopier(Action<string, LogLevel>? log)
             string sourceBinPath = Path.Combine(sourceDir, Path.GetFileName(binName));
             string targetBinPath = Path.Combine(outputDir, Path.GetFileName(binName));
 
+            if (string.Equals(Path.GetFullPath(sourceBinPath), Path.GetFullPath(targetBinPath), StringComparison.OrdinalIgnoreCase))
+                continue;
+
             if (!File.Exists(sourceBinPath))
             {
                 log?.Invoke(Loc.S.LogMultiTrackFileNotFound(Path.GetFileName(sourceBinPath)), LogLevel.Error);
