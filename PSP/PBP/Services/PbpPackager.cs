@@ -66,6 +66,9 @@ public static class PbpPackager
 
         var pos = (uint)outputStream.Position;
 
+        if (pos > psarOffset)
+            throw new InvalidDataException("PBP header size does not match the written sections.");
+
         for (var i = 0; i < psarOffset - pos; i++)
             outputStream.WriteByte(0);
     }

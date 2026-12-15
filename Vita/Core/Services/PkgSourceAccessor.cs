@@ -36,37 +36,50 @@ public sealed class PkgSourceAccessor : ISourceAccessor
             throw new NullReferenceException();
 
         _stream = new FileStream(pkgPath, FileMode.Open, FileAccess.Read, FileShare.Read);
-        Header = PkgDecryptor.ReadHeader(_stream);
-        _ctr = PkgDecryptor.CreateCipher(Header);
 
-        var items = PkgDecryptor.ReadItemTable(_stream, Header, _ctr);
-
-        _items = items
-            .Where(i => !PkgDecryptor.IsDirectory(i))
-            .GroupBy(i => i.Name.Trim('/'), StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
-
-        if (_items.TryGetValue(DigsBinRelativePath, out var digsItem))
+        try
         {
-            _bodyBinItem = digsItem;
+            Header = PkgDecryptor.ReadHeader(_stream);
+            _ctr = PkgDecryptor.CreateCipher(Header);
 
-            _items.Remove(DigsBinRelativePath);
+            var items = PkgDecryptor.ReadItemTable(_stream, Header, _ctr);
+
+            _items = items
+                .Where(i => !PkgDecryptor.IsDirectory(i))
+                .GroupBy(i => i.Name.Trim('/'), StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+            if (_items.TryGetValue(DigsBinRelativePath, out var digsItem))
+            {
+                _bodyBinItem = digsItem;
+
+                _items.Remove(DigsBinRelativePath);
+            }
+
+            _headBinBytes = ReadRawRange(0, Header.EncOffset + Header.ItemsSize);
+
+            long tailStart = Header.EncOffset + Header.EncSize;
+
+            _tailBinBytes = ReadRawRange(tailStart, _stream.Length - tailStart);
+
+            byte[]? resolvedKlicensee = klicensee ?? (license != null ? PkgLicenseResolver.ResolveKlicensee(license, Header.ContentId) : null);
+
+            if (resolvedKlicensee != null)
+                _workBinBytes = PkgLicenseResolver.BuildWorkBin(Header.ContentId, resolvedKlicensee);
         }
-
-        _headBinBytes = ReadRawRange(0, Header.EncOffset + Header.ItemsSize);
-
-        long tailStart = Header.EncOffset + Header.EncSize;
-
-        _tailBinBytes = ReadRawRange(tailStart, _stream.Length - tailStart);
-
-        byte[]? resolvedKlicensee = klicensee ?? (license != null ? PkgLicenseResolver.ResolveKlicensee(license, Header.ContentId) : null);
-
-        if (resolvedKlicensee != null)
-            _workBinBytes = PkgLicenseResolver.BuildWorkBin(Header.ContentId, resolvedKlicensee);
+        catch
+        {
+            _ctr?.Dispose();
+            _stream.Dispose();
+            throw;
+        }
     }
 
     private byte[] ReadRawRange(long offset, long size)
     {
+        if (offset < 0 || size < 0 || size > _stream.Length - offset)
+            throw new EndOfStreamException(Loc.S.ErrUnexpectedEndOfRead);
+
         var buffer = new byte[size];
 
         _stream.Seek(offset, SeekOrigin.Begin);

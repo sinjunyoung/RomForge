@@ -594,28 +594,44 @@ public class ConvertMainViewModel : ToolTabViewModel
 
             CsoService csoService = new();
 
-            switch (ext, target)
+            try
             {
-                case ("cso", "ISO") or ("zso", "ISO"):
-                    await using (var input = File.OpenRead(item.FilePath))
-                    await using (var output = File.Create(outPath))
-                        await CsoService.DecompressAsync(input, output, progress, ct);
-                    break;
-                case ("cso", "ZSO"):
-                    await using (var input = File.OpenRead(item.FilePath))
-                    await using (var output = File.Create(outPath))
-                        await CsoService.TranscodeAsync(input, output, targetMagic: CsoHeader.MagicZSO, targetIsLz4: true, progress: progress, ct: ct);
-                    break;
-                case ("zso", "CSO"):
-                    await using (var input = File.OpenRead(item.FilePath))
-                    await using (var output = File.Create(outPath))
-                        await CsoService.TranscodeAsync(input, output, targetMagic: CsoHeader.MagicCSO, targetIsLz4: false, progress: progress, ct: ct);
-                    break;
-                case ("cso", "CHD") or ("zso", "CHD"):
-                    await csoService.CompressCsoToChdAsync(item.FilePath, outPath, progress, AppConfig.Instance.Chdman.Compression, ct);
-                    break;
-                default:
-                    throw new NotSupportedException(Loc.S.ErrUnsupportedConversion(ext, target));
+                switch (ext, target)
+                {
+                    case ("cso", "ISO") or ("zso", "ISO"):
+                        await using (var input = File.OpenRead(item.FilePath))
+                        await using (var output = File.Create(outPath))
+                            await CsoService.DecompressAsync(input, output, progress, ct);
+                        break;
+                    case ("cso", "ZSO"):
+                        await using (var input = File.OpenRead(item.FilePath))
+                        await using (var output = File.Create(outPath))
+                            await CsoService.TranscodeAsync(input, output, targetMagic: CsoHeader.MagicZSO, targetIsLz4: true, progress: progress, ct: ct);
+                        break;
+                    case ("zso", "CSO"):
+                        await using (var input = File.OpenRead(item.FilePath))
+                        await using (var output = File.Create(outPath))
+                            await CsoService.TranscodeAsync(input, output, targetMagic: CsoHeader.MagicCSO, targetIsLz4: false, progress: progress, ct: ct);
+                        break;
+                    case ("cso", "CHD") or ("zso", "CHD"):
+                        await csoService.CompressCsoToChdAsync(item.FilePath, outPath, progress, AppConfig.Instance.Chdman.Compression, ct);
+                        break;
+                    default:
+                        throw new NotSupportedException(Loc.S.ErrUnsupportedConversion(ext, target));
+                }
+            }
+            catch
+            {
+                if (File.Exists(outPath))
+                {
+                    try
+                    {
+                        File.Delete(outPath);
+                    }
+                    catch { }
+                }
+
+                throw;
             }
 
             return;
@@ -625,24 +641,40 @@ public class ConvertMainViewModel : ToolTabViewModel
         {
             string outPath = Utils.GetUniqueFilePath(Utils.ResolveOutputFilePath(item.FilePath, target.ToLowerInvariant(), _outputDir));
 
-            if (ext == "chd")
+            try
             {
-                await using var output = File.Create(outPath);
+                if (ext == "chd")
+                {
+                    await using var output = File.Create(outPath);
 
-                if (target == "CSO")
-                    await CsoService.CompressFromChdAsync(item.FilePath, output, version: 1, progress: progress, ct: ct);
+                    if (target == "CSO")
+                        await CsoService.CompressFromChdAsync(item.FilePath, output, version: 1, progress: progress, ct: ct);
+                    else
+                        await CsoService.CompressFromChdAsync(item.FilePath, output, magic: CsoHeader.MagicZSO, isLz4: true, progress: progress, ct: ct);
+                }
                 else
-                    await CsoService.CompressFromChdAsync(item.FilePath, output, magic: CsoHeader.MagicZSO, isLz4: true, progress: progress, ct: ct);
+                {
+                    await using var input = File.OpenRead(item.FilePath);
+                    await using var output = File.Create(outPath);
+
+                    if (target == "CSO")
+                        await CsoService.CompressAsync(input, output, progress: progress, ct: ct);
+                    else
+                        await CsoService.CompressAsync(input, output, magic: CsoHeader.MagicZSO, isLz4: true, progress: progress, ct: ct);
+                }
             }
-            else
+            catch
             {
-                await using var input = File.OpenRead(item.FilePath);
-                await using var output = File.Create(outPath);
+                if (File.Exists(outPath))
+                {
+                    try 
+                    {
+                        File.Delete(outPath);
+                    } 
+                    catch { }
+                }
 
-                if (target == "CSO")
-                    await CsoService.CompressAsync(input, output, progress: progress, ct: ct);
-                else
-                    await CsoService.CompressAsync(input, output, magic: CsoHeader.MagicZSO, isLz4: true, progress: progress, ct: ct);
+                throw;
             }
 
             return;

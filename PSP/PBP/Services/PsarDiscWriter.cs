@@ -97,6 +97,9 @@ public static class PsarDiscWriter
                 onProgress?.Invoke(curSize, actualIsoSize);
             }
 
+            if (totSize != actualIsoSize)
+                throw new InvalidDataException("ISO stream length does not match the expected size.");
+
             for (var i = 0; i < (isoSize - actualIsoSize); i++)
                 outputStream.WriteByte(0);
         }

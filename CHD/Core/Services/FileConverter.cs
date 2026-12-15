@@ -75,7 +75,13 @@ public class FileConverter : IDisposable
                 bool extracted = await _chdman.ExtractRawAsync(chdPath, isoPath, progress, ct);
 
                 if (!extracted || !File.Exists(isoPath))
+                {
+                    CleanupFiles(isoPath);
+
+                    CurrentOutputPath = null;
+
                     return ConversionResult.Fail(Loc.S.ErrIsoExtractFailed);
+                }
 
                 Log(Loc.S.LogExtractDone(isoPath), LogLevel.Ok);
 
@@ -214,7 +220,13 @@ public class FileConverter : IDisposable
             ct.ThrowIfCancellationRequested();
 
             if (!success || !File.Exists(chdPath))
+            {
+                CleanupFiles(chdPath);
+
+                CurrentOutputPath = null;
+
                 return ConversionResult.Fail(Loc.S.ErrChdCreateFailed);
+            }
 
             CurrentOutputPath = null;
 
@@ -313,7 +325,13 @@ public class FileConverter : IDisposable
             ct.ThrowIfCancellationRequested();
 
             if (!success || !File.Exists(chdPath))
+            {
+                CleanupFiles(chdPath);
+
+                CurrentOutputPath = null;
+
                 return ConversionResult.Fail(Loc.S.ErrChdCreateFailed);
+            }
 
             CurrentOutputPath = null;
 
