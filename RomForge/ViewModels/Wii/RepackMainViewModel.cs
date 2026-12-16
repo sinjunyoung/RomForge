@@ -354,6 +354,11 @@ public class RepackMainViewModel : ProgressToolTabViewModel
             _ => fallbackName
         };
 
+        name = Utils.SafeFileName(name).TrimEnd('.', ' ');
+
+        if (name.Length == 0)
+            name = "WiiGame";
+
         string baseName = Path.Combine(OutputPath, name + "_Repack");
         string finalPath = Utils.GetUniqueFilePath(baseName + GetExtension(OutputFormat));
         string target = Path.GetFileName(finalPath);

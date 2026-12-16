@@ -27,6 +27,32 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
 
     private async Task InstallCoreAsync(IInstallSource source, byte[] tmdRaw, Func<int, ValueTask<(Stream stream, long size)>> openContent, IProgress<ProgressInfo>? progress, CancellationToken ct)
     {
+        ulong id = source.TmdHeader.TitleId;
+        string root = Path.Combine(_id1Path, "title", $"{(id >> 32):x8}", $"{(id & 0xFFFFFFFF):x8}");
+        bool existedBefore = Directory.Exists(root);
+        bool dbUpdateStarted = false;
+
+        try
+        {
+            await InstallCoreInnerAsync(source, tmdRaw, openContent, progress, () => dbUpdateStarted = true, ct);
+        }
+        catch
+        {
+            if (!existedBefore && !dbUpdateStarted)
+            {
+                try
+                {
+                    Directory.Delete(root, true);
+                }
+                catch { }
+            }
+
+            throw;
+        }
+    }
+
+    private async Task InstallCoreInnerAsync(IInstallSource source, byte[] tmdRaw, Func<int, ValueTask<(Stream stream, long size)>> openContent, IProgress<ProgressInfo>? progress, Action onDbUpdateStarted, CancellationToken ct)
+    {
         var tmd = source.TmdHeader;
         ulong titleId = tmd.TitleId;
         string tidHigh = $"{(titleId >> 32):x8}";
@@ -137,6 +163,7 @@ public class TitleInstaller(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
 
         await WriteEncryptedAsync(cmdOutputPath, cmdSdPath, cmdData, ct);
         Log(Loc.S.LogUpdatingTitleDb);
+        onDbUpdateStarted();
         await UpdateTitleDbAsync(source, titleId, cmdId, isDlc, hasSave, ct);
 
         byte[]? seed = keyStore.GetSeed(titleId);

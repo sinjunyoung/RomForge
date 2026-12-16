@@ -30,10 +30,10 @@ public class TitleExtractor(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
 
         bool completed = false;
 
+        outputPath = Utils.GetUniqueFilePath(outputPath);
+
         try
         {
-            outputPath = Utils.GetUniqueFilePath(outputPath);
-
             await using var output = File.Create(outputPath);
 
             await ExtractAsync(title, output, progress, ct);
@@ -203,14 +203,14 @@ public class TitleExtractor(KeyStore keyStore, SdCrypto sdCrypto, SdTitleScanner
 
         bool completed = false;
 
+        outputPath = Utils.GetUniqueFilePath(outputPath);
+
         try
         {
             var (contents, _) = await BuildContentsAsync(title, ct);
             var source = new SdNcsdSource(contents, keyStore, sdCrypto);
             long totalSize = NcsdBuilder.CalculateOutputSize(source);
             var reporter = progress is null ? null : new ProgressReporter(title.TitleId, title.TitleId, totalSize, progress);
-
-            outputPath = Utils.GetUniqueFilePath(outputPath);
 
             await using var output = File.Create(outputPath);
             await using (source)

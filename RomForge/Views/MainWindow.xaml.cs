@@ -6,6 +6,7 @@ using RomForge.Core.Services;
 using RomForge.Core.UI.Guide;
 using RomForge.ViewModels;
 using System.ComponentModel;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -52,6 +53,7 @@ public partial class MainWindow : Window
             var updateWindow = new UpdateWindow(update) { Owner = this };
             updateWindow.ShowDialog();
         }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or TimeoutException) { }
         catch (Exception ex)
         {
             MessageBoxHelper.ShowError(Loc.S.ErrUpdateInfoCheckFailed(ex.Message));

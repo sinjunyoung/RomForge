@@ -8,7 +8,7 @@ namespace RomForge.Core.Services;
 
 public static class VersionHelper
 {
-    private static readonly HttpClient _httpClient = new();
+    private static readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(15) };
 
     static VersionHelper() => _httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("RomForge", "1.0.0"));
 

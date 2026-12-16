@@ -2,6 +2,7 @@
 using Common.Localization;
 using RomForge.Core.UI.Guide;
 using RomForge.Core.Models.Util;
+using System.Buffers.Binary;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
@@ -15,6 +16,7 @@ namespace RomForge.ViewModels.Util;
 
 public class CertsMainViewModel : BatchToolTabViewModel
 {
+    private const uint CiaHeaderSize = 0x2020;
     private const long CertOffset = 0x2040;
     private const int CertSize = 0xA00;
     private const string OutputFileName = "certs.bin";
@@ -232,6 +234,21 @@ public class CertsMainViewModel : BatchToolTabViewModel
                 return false;
             }
 
+            byte[] header = new byte[0x0C];
+
+            fs.ReadExactly(header);
+
+            uint headerSize = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(0x00));
+            uint certChainSize = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(0x08));
+
+            if (headerSize != CiaHeaderSize || certChainSize != CertSize)
+            {
+                AppendLog(Loc.S.LogCertsExtractError(Loc.S.ErrUnsupportedFormatGeneric), LogLevel.Error);
+                item.State = ItemStatus.Failed;
+
+                return false;
+            }
+
             fs.Seek(CertOffset, SeekOrigin.Begin);
 
             byte[] buffer = new byte[CertSize];
@@ -259,7 +276,24 @@ public class CertsMainViewModel : BatchToolTabViewModel
 
             ct.ThrowIfCancellationRequested();
 
-            File.WriteAllBytes(OutputPath, buffer);
+            string tempPath = OutputPath + ".tmp";
+
+            try
+            {
+                File.WriteAllBytes(tempPath, buffer);
+                File.Move(tempPath, OutputPath, true);
+            }
+            catch
+            {
+                try
+                {
+                    File.Delete(tempPath);
+                }
+                catch { }
+
+                throw;
+            }
+
             AppendLog(Loc.S.LogCertsSuccess(totalRead.ToString("N0"), OutputFileName));
             _ = SoundPlayer.PlayCompleteAsync();
 

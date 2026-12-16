@@ -270,10 +270,7 @@ public class HashMainViewModel : BatchToolTabViewModel
 
                 totalRead += read;
 
-                if (totalRead == totalBytes)
-                    algorithm.TransformFinalBlock(buffer, 0, read);
-                else
-                    algorithm.TransformBlock(buffer, 0, read, buffer, 0);
+                algorithm.TransformBlock(buffer, 0, read, buffer, 0);
 
                 if (totalBytes >= ProgressMinBytes)
                 {
@@ -287,6 +284,8 @@ public class HashMainViewModel : BatchToolTabViewModel
                     }
                 }
             }
+
+            algorithm.TransformFinalBlock([], 0, 0);
 
             byte[]? cryptoBytes = algorithm.Hash;
 

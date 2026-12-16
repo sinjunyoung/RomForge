@@ -409,6 +409,16 @@ public class TistoryMainViewModel : BatchToolTabViewModel
                 BatchItemCompleted(group);
                 AppendLog(Loc.S.LogTistoryUnzipItemDone(displayName), LogLevel.Ok);
             }
+            catch (OperationCanceledException)
+            {
+                foreach (var item in items)
+                {
+                    item.Progress = 100;
+                    item.State = ItemStatus.Done;
+                }
+
+                throw;
+            }
             catch (Exception ex)
             {
                 foreach (var item in items)

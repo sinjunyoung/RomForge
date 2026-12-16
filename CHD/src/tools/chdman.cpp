@@ -264,11 +264,15 @@ class fatal_error : public std::exception
 {
 public:
 	fatal_error(int error) : m_error(error) { }
+	fatal_error(int error, std::string message) : m_error(error), m_message(std::move(message)) { }
 
 	int error() const { return m_error; }
 
+	const char *what() const noexcept override { return m_message.empty() ? "chdman error" : m_message.c_str(); }
+
 private:
 	int m_error;
+	std::string m_message;
 };
 
 
@@ -955,6 +959,13 @@ static const hd_template s_hd_templates[] =
 template <typename Format, typename... Params>
 static void report_error(int error, Format &&fmt, Params &&...args)
 {
+#ifdef CHDMAN_DLL
+	// DLL has no console: carry the message in the exception so the wrapper can pass it to the log callback
+	std::string message = string_format(std::forward<Format>(fmt), std::forward<Params>(args)...);
+
+	lastprogress = 0;
+	throw fatal_error(error, std::move(message));
+#else
 	// output to stderr
 	util::stream_format(std::cerr, std::forward<Format>(fmt), std::forward<Params>(args)...);
 	std::cerr << std::endl;
@@ -962,6 +973,7 @@ static void report_error(int error, Format &&fmt, Params &&...args)
 	// reset time for progress and return the error
 	lastprogress = 0;
 	throw fatal_error(error);
+#endif
 }
 
 
